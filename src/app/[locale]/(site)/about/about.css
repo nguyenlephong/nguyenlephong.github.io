@@ -142,7 +142,8 @@
   stroke-width: 2.5;
   stroke-linecap: round;
 }
-.about-scope-stop { stop-color: var(--accent); stop-opacity: 0.24; }
+.about-scope-stop { stop-color: var(--accent-splash); stop-opacity: 0.5; }
+[data-theme='dark'] .about-scope-stop { stop-opacity: 0.24; }
 .about-scope-stop--end { stop-opacity: 0; }
 .about-scope-node {
   position: absolute;

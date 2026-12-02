@@ -10,9 +10,11 @@
       "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(20% 0.02 260)", "tonalRamp": ["oklch(15% 0.02 260)", "oklch(20% 0.02 260)", "oklch(32% 0.018 260)", "oklch(45% 0.015 260)", "oklch(52% 0.012 260)", "oklch(68% 0.01 260)", "oklch(82% 0.01 260)", "oklch(92% 0.006 260)"] },
       "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "oklch(45% 0.015 260)" },
       "ink-subtle": { "role": "neutral", "displayName": "Subtle Ink", "canonical": "oklch(52% 0.012 260)" },
-      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "oklch(58% 0.18 252)", "tonalRamp": ["oklch(18% 0.06 252)", "oklch(28% 0.1 252)", "oklch(38% 0.15 252)", "oklch(48% 0.2 252)", "oklch(58% 0.18 252)", "oklch(68% 0.18 252)", "oklch(80% 0.1 252)", "oklch(94% 0.04 252)"] },
-      "signal-blue-strong": { "role": "primary", "displayName": "Deep Signal Blue", "canonical": "oklch(48% 0.20 252)" },
-      "signal-blue-soft": { "role": "primary", "displayName": "Blue Wash", "canonical": "oklch(94% 0.04 252)" },
+      "signal-aqua": { "role": "primary", "displayName": "Signal Aqua", "canonical": "oklch(50% 0.08 205)", "tonalRamp": ["oklch(22% 0.04 212)", "oklch(32% 0.055 210)", "oklch(42% 0.068 210)", "oklch(50% 0.08 205)", "oklch(62% 0.08 200)", "oklch(80.5% 0.073 199)", "oklch(89% 0.05 199)", "oklch(95.5% 0.028 199)"] },
+      "signal-aqua-strong": { "role": "primary", "displayName": "Deep Signal Aqua", "canonical": "oklch(42% 0.068 210)" },
+      "signal-aqua-soft": { "role": "primary", "displayName": "Aqua Wash", "canonical": "oklch(95.5% 0.028 199)" },
+      "aqua-splash": { "role": "primary", "displayName": "Aqua Splash (PANTONE 14-4812)", "canonical": "oklch(80.5% 0.073 199)" },
+      "aqua-splash-hover": { "role": "primary", "displayName": "Pressed Aqua Splash", "canonical": "oklch(74% 0.085 201)" },
       "on-accent": { "role": "neutral", "displayName": "On Accent", "canonical": "oklch(99% 0 0)" },
       "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(92% 0.006 260)" },
       "border": { "role": "neutral", "displayName": "Border", "canonical": "oklch(90% 0.008 260)" },
@@ -23,8 +25,8 @@
       "surface-dark": { "role": "neutral", "displayName": "Night Sheet", "canonical": "oklch(18% 0.015 260)" },
       "ink-dark": { "role": "neutral", "displayName": "Night Ink", "canonical": "oklch(95% 0.005 250)" },
       "ink-muted-dark": { "role": "neutral", "displayName": "Night Muted Ink", "canonical": "oklch(72% 0.015 260)" },
-      "signal-blue-dark": { "role": "primary", "displayName": "Night Signal Blue", "canonical": "oklch(68% 0.18 252)" },
-      "signal-blue-strong-dark": { "role": "primary", "displayName": "Night Deep Signal Blue", "canonical": "oklch(78% 0.18 252)" },
+      "signal-aqua-dark": { "role": "primary", "displayName": "Night Signal Aqua", "canonical": "oklch(80.5% 0.073 199)" },
+      "signal-aqua-strong-dark": { "role": "primary", "displayName": "Night Deep Signal Aqua", "canonical": "oklch(89% 0.05 199)" },
       "hairline-dark": { "role": "neutral", "displayName": "Night Hairline", "canonical": "oklch(24% 0.01 260)" }
     },
     "typographyMeta": {
@@ -62,7 +64,7 @@
       "refersTo": "button-primary",
       "description": "The one solid action per view: Résumé, Download résumé.",
       "html": "<button class=\"ds-btn-primary\">Download résumé</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; background: var(--fg); color: var(--bg); border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: transform 150ms cubic-bezier(0.16,1,0.3,1), background 150ms, color 150ms; } .ds-btn-primary:hover { transform: translateY(-1px); background: var(--accent-strong); color: var(--fg-on-accent); } .ds-btn-primary:active { transform: none; } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; background: var(--accent-splash); color: var(--fg-on-splash); border: 1px solid var(--accent-splash-hover); border-radius: 8px; cursor: pointer; transition: transform 150ms cubic-bezier(0.16,1,0.3,1), background 150ms, color 150ms; } .ds-btn-primary:hover { transform: translateY(-1px); background: var(--accent-splash-hover); color: var(--fg-on-splash); } .ds-btn-primary:active { transform: none; } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
@@ -84,7 +86,7 @@
       "name": "Text Link",
       "kind": "custom",
       "refersTo": "link",
-      "description": "Inline and next-chapter links: muted underline that turns blue on hover.",
+      "description": "Inline and next-chapter links: muted underline that turns aqua on hover.",
       "html": "<a href=\"#\" class=\"ds-link\">Open the checklists <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
       "css": ".ds-link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--fg); font-family: var(--font-sans); font-weight: 650; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 0.3em; transition: color 150ms cubic-bezier(0.16,1,0.3,1), text-decoration-color 150ms; } .ds-link svg { transition: transform 250ms cubic-bezier(0.16,1,0.3,1); } .ds-link:hover { color: var(--accent-strong); text-decoration-color: currentColor; } .ds-link:hover svg { transform: translateX(3px); } .ds-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
@@ -108,7 +110,7 @@
       "name": "Lifecycle Line",
       "kind": "custom",
       "refersTo": "line-node",
-      "description": "Signature: parts as nodes on one dashed blue edge, in work order; the active node fills.",
+      "description": "Signature: parts as nodes on one dashed aqua edge, in work order; the active node fills.",
       "html": "<ol class=\"ds-line\"><li><button class=\"ds-stop\" aria-current=\"true\"><span class=\"ds-dot\"></span><span class=\"ds-stage\">before branch</span><span class=\"ds-stop-title\">Release Readiness</span></button></li><li><button class=\"ds-stop\"><span class=\"ds-dot\"></span><span class=\"ds-stage\">during rollout</span><span class=\"ds-stop-title\">Rollout Plan</span></button></li><li><button class=\"ds-stop\"><span class=\"ds-dot\"></span><span class=\"ds-stage\">after release</span><span class=\"ds-stop-title\">Post-release Review</span></button></li></ol>",
       "css": ".ds-line { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; font-family: var(--font-sans); } .ds-line::before { content: ''; position: absolute; top: calc(7px + 0.375rem - 0.75px); left: 7px; right: calc(33.3% - 7px); border-top: 1.5px dashed var(--accent); } .ds-stop { position: relative; display: grid; justify-items: start; row-gap: 0.375rem; width: 100%; min-height: 44px; padding: 0.375rem 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; } .ds-dot { width: 14px; height: 14px; margin-bottom: 0.5rem; border: 2px solid var(--accent); border-radius: 50%; background: var(--bg); transition: background 150ms, transform 250ms cubic-bezier(0.16,1,0.3,1); } .ds-stage { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.75rem; } .ds-stop-title { font-size: 0.875rem; font-weight: 550; line-height: 1.35; } .ds-stop:hover .ds-stop-title { color: var(--accent-strong); } .ds-stop[aria-current] .ds-dot { background: var(--accent); transform: scale(1.15); } .ds-stop[aria-current] .ds-stop-title { font-weight: 700; } .ds-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }"
     },
@@ -123,29 +125,29 @@
   ],
   "narrative": {
     "northStar": "The System Spec",
-    "overview": "Every page is drawn the way its owner would present a system he runs. A section is a figure of that system with an annotation layer on top: nodes, dashed edges between them, hairline rules between rows of text, and numbers attached to the thing they measure. The ground is a cool, near-white grey (deep blue-black in dark mode); Inter at heavy display weights carries the claims, and JetBrains Mono appears only where a technical drawing would put small print: dates, durations, stage labels, counts, code.\n\nDensity follows the work. The hero and lists are dense; figures (the capability map, the career route, the Studio lifecycle line, the system map) get the most air and are the visual peaks. One blue does all the signalling: the active node, the live edge, a hovered link. Everything else is ink at three strengths. Depth is almost absent; structure comes from rules, alignment and the line that threads the parts in order.\n\nMotion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); no other surface has a backdrop.",
+    "overview": "Every page is drawn the way its owner would present a system he runs. A section is a figure of that system with an annotation layer on top: nodes, dashed edges between them, hairline rules between rows of text, and numbers attached to the thing they measure. The ground is a cool, near-white grey (deep blue-black in dark mode); Inter at heavy display weights carries the claims, and JetBrains Mono appears only where a technical drawing would put small print: dates, durations, stage labels, counts, code.\n\nDensity follows the work. The hero and lists are dense; figures (the capability map, the career route, the Studio lifecycle line, the system map) get the most air and are the visual peaks. One aqua does all the signalling: the active node, the live edge, a hovered link. Everything else is ink at three strengths. Depth is almost absent; structure comes from rules, alignment and the line that threads the parts in order.\n\nMotion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); no other surface has a backdrop.",
     "keyCharacteristics": [
       "Nodes and dashed edges in place of cards; a boxed container exists only as a node inside a figure.",
-      "One accent hue (blue, hue 252) for state and direction, never for decoration.",
+      "One accent hue (aqua, hue 199 to 210, from PANTONE 14-4812 Aqua Splash) for state and direction, never for decoration.",
       "Heavy Inter headings with tight negative tracking; mono reserved for apparatus.",
       "Hairline dividers (1px) between rows and parts; no borders or backgrounds on lists of text.",
       "Light and dark are both first-class, toggled by `data-theme`, with a system option."
     ],
     "rules": [
-      { "name": "The One Signal Rule", "body": "Blue marks state or direction (active, live, hovered, next). If removing the blue would lose no information, it should not be blue.", "section": "colors" },
+      { "name": "The One Signal Rule", "body": "Aqua marks state or direction (active, live, hovered, next). If removing the aqua would lose no information, it should not be aqua.", "section": "colors" },
       { "name": "The Three Inks Rule", "body": "Text hierarchy comes from `ink`, `ink-muted` and `ink-subtle`, not from new greys or opacity on text.", "section": "colors" },
       { "name": "The Apparatus Rule", "body": "Mono is for dates, measurements, stage labels and code. Never for section labels, prose, buttons or pills, and never uppercase-tracked.", "section": "typography" },
       { "name": "The Diacritic Rule", "body": "Vietnamese headings open up to line-height 1.12 (`:lang(vi)`); stacked diacritics must never touch the line above.", "section": "typography" },
       { "name": "The Floating-Only Shadow Rule", "body": "A shadow means the element sits above the page (menu, dialog, toast). Content, figures and nodes never cast one.", "section": "elevation" }
     ],
     "dos": [
-      "**Do** draw relationships as nodes and dashed edges in `signal-blue`; keep the edge in work order.",
+      "**Do** draw relationships as nodes and dashed edges in `signal-aqua`; keep the edge in work order.",
       "**Do** put every number on the node, edge or sentence it measures, with its condition (p95, in 3 months, 18M+ MAU).",
       "**Do** separate rows and parts with 1px `hairline` rules and leave lists of text unboxed.",
       "**Do** cap prose at 62 to 64ch and balance headings.",
       "**Do** give each section one authored moment, use `--ease` (expo out) at 150 or 250ms for UI and 500 to 800ms for figure draws, and guard every keyframe with `prefers-reduced-motion`.",
       "**Do** design light and dark together; dark accents are lighter and text on them is dark (`--fg-on-accent`).",
-      "**Do** keep tap targets at 44px and focus rings at 2px blue."
+      "**Do** keep tap targets at 44px and focus rings at 2px aqua."
     ],
     "donts": [
       "**Don't** use cards: no bordered or shaded box around text that is not a node in a figure, and no card inside a card.",

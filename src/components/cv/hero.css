@@ -57,9 +57,11 @@
   letter-spacing: 0;
   white-space: nowrap;
   color: var(--fg);
+  background: color-mix(in oklab, var(--accent-splash) 20%, var(--bg-elevated));
+  border-color: color-mix(in oklab, var(--accent-splash) 55%, var(--border));
   transition: border-color var(--d-fast), background var(--d-fast);
 }
-.hero-news:hover { border-color: var(--accent); background: var(--accent-soft); }
+.hero-news:hover { border-color: var(--accent); background: color-mix(in oklab, var(--accent-splash) 32%, var(--bg-elevated)); }
 .hero-news b {
   display: inline-flex; align-items: center; gap: 0.25rem;
   margin-left: 0.5rem;
@@ -118,8 +120,8 @@
   font-weight: 600;
   color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--fg) 30%, transparent);
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent-splash); /* a splash of the pigment under each company */
+  text-decoration-thickness: 3px;
   text-underline-offset: 4px;
   transition: color var(--d-fast), text-decoration-color var(--d-fast);
 }
@@ -317,6 +319,7 @@
     box-shadow var(--d-base) var(--ease),
     translate var(--d-base) var(--ease);
 }
+.ht-row.is-live .ht-node { background: color-mix(in oklab, var(--accent-splash) 14%, var(--bg-elevated)); }
 .ht-row.is-previous .ht-node {
   border-style: dashed;
   border-color: var(--border-strong);
@@ -342,6 +345,7 @@
   box-shadow: 0 14px 28px -18px color-mix(in oklab, var(--c) 60%, transparent);
   translate: 2px 0;
 }
+.ht-row.is-live .ht-node:hover { background: color-mix(in oklab, var(--accent-splash) 26%, var(--bg-elevated)); }
 .ht-row.is-previous .ht-node:hover { border-color: var(--fg-subtle); }
 .ht-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .ht-row:has(.ht-node:hover) .ht-edge,
