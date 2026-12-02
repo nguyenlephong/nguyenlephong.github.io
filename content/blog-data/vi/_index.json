@@ -2563,8 +2563,8 @@
     {
       "slug": "tdd-bdd-ddd-driven-development",
       "category": "ways-of-working",
-      "title": "TDD, BDD, DDD và cả họ \"-Driven\": mỗi cái dẫn đường cho thứ gì",
-      "summary": "TDD, BDD, DDD không phải các phe phải chọn một. Mỗi cái lấy một thứ làm điểm xuất phát: test fail, ví dụ đã chốt, nghiệp vụ hay event. Xem cái nào hợp tầng nào.",
+      "title": "TDD vs BDD vs DDD: mỗi cái \"-Driven\" dẫn đường cho thứ gì",
+      "summary": "So sánh nhanh TDD vs BDD vs DDD: mỗi cái lấy gì dẫn đường, cần ai ngồi cùng bàn và vì sao một tính năng checkout có thể dùng cả ba phương pháp cùng lúc.",
       "date": "2026-06-09",
       "readingMinutes": 12,
       "tags": [

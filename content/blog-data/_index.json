@@ -3134,8 +3134,8 @@
     {
       "slug": "tdd-bdd-ddd-driven-development",
       "category": "ways-of-working",
-      "title": "TDD, BDD, DDD and the Rest: What Each \"-Driven\" Actually Drives",
-      "summary": "TDD, BDD, DDD and friends aren't rival camps. Each name says what leads: a failing test, an agreed example, the business domain, an event. Here's how they stack.",
+      "title": "TDD vs BDD vs DDD: What Each \"-Driven\" Actually Drives",
+      "summary": "TDD vs BDD vs DDD side by side: what each one drives, who needs to be in the room, and how a single checkout feature ends up using all three.",
       "date": "2026-06-09",
       "readingMinutes": 12,
       "tags": [
