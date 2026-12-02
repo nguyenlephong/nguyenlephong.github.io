@@ -41,11 +41,13 @@ DEFAULT_OUTPUT = PROJECT_ROOT / "output/pdf/NguyenLePhong_Lead_Software_Engineer
 PUBLIC_OUTPUT = PROJECT_ROOT / "public/NguyenLePhong_Lead_Software_Engineer.pdf"
 
 NAVY = colors.HexColor("#17324D")
-TEAL = colors.HexColor("#0B7189")
+# Accents follow the site: PANTONE 14-4812 Aqua Splash and its deep end (see src/app/document.css).
+TEAL = colors.HexColor("#157079")  # deep aqua, 5.8:1 on white
+SPLASH = colors.HexColor("#85CED1")  # Aqua Splash itself, only as a non-text band
 INK = colors.HexColor("#1B2631")
 MUTED = colors.HexColor("#52606D")
 RULE = colors.HexColor("#CBD5E1")
-PALE = colors.HexColor("#F4F7FA")
+PALE = colors.HexColor("#E9F6F7")  # Aqua Splash at 18% on white
 
 
 def parse_args() -> argparse.Namespace:
@@ -250,6 +252,8 @@ def footer(canvas, document) -> None:
     canvas.setKeywords(
         "Lead Software Engineer, Technical Lead, Zalo PC, LogiUP, BonBon, Go, Python, React, System Design"
     )
+    canvas.setFillColor(SPLASH)
+    canvas.rect(0, A4[1] - 2.2 * mm, A4[0], 2.2 * mm, stroke=0, fill=1)
     canvas.setStrokeColor(RULE)
     canvas.setLineWidth(0.4)
     canvas.line(15 * mm, 10 * mm, A4[0] - 15 * mm, 10 * mm)

@@ -47,9 +47,9 @@
 }
 html[data-theme='light'] .home-architecture-viewport {
   background: radial-gradient(
-    ellipse 62% 74% at 80% 42%,
-    color-mix(in oklab, var(--accent) 6%, var(--bg)),
-    var(--bg) 72%
+    ellipse 70% 82% at 80% 40%,
+    color-mix(in oklab, var(--accent-splash) 34%, var(--bg)),
+    var(--bg) 76%
   );
 }
 .ai-particle-field {

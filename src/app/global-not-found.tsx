@@ -33,7 +33,7 @@ export default function GlobalNotFound() {
             color-scheme: light;
             --nf-fg: #20201d;
             --nf-bg: #f7f7f4;
-            --nf-glow: rgba(37, 99, 235, 0.09);
+            --nf-glow: rgba(133, 206, 209, 0.22);
             --nf-surface: rgba(255, 255, 255, 0.82);
             --nf-border: #deded8;
             --nf-shadow: 0 1.25rem 4rem rgba(42, 42, 36, 0.07);
@@ -46,7 +46,7 @@ export default function GlobalNotFound() {
             color-scheme: dark;
             --nf-fg: #f3f3ef;
             --nf-bg: #11110f;
-            --nf-glow: rgba(96, 165, 250, 0.11);
+            --nf-glow: rgba(133, 206, 209, 0.12);
             --nf-surface: rgba(27, 27, 24, 0.88);
             --nf-border: #383833;
             --nf-shadow: none;
@@ -60,7 +60,7 @@ export default function GlobalNotFound() {
               color-scheme: dark;
               --nf-fg: #f3f3ef;
               --nf-bg: #11110f;
-              --nf-glow: rgba(96, 165, 250, 0.11);
+              --nf-glow: rgba(133, 206, 209, 0.12);
               --nf-surface: rgba(27, 27, 24, 0.88);
               --nf-border: #383833;
               --nf-shadow: none;
@@ -137,15 +137,15 @@ export default function GlobalNotFound() {
             white-space: nowrap;
           }
           .not-found__actions a:hover,
-          .not-found__languages a:hover { border-color: #2563eb; }
+          .not-found__languages a:hover { border-color: #157079; }
           .not-found__actions a:focus-visible,
           .not-found__languages a:focus-visible {
-            outline: 3px solid rgba(37, 99, 235, 0.38);
+            outline: 3px solid rgba(21, 112, 121, 0.38);
             outline-offset: 3px;
           }
           .not-found__actions .not-found__primary {
-            border-color: #1d4ed8;
-            background: #1d4ed8;
+            border-color: #0e5761;
+            background: #0e5761;
             color: #ffffff;
           }
           .not-found__languages {
