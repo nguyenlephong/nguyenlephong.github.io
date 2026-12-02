@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible {
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
-::selection { background: var(--accent); color: var(--fg-on-accent); }
+::selection { background: var(--accent-splash); color: var(--fg-on-splash); }
 
 .route-progress {
   position: fixed;
@@ -606,11 +606,13 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 .btn:active { transform: translateY(0); }
 .btn-sm { padding: 0.5rem 0.875rem; font-size: var(--text-xs); }
 .btn-lg { padding: 0.875rem 1.5rem; font-size: var(--text-base); }
+/* The primary action is the one Aqua Splash surface in every view: pigment fill, ink label (10:1). */
 .btn-primary {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent-splash);
+  border-color: var(--accent-splash-hover);
+  color: var(--fg-on-splash);
 }
-.btn-primary:hover { background: var(--accent-strong); color: var(--fg-on-accent); }
+.btn-primary:hover { background: var(--accent-splash-hover); color: var(--fg-on-splash); }
 .btn-secondary {
   background: transparent;
   color: var(--fg);

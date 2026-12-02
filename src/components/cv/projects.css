@@ -46,7 +46,7 @@
 
 /* Final state is the default: lit edges and tiles, switch on. Playing only adds motion. */
 .case-figure .cm-edge { stroke: var(--accent); stroke-dasharray: 7 7; }
-.case-figure .cm-edge.lane-1 { stroke: oklch(70% 0.16 158); }
+.case-figure .cm-edge.lane-1 { stroke: oklch(66% 0.15 325); } /* plum: green sat too close to the aqua lane-0 */
 .case-figure .cm-edge.lane-2 { stroke: oklch(74% 0.16 65); }
 .case-figure .cm-figure { fill: var(--accent); }
 .case-figure .cm-tile { fill: color-mix(in oklab, var(--accent) 80%, var(--bg)); }

@@ -64,7 +64,7 @@
   stroke-dasharray: 7 7;
   animation: cm-flow 0.9s linear infinite;
 }
-.cm-zone.is-active .cm-edge.lane-1 { stroke: oklch(70% 0.16 158); }
+.cm-zone.is-active .cm-edge.lane-1 { stroke: oklch(66% 0.15 325); } /* plum: green sat too close to the aqua lane-0 */
 .cm-zone.is-active .cm-edge.lane-2 { stroke: oklch(74% 0.16 65); }
 @keyframes cm-flow { to { stroke-dashoffset: -14; } }
 /* Off screen: keep the frame, stop the loops (SMIL is paused from CapabilityMap). */

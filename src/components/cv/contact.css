@@ -99,11 +99,6 @@
 .cta-copy-label[aria-hidden='true'] {
   opacity: 0;
 }
-/* Global .btn-primary:hover is ~2:1 in dark; keep the fg/bg pair, state shows in the label and the port dot. */
-.cta-copy:hover {
-  background: var(--fg);
-  color: var(--bg);
-}
 .cta-copy:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
