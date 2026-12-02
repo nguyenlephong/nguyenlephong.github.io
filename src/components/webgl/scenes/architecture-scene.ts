@@ -7,20 +7,22 @@ import type { ParticleSceneFactory } from "../particle-engine";
 const TAU = Math.PI * 2;
 const PARTICLE_STRIDE = 9;
 
+// Water palette around PANTONE 14-4812 Aqua Splash: the aqua itself, sea blue, mist and teal,
+// Dark mode adds one warm coral (Pantone's suggested contrast) to the minor band; light mode stays cold.
 const DARK_PALETTE = [
-  [0.141, 0.769, 1],
-  [0.392, 0.471, 1],
-  [0.678, 0.439, 1],
-  [1, 0.471, 0.392],
-  [1, 0.816, 0.478]
+  [0.522, 0.808, 0.82], // Aqua Splash
+  [0.34, 0.664, 0.823], // sea blue
+  [0.738, 0.909, 0.915], // mist
+  [0.263, 0.606, 0.655], // teal
+  [0.904, 0.572, 0.468] // coral
 ] as const;
 
 const LIGHT_PALETTE = [
-  [0.035, 0.369, 0.718],
-  [0.184, 0.302, 0.69],
-  [0.337, 0.247, 0.635],
-  [0.106, 0.42, 0.545],
-  [0.282, 0.373, 0.51]
+  [0.081, 0.44, 0.474], // deep aqua (--accent)
+  [0.107, 0.372, 0.504], // sea blue
+  [0.259, 0.583, 0.6], // aqua
+  [0.241, 0.509, 0.486], // teal
+  [0.27, 0.466, 0.532] // slate aqua
 ] as const;
 
 const VERTEX_SHADER = `

@@ -2,12 +2,20 @@
    Apps (/apps): one stage per app, each in the app's own colours,
    each with a demo you can play before opening the real thing.
    Stages keep their palette in both site themes, like a poster.
+   Aqua Splash ties them together: every stage's main action is the pigment
+   with the stage's own ink, and the Glance stage is the pigment itself.
    ========================================================= */
 .apps-page {
   position: relative;
   padding-block: clamp(6rem, 5rem + 2vw, 8rem) var(--space-section);
   overflow: hidden;
+  background: radial-gradient(
+    ellipse 60rem 34rem at 82% 0,
+    color-mix(in oklab, var(--accent-splash) var(--apps-wash, 42%), var(--bg)),
+    transparent
+  ) no-repeat;
 }
+[data-theme='dark'] .apps-page { --apps-wash: 20%; }
 .apps-page .container {
   width: min(var(--layout-container-max), 100% - var(--layout-container-gutter));
 }
@@ -153,8 +161,8 @@
 .apps-btn:hover { translate: 0 -2px; }
 .apps-btn:active { translate: 0 0; }
 .apps-btn:focus-visible { outline: 3px solid var(--st-focus); outline-offset: 3px; }
-.apps-btn--primary { background: var(--st-cta); color: var(--st-cta-ink); }
-.apps-btn--primary:hover { box-shadow: 0 10px 22px -10px var(--st-cta); }
+.apps-btn--primary { background: var(--accent-splash); color: var(--st-ink); border-color: var(--st-ink); }
+.apps-btn--primary:hover { background: var(--accent-splash-hover); box-shadow: 0 10px 22px -10px var(--st-ink); }
 .apps-btn--quiet {
   min-height: 44px;
   padding-inline: 1rem;
@@ -166,7 +174,7 @@
 .apps-btn--quiet:hover { border-color: var(--st-ink); }
 
 /* ---------------------------------------------------------
-   Ăn Gì: the app's paper, turmeric dice and directions blue.
+   Ăn Gì: the app's paper and turmeric dice.
    #f3ebe0 is the screenshot's own background, so the image sits flush.
    --------------------------------------------------------- */
 .apps-stage[data-app='an-gi'] {
@@ -176,9 +184,7 @@
   --st-rule: rgb(30 26 21 / 0.14);
   --st-rule-strong: rgb(30 26 21 / 0.3);
   --st-yellow: #ffc83a;
-  --st-cta: #2b45d8;
-  --st-cta-ink: #fff;
-  --st-focus: #2b45d8;
+  --st-focus: #157079;
 }
 .apps-stage[data-app='an-gi'] .apps-stage-icon {
   background:
@@ -268,8 +274,7 @@
   --st-rule: rgb(59 42 140 / 0.16);
   --st-rule-strong: rgb(59 42 140 / 0.34);
   --st-sun: #ffd23f;
-  --st-cta: #3b2a8c;
-  --st-cta-ink: #fff;
+  --st-chip: #3b2a8c;
   --st-focus: #e8475b;
 }
 .apps-stage[data-app='wishjar'] .apps-stage-icon {
@@ -293,7 +298,7 @@
   gap: 0.4rem;
   min-height: 40px;
   padding: 0 0.9rem;
-  border: 2px solid var(--st-cta);
+  border: 2px solid var(--st-chip);
   border-radius: 999px;
   background: #fff;
   color: var(--st-ink);
@@ -303,7 +308,7 @@
   cursor: pointer;
   transition: background var(--d-fast), color var(--d-fast);
 }
-.wish-chip[aria-pressed='true'] { background: var(--st-cta); color: #fff; }
+.wish-chip[aria-pressed='true'] { background: var(--st-chip); color: #fff; }
 .wish-chip:focus-visible,
 .wish-jar-button:focus-visible { outline: 3px solid var(--st-focus); outline-offset: 3px; }
 .wish-chip-pair {
@@ -379,20 +384,19 @@
 .wish-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* ---------------------------------------------------------
-   Glance: a Mac desktop at dusk, a light Mail window, a glass panel.
+   Glance: a Mac desktop with an Aqua Splash wallpaper, a light Mail window,
+   a glass panel. The deepest wallpaper tone is #63bbc1; muted ink on it is 4.9:1.
    --------------------------------------------------------- */
 .apps-stage[data-app='glance'] {
   --st-bg:
-    radial-gradient(70% 90% at 100% 0%, #2c3a9e 0%, transparent 70%),
-    radial-gradient(70% 80% at 0% 100%, #5d2f6b 0%, transparent 70%),
-    #151935;
-  --st-ink: #f4f5fb;
-  --st-muted: #c8cce4;
-  --st-rule: rgb(244 245 251 / 0.16);
-  --st-rule-strong: rgb(244 245 251 / 0.32);
-  --st-cta: #f4f5fb;
-  --st-cta-ink: #151935;
-  --st-focus: #9cc3ff;
+    radial-gradient(70% 90% at 100% 0%, #c9ebec 0%, transparent 70%),
+    radial-gradient(70% 80% at 0% 100%, #63bbc1 0%, transparent 70%),
+    var(--accent-splash);
+  --st-ink: #0b2a30;
+  --st-muted: #164349;
+  --st-rule: rgb(11 42 48 / 0.2);
+  --st-rule-strong: rgb(11 42 48 / 0.45);
+  --st-focus: #0b2a30;
 }
 /* "Aă": English in, Vietnamese out. */
 .apps-stage[data-app='glance'] .apps-stage-icon {
@@ -408,9 +412,16 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.apps-stage[data-app='glance'] .apps-btn--primary:hover { box-shadow: 0 10px 26px -10px rgb(156 195 255 / 0.7); }
+/* The stage is already the pigment, so its main action inverts to ink. */
+.apps-stage[data-app='glance'] .apps-btn--primary { background: var(--st-ink); color: #fff; }
+.apps-stage[data-app='glance'] .apps-btn--primary:hover { background: #164349; }
 .apps-stage[data-app='glance'] kbd {
   color: var(--st-ink);
+  background: rgb(255 255 255 / 0.5);
+  border-color: var(--st-rule-strong);
+}
+.apps-stage[data-app='glance'] .glance-panel kbd {
+  color: #f1f8f8;
   background: rgb(255 255 255 / 0.08);
   border-color: rgb(255 255 255 / 0.28);
 }
@@ -430,7 +441,7 @@
   border-radius: 12px;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.08),
-    0 32px 64px -24px rgb(0 0 0 / 0.65);
+    0 32px 64px -24px rgb(11 42 48 / 0.55);
 }
 .glance-window-bar {
   display: flex;
@@ -464,13 +475,13 @@
   padding: 0.05em 0.12em;
   border-radius: 4px;
   cursor: pointer;
-  background: linear-gradient(#b3d7ff, #b3d7ff) no-repeat 0 0 / 0% 100%;
-  text-decoration: underline dotted #3b6fe0 2px;
+  background: linear-gradient(var(--accent-splash), var(--accent-splash)) no-repeat 0 0 / 0% 100%;
+  text-decoration: underline dotted #157079 2px;
   text-underline-offset: 0.24em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.glance-phrase:hover { background-color: #e6efff; }
+.glance-phrase:hover { background-color: #e0f3f3; }
 .glance-phrase[aria-pressed='true'] {
   background-size: 100% 100%;
   text-decoration-color: transparent;
@@ -485,7 +496,7 @@
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
 }
 .glance-cursor[data-shown] { opacity: 1; }
-.glance-phrase:focus-visible { outline: 2px solid #3b6fe0; outline-offset: 2px; }
+.glance-phrase:focus-visible { outline: 2px solid #157079; outline-offset: 2px; }
 
 .glance-panel-live {
   position: relative;
@@ -500,8 +511,8 @@
   width: min(100% - 1.5rem, 23rem);
   margin: -2.75rem 0.75rem 0 0;
   padding: 0.875rem 1rem;
-  color: #f4f5fb;
-  background: rgb(30 32 46 / 0.84);
+  color: #f1f8f8;
+  background: rgb(16 34 39 / 0.9);
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 14px;
   box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.6);
@@ -518,21 +529,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #c8cce4;
+  color: #c5dcde;
   font-size: 12px;
   font-weight: 650;
 }
 .glance-panel-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: #5b8cff;
-  box-shadow: 0 0 0 3px rgb(91 140 255 / 0.28);
+  background: var(--accent-splash);
+  box-shadow: 0 0 0 3px rgb(133 206 209 / 0.28);
 }
 .glance-panel-pair {
   padding: 2px 6px;
-  color: #b9cdff;
-  /* rgb(91 140 255 / 0.22) over the panel, pre-mixed so the contrast is checkable. */
-  background: #2b385c;
+  color: #b5e5e7;
+  /* Aqua over the panel, pre-mixed so the contrast is checkable (7.4:1). */
+  background: #24464f;
   border-radius: 5px;
   font-family: var(--font-mono);
   font-size: 11px;
@@ -540,7 +551,7 @@
 }
 .glance-panel-source {
   margin: 0.625rem 0 0.375rem;
-  color: #aeb3cc;
+  color: #a9c3c6;
   font-size: 13px;
   line-height: 1.4;
 }
@@ -555,7 +566,7 @@
   align-items: center;
   gap: 0.3rem;
   margin: 0.75rem 0 0;
-  color: #aeb3cc;
+  color: #a9c3c6;
   font-size: 12px;
 }
 .glance-panel-foot span { margin-left: 0.25rem; }
@@ -580,8 +591,9 @@
 }
 .apps-stage[data-app='glance'] .glance-keys kbd[data-down] {
   translate: 0 2px;
-  background: #5b8cff;
-  border-color: #9cc3ff;
+  color: #fff;
+  background: #157079;
+  border-color: #0b2a30;
   border-bottom-width: 1px;
 }
 @keyframes glance-pop {
@@ -803,13 +815,13 @@ kbd {
   .apps-stage[data-app='glance']::before {
     top: -20%;
     right: -10%;
-    background: rgb(76 96 230 / 0.55);
+    background: rgb(226 246 246 / 0.6);
     animation: apps-drift 16s ease-in-out infinite alternate;
   }
   .apps-stage[data-app='glance']::after {
     bottom: -25%;
     left: -10%;
-    background: rgb(168 70 160 / 0.45);
+    background: rgb(99 187 193 / 0.55);
     animation: apps-drift 19s ease-in-out -6s infinite alternate-reverse;
   }
 

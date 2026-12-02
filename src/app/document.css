@@ -35,9 +35,15 @@
   --fg-subtle: oklch(52% 0.012 260); /* 5.2:1 on --bg, 4.76:1 on --bg-muted */
   --fg-on-accent: oklch(99% 0 0);
 
-  --accent: oklch(58% 0.18 252);
-  --accent-soft: oklch(94% 0.04 252);
-  --accent-strong: oklch(48% 0.20 252);
+  /* One signal hue, from PANTONE 14-4812 Aqua Splash (Color of the Year 2027, sRGB #85CED1).
+     The pigment itself is light (1.7:1 on --bg), so in light mode it only fills surfaces that carry
+     ink; lines, links and focus use the deep end of the same hue. */
+  --accent: oklch(50% 0.08 205); /* 5.5:1 on --bg, white text on it 5.6:1 */
+  --accent-soft: oklch(95.5% 0.028 199);
+  --accent-strong: oklch(42% 0.068 210); /* 7.8:1 on --bg, white text on it 8:1 */
+  --accent-splash: oklch(80.5% 0.073 199); /* the Pantone tone; ink on it 10.1:1 */
+  --fg-on-splash: oklch(20% 0.02 260); /* same in both themes: the pigment does not change */
+  --accent-splash-hover: oklch(74% 0.085 201); /* pressed pigment; ink on it 8.1:1 */
 
   --border: oklch(90% 0.008 260);
   --border-strong: oklch(82% 0.01 260);
@@ -92,11 +98,12 @@
   --fg: oklch(95% 0.005 250);
   --fg-muted: oklch(72% 0.015 260);
   --fg-subtle: oklch(62% 0.015 260); /* 5.2:1 on --bg-elevated, 4.9:1 on --bg-muted */
-  --fg-on-accent: oklch(14% 0.012 260); /* dark accents are light: 6.8:1 on --accent, 9.4:1 on --accent-strong */
+  --fg-on-accent: oklch(14% 0.012 260); /* dark accents are light: 11.2:1 on --accent, 14.6:1 on --accent-strong */
 
-  --accent: oklch(68% 0.18 252);
-  --accent-soft: oklch(28% 0.06 252);
-  --accent-strong: oklch(78% 0.18 252);
+  --accent: oklch(80.5% 0.073 199); /* Aqua Splash as is: 11.2:1 on --bg */
+  --accent-soft: oklch(29% 0.04 205);
+  --accent-strong: oklch(89% 0.05 199);
+  --accent-splash: oklch(80.5% 0.073 199);
 
   --border: oklch(28% 0.01 260);
   --border-strong: oklch(36% 0.012 260);
