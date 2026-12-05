@@ -366,10 +366,10 @@
     {
       "slug": "noticing-friction-before-it-becomes-blame",
       "category": "culture",
-      "title": "Notice Friction Before It Turns Into Blame",
-      "summary": "Small repeated snags turn into stories about people if nobody names them. How to spot friction early, read it as a signal about the system and fix something small.",
+      "title": "Keep a Friction Log Before the Blame Starts",
+      "summary": "Small delays turn into stories about people. A two-week friction log for your team, a script that measures PR review wait, and how to pick the first fix.",
       "date": "2026-11-07",
-      "readingMinutes": 3,
+      "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
         "Teamwork",
@@ -535,9 +535,9 @@
       "slug": "the-patience-to-let-context-arrive",
       "category": "perspectives",
       "title": "Wait for the Whole Story Before You Call It",
-      "summary": "The first version of what went wrong is usually too clean. Why hindsight fools us, how blameless postmortems handle it, and how to put a clock on waiting for context.",
+      "summary": "When a project slips, act today and judge later. How to split those two clocks, write the timeline forward and send a useful message before you know why.",
       "date": "2026-11-02",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Decision Making",
@@ -1164,10 +1164,10 @@
     {
       "slug": "why-quiet-consistency-compounds",
       "category": "perspectives",
-      "title": "Why Consistency Compounds",
-      "summary": "One test, one note, one clearer name a day looks like nothing. A few months later it adds up. What habit research says about consistency, and how to keep it going.",
+      "title": "How to Stay Consistent When the Week Falls Apart",
+      "summary": "One missed day costs almost nothing. What habit research and the removal of GitHub streaks show, plus a bad-day version of four developer habits.",
       "date": "2026-10-10",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Consistency",
@@ -1269,10 +1269,10 @@
     {
       "slug": "difference-between-confidence-and-evidence",
       "category": "perspectives",
-      "title": "The Difference Between Confidence and Evidence",
-      "summary": "Feeling sure is only reliable under certain conditions. When to trust a gut call, what to ask before you commit, how much evidence is enough and how to bound a claim.",
+      "title": "How Sure Is 90% Sure? Confidence vs Evidence",
+      "summary": "Developers who say 90% sure are right about 60 to 70% of the time. A better way to ask for estimates, a prediction log, and when to trust a gut feeling.",
       "date": "2026-10-07",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Decision Making",
@@ -4126,10 +4126,10 @@
     {
       "slug": "myth-of-the-10x-developer",
       "category": "perspectives",
-      "title": "What Actually Multiplies When We Call Someone 10x",
-      "summary": "Where the 10x number came from, what a study of 1,000+ open-source projects found about heroes, and the habits that really multiply a team's work.",
+      "title": "Are 10x Developers Real? What the Studies Measured",
+      "summary": "The 28:1 legend came from 12 programmers in the 1960s. What better data says about the gap between developers, and what really multiplies a team's work.",
       "date": "2026-09-02",
-      "readingMinutes": 5,
+      "readingMinutes": 6,
       "tags": [
         "Software Engineering",
         "10x Developer",
