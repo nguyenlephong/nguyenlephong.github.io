@@ -318,10 +318,10 @@
     {
       "slug": "noticing-friction-before-it-becomes-blame",
       "category": "culture",
-      "title": "Nhận ra chỗ vướng trước khi nó thành chuyện đổ lỗi",
-      "summary": "Những chỗ vướng nhỏ lặp đi lặp lại sẽ thành chuyện về con người nếu không ai gọi tên. Cách nhận ra sớm, đọc nó như tín hiệu về quy trình và sửa từ một việc nhỏ.",
+      "title": "Ghi friction log trước khi cả team quay ra trách nhau",
+      "summary": "Mấy chỗ trễ nhỏ để lâu sẽ thành chuyện trách nhau. Cách cả team ghi friction log trong hai tuần, script đo thời gian chờ review và cách chọn chỗ sửa trước.",
       "date": "2026-11-07",
-      "readingMinutes": 3,
+      "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
         "Teamwork",
@@ -455,9 +455,9 @@
       "slug": "the-patience-to-let-context-arrive",
       "category": "perspectives",
       "title": "Đợi đủ câu chuyện rồi hẵng kết luận",
-      "summary": "Bản kể đầu tiên về một sự cố thường gọn quá mức. Vì sao nhìn lại ai cũng thấy \"rõ như ban ngày\", postmortem không đổ lỗi làm gì và nên chờ thông tin bao lâu.",
+      "summary": "Project trễ thì hôm nay cứ xử lý, kết luận để sau. Cách tách hai hạn chót đó, viết timeline theo chiều xuôi và nhắn gì cho khách, cho sếp khi chưa rõ lý do.",
       "date": "2026-11-02",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Decision Making",
@@ -964,10 +964,10 @@
     {
       "slug": "why-quiet-consistency-compounds",
       "category": "perspectives",
-      "title": "Vì sao làm đều đặn lại có lãi kép",
-      "summary": "Mỗi ngày một test, một ghi chú, một cái tên rõ hơn thì chẳng thấm vào đâu, vài tháng sau mới thấy. Nghiên cứu về thói quen nói gì và cách giữ nhịp lúc bận.",
+      "title": "Giữ thói quen thế nào khi tuần nào cũng có biến",
+      "summary": "Lỡ một ngày gần như chẳng mất gì. Nghiên cứu về thói quen và chuyện GitHub gỡ bộ đếm streak cho thấy điều đó, kèm cách rút gọn bốn thói quen dev cho ngày tệ.",
       "date": "2026-10-10",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Consistency",
@@ -1049,10 +1049,10 @@
     {
       "slug": "difference-between-confidence-and-evidence",
       "category": "perspectives",
-      "title": "Tự tin và bằng chứng là hai chuyện khác nhau",
-      "summary": "Cảm giác chắc chắn chỉ đáng tin trong vài điều kiện. Khi nào nên tin linh cảm, hỏi gì trước khi chốt, bao nhiêu bằng chứng là đủ và cách nói tự tin có giới hạn.",
+      "title": "Chắc 90% là chắc cỡ nào?",
+      "summary": "Dev nói chắc 90% thì thường chỉ đúng khoảng 60 tới 70% số lần. Cách hỏi estimate cho ra câu trả lời thật hơn, cách ghi sổ dự đoán và khi nào nên tin linh cảm.",
       "date": "2026-10-07",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "tags": [
         "Reflection",
         "Decision Making",
@@ -3290,10 +3290,10 @@
     {
       "slug": "myth-of-the-10x-developer",
       "category": "perspectives",
-      "title": "Dev 10x thật ra đang nhân lên cái gì?",
-      "summary": "Con số 10x từ đâu ra, nghiên cứu trên hơn 1.000 project mã nguồn mở nói gì về các \"người hùng\" và thói quen nào thật sự giúp cả team làm được nhiều hơn.",
+      "title": "Dev 10x có thật không? Nghiên cứu đo được gì",
+      "summary": "Con số 28:1 đến từ 12 lập trình viên thời thập niên 60. Dữ liệu tốt hơn cho thấy dev chênh nhau bao nhiêu và điều gì mới giúp cả team làm được nhiều hơn.",
       "date": "2026-09-02",
-      "readingMinutes": 5,
+      "readingMinutes": 6,
       "tags": [
         "Software Engineering",
         "10x Developer",
