@@ -109,6 +109,21 @@ Distilled from `AI/research/profile-voice-language-2026-11-12.md` (sources S1-S2
 | "Liên hệ ngay", "Đừng bỏ lỡ" | "Liên hệ", "Trao đổi" | `calm-content-writer` |
 | số nhiều tiếng Anh trong câu Việt ("users", "hooks", "patterns") | danh từ số ít + "các" nếu cần | *editorial* |
 | label tả format của chính nó ("Tất cả dự án, mỗi dự án một dòng", "All projects, one line each") | nói nội dung là gì, như người viết: "Những dự án tôi đã làm", "Xem đủ 6 việc". Guard: `vi-format-narration`, `en-format-narration` | *owner feedback 2026-11-13* |
+| "người dùng thật", "user thật" (dịch "real users") | "bản chính thức", "người dùng" | owner 2026-12-06, `annual-perf-review`. Guard: `vi-machine-translation` |
+| "đồng hành cùng ai", "văn hoá kỹ thuật", "Trên nền đó", "Ở quy mô của X", "tầm ảnh hưởng" | "kèm ai", "văn hoá làm việc" (không tự đặt thuật ngữ), nói rõ quan hệ nhân quả, "tính theo số lượt", "phạm vi ảnh hưởng" | owner 2026-12-06. Guard: `vi-machine-translation` |
+| hai câu liền nhau cùng mở bằng "Tôi" | đổi cách mở một câu ("Trên app...", "Sau đó tôi...") | owner 2026-12-06. Guard: `vi-two-toi-openers` |
+| "tới giờ", "gần đây", "hiện nay" không có mốc | ghi tháng/năm hoặc "sang việc sau" | E8. Guard: `vi-unanchored-now` |
+
+### 3c. Cấu trúc lộ giọng AI (EN và VI, owner 2026-12-06)
+
+Rút từ lượt sửa form perf 2026 (`~/.claude/skills/annual-perf-review/SKILL.md`, mục "Văn người Việt viết"). Sửa ngay khi gặp một lần:
+- Câu châm ngôn mở đoạn ("Với SaaS cho doanh nghiệp, lỗi đắt nhất là...", "In B2B SaaS the most expensive bug is..."). Vào thẳng nơi và việc: "Ở LogiUP, lỗi đắt nhất là..., nên tôi...".
+- Câu lật bài: số trước, rồi "Đó là X" / "That was X". Nêu chủ thể trước, số sau. Guard EN: `en-staged-reveal`.
+- Câu mở dàn dựng ("Phần quan trọng nhất đã xong:", "Tôi tìm ra cả những lỗi khó thấy."). Gộp vào câu có sự kiện.
+- Câu kết lặp ý hoặc phóng đại ("Số liệu này trở thành căn cứ chung"). Bỏ, hoặc nói ai dùng nó làm gì.
+- Liệt kê đều nhịp "Với A... Với B... Với C...". Nối thành một câu tự nhiên.
+- Ghi công đúng mức: "chủ động", "phát hiện", "tìm ra" chỉ cho việc tự khởi xướng; việc team khác yêu cầu thì ghi nguồn. Số chưa có nguồn thì ghi là lời của owner, không gắn "theo PO".
+- Viết lại xong, kiểm số hai chiều: không thêm số, không mất số.
 
 ## 4. Term policy (VI copy)
 

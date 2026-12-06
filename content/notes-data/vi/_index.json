@@ -3,7 +3,7 @@
     {
       "topic": "mua-nha",
       "title": "Mua nhà",
-      "intro": "Những ghi chép thực tế về mua nhà: tài chính, pháp lý, vị trí, quy trình, chất lượng nhà và các quyết định cần nhìn bằng sự bình tĩnh.",
+      "intro": "Mua nhà từ lúc tính tiền tới lúc nhận chìa khoá: tài chính, pháp lý, vị trí, chất lượng xây dựng, và cách quyết định một việc lớn mà không vội.",
       "order": 6
     },
     {
@@ -15,25 +15,25 @@
     {
       "topic": "su-nghiep",
       "title": "Sự nghiệp & phát triển",
-      "intro": "Làm chủ con đường sự nghiệp của chính mình: xây kỹ năng, nâng giá trị thị trường, đàm phán thu nhập và phát triển bản thân bền vững cho người đi làm.",
+      "intro": "Chuyện đi làm đường dài: xây kỹ năng thị trường cần, biết mình đáng giá bao nhiêu, đàm phán thu nhập, và lớn lên mà không kiệt sức.",
       "order": 1
     },
     {
       "topic": "sach",
       "title": "Sách & ghi chú đọc",
-      "intro": "Những ghi chú và suy ngẫm từ sách, được chuyển thành ý tưởng thực tế cho công việc, học tập và phát triển bản thân.",
+      "intro": "Mỗi cuốn sách tôi chỉ giữ lại một hai ý chạm vào việc thật, rồi viết xem nó đổi cách tôi làm việc và học ra sao.",
       "order": 2
     },
     {
       "topic": "goc-nhin",
-      "title": "Góc nhìn & Chiêm nghiệm",
-      "intro": "Những chiêm nghiệm cá nhân về cuộc sống, công việc và những câu hỏi không có lời đáp gọn gàng, viết chậm và không theo công thức nào.",
+      "title": "Góc nhìn",
+      "intro": "Suy nghĩ về đời sống và công việc, nhất là những câu hỏi không có lời đáp gọn. Viết chậm, không theo công thức nào.",
       "order": 3
     },
     {
       "topic": "thoughts",
       "title": "Vườn suy nghĩ",
-      "intro": "Những ghi chú ngắn còn đang lớn: quan sát nhỏ và ý nghĩ chưa tròn từ công việc, đời sống, ghi lại trước khi trôi đi. Mỗi lần quay lại, chúng lớn thêm một chút.",
+      "intro": "Ý nghĩ chưa tròn từ công việc và đời sống, ghi lại trước khi trôi mất. Tôi quay lại sửa dần, nên một ghi chú có thể khác đi sau vài tuần.",
       "order": 4
     }
   ],
@@ -41,43 +41,43 @@
     {
       "id": "mua-nha",
       "label": "Mua nhà",
-      "description": "Những ghi chép thực tế về mua nhà: tài chính, pháp lý, vị trí, quy trình, chất lượng nhà và các quyết định cần nhìn bằng sự bình tĩnh.",
+      "description": "Mua nhà từ lúc tính tiền tới lúc nhận chìa khoá: tài chính, pháp lý, vị trí, chất lượng xây dựng, và cách quyết định một việc lớn mà không vội.",
       "color": "#059669"
     },
     {
       "id": "tiet-kiem",
       "label": "Tài chính & Tiết kiệm",
-      "description": "Cách quản lý dòng tiền cá nhân, giữ tiền trong túi và xây thói quen tài chính lành mạnh — viết cho người đi làm bình thường.",
+      "description": "Cách quản lý dòng tiền cá nhân, giữ tiền trong túi và xây thói quen tài chính lành mạnh, viết cho người đi làm bình thường.",
       "color": "#d97706"
     },
     {
       "id": "mua-xe",
       "label": "Mua xe & sắm lớn",
-      "description": "Cách ra quyết định cho những khoản mua sắm lớn của đời người — mua xe, chi phí sở hữu thật, mua mới hay cũ, trả thẳng hay trả góp — để tài sản phục vụ bạn, không trở thành gánh nặng.",
+      "description": "Quyết định những khoản mua lớn: chi phí thật khi sở hữu xe, mua mới hay cũ, trả thẳng hay trả góp, sao cho tài sản phục vụ mình mà không thành gánh nặng.",
       "color": "#2563eb"
     },
     {
       "id": "su-nghiep",
       "label": "Sự nghiệp & phát triển",
-      "description": "Làm chủ con đường sự nghiệp của chính mình — xây kỹ năng, nâng giá trị thị trường, đàm phán thu nhập, và phát triển bản thân bền vững cho người đi làm.",
+      "description": "Chuyện đi làm đường dài: xây kỹ năng thị trường cần, biết mình đáng giá bao nhiêu, đàm phán thu nhập, và lớn lên mà không kiệt sức.",
       "color": "#7c3aed"
     },
     {
       "id": "goc-nhin",
-      "label": "Góc nhìn & Chiêm nghiệm",
-      "description": "Những chiêm nghiệm cá nhân về cuộc sống, công việc, và những câu hỏi không có lời đáp gọn gàng.",
+      "label": "Góc nhìn",
+      "description": "Suy nghĩ về đời sống và công việc, nhất là những câu hỏi không có lời đáp gọn. Viết chậm, không theo công thức nào.",
       "color": "#b45309"
     },
     {
       "id": "thoughts",
       "label": "Vườn suy nghĩ",
-      "description": "Những ghi chú ngắn còn đang lớn — quan sát nhỏ và ý nghĩ chưa tròn từ công việc và đời sống, được ghi lại trước khi chúng kịp trôi đi. Mỗi lần quay lại, chúng lại lớn thêm một chút.",
+      "description": "Ý nghĩ chưa tròn từ công việc và đời sống, ghi lại trước khi trôi mất. Tôi quay lại sửa dần, nên một ghi chú có thể khác đi sau vài tuần.",
       "color": "#4d7c0f"
     },
     {
       "id": "sach",
       "label": "Sách & ghi chú đọc",
-      "description": "Những ghi chú và suy ngẫm từ sách, được chuyển thành ý tưởng thực tế cho công việc, học tập và phát triển bản thân.",
+      "description": "Mỗi cuốn sách tôi chỉ giữ lại một hai ý chạm vào việc thật, rồi viết xem nó đổi cách tôi làm việc và học ra sao.",
       "color": "#0f766e"
     }
   ],

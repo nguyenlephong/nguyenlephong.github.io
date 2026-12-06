@@ -73,3 +73,13 @@ html[data-theme='light'] .ai-particle-field {
     opacity: 0.82;
   }
 }
+
+/* Marker under the facts a skimmer needs (bold numbers and names). This is the final state;
+   CvMotion sweeps it in from 0% once per element when motion is allowed. */
+.xp-list b,
+.case-outcome b {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 90% / 100% 0.55em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  --mark: color-mix(in oklab, var(--accent) 20%, transparent);
+}

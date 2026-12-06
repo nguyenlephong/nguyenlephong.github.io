@@ -53,6 +53,7 @@ const EN_RULES = [
   { id: 'en-not-only', re: /\bnot only\b[^.]*\bbut also\b/i, why: '"not only X but also Y" construction' },
   { id: 'en-format-narration', re: /\bone (line|sentence|row) each\b/i, why: 'label narrates its own layout; say what the list is' },
   { id: 'en-turn-into', re: /\bturn(s|ed|ing)? [^.]{1,60}\binto\b/i, why: '"turn X into Y" construction' },
+  { id: 'en-staged-reveal', re: /(^|[.!?]\s+)(That|This) (is|was) [A-Z]/, why: 'staged reveal: number first, then "That was X"; name the subject first' },
 ]
 
 const VI_RULES = [
@@ -64,6 +65,14 @@ const VI_RULES = [
   { id: 'vi-format-narration', re: /mỗi [^,.]{1,20} một (dòng|câu)/i, why: 'label tả format của chính nó; nói nội dung là gì' },
   { id: 'vi-en-thousands', re: /\d,\d{3}(?!\d)/, why: 'VI thousands use a dot (4.000), not a comma' },
   { id: 'vi-dollar-sign', re: /\$\d/, why: 'VI currency is written 500.000 USD, not $500,000' },
+  // annual-perf-review "Văn người Việt viết" (owner, 2026-12-06): phrases that read as machine translation.
+  {
+    id: 'vi-machine-translation',
+    re: /(người dùng thật|user thật|đồng hành cùng|văn ho[áa] kỹ thuật|Trên nền đó|ở quy mô của|tầm ảnh hưởng)/i,
+    why: 'dịch máy móc; viết "bản chính thức", "kèm", "văn hoá làm việc", hoặc nói rõ quan hệ nhân quả',
+  },
+  { id: 'vi-two-toi-openers', re: /(^|[.!?]\s+)Tôi\b[^.!?]*[.!?]\s+Tôi\b/, why: 'hai câu liền nhau cùng mở bằng "Tôi"; đổi cách mở một câu' },
+  { id: 'vi-unanchored-now', re: /(tới giờ|đến giờ|gần đây|hiện nay)/i, why: 'mốc thời gian không neo; ghi tháng/năm hoặc bỏ' },
 ]
 
 const MAX_BOLD_PER_STRING = 2
