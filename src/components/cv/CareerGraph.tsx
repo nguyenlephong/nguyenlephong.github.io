@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { loadGsap, MOTION_OK, whenIdle } from "@/components/motion/loadGsap";
 
 // The career rail, drawn like a git graph in one SVG beside the role list.
 // Lane 0 is the career line (Zalo PC from 2024); lane 1 is the NDSVN detour that
@@ -99,6 +100,67 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
     return () => io.disconnect();
   }, [hasGeometry]);
 
+  // The pen: the rail draws with scroll (pen at mid-viewport) and each node pops when the pen
+  // reaches it. GSAP replaces the CSS view() timeline so every browser gets it, not only
+  // those with scroll-driven animations. Rebuilt whenever the geometry is re-measured.
+  const svgRef = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = svgRef.current;
+    const list = listRef.current;
+    if (!svg || !list || !g || !window.matchMedia(MOTION_OK).matches) return;
+    let cancelled = false;
+    let revert = () => {};
+    const cancelIdle = whenIdle(async () => {
+      const { gsap } = await loadGsap();
+      if (cancelled) return;
+      const mm = gsap.matchMedia(svg);
+      mm.add(MOTION_OK, () => {
+        // GSAP owns the draw: the CSS view() timeline would override its inline clip-path.
+        svg.style.animation = "none";
+        const nodes = gsap.utils.toArray<SVGCircleElement>(".xp-graph-node", svg);
+        const reached = new Set<SVGCircleElement>();
+        const reach = (pen: number, pop: boolean) => {
+          for (const node of nodes) {
+            if (reached.has(node) || Number(node.getAttribute("cy")) > pen + 4) continue;
+            reached.add(node);
+            if (pop)
+              gsap.fromTo(
+                node,
+                { scale: 0.3 },
+                { scale: 1, duration: 0.45, ease: "back.out(2.5)", transformOrigin: "50% 50%" }
+              );
+          }
+        };
+        const tween = gsap.fromTo(
+          svg,
+          { clipPath: `inset(-16px -192px ${g.h}px -16px)` },
+          {
+            clipPath: "inset(-16px -192px -16px -16px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: list,
+              start: "top 50%",
+              end: "bottom 50%",
+              scrub: 0.4,
+              onUpdate: (self) => reach(self.progress * g.h, true)
+            }
+          }
+        );
+        // Nodes the pen has already passed when the page loads mid-way stay quiet.
+        reach((tween.scrollTrigger?.progress ?? 0) * g.h, false);
+        return () => {
+          svg.style.animation = "";
+        };
+      });
+      revert = () => mm.revert();
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      revert();
+    };
+  }, [g, listRef]);
+
   if (!g) return null;
   const { w, h, x0, x1, nodes } = g;
   const merge = nodes.find((n) => n.kind === "merge");
@@ -115,6 +177,7 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
 
   return (
     <svg
+      ref={svgRef}
       className="xp-graph"
       width={w}
       height={h}

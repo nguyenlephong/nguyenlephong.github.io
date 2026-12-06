@@ -37,6 +37,13 @@ export function openCaseFile(project: CaseFileKey, source: CaseFileSource): void
   window.dispatchEvent(new CustomEvent<CaseFileKey>(OPEN_EVENT, { detail: project }))
 }
 
+// The decision each figure illustrates, and when (s) the figure reaches it: LogiUP's tenant
+// tiles light from 0.2 s (decision 0, tenant in every token), BonBon's kill switch flips at 1.3 s (decision 2).
+const CUES: Record<CaseFileKey, { index: number; delay: number }> = {
+  logiup: { index: 0, delay: 200 },
+  bonbon: { index: 2, delay: 1300 },
+}
+
 type Drawing = ComponentType<{ figure: string; live: boolean }>
 const CASES: Record<CaseFileKey, { zone: 'multiTenant' | 'zeroToPilot'; Drawing: Drawing }> = {
   logiup: { zone: 'multiTenant', Drawing: MultiTenantDrawing },
@@ -131,11 +138,28 @@ export default function CaseFile({ id, project }: Props) {
     }
   }, [id, project.name, reduced])
 
+  // The decision cue runs through WAAPI, not CSS: it only exists once JS plays the figure,
+  // so it stays out of the homepage's initial stylesheet budget.
+  const articleRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const li = plays ? articleRef.current?.querySelector<HTMLElement>('[data-cue]') : null
+    if (!li) return
+    const css = getComputedStyle(li)
+    const tint = `color-mix(in oklab, ${css.getPropertyValue('--accent').trim()} 14%, transparent)`
+    const lit = { color: css.getPropertyValue('--fg').trim(), backgroundColor: tint, boxShadow: `0 0 0 4px ${tint}`, borderRadius: '4px' }
+    const run = li.animate([{ ...lit, offset: 0.2 }, { ...lit, offset: 0.65 }], {
+      duration: 1800,
+      delay: CUES[id].delay,
+      easing: getComputedStyle(document.documentElement).getPropertyValue('--ease').trim() || 'ease-out',
+    })
+    return () => run.cancel()
+  }, [plays, id])
+
   const decisions = lines('decisions').map(t)
   const outcome = lines('outcome')
 
   return (
-    <article id={caseFileId(id)} className="case-file" aria-labelledby={`${caseFileId(id)}-title`}>
+    <article ref={articleRef} id={caseFileId(id)} className="case-file" aria-labelledby={`${caseFileId(id)}-title`}>
       <header className="case-head">
         <h3 id={`${caseFileId(id)}-title`} className="case-name">
           {t('name')} <span className="case-kind">{t('kind')}</span>
@@ -170,8 +194,10 @@ export default function CaseFile({ id, project }: Props) {
             <dt>{labels('decisions')}</dt>
             <dd>
               <ul className="case-list case-decisions">
-                {decisions.map((line) => (
-                  <li key={line}>{line}</li>
+                {decisions.map((line, i) => (
+                  <li key={line} data-cue={i === CUES[id].index ? '' : undefined}>
+                    {line}
+                  </li>
                 ))}
               </ul>
             </dd>
