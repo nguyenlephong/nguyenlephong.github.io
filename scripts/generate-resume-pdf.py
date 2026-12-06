@@ -417,7 +417,7 @@ def verify_pdf(output: Path) -> None:
         "building production products",
         "Mar 2026 - Present",
         "message backup",
-        "default off",
+        "73.1%",
         "LogiUP - Multi-tenant Logistics SaaS",
         "BonBon Mobility - VETC Mini App & Automotive Platform",
         "4-person engineering team",

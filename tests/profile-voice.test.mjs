@@ -29,11 +29,18 @@ test("profile copy has no AI tells, em dashes or locale format slips", async () 
 
 test("guard catches the patterns it promises to catch", () => {
   const sample = {
-    en: { Hero: { a: "We leverage robust tooling — in order to ship.", c: "All projects, one line each" } },
+    en: {
+      Hero: {
+        a: "We leverage robust tooling — in order to ship.",
+        c: "All projects, one line each",
+        e: "In the first wave, 80% finished. That was PC backup."
+      }
+    },
     vi: {
       Hero: {
         b: "Không chỉ nhanh mà còn rẻ, doanh thu $20,000 và 10,000 người dùng.",
-        d: "Tất cả dự án, mỗi dự án một dòng"
+        d: "Tất cả dự án, mỗi dự án một dòng",
+        f: "Tôi đưa tính năng tới người dùng thật. Tôi giữ thói quen đó tới giờ."
       }
     }
   };
@@ -46,7 +53,11 @@ test("guard catches the patterns it promises to catch", () => {
     "vi-format-narration",
     "vi-ai-phrasing",
     "vi-en-thousands",
-    "vi-dollar-sign"
+    "vi-dollar-sign",
+    "vi-machine-translation",
+    "vi-two-toi-openers",
+    "vi-unanchored-now",
+    "en-staged-reveal"
   ]) {
     assert.ok(rules.has(r), r);
   }

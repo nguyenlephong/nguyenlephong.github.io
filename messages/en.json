@@ -101,10 +101,10 @@
       "crossDevice": {
         "tab": "Cross-device sync",
         "meta": "Zalo PC · 2026",
-        "figure": "1.8 s → 4 ms",
-        "figureLabel": "one hot-path lookup in sync v2",
+        "figure": "43.7% → 73.1%",
+        "figureLabel": "sync v2 success rate on PC, Aug to Dec 2026",
         "title": "Keeping messages in step between desktop and phone",
-        "body": "I lead cross-device data work on Zalo PC. Sync v2 now retries and re-prepares in groups when a mobile link drops, and PC message backup with restore on mobile began rolling out in July 2026, with coverage in VnExpress."
+        "body": "I own cross-device data on Zalo PC. With the Mobile and Server teams, we raised sync v2 success on PC from 43.7% to 73.1% between August and December 2026. PC message backup with restore on mobile reached all users in August 2026, and VnExpress covered the launch."
       },
       "zeroToPilot": {
         "tab": "Zero to pilot",
@@ -128,7 +128,7 @@
         "figure": "30+ tenants",
         "figureLabel": "about 40k users on one flag platform",
         "title": "Shipping in small steps you can take back",
-        "body": "At NDSVN I built a .NET Core feature-flag platform that rolls a change out by tenant, segment or environment, with PostHog showing what each rollout actually did. The habit stayed with me: BonBon ships behind kill-switch flags, and risky changes on Zalo PC start switched off."
+        "body": "At NDSVN I built a .NET Core feature-flag platform that rolls a change out by tenant, segment or environment, with PostHog showing what each rollout did. The habit came with me: BonBon ships behind kill-switch flags, and risky changes on Zalo PC start switched off."
       },
       "leadership": {
         "tab": "Team through a handover",
@@ -188,13 +188,13 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Rehired as Lead in March 2026, seven months after leaving for NDSVN. I lead cross-device messaging and client storage on the desktop client (18M+ MAU).",
+        "scope": "Rehired as Lead in March 2026, seven months after leaving for NDSVN. I own cross-device sync, backup and storage on the desktop client (18M+ MAU), and since November 2026 I also lead the Core team: app platform, security, login and shared UI.",
         "contributions": {
-          "0": "Delivered <b>PC message backup</b> with restore on mobile: payload contract, worker file hardening, upload telemetry and mutual exclusion with sync. Rollout began in July 2026.",
-          "1": "Hardened sync v2 for unreliable mobile links with retries, grouped re-prepare and failure accounting. One hot-path lookup fell from <b>1.8 s to 4 ms</b> on a 37-session test.",
-          "2": "Risky changes ship <b>default off</b>, behind kill switches and remote config.",
-          "3": "Made <b>zCloud offload</b> more reliable and observable, with a daily log-health probe that a remote kill switch can turn off.",
-          "4": "Built a fault-injection devtool that reproduces dropped mobile links during sync testing."
+          "0": "With the Mobile and Server teams, raised <b>sync v2</b> success on PC from 43.7% to <b>73.1%</b> (Aug to Dec 2026), and on Web from 67.7% to 82.0%. Logged the cause and side of every failed sync, then fixed the largest PC-side error first: it fell nearly tenfold.",
+          "1": "Rebuilt <b>zCloud offload</b> so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to <b>93.5%</b> and a run takes 17 minutes instead of 68. An audit of 2,730 deletions found no wrong file.",
+          "2": "Designed and built <b>PC message backup</b> with restore on mobile, covered by 358 automated tests. It reached all users six weeks after the internal release (Aug 2026).",
+          "3": "zCloud revenue from in-app banners nearly <b>tripled</b> in the month after launch (Oct to Nov 2026, product team figures). Built the server-driven banner channel behind it, shared by zCloud and zBiz, with view, click and purchase tracking.",
+          "4": "Raised log upload success from 10% to <b>87%</b>: engineers get 14 times more user logs a day. Set up daily health reports for 9 features, so fixes go first to what affects the most users."
         }
       },
       "ndsvn": {
@@ -220,13 +220,13 @@
         }
       },
       "primedata": {
-        "scope": "CDxP, a customer data platform that merges customer profiles from disconnected systems. I led its front-end team of 4.",
+        "scope": "CDxP, a customer data platform that unifies customer data from disconnected systems into one profile per person, used by 10+ businesses including Canifa, Dien May Cho Lon, Carpla, Aristino and 30Shine. I built its front end from zero and led the front-end team of 4.",
         "contributions": {
-          "0": "Delivered the CDxP app and <b>10+ related projects</b>: JS and mobile SDKs, Magento and WordPress demos.",
-          "1": "Wrote a JS tracking SDK under <b>200 KB</b> that loads in under 150 ms, with web and service workers coordinating across browser tabs.",
-          "2": "Added runtime <b>feature flags</b> for A/B tests and segment groups.",
-          "3": "Shipped 360-degree customer profiles and a campaign builder in the CDxP app.",
-          "4": "Set up the BDD and E2E suite the team released against."
+          "0": "Took CDxP from the first commit to its first production client in <b>3 months</b>: 360-degree customer profiles, segments, analytics and a campaign builder, on one codebase that role-based access configures per tenant.",
+          "1": "Wrote the web and mobile tracking SDKs that feed the platform about <b>100,000 events a day</b>. The JS SDK stays under 200 KB, loads in under 150 ms and coordinates browser tabs with web and service workers.",
+          "2": "Built demos on Magento, WordPress and a banking app so prospects could watch CDxP run on a stack like their own. About <b>80%</b> of the clients we demoed signed.",
+          "3": "Set up the BDD and E2E suite the team released against, <b>100+ scenarios</b> and 1,000+ test cases over the core CDP features, plus runtime feature flags for A/B tests and segment groups.",
+          "4": "Named Most Valuable Employee in August 2020, a month after joining, and led the front-end team from March 2022."
         }
       },
       "splus": {
@@ -326,7 +326,7 @@
       "description": "How I got from an outsourcing agency to leading cross-device sync at Zalo PC and co-founding BonBon Mobility, and the kind of team I help most."
     },
     "apps": {
-      "title": "Apps: Useful Tools I Built | Nguyen Le Phong",
+      "title": "Apps I built: Ăn Gì, Wishjar, Glance | Nguyen Le Phong",
       "description": "Tools Nguyen Le Phong built for daily chores: Ăn Gì picks a place to eat nearby, Wishjar gives Vietnamese wishes the right pronouns, Glance translates on macOS."
     },
     "blog": {
@@ -334,7 +334,7 @@
       "description": "Practical writing on software architecture, AI-assisted delivery and how engineering teams work, from a Lead Software Engineer at Zalo PC."
     },
     "notes": {
-      "title": "Notes on work, learning and life | Nguyen Le Phong",
+      "title": "Notes on career, books, money and life | Nguyen Le Phong",
       "description": "Shorter notes on career, books, money and the everyday decisions behind them, from a Lead Software Engineer at Zalo PC. Engineering deep-dives are on the blog."
     },
     "gallery": {
@@ -439,7 +439,7 @@
     "notes": {
       "eyebrow": "On work and life",
       "title": "Notes",
-      "intro": "Shorter notes on career, books, money and the everyday decisions behind them. For engineering deep-dives, the <blog>Blog</blog> is the better place to start.",
+      "intro": "Short notes on career, books, money and the big everyday decisions, like buying a home or changing jobs. Some are finished thoughts, some are still growing. Engineering deep-dives are on the <blog>Blog</blog>.",
       "stats": {
         "topics": "Topics",
         "articles": "Notes",
@@ -495,7 +495,7 @@
           "next": "Next",
           "goToPage": "Go to page {page}",
           "pageLabel": "Page {page} of {total}",
-          "pageDescription": "Browse page {page} of {total} in the notes archive, with reflections on life, work, and ongoing questions."
+          "pageDescription": "Browse page {page} of {total} in the notes archive: career, money, books and the decisions of a working life."
         }
       },
       "engagement": {
@@ -537,12 +537,12 @@
       },
       "eyebrow": "Writing",
       "title": "Blog",
-      "intro": "Writing from building software and leading teams: architecture, AI in everyday engineering, and how teams actually ship. Some are short essays, some are long guides. Career and life reflections live in <notes>Notes</notes>.",
+      "intro": "What building software and leading teams has taught me: architecture that stays easy to change as a system grows, AI work you can still verify, and how a team ships at a steady pace. Short pieces for a coffee break, long guides to follow step by step. Career and life notes live in <notes>Notes</notes>.",
       "categoriesHeading": "Browse by topic",
       "latestHeading": "Latest articles",
       "startHereHeading": "Start here",
       "seriesHeading": "Read by series",
-      "empty": "No articles yet — the first one is on its way.",
+      "empty": "No articles yet. The first one is on its way.",
       "backToBlog": "Back to blog",
       "backToCategory": "Back to {category}",
       "readingTime": "{minutes} min read",
@@ -586,7 +586,7 @@
   },
   "About": {
     "title": "I still write the hard parts, and I set up the team so decisions do not wait on me.",
-    "lede": "I have shipped software since 2018: at an early startup, an outsourcing agency, a product company, Zalo, and a company in the middle of a CTO transition. In March 2026 Zalo hired me back as Lead, and the same year I co-founded a startup. Every move changed how I work. Two habits stayed: ship in small steps that can be rolled back, and trust the team by default.",
+    "lede": "I have shipped software since 2018, across startups, an outsourcing agency, a product company, big tech, and a company in the middle of a CTO handover. I am Lead at Zalo PC, owning sync, backup and storage for a desktop client with 18M+ MAU, and co-founder of BonBon Mobility. Each move changed how I work. Two habits stayed: ship risky changes in small steps that can be rolled back, and trust the team by default.",
     "arc": {
       "label": "Career route since 2018",
       "early": "Startup, agency",
@@ -611,9 +611,9 @@
           "dates": "2020–2024",
           "where": "PrimeData",
           "env": "B2B product startup",
-          "body": "Almost four years on one product, CDxP, a customer data platform. I led its front-end team of four, kept the tracking SDK under <b>200 KB</b> and built my first runtime feature flags.",
-          "shift": "Staying with one product meant living with my own decisions. Feature flags, size budgets and a test suite the team released against became habits.",
-          "measure": "front-end team of 4"
+          "body": "I built the CDxP front end from zero, had the first client in production after three months, and led the front-end team of four for almost four years. CDxP unifies customer data from disconnected systems into one profile per person, for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine. I worked the whole data loop: SDKs capturing about <b>100,000 events a day</b>, the 360-degree customer profile, segments, and a campaign builder that acts on those segments.",
+          "shift": "A B2B startup sells what clients can see working on a stack like their own, and about 80% of the clients we demoed signed. Feature flags, size budgets and a test suite we released against became habits here too.",
+          "measure": "10+ business clients"
         },
         "scale": {
           "dates": "2024–2025",
@@ -635,7 +635,7 @@
           "dates": "2026–now",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, own startup, B2B SaaS",
-          "body": "Zalo hired me back as Lead in March 2026, for cross-device messaging and client storage, including PC message backup with restore on mobile. Outside Zalo, I co-founded BonBon Mobility: it won Tasco Foundry's Wash3000 out of about 100 applicants and closed a <b>$500K</b> pre-seed round led by Tasco. At LogiUP, a multi-tenant logistics SaaS, I am Tech Lead and system architect for a team of four.",
+          "body": "Zalo hired me back as Lead in March 2026. I own sync, backup and storage on the desktop client, and since November 2026 I also lead the Core team. With the Mobile and Server teams, we raised sync v2 success on PC from 43.7% to <b>73.1%</b> between August and December 2026. Outside Zalo, I co-founded BonBon Mobility: it won Tasco Foundry's Wash3000 out of about 100 applicants and closed a <b>$500K</b> pre-seed round led by Tasco. At LogiUP, a multi-tenant logistics SaaS, I am Tech Lead and system architect for a team of four.",
           "shift": "In this role most of my work is decisions: how the architecture splits, what ships default off and what a partner's security review will accept.",
           "measure": "$500K pre-seed"
         }
@@ -646,7 +646,7 @@
       "items": {
         "scale": {
           "title": "A team that has to ship a big feature to real users without a bad release",
-          "proof": "In the first rollout wave, <b>80%</b> of users completed the full backup and restore flow. That was PC message backup with restore on mobile, on an 18M+ MAU desktop client, live for real users in <b>2 sprints</b>. Zalo PC had just hired me back as Lead and I was still on probation. We shipped in waves and watched each wave closely enough to fix issues fast.",
+          "proof": "PC message backup with restore on mobile went live on an 18M+ MAU desktop client in <b>2 sprints</b>, when Zalo PC had just hired me back as Lead and I was still on probation. In the first rollout wave, <b>80%</b> of users completed the full backup and restore flow. We shipped in waves and watched each wave closely enough to fix issues fast.",
           "source": "Zalo PC · 2026",
           "figure": "80%",
           "figureLabel": "of users finished backup and restore in the first rollout wave"
@@ -660,14 +660,14 @@
         },
         "zeroToOne": {
           "title": "A team with an idea that needs a working product, fast",
-          "proof": "We went from idea to a working product in four weeks, then ran a one-month field pilot. That is BonBon, the startup I co-founded. It won Tasco Foundry's Wash3000 out of about 100 applications, then raised a <b>$500K</b> pre-seed led by Tasco.",
+          "proof": "BonBon, the startup I co-founded, went from idea to a working product in four weeks, then ran a one-month field pilot. It went on to win Tasco Foundry's Wash3000 out of about 100 applications and raise a <b>$500K</b> pre-seed led by Tasco.",
           "source": "BonBon · 2026",
           "figure": "4 weeks",
           "figureLabel": "from idea to a working product, then a one-month field pilot"
         },
         "platform": {
           "title": "A B2B product where many customers share one platform",
-          "proof": "In B2B SaaS the most expensive bug is one customer seeing another's data. At LogiUP I made per-customer isolation part of the foundation, at every layer from the token to each permission check, so a team of four can keep shipping without worrying about it. The AI-assisted customs flow follows the same rule: the AI suggests, a person confirms each section, because one wrong field costs the customer money. Export declarations have been in UAT since October 2026.",
+          "proof": "At LogiUP the most expensive bug would be one customer seeing another's data, so I made per-customer isolation part of the foundation, at every layer from the token to each permission check. A team of four can keep shipping without worrying about it. The AI-assisted customs flow works the same way: the AI suggests, a person confirms each section, because one wrong field costs the customer money. Export declarations have been in UAT since October 2026.",
           "source": "LogiUP, NDSVN · 2025–2026",
           "figure": "8 of 8",
           "figureLabel": "customs declaration sections, each confirmed by a person after the AI suggests values"
