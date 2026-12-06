@@ -3,43 +3,43 @@
     {
       "id": "foundations",
       "title": "Nền tảng kiến trúc phần mềm",
-      "intro": "Một lộ trình thực tế qua ranh giới code, dependency direction, distributed systems, resilience, dữ liệu và những trade-off xuất hiện khi phần mềm lớn dần.",
+      "intro": "Từ ranh giới giữa các module tới hệ thống phân tán: phụ thuộc chạy theo chiều nào, hệ thống chịu lỗi ra sao, và trade-off lộ ra khi phần mềm lớn dần.",
       "order": 1
     },
     {
       "id": "ways-of-working",
-      "title": "Cách đội ngũ phần mềm vận hành",
-      "intro": "Ghi chép thực tế về cách công việc phần mềm thay đổi giữa công ty lớn, startup và outsourcing: ownership, quy trình, nhịp độ và cách giao tiếp.",
+      "title": "Cách team phần mềm làm việc",
+      "intro": "Làm phần mềm ở công ty lớn, startup và outsource khác nhau thế nào: ai own việc gì, quy trình nặng hay nhẹ, và team ship nhanh hay chậm.",
       "order": 2
     },
     {
       "id": "ai-in-practice",
       "title": "AI trong công việc thực tế",
-      "intro": "Những hướng dẫn gần với công việc hằng ngày về agents, workflow lặp lại, xu hướng hữu ích, cách nhận ra cơ hội và kiểm chứng AI bằng evidence.",
+      "intro": "Dùng AI trong việc kỹ thuật hằng ngày: agent, workflow lặp lại, nhận ra chỗ AI giúp được thật, và cách đòi AI đưa bằng chứng cho từng kết luận.",
       "order": 3
     },
     {
       "id": "kind-engineering",
       "title": "Kỹ thuật tử tế và hiệu quả",
-      "intro": "Những thói quen thực tế trong code review, pull request, feedback và mentoring để công việc tốt hơn mà vẫn tôn trọng người cùng làm.",
+      "intro": "Thói quen nhỏ trong code review, pull request, feedback và mentoring giúp công việc tốt lên mà người cùng làm vẫn được tôn trọng.",
       "order": 4
     },
     {
       "id": "lean-business-analysis",
       "title": "Business Analysis tinh gọn",
-      "intro": "Lộ trình gọn từ giá trị, stakeholders và elicitation đến mô hình, requirements, traceability, rollout và kiểm tra giải pháp có thật sự hữu ích.",
+      "intro": "Từ câu hỏi \"giải pháp này mang lại giá trị gì, cho ai\" tới mô hình, requirement, truy vết và rollout, rồi kiểm tra giải pháp có giúp được người dùng.",
       "order": 5
     },
     {
       "id": "data-eos-operating-system",
       "title": "Dữ liệu trong hệ điều hành EOS",
-      "intro": "Bốn ghi chép về cách dùng một nhóm chỉ số nhỏ, rõ người sở hữu để thấy sức khỏe vận hành sớm hơn, từ Scorecard đến doanh thu, lợi nhuận và dòng tiền.",
+      "intro": "Bốn bài về việc theo dõi vài chỉ số, chỉ số nào cũng có người phụ trách, để sớm thấy công ty khoẻ hay yếu: từ Scorecard tới doanh thu, lợi nhuận, dòng tiền.",
       "order": 6
     },
     {
       "id": "leadership-and-management",
       "title": "Lãnh đạo và quản lý",
-      "intro": "Suy ngẫm về định hướng, craft, thông điệp rõ ràng, việc ở lại với điều chưa chắc, và khác biệt giữa thúc ép với tạo ý nghĩa để mọi người cùng tiến.",
+      "intro": "Giữ hướng cho team, nói sao cho rõ, làm việc khi mọi thứ còn chưa chắc, và vì sao một việc có ý nghĩa kéo người ta đi xa hơn mọi lời thúc ép.",
       "order": 7
     }
   ],
@@ -79,7 +79,7 @@
     {
       "slug": "ways-of-working",
       "title": "Ways of Working",
-      "tagline": "Cách team phần mềm thật sự vận hành: Agile, Scrum, delivery, ownership, communication và nhịp làm việc ở từng môi trường.",
+      "tagline": "Agile, Scrum và cách team phần mềm làm việc thật ở big tech, startup và outsource: ai own việc gì, nhịp ship ra sao.",
       "description": "Đọc rõ môi trường mình đang làm: team ra quyết định thế nào, ai owns việc gì, vì sao delivery bị kẹt, và Agile/Scrum dùng sao cho bớt hình thức.",
       "accent": "light",
       "order": 5

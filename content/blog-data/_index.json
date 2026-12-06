@@ -3,43 +3,43 @@
     {
       "id": "foundations",
       "title": "Foundations of Software Architecture",
-      "intro": "A practical path through code boundaries, dependency direction, distributed systems, resilience, data, and the trade-offs that appear as software grows.",
+      "intro": "From module boundaries to distributed systems: which way dependencies point, how a system absorbs failure, and trade-offs that appear as software grows.",
       "order": 1
     },
     {
       "id": "ways-of-working",
       "title": "Ways of Working",
-      "intro": "A field guide to how software work changes across large companies, startups and outsourcing teams, and how ownership, process and pace change with it.",
+      "intro": "How software work differs across big companies, startups and outsourcing: who owns what, how heavy the process is, and how fast teams ship.",
       "order": 2
     },
     {
       "id": "ai-in-practice",
       "title": "AI in Practice",
-      "intro": "Grounded guides to agents, repeatable workflows, useful trends, everyday ideas, and the checks that keep AI output tied to evidence.",
+      "intro": "Guides to using AI in everyday engineering: agents, repeatable workflows, spotting where AI really helps, and asking it for evidence behind every conclusion.",
       "order": 3
     },
     {
       "id": "kind-engineering",
       "title": "Kind & Effective Engineering",
-      "intro": "Practical habits for code review, pull requests, feedback, and mentoring that improve the work without losing care for the people doing it.",
+      "intro": "Small habits in code review, pull requests, feedback and mentoring that make the work better and keep the people doing it respected.",
       "order": 4
     },
     {
       "id": "lean-business-analysis",
       "title": "Lean Business Analysis",
-      "intro": "A calm path from value and stakeholder questions to models, requirements, traceability, rollout, and checking whether a solution actually helped.",
+      "intro": "From \"what value does this bring, and to whom?\" to models, requirements, traceability and rollout, then checking whether the solution helped.",
       "order": 5
     },
     {
       "id": "data-eos-operating-system",
       "title": "Data in the EOS Operating System",
-      "intro": "Four reflections on using a small, owned set of numbers to see operating health earlier, from the Scorecard and role measurables to revenue, profit and cash.",
+      "intro": "Four pieces on tracking a small set of numbers, each with an owner, so you see how the company is doing early: from the Scorecard to revenue, profit and cash.",
       "order": 6
     },
     {
       "id": "leadership-and-management",
       "title": "Leadership and Management",
-      "intro": "Reflections on direction, craft, clear messages, ambiguity, and the difference between pushing people and helping meaningful work pull them forward.",
+      "intro": "Keeping a team pointed in one direction, saying things clearly, working through uncertainty, and why meaningful work carries people further than pressure.",
       "order": 7
     }
   ],
@@ -55,7 +55,7 @@
     {
       "slug": "culture",
       "title": "Engineering Culture",
-      "tagline": "The human side of building software — reviews, feedback, mentorship, and teams that grow people instead of burning them out.",
+      "tagline": "The human side of building software: reviews, feedback, mentorship, and teams that help people grow without burning them out.",
       "description": "The people side of engineering: code reviews that help, feedback given and received well, clear pull requests, mentoring, and teams built on trust.",
       "accent": "violet",
       "order": 2
@@ -63,7 +63,7 @@
     {
       "slug": "ai",
       "title": "AI & The Future",
-      "tagline": "Making sense of AI — from context engineering to building reliable, production-ready AI products.",
+      "tagline": "Making sense of AI, from context engineering to AI products reliable enough for production.",
       "description": "Working with AI as an engineer: useful results from AI tools, how language models work, reliable AI features, agents and context engineering.",
       "accent": "gold",
       "order": 3
@@ -71,7 +71,7 @@
     {
       "slug": "perspectives",
       "title": "Perspectives & Field Notes",
-      "tagline": "Personal reflections from work, learning, people, and the quiet moments that shape a career.",
+      "tagline": "Stories from work, learning and the people along the way, and the small moments that shape a career.",
       "description": "Calm essays that connect everyday moments with career growth, learning, teamwork and personal development, for technical and non-technical readers.",
       "accent": "dark",
       "order": 4
@@ -79,7 +79,7 @@
     {
       "slug": "ways-of-working",
       "title": "Ways of Working",
-      "tagline": "How software teams actually operate and work together — from Agile and Scrum to how delivery really happens in big corps, startups, and outsourcing.",
+      "tagline": "Agile, Scrum and how delivery really works in big companies, startups and outsourcing teams.",
       "description": "How software teams really work: Agile and Scrum in practice, and how ownership, delivery and decisions differ across enterprises, startups and outsourcing.",
       "accent": "light",
       "order": 5

@@ -363,3 +363,9 @@ html[data-reading-background] .notes-reading {
 .notes-home .notes-archive__title-page {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
+
+/* Same reason as the blog section labels: uppercase with wide tracking splits Vietnamese diacritics. */
+.notes-archive__stats dt:lang(vi) {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

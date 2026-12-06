@@ -24,7 +24,7 @@ Adjectives ("passionate", "results-driven", "dedicated") are noise; hiring manag
 
 | Value | Source of the standard | Phrase with proof (template) | Phong's proof already on site |
 |---|---|---|---|
-| Reliability at scale | SRE: "Hope is not a strategy"; error budgets balance reliability and speed [39] | "Made X recoverable: [mechanism]; [metric before → after] at [scale], [date]" | Sync v2 retry + grouped re-prepare; 1.8 s → 4 ms; kill switches default off |
+| Reliability at scale | SRE: "Hope is not a strategy"; error budgets balance reliability and speed [39] | "Made X recoverable: [mechanism]; [metric before → after] at [scale], [date]" | Sync v2 failure attribution per side; success 43.7% → 73.1% |
 | Ownership | Dropbox ladder strengthened ownership of code, process, ops [18a]; MoMo JD "takes responsibility for what they build" [35] | "Owned [system] from design to on-call; [incident/rollback outcome]" | NDSVN inherited infra (ArgoCD, AKS/EKS/K3S) made "diagnosable, recoverable" |
 | Judgment under trade-offs | Larson archetypes: authority earned "by demonstrating consistently good judgment" [10] | "Chose A over B because C; result D" | Not stated anywhere. Biggest missing evergreen signal |
 | Leveling others | Reilly pillar 3 [12]; packet: what mentees achieved [11] | "Hired/coached N; M promoted or took ownership of X" | Playbook, competency matrix, interview loops (no outcome numbers) |
@@ -81,7 +81,7 @@ LinkedIn headline (keyword-dense): `Lead Software Engineer @ Zalo (VNG) | Tech L
 
 | # | Pillar | Proof on file | Target role it serves |
 |---|---|---|---|
-| 1 | **Reliability at consumer scale** | Zalo PC sync v2 1.8 s → 4 ms; PC backup with mobile restore launched Jul 2026 (VnExpress); zCloud offload observability; log-health probe with remote kill switch | Staff (Solver), Lead |
+| 1 | **Reliability at consumer scale** | Zalo PC sync v2 success 43.7% → 73.1% (Aug to Dec 2026); zCloud offload rebuilt, completed runs 21.7% → 93.5%; PC backup with mobile restore to all users Aug 2026 (VnExpress) | Staff (Solver), Lead |
 | 2 | **Safe, progressive delivery** | Feature-flag platform 30+ tenants, ~40k users, priority rules, % rollout; default-off kill switches at Zalo and BonBon; release playbook | Staff (Architect), EM |
 | 3 | **Architecture for multi-party trust** | LogiUP tenant isolation subdomain → token, own OAuth 2.1/OIDC (RS256/JWKS, PKCE, Electron deep link); Gtel/Napas RSA-4096 + AES-256 + mTLS + idempotent contracts; VETC Mini App silent partner login, memory-only sessions | Staff (Architect), VN Solution/Software Architect |
 | 4 | **Zero to pilot** | BonBon MVP → live field pilot in 3 months; $500K pre-seed led by Tasco (Tasco, 2026-09-21); PrimeData JS SDK <200 kB, <150 ms | Lead Product Engineer, startup Head of Eng |
@@ -94,7 +94,7 @@ AI is a **cross-cutting practice**, not a sixth pillar: one line per pillar wher
 1. Name, current title, location + time zone (Ho Chi Minh City, UTC+7), and work mode he is open to (on-site VN / remote).
 2. One positioning line from 6.1.
 3. Three proof points, outcome-first, each with a date and link:
-   - "Zalo PC: cut a sync hot-path lookup from 1.8 s to 4 ms; shipped PC backup with mobile restore (Jul 2026, VnExpress)."
+   - "Zalo PC: raised sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026); shipped PC backup with mobile restore (VnExpress)."
    - "Feature-flag platform for 30+ tenants (~40k users): tenant/segment/env rollout with kill switches."
    - "Co-founded BonBon Mobility: MVP to live pilot in 3 months inside VETC's app; $500K pre-seed led by Tasco."
 4. Career arc in one sentence: "8+ years across outsourcing, a startup, a CDP scale-up, Zalo, a post-CTO handover, and my own startup."
@@ -148,7 +148,7 @@ LinkedIn headline (keyword-dense): `Lead Software Engineer @ Zalo (VNG) | Tech L
 
 | # | Pillar | Proof on file | Target role it serves |
 |---|---|---|---|
-| 1 | **Reliability at consumer scale** | Zalo PC sync v2 1.8 s → 4 ms; PC backup with mobile restore launched Jul 2026 (VnExpress); zCloud offload observability; log-health probe with remote kill switch | Staff (Solver), Lead |
+| 1 | **Reliability at consumer scale** | Zalo PC sync v2 success 43.7% → 73.1% (Aug to Dec 2026); zCloud offload rebuilt, completed runs 21.7% → 93.5%; PC backup with mobile restore to all users Aug 2026 (VnExpress) | Staff (Solver), Lead |
 | 2 | **Safe, progressive delivery** | Feature-flag platform 30+ tenants, ~40k users, priority rules, % rollout; default-off kill switches at Zalo and BonBon; release playbook | Staff (Architect), EM |
 | 3 | **Architecture for multi-party trust** | LogiUP tenant isolation subdomain → token, own OAuth 2.1/OIDC (RS256/JWKS, PKCE, Electron deep link); Gtel/Napas RSA-4096 + AES-256 + mTLS + idempotent contracts; VETC Mini App silent partner login, memory-only sessions | Staff (Architect), VN Solution/Software Architect |
 | 4 | **Zero to pilot** | BonBon MVP → live field pilot in 3 months; $500K pre-seed led by Tasco (Tasco, 2026-09-21); PrimeData JS SDK <200 kB, <150 ms | Lead Product Engineer, startup Head of Eng |
@@ -161,7 +161,7 @@ AI is a **cross-cutting practice**, not a sixth pillar: one line per pillar wher
 1. Name, current title, location + time zone (Ho Chi Minh City, UTC+7), and work mode he is open to (on-site VN / remote).
 2. One positioning line from 6.1.
 3. Three proof points, outcome-first, each with a date and link:
-   - "Zalo PC: cut a sync hot-path lookup from 1.8 s to 4 ms; shipped PC backup with mobile restore (Jul 2026, VnExpress)."
+   - "Zalo PC: raised sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026); shipped PC backup with mobile restore (VnExpress)."
    - "Feature-flag platform for 30+ tenants (~40k users): tenant/segment/env rollout with kill switches."
    - "Co-founded BonBon Mobility: MVP to live pilot in 3 months inside VETC's app; $500K pre-seed led by Tasco."
 4. Career arc in one sentence: "8+ years across outsourcing, a startup, a CDP scale-up, Zalo, a post-CTO handover, and my own startup."

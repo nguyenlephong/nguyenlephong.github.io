@@ -35,15 +35,18 @@ test("every locale presents the current Zalo PC lead journey", async () => {
   const vi = JSON.parse(await read("messages/vi.json"));
   assert.match(en.Experience.roles.zaloLead.scope, /Rehired as Lead in March 2026/);
   assert.match(vi.Experience.roles.zaloLead.scope, /quay lại làm Lead từ tháng 3\/2026/);
-  assert.match(en.Experience.roles.zaloLead.contributions[0], /message backup/);
-  assert.match(vi.Experience.roles.zaloLead.contributions[0], /sao lưu tin nhắn/);
-  assert.match(en.Experience.roles.zaloLead.contributions[1], /sync v2/);
-  assert.match(vi.Experience.roles.zaloLead.contributions[1], /sync v2/);
-  assert.match(en.Experience.roles.zaloLead.contributions[1], /1\.8 s to 4 ms/);
-  assert.match(vi.Experience.roles.zaloLead.contributions[1], /1,8 s xuống 4 ms/);
-  assert.match(en.Experience.roles.zaloLead.contributions[2], /default off/);
-  assert.match(en.Experience.roles.zaloLead.contributions[3], /zCloud offload/);
-  assert.match(vi.Experience.roles.zaloLead.contributions[3], /zCloud offload/);
+  assert.match(en.Experience.roles.zaloLead.scope, /Core team/);
+  assert.match(vi.Experience.roles.zaloLead.scope, /team Core/);
+  assert.match(en.Experience.roles.zaloLead.contributions[0], /sync v2/);
+  assert.match(en.Experience.roles.zaloLead.contributions[0], /43\.7% to <b>73\.1%<\/b>/);
+  assert.match(vi.Experience.roles.zaloLead.contributions[0], /43,7% lên <b>73,1%<\/b>/);
+  assert.match(en.Experience.roles.zaloLead.contributions[1], /zCloud offload/);
+  assert.match(vi.Experience.roles.zaloLead.contributions[1], /zCloud offload/);
+  assert.match(en.Experience.roles.zaloLead.contributions[2], /message backup/);
+  assert.match(vi.Experience.roles.zaloLead.contributions[2], /sao lưu tin nhắn/);
+  // One fact, one number: the capability map figure is the same sync v2 result.
+  assert.equal(en.Summary.pillars.crossDevice.figure, "43.7% → 73.1%");
+  assert.equal(vi.Summary.pillars.crossDevice.figure, "43,7% → 73,1%");
   // The Summary lede retold the career arc that the hero and Experience already tell (MEP-21).
   for (const locale of locales) {
     const messages = JSON.parse(await read(`messages/${locale}.json`));

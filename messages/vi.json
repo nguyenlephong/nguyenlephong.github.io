@@ -101,10 +101,10 @@
       "crossDevice": {
         "tab": "Đồng bộ đa thiết bị",
         "meta": "Zalo PC · 2026",
-        "figure": "1,8 s → 4 ms",
-        "figureLabel": "một lookup trên hot path của sync v2",
+        "figure": "43,7% → 73,1%",
+        "figureLabel": "tỷ lệ sync v2 thành công trên PC, tháng 8 đến 12/2026",
         "title": "Giữ tin nhắn khớp nhau giữa máy tính và điện thoại",
-        "body": "Tôi đang dẫn dắt mảng dữ liệu xuyên thiết bị của Zalo PC. Sync v2 giờ tự retry và re-prepare theo nhóm khi đường truyền mobile chập chờn. Tính năng sao lưu tin nhắn trên PC, khôi phục trên điện thoại bắt đầu rollout từ tháng 7/2026 và được VnExpress đưa tin."
+        "body": "Tôi phụ trách mảng dữ liệu đa thiết bị của Zalo PC. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên 73,1% trong tháng 8 đến 12/2026. Sao lưu tin nhắn trên PC, khôi phục trên điện thoại tới toàn bộ người dùng từ tháng 8/2026 và được VnExpress đưa tin."
       },
       "zeroToPilot": {
         "tab": "Từ 0 tới pilot",
@@ -128,7 +128,7 @@
         "figure": "30+ tenant",
         "figureLabel": "khoảng 40k người dùng trên một nền tảng flag",
         "title": "Release từng bước nhỏ, lúc nào cũng rút lại được",
-        "body": "Ở NDSVN tôi xây nền tảng feature flag bằng .NET Core, rollout theo tenant, segment hoặc môi trường, có PostHog để xem mỗi đợt rollout thực sự tác động ra sao. Thói quen đó tôi giữ tới giờ: BonBon release sau kill-switch flag, còn thay đổi rủi ro trên Zalo PC luôn mặc định tắt."
+        "body": "Ở NDSVN tôi xây nền tảng feature flag bằng .NET Core, rollout theo tenant, segment hoặc môi trường, có PostHog để xem mỗi đợt rollout tác động ra sao. Thói quen đó đi theo tôi sang việc sau: BonBon release sau kill-switch flag, còn thay đổi rủi ro trên Zalo PC luôn mặc định tắt."
       },
       "leadership": {
         "tab": "Giữ team qua bàn giao",
@@ -136,7 +136,7 @@
         "figure": "8 + 3",
         "figureLabel": "developer và QC sau đợt chuyển giao CTO",
         "title": "Giữ team vững qua một lần bàn giao",
-        "body": "Sau đợt chuyển giao CTO ở NDSVN, tôi nhận technical ownership cho team delivery. Phần lớn việc là viết ra những thứ trước giờ chỉ nằm trong đầu mọi người, kiểu ai own phần nào, release được tag ra sao, rồi tuyển người qua phỏng vấn có cấu trúc."
+        "body": "Sau đợt chuyển giao CTO ở NDSVN, tôi nhận phụ trách kỹ thuật cho team delivery. Phần lớn việc là viết ra những thứ trước giờ chỉ nằm trong đầu mọi người, kiểu ai own phần nào, release được tag ra sao, rồi tuyển người qua phỏng vấn có cấu trúc."
       },
       "fintech": {
         "tab": "Tích hợp đối tác",
@@ -188,13 +188,13 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, bảy tháng sau khi tôi sang NDSVN. Tôi dẫn mảng tin nhắn đa thiết bị và lưu trữ phía client của app desktop (hơn 18 triệu MAU).",
+        "scope": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, bảy tháng sau khi tôi sang NDSVN. Tôi phụ trách sync đa thiết bị, sao lưu và lưu trữ trên app desktop (hơn 18 triệu MAU), từ tháng 11/2026 dẫn thêm team Core: nền tảng app, bảo mật, đăng nhập và UI dùng chung.",
         "contributions": {
-          "0": "Ship tính năng <b>sao lưu tin nhắn trên PC</b>, khôi phục trên điện thoại: chốt payload contract, gia cố xử lý file trong worker, thêm telemetry khi upload, chặn chạy chồng với sync. Rollout từ tháng 7/2026.",
-          "1": "Gia cố sync v2 cho đường truyền mobile chập chờn: retry, re-prepare theo nhóm, đếm lỗi. Một lookup trên hot path giảm từ <b>1,8 s xuống 4 ms</b> trong bài test 37 phiên.",
-          "2": "Thay đổi rủi ro luôn ship ở trạng thái <b>mặc định tắt</b>, nằm sau kill switch và remote config.",
-          "3": "Làm <b>zCloud offload</b> chạy ổn hơn, dễ quan sát hơn, thêm log-health probe chạy hằng ngày có kill switch để tắt từ xa.",
-          "4": "Viết devtool giả lập lỗi mạng để tái hiện cảnh mất kết nối mobile khi test sync."
+          "0": "Cùng team Mobile và Server nâng tỷ lệ <b>sync v2</b> thành công trên PC từ 43,7% lên <b>73,1%</b> (tháng 8 đến 12/2026), trên Web từ 67,7% lên 82,0%. Ghi lại lý do và phía gây lỗi của từng lượt sync lỗi, rồi sửa lỗi lớn nhất phía PC trước: lỗi này giảm gần 10 lần.",
+          "1": "Làm lại <b>zCloud offload</b> theo một nguyên tắc: chỉ xoá file trên máy khi chắc chắn tải lại được từ zCloud. Tỷ lệ chạy hoàn tất tăng từ 21,7% lên <b>93,5%</b>, mỗi lượt còn 17 phút thay vì 68 phút. Kiểm lại 2.730 file đã xoá, không có file nào xoá nhầm.",
+          "2": "Thiết kế và xây tính năng <b>sao lưu tin nhắn trên PC</b>, khôi phục trên điện thoại, kèm 358 test case tự động. Sáu tuần sau bản nội bộ, tính năng tới toàn bộ người dùng (tháng 8/2026).",
+          "3": "Doanh thu zCloud từ kênh banner tăng gần <b>gấp 3</b> trong tháng đầu sau khi ra mắt (tháng 10 đến 11/2026, số liệu của PO). Xây banner động dùng chung cho zCloud và zBiz, đổi nội dung từ server, đo đủ lượt xem, bấm và mua.",
+          "4": "Nâng tỷ lệ gửi log thành công từ 10% lên <b>87%</b>, mỗi ngày team nhận được nhiều log của người dùng gấp 14 lần. Dựng báo cáo sức khoẻ hằng ngày cho 9 tính năng để team sửa trước lỗi ảnh hưởng nhiều người dùng nhất."
         }
       },
       "ndsvn": {
@@ -220,13 +220,13 @@
         }
       },
       "primedata": {
-        "scope": "CDxP là nền tảng dữ liệu khách hàng, gom hồ sơ từ nhiều hệ thống rời rạc về một chỗ. Tôi dẫn team front-end 4 người.",
+        "scope": "CDxP là nền tảng dữ liệu khách hàng, gom dữ liệu từ nhiều hệ thống rời rạc về một hồ sơ cho mỗi người, phục vụ hơn 10 doanh nghiệp như Canifa, Điện Máy Chợ Lớn, Carpla, Aristino và 30Shine. Tôi dựng front-end từ con số không và dẫn team front-end 4 người.",
         "contributions": {
-          "0": "Ra app CDxP và <b>hơn 10 dự án</b> đi kèm: JS SDK, mobile SDK, demo Magento và WordPress.",
-          "1": "Viết JS SDK tracking dưới <b>200 KB</b>, tải xong dưới 150 ms, dùng web worker và service worker để phối hợp giữa các tab.",
-          "2": "Thêm <b>feature flag</b> lúc runtime cho A/B test và nhóm segment.",
-          "3": "Làm hồ sơ khách hàng 360 độ và campaign builder trong app CDxP.",
-          "4": "Dựng bộ test BDD và E2E làm chốt chặn trước mỗi lần release."
+          "0": "Đưa CDxP lên production cho khách hàng đầu tiên sau <b>3 tháng</b> kể từ commit đầu tiên: hồ sơ khách hàng 360 độ, phân nhóm khách, analytics và campaign builder, trên một codebase cấu hình riêng cho từng tenant qua phân quyền.",
+          "1": "Viết tracking SDK cho web và mobile, đổ khoảng <b>100.000 event mỗi ngày</b> vào nền tảng. JS SDK dưới 200 KB, tải xong dưới 150 ms, phối hợp giữa các tab bằng web worker và service worker.",
+          "2": "Dựng demo trên Magento, WordPress và một app ngân hàng để khách hàng thấy CDxP chạy trên hệ thống giống của họ. Khoảng <b>80%</b> khách được demo đã ký hợp đồng.",
+          "3": "Dựng bộ test BDD và E2E làm chốt chặn trước mỗi release, <b>100+ kịch bản</b> và hơn 1.000 test case cho các tính năng lõi, kèm feature flag lúc runtime cho A/B test và nhóm segment.",
+          "4": "Được bầu Most Valuable Employee tháng 8/2020, một tháng sau khi vào công ty, và dẫn team front-end từ tháng 3/2022."
         }
       },
       "splus": {
@@ -326,7 +326,7 @@
       "description": "Từ công ty outsource đến vị trí Lead ở Zalo PC và đồng sáng lập BonBon Mobility, cùng những kiểu team mà tôi giúp được nhiều nhất."
     },
     "apps": {
-      "title": "Ứng dụng: Công cụ hữu ích tôi tự xây | Nguyễn Lê Phong",
+      "title": "Ứng dụng tôi tự làm: Ăn Gì, Wishjar, Glance | Nguyễn Lê Phong",
       "description": "Công cụ Nguyễn Lê Phong tự xây cho việc lặp lại: Ăn Gì chọn giùm quán ăn gần bạn, Wishjar tìm lời chúc đúng xưng hô, Glance dịch chữ đang chọn trên macOS."
     },
     "blog": {
@@ -334,7 +334,7 @@
       "description": "Kiến trúc phần mềm, dùng AI trong công việc kỹ thuật và chuyện team kỹ sư làm việc với nhau, viết từ kinh nghiệm của một Lead Software Engineer ở Zalo PC."
     },
     "notes": {
-      "title": "Ghi chép về công việc, học tập và cuộc sống | Nguyễn Lê Phong",
+      "title": "Ghi chép về nghề, sách, tiền bạc và cuộc sống | Nguyễn Lê Phong",
       "description": "Ghi chép ngắn về nghề, về sách, chuyện tiền bạc và những quyết định thường ngày của một Lead Software Engineer ở Zalo PC. Bài kỹ thuật chuyên sâu nằm bên Blog."
     },
     "gallery": {
@@ -439,7 +439,7 @@
     "notes": {
       "eyebrow": "Chuyện nghề, chuyện đời",
       "title": "Ghi chép",
-      "intro": "Những ghi chép ngắn hơn về nghề, về sách, chuyện tiền bạc và những quyết định thường ngày. Nếu bạn tìm bài kỹ thuật chuyên sâu thì nên bắt đầu từ <blog>Blog</blog>.",
+      "intro": "Ghi chép ngắn về nghề, về sách, chuyện tiền bạc và những quyết định lớn nhỏ của người đi làm, như mua nhà hay đổi việc. Có bài đã nghĩ xong, có bài còn đang lớn dần. Bài kỹ thuật chuyên sâu nằm bên <blog>Blog</blog>.",
       "stats": {
         "topics": "Chủ đề",
         "articles": "Ghi chép",
@@ -495,7 +495,7 @@
           "next": "Sau",
           "goToPage": "Tới trang {page}",
           "pageLabel": "Trang {page}/{total}",
-          "pageDescription": "Đọc trang {page}/{total} trong kho ghi chép về cuộc sống, công việc và những câu hỏi còn đang được suy ngẫm."
+          "pageDescription": "Đọc trang {page}/{total} trong kho ghi chép về nghề, tiền bạc, sách và những quyết định của người đi làm."
         }
       },
       "engagement": {
@@ -537,12 +537,12 @@
       },
       "eyebrow": "Bài viết",
       "title": "Blog",
-      "intro": "Viết từ việc làm phần mềm và dẫn team: kiến trúc, AI trong công việc kỹ thuật hằng ngày, và cách một team thật sự ship. Có bài ngắn, có bài hướng dẫn dài. Chuyện nghề và chuyện đời tôi để riêng bên <notes>Ghi chép</notes>.",
-      "categoriesHeading": "Chọn mạch đọc bạn quan tâm",
-      "latestHeading": "Bài mới để đọc tiếp",
+      "intro": "Những gì tôi học được khi làm phần mềm và dẫn team: kiến trúc sao cho hệ thống lớn lên vẫn dễ sửa, dùng AI mà vẫn kiểm chứng được, và cách một team ship đều tay. Có bài ngắn đọc trong giờ nghỉ, có bài hướng dẫn dài để làm theo từng bước. Chuyện nghề và chuyện đời tôi để riêng bên <notes>Ghi chép</notes>.",
+      "categoriesHeading": "Đọc theo chủ đề",
+      "latestHeading": "Bài mới nhất",
       "startHereHeading": "Nên đọc trước",
       "seriesHeading": "Đọc theo loạt bài",
-      "empty": "Chưa có bài viết nào — bài đầu tiên sắp ra mắt.",
+      "empty": "Chưa có bài viết nào. Bài đầu tiên đang được viết.",
       "backToBlog": "Về trang Blog",
       "backToCategory": "Về {category}",
       "readingTime": "{minutes} phút đọc",
@@ -586,7 +586,7 @@
   },
   "About": {
     "title": "Tôi vẫn tự viết những phần khó nhất và không để team phải đứng chờ tôi.",
-    "lede": "Tôi làm phần mềm từ năm 2018: ở một startup còn rất sớm, một công ty outsource, một công ty làm sản phẩm, ở Zalo và ở một công ty vừa đổi CTO. Tháng 3/2026 Zalo nhận tôi quay lại làm Lead, cũng năm đó tôi đồng sáng lập một startup. Mỗi lần chuyển việc, cách làm của tôi lại đổi. Có hai thói quen tôi giữ nguyên. Thay đổi thì ship từng bước nhỏ, lỗi là rollback được. Với team thì mặc định tin trước.",
+    "lede": "Tôi làm phần mềm từ năm 2018, qua startup, công ty outsource, công ty sản phẩm, big tech và một công ty vừa đổi CTO. Hiện tôi là Lead ở Zalo PC, phụ trách sync, sao lưu và lưu trữ cho app desktop hơn 18 triệu MAU, đồng thời đồng sáng lập BonBon Mobility. Mỗi lần chuyển việc, cách làm của tôi lại đổi. Có hai thói quen tôi giữ nguyên: thay đổi rủi ro thì ship từng bước nhỏ, lỗi là rollback được; với team thì mặc định tin trước.",
     "arc": {
       "label": "Các chặng từ năm 2018",
       "early": "Startup, outsource",
@@ -611,15 +611,15 @@
           "dates": "2020–2024",
           "where": "PrimeData",
           "env": "Startup sản phẩm B2B",
-          "body": "Gần bốn năm với một sản phẩm: CDxP, nền tảng dữ liệu khách hàng. Tôi dẫn team front-end bốn người, giữ tracking SDK dưới <b>200 KB</b> và làm bộ feature flag runtime đầu tiên của mình.",
-          "shift": "Ở lâu với một sản phẩm thì phải sống với quyết định của chính mình. Feature flag, giới hạn dung lượng và bộ test chạy trước mỗi lần release thành thói quen từ đây.",
-          "measure": "team front-end 4 người"
+          "body": "Tôi dựng front-end của CDxP từ con số không, đưa lên production cho khách hàng đầu tiên sau 3 tháng, rồi dẫn team front-end bốn người suốt gần bốn năm. CDxP gom dữ liệu khách hàng từ nhiều hệ thống rời rạc về một hồ sơ cho mỗi người, phục vụ hơn 10 doanh nghiệp như Canifa, Điện Máy Chợ Lớn và 30Shine. Tôi làm trọn vòng dữ liệu đó: SDK thu khoảng <b>100.000 event mỗi ngày</b>, hồ sơ khách hàng 360 độ, phân nhóm khách, rồi campaign builder chạy chiến dịch trên chính nhóm khách ấy.",
+          "shift": "Ở startup B2B, khách hàng chỉ tin khi thấy sản phẩm chạy trên hệ thống giống của họ. Khoảng 80% khách được demo đã ký hợp đồng. Feature flag, giới hạn dung lượng và bộ test chạy trước mỗi release cũng thành thói quen từ đây.",
+          "measure": "hơn 10 doanh nghiệp"
         },
         "scale": {
           "dates": "2024–2025",
           "where": "Zalo PC",
           "env": "Big tech, sản phẩm đại chúng",
-          "body": "App desktop hơn <b>18 triệu MAU</b>. Tôi làm dark mode, đổi theme động và module tải file. Tôi cũng dẫn dắt design system trên Storybook mà hơn 50 developer dùng chung.",
+          "body": "Trên app desktop hơn <b>18 triệu MAU</b>, tôi làm dark mode, đổi theme động và module tải file, rồi dẫn dắt design system trên Storybook mà hơn 50 developer dùng chung.",
           "shift": "Sửa một component dùng chung là chạm tới hàng triệu người dùng, nên tôi quen kiểm tra độ ổn định trước rồi mới tính chuyện nhanh.",
           "measure": "hơn 18 triệu MAU"
         },
@@ -627,7 +627,7 @@
           "dates": "2025–2026",
           "where": "NDSVN",
           "env": "Doanh nghiệp, đối tác thanh toán và viễn thông",
-          "body": "Tôi vào ngay sau đợt chuyển giao CTO, nhận phụ trách kỹ thuật cho team delivery 8 developer và 3 QC. Tôi dựng quy trình phỏng vấn có cấu trúc để tuyển người, rồi ra nền tảng feature flag cho <b>30+ tenant</b>.",
+          "body": "Tôi vào ngay sau đợt chuyển giao CTO, nhận phụ trách kỹ thuật cho team delivery 8 developer và 3 QC. Sau đó tôi dựng quy trình phỏng vấn có cấu trúc để tuyển người, rồi ra nền tảng feature flag cho <b>30+ tenant</b>.",
           "shift": "Lúc đó dẫn team chủ yếu là viết ra cách cả team làm việc, để không việc gì phải chờ một mình tôi.",
           "measure": "8 developer + 3 QC"
         },
@@ -635,7 +635,7 @@
           "dates": "2026–nay",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, startup của mình, SaaS B2B",
-          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, dẫn mảng tin nhắn đa thiết bị và lưu trữ phía client, trong đó có sao lưu tin nhắn trên PC rồi khôi phục trên điện thoại. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
+          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026. Tôi phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên <b>73,1%</b> trong tháng 8 đến 12/2026. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
           "shift": "Ở vai trò này, phần lớn việc của tôi là ra quyết định: tách kiến trúc thế nào, cái gì ship ở trạng thái tắt sẵn, đối tác review bảo mật thì chấp nhận được tới đâu.",
           "measure": "pre-seed 500.000 USD"
         }
@@ -645,8 +645,8 @@
       "title": "Tôi hợp với team nào",
       "items": {
         "scale": {
-          "title": "Team cần đưa tính năng lớn tới người dùng thật, nhanh mà không đổ vỡ",
-          "proof": "Ngay đợt rollout đầu, <b>80%</b> người dùng đi hết trọn luồng sao lưu và khôi phục. Đó là tính năng sao lưu tin nhắn trên PC, khôi phục trên điện thoại, của một app desktop hơn 18 triệu MAU. Tôi cùng team đưa nó tới người dùng thật sau <b>2 sprint</b>, lúc vừa quay lại Zalo PC làm Lead và còn đang thử việc. Team rollout theo từng đợt, đợt nào cũng theo dõi đủ kỹ để thấy lỗi là sửa ngay.",
+          "title": "Team cần đưa tính năng lớn ra bản chính thức nhanh mà không đổ vỡ",
+          "proof": "Tính năng sao lưu tin nhắn trên PC, khôi phục trên điện thoại, lên bản chính thức của app desktop hơn 18 triệu MAU sau <b>2 sprint</b>, lúc tôi vừa quay lại Zalo PC làm Lead và còn đang thử việc. Ngay đợt rollout đầu, <b>80%</b> người dùng đi hết trọn luồng sao lưu và khôi phục. Team rollout theo từng đợt, đợt nào cũng theo dõi đủ kỹ để thấy lỗi là sửa ngay.",
           "source": "Zalo PC · 2026",
           "figure": "80%",
           "figureLabel": "người dùng đi hết luồng sao lưu và khôi phục ngay đợt rollout đầu"
@@ -660,14 +660,14 @@
         },
         "zeroToOne": {
           "title": "Team cần đi từ ý tưởng tới sản phẩm thật, nhanh",
-          "proof": "Chúng tôi đi từ ý tưởng tới sản phẩm chạy được trong 4 tuần, sau đó chạy thử thực tế một tháng. Đó là BonBon, startup tôi đồng sáng lập. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ, rồi gọi được vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt.",
+          "proof": "BonBon, startup tôi đồng sáng lập, đi từ ý tưởng tới sản phẩm chạy được trong 4 tuần, rồi chạy thử thực tế một tháng. Sau đó BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và gọi được vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt.",
           "source": "BonBon · 2026",
           "figure": "4 tuần",
           "figureLabel": "từ ý tưởng tới sản phẩm chạy được, rồi chạy thử thực tế một tháng"
         },
         "platform": {
           "title": "Sản phẩm B2B, nhiều khách hàng dùng chung một nền tảng",
-          "proof": "Với SaaS cho doanh nghiệp, lỗi đắt nhất là để khách này thấy dữ liệu của khách kia. Ở LogiUP, tôi đặt việc tách dữ liệu theo từng khách làm nền móng, ở mọi lớp từ token tới từng lần kiểm tra quyền, để team 4 người cứ thế ship tính năng mà không phải lo chuyện đó. Phần AI điền tờ khai hải quan cũng theo cùng tinh thần: AI gợi ý, người dùng xác nhận từng phần, vì sai một ô là khách mất tiền. Luồng tờ khai xuất khẩu đã vào UAT từ 10/2026.",
+          "proof": "Ở LogiUP, lỗi đắt nhất là để khách này thấy dữ liệu của khách kia, nên tôi đặt việc tách dữ liệu theo từng khách làm nền móng, ở mọi lớp từ token tới từng lần kiểm tra quyền. Nhờ vậy team 4 người cứ thế ship tính năng mà không phải lo chuyện đó. Phần AI điền tờ khai hải quan cũng vậy: AI gợi ý, người dùng xác nhận từng phần, vì sai một ô là khách mất tiền. Luồng tờ khai xuất khẩu đã vào UAT từ 10/2026.",
           "source": "LogiUP, NDSVN · 2025–2026",
           "figure": "8/8",
           "figureLabel": "phần tờ khai hải quan, phần nào cũng có người xác nhận sau khi AI gợi ý"
@@ -682,7 +682,7 @@
       "teaching": "Tháng 5/2023 tôi dạy một khoá front-end theo dự án ở Vietnam Australia Center cho <b>12 học viên</b>, đi từ yêu cầu tới app React chạy được."
     },
     "closing": {
-      "body": "Tôi làm tốt nhất ở những sản phẩm có người dùng thật đang trông vào, cùng một team muốn ship đều tay. Phần của tôi là giữ cho thay đổi rủi ro luôn rollback được và hướng đi luôn rõ.",
+      "body": "Tôi làm tốt nhất ở những sản phẩm có người dùng trông vào mỗi ngày, cùng một team muốn ship đều tay. Phần của tôi là giữ cho thay đổi rủi ro luôn rollback được và hướng đi luôn rõ.",
       "linksLabel": "CV, email và kinh nghiệm",
       "resume": "CV (PDF)",
       "email": "Email",

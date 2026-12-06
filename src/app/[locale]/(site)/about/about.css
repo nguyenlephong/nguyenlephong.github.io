@@ -723,13 +723,7 @@
     border: 2px solid var(--accent);
     animation: about-ping 2.4s var(--ease) 2s infinite;
   }
-  .about-title,
-  .about-lede,
-  .about-actions {
-    animation: about-rise 700ms var(--ease) both;
-  }
-  .about-lede { animation-delay: 90ms; }
-  .about-actions { animation-delay: 180ms; }
+  /* The title, lede and actions render in their final state: the h1 is the LCP element. */
 
   /* The rail fills with accent as the story scrolls past, and each node lights as it arrives. */
   @supports (animation-timeline: view()) {

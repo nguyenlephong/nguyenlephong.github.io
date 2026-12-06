@@ -3,7 +3,7 @@
     {
       "topic": "mua-nha",
       "title": "Home Buying",
-      "intro": "Practical notes on buying a home: money, legal checks, location, process, build quality, and decisions that are easier to make calmly.",
+      "intro": "Buying a home from the first budget to the keys: money, legal checks, location, build quality, and making a big decision without rushing.",
       "order": 6
     },
     {
@@ -15,25 +15,25 @@
     {
       "topic": "su-nghiep",
       "title": "Career & Growth",
-      "intro": "Owning a career path with clearer skills, market value, income negotiation, and steady, sustainable self-development.",
+      "intro": "The long game of a working life: building skills the market needs, knowing what you are worth, negotiating pay, and growing without burning out.",
       "order": 1
     },
     {
       "topic": "sach",
       "title": "Book Notes",
-      "intro": "Reading notes and reflections from books, translated into practical ideas for work, study, and personal growth.",
+      "intro": "From each book I keep one or two ideas that touch real work, then write down how they changed the way I work and learn.",
       "order": 2
     },
     {
       "topic": "goc-nhin",
-      "title": "Perspectives & Reflections",
-      "intro": "Personal reflections on life, work, and the questions that do not have tidy answers, written slowly and without a formula.",
+      "title": "Perspectives",
+      "intro": "Thoughts on life and work, especially the questions that have no tidy answer. Written slowly, without a formula, from one person's experience.",
       "order": 3
     },
     {
       "topic": "thoughts",
       "title": "Thought Garden",
-      "intro": "Short, living notes: small observations and half-formed ideas from work and life, written down before they slip away. They grow a little each time.",
+      "intro": "Half-formed ideas from work and life, written down before they slip away. I come back and revise them, so a note may read differently a few weeks later.",
       "order": 4
     }
   ],
@@ -41,7 +41,7 @@
     {
       "id": "mua-nha",
       "label": "Home Buying",
-      "description": "Practical notes on buying a home: money, legal checks, location, process, build quality, and decisions that are easier to make calmly.",
+      "description": "Buying a home from the first budget to the keys: money, legal checks, location, build quality, and making a big decision without rushing.",
       "color": "#059669"
     },
     {
@@ -53,31 +53,31 @@
     {
       "id": "mua-xe",
       "label": "Cars & Major Purchases",
-      "description": "Decision notes for large purchases: car ownership cost, new versus used, paying upfront versus financing, and keeping assets useful instead of burdensome.",
+      "description": "Decision notes for large purchases: the real cost of owning a car, new versus used, paying upfront versus financing, and keeping assets useful rather than a burden.",
       "color": "#2563eb"
     },
     {
       "id": "su-nghiep",
       "label": "Career & Growth",
-      "description": "Owning a career path with clearer skills, market value, income negotiation, and steady, sustainable self-development.",
+      "description": "The long game of a working life: building skills the market needs, knowing what you are worth, negotiating pay, and growing without burning out.",
       "color": "#7c3aed"
     },
     {
       "id": "sach",
       "label": "Book Notes",
-      "description": "Reading notes and reflections from books, translated into practical ideas for work, study, and personal growth.",
+      "description": "From each book I keep one or two ideas that touch real work, then write down how they changed the way I work and learn.",
       "color": "#0f766e"
     },
     {
       "id": "goc-nhin",
-      "label": "Perspectives & Reflections",
-      "description": "Personal reflections on life, work, and the questions that don't have tidy answers.",
+      "label": "Perspectives",
+      "description": "Thoughts on life and work, especially the questions that have no tidy answer. Written slowly, without a formula, from one person's experience.",
       "color": "#b45309"
     },
     {
       "id": "thoughts",
       "label": "Thought Garden",
-      "description": "Short, living notes — small observations and half-formed ideas from work and life, written down before they slip away. They grow a little every time I return to them.",
+      "description": "Half-formed ideas from work and life, written down before they slip away. I come back and revise them, so a note may read differently a few weeks later.",
       "color": "#4d7c0f"
     }
   ],
