@@ -31,9 +31,10 @@ React / Electron / Node.js / Go / NestJS / Kotlin / Kubernetes
 - Built secure Gtel and Napas integrations with RSA-4096, AES-256, mTLS, certificate pinning, idempotent contracts, and retry queues.
 - Returned to Zalo PC as Lead Software Engineer on March 2, 2026.
 - Shipped PC message backup with restore on mobile for device-change, lost-phone, and reinstall recovery paths; the July 2026 launch was [covered by VnExpress](https://vnexpress.net/ba-tinh-nang-moi-cua-zalo-5097444.html).
-- Hardened Zalo's sync v2 for unreliable mobile links (retry, grouped re-prepare, failure accounting, fault-injection devtool) and cut one hot-path session lookup from 1.8 s to 4 ms on a 37-session test.
-- Shipped 700+ commits across 55+ tickets in seven months at Zalo PC, with 340+ test files touched and risky changes defaulted off behind remote configs and kill switches.
-- Led front-end delivery for PrimeData CDxP, including 360 profiles, campaign builders, SDKs, analytics, and testing coverage.
+- With the Mobile and Server teams, raised Zalo PC sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%.
+- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it: completed runs rose from 21.7% to 93.5%, and an audit of 2,730 deletions found no wrong file.
+- Since November 2026, lead the Zalo PC Core team: app platform, security, login and shared UI.
+- Built the PrimeData CDxP front end from zero and led its 4-person front-end team: a customer data platform for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine, about 100,000 events a day, first client in production after 3 months.
 
 ## Operating Range
 
@@ -61,10 +62,12 @@ Core routes:
 
 ### Zalo PC, VNG - Lead Software Engineer
 
-- Returned to Zalo PC as Lead Software Engineer on March 2, 2026, beginning a new chapter focused on cross-device message continuity.
-- Shipped PC message backup with restoration on mobile: payload contract, cross-environment file hardening for Web and Electron workers, upload telemetry, and mutual exclusion with sync.
-- Hardened sync v2 for unreliable mobile links and added a daily log-health probe on every device (8 to 18 ms CPU per probe, remote kill switch), so client-storage and sync issues are diagnosed from QoS data instead of guessed.
-- Improved zCloud offload reliability and observability.
+- Returned to Zalo PC as Lead Software Engineer in March 2026. Own cross-device sync, backup and storage on the desktop client (18M+ MAU); since November 2026 also lead the Core team.
+- With the Mobile and Server teams, raised sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%. Logged the cause and side of every failed sync, then fixed the largest PC-side error first: it fell nearly tenfold.
+- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to 93.5% and a run takes 17 minutes instead of 68. An audit of 2,730 deletions found no wrong file.
+- Designed and built PC message backup with restore on mobile, covered by 358 automated tests. It reached all users six weeks after the internal release (Aug 2026).
+- zCloud revenue from in-app banners nearly tripled in the month after launch (Oct to Nov 2026, product team figures). Built the server-driven banner channel behind it, shared by zCloud and zBiz.
+- Raised log upload success from 10% to 87%: engineers get 14 times more user logs a day. Set up daily health reports for 9 features, so fixes go first to what affects the most users.
 
 ### BonBon Mobility - Co-founder
 
@@ -87,9 +90,11 @@ Core routes:
 
 ### PrimeData - Senior Full-stack Software Engineer
 
-- Led a 4-person front-end team delivering 10+ projects across CDxP, SDKs, demos, and mobile work.
-- Built a lightweight JS SDK under 200KB with sub-150ms loading before deeper bundle optimization.
-- Established BDD/E2E coverage with 100+ scenarios and 1,000+ test cases.
+- Took CDxP from the first commit to its first production client in 3 months: 360-degree customer profiles, segments, analytics and a campaign builder, on one codebase configured per tenant.
+- Wrote the web and mobile tracking SDKs that feed the platform about 100,000 events a day; the JS SDK stays under 200 KB and loads in under 150 ms.
+- Built demos on Magento, WordPress and a banking app; about 80% of the clients we demoed signed.
+- Set up the BDD and E2E suite the team released against: 100+ scenarios and 1,000+ test cases.
+- Named Most Valuable Employee in August 2020, a month after joining; led the front-end team from March 2022.
 
 ## Local Development
 

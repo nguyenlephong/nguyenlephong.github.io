@@ -100,10 +100,10 @@
       "crossDevice": {
         "tab": "Synchro multi-appareils",
         "meta": "Zalo PC · 2026",
-        "figure": "1,8 s → 4 ms",
-        "figureLabel": "une recherche sur le chemin critique de sync v2",
+        "figure": "43,7 % → 73,1 %",
+        "figureLabel": "réussite de sync v2 sur PC, août à déc. 2026",
         "title": "Garder les messages alignés entre ordinateur et téléphone",
-        "body": "Je dirige les données multi-appareils de Zalo PC. Sync v2 relance et re-prépare par groupes quand le mobile décroche. La sauvegarde des messages PC, restaurable sur mobile, se déploie depuis juillet 2026 (VnExpress en a parlé)."
+        "body": "Je porte les données multi-appareils de Zalo PC. Avec les équipes Mobile et Server, nous avons porté la réussite de sync v2 sur PC de 43,7 % à 73,1 % entre août et décembre 2026. La sauvegarde des messages PC, restaurable sur mobile, est ouverte à tous depuis août 2026, et VnExpress en a parlé."
       },
       "zeroToPilot": {
         "tab": "De zéro au pilote",
@@ -187,13 +187,13 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je dirige la messagerie multi-appareils et le stockage côté client de l'app desktop (18M+ MAU).",
+        "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core : plateforme, sécurité, connexion et UI partagée.",
         "contributions": {
-          "0": "<b>Sauvegarde des messages PC</b> et restauration sur mobile : contrat de payload, fichiers du worker durcis, télémétrie d'upload, exclusion mutuelle avec la synchro. Lancée en juillet 2026.",
-          "1": "Sync v2 renforcée face aux coupures mobiles : retries, re-préparation par groupes, comptage des échecs. Sur un test de 37 sessions, une lookup du hot path est passée de <b>1,8 s à 4 ms</b>.",
-          "2": "Changements risqués <b>off par défaut</b>, derrière kill switches et config distante.",
-          "3": "<b>zCloud offload</b> plus fiable et observable, avec une sonde quotidienne de santé des logs, désactivable à distance.",
-          "4": "Outil d'injection de fautes qui reproduit les coupures mobiles pendant les tests de synchro."
+          "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026), et sur Web de 67,7 % à 82,0 %. Cause et côté de chaque échec enregistrés, puis la plus grosse erreur côté PC corrigée en premier : divisée par près de 10.",
+          "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68, aucune erreur sur 2 730 suppressions vérifiées.",
+          "2": "Conception et réalisation de la <b>sauvegarde des messages PC</b> avec restauration sur mobile, couverte par 358 tests automatisés. Ouverte à tous six semaines après la version interne (août 2026).",
+          "3": "Le revenu zCloud issu des bannières a presque <b>triplé</b> le mois suivant le lancement (oct. à nov. 2026, chiffres produit). Canal de bannières piloté par le serveur, partagé par zCloud et zBiz, avec suivi des vues, clics et achats.",
+          "4": "Taux d'envoi des logs passé de 10 % à <b>87 %</b> : 14 fois plus de logs utilisateurs arrivent chaque jour. Rapports de santé quotidiens pour 9 fonctionnalités, pour corriger d'abord ce qui touche le plus d'utilisateurs."
         }
       },
       "ndsvn": {
@@ -219,13 +219,13 @@
         }
       },
       "primedata": {
-        "scope": "CDxP, une plateforme de données clients qui unifie les profils issus de systèmes déconnectés. J'ai dirigé son équipe front-end de 4 personnes.",
+        "scope": "CDxP, une plateforme de données clients qui réunit les données de systèmes séparés en un profil par personne, utilisée par plus de 10 entreprises dont Canifa, Dien May Cho Lon, Carpla, Aristino et 30Shine. J'en ai construit le front-end à partir de zéro et dirigé l'équipe front-end de 4 personnes.",
         "contributions": {
-          "0": "Livraison de l'app CDxP et de <b>10+ projets associés</b> : SDK JS et mobile, démos Magento et WordPress.",
-          "1": "SDK JS de tracking sous <b>200 KB</b>, chargé en moins de 150 ms, avec web et service workers qui coordonnent les onglets.",
-          "2": "<b>Feature flags</b> à l'exécution pour les tests A/B et les groupes de segments.",
-          "3": "Profils clients 360° et campaign builder dans l'app CDxP.",
-          "4": "Suite BDD et E2E sur laquelle l'équipe validait ses releases."
+          "0": "CDxP du premier commit au premier client en production en <b>3 mois</b> : profils clients à 360°, segments, analytics et campaign builder, sur une seule base de code configurée par tenant via les droits d'accès.",
+          "1": "SDK de tracking web et mobile qui envoient environ <b>100 000 événements par jour</b> à la plateforme. Le SDK JS reste sous 200 KB, charge en moins de 150 ms et coordonne les onglets avec web et service workers.",
+          "2": "Démos sur Magento, WordPress et une app bancaire pour que les prospects voient CDxP tourner sur une stack proche de la leur. Environ <b>80 %</b> des clients ayant vu une démo ont signé.",
+          "3": "Suite BDD et E2E servant de garde-fou avant chaque release, <b>100+ scénarios</b> et plus de 1 000 cas de test sur les fonctions clés, plus des feature flags runtime pour l'A/B testing et les segments.",
+          "4": "Élu Most Valuable Employee en août 2020, un mois après mon arrivée, puis responsable de l'équipe front-end dès mars 2022."
         }
       },
       "splus": {
