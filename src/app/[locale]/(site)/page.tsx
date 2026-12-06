@@ -10,6 +10,7 @@ import Hero from '@/components/cv/Hero'
 import Section from '@/components/cv/Section'
 import Summary from '@/components/cv/Summary'
 import Experience from '@/components/cv/Experience'
+import CvMotion from '@/components/cv/CvMotion'
 import Projects from '@/components/cv/Projects'
 import ContactCTA from '@/components/cv/ContactCTA'
 import { contact } from '@/content/profile'
@@ -110,6 +111,7 @@ export default async function MainPage({ params }: Props) {
             <ContactCTA phone={contact.phone} />
           </div>
         </div>
+        <CvMotion />
       </ScopedIntlProvider>
     </main>
   )
