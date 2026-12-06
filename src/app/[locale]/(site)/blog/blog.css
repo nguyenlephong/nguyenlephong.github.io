@@ -2595,3 +2595,9 @@
   width: 100%;
   margin-inline: 0;
 }
+
+/* Uppercase plus wide tracking breaks Vietnamese diacritics apart; keep VI labels in sentence case. */
+.blog-home__section-title:lang(vi) {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
