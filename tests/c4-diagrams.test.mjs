@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { renderC4Figure, roundedPath } from "../scripts/c4/render.mjs";
+import { fillDiagramFigures, renderC4Figure, roundedPath } from "../scripts/c4/render.mjs";
 import { C4_SPECS } from "../scripts/c4/specs.mjs";
 import { syncC4Posts } from "../scripts/render-c4-diagrams.mjs";
 import { hasArticleDiagram } from "../src/lib/content/article-html.ts";
@@ -24,6 +24,12 @@ test("every C4 view renders in both locales with an accessible title and real no
       if (node.drill) assert.ok(ids.has(node.drill), `${spec.id}:${node.id} drills into a missing view`);
     }
   }
+});
+
+test("hand-drawn diagram figures keep their svg, unknown empty placeholders still fail", () => {
+  const drawn = '<figure class="blog-figure" data-blog-diagram="my-flow"><svg viewBox="0 0 10 10"></svg></figure>';
+  assert.equal(fillDiagramFigures(drawn, new Map(), "en"), drawn);
+  assert.throws(() => fillDiagramFigures('<figure data-blog-diagram="c4-typo"></figure>', new Map(), "en"), /unknown diagram c4-typo/);
 });
 
 test("C4 renderer refuses diagonal connectors and rounds elbows", () => {
