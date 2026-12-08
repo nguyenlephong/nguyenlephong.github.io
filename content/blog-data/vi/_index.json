@@ -2009,10 +2009,10 @@
     {
       "slug": "observability-at-scale",
       "category": "architecture",
-      "title": "Observability khi hệ thống đã lớn: lần theo từng request",
-      "summary": "Một request đi qua cả chục service thì chẳng còn file log nào kể đủ chuyện. Bài này nói về trace ID, RED metrics, SLO, alert theo burn rate và cách giữ hoá đơn.",
+      "title": "Observability khi hệ thống lớn: log, metric, trace và cách chọn tool",
+      "summary": "Observability cho hệ thống lớn, nói dễ hiểu: log, metric, trace trả lời câu gì, trace ID nối chúng lại ra sao, cách thử tool trước khi hệ thống phình to.",
       "date": "2026-06-19",
-      "readingMinutes": 10,
+      "readingMinutes": 17,
       "tags": [
         "Software Architecture",
         "Observability",
@@ -2047,10 +2047,10 @@
     {
       "slug": "cognitive-debt-ai-assisted-development",
       "category": "ai",
-      "title": "Cognitive debt: khi AI viết code nhanh hơn tốc độ team hiểu",
-      "summary": "AI viết code nhanh hơn tốc độ team hiểu kịp. Cognitive debt là gì, nghiên cứu 2026 nói gì và những thói quen review giúp team vẫn giải thích được code của mình.",
+      "title": "Cognitive debt khi code với AI là gì và team trả nợ thế nào",
+      "summary": "Cognitive debt là khi team ship code mà không ai giải thích nổi. Vì sao code với AI làm khoản nợ này dồn nhanh, nghiên cứu nói gì và cách team trả dần.",
       "date": "2026-07-03",
-      "readingMinutes": 10,
+      "readingMinutes": 16,
       "tags": [
         "AI",
         "Cognitive Debt",
@@ -2503,10 +2503,10 @@
     {
       "slug": "ai-agents-explained",
       "category": "ai",
-      "title": "AI agent là gì và nên thả dây cho nó tới đâu",
-      "summary": "AI agent là model cộng tool cộng một vòng lặp. Bài này giải thích vòng lặp đó, năm mức tự chủ, việc nên giao đầu tiên và chỗ agent hay vấp khi được tự làm.",
+      "title": "AI agent là gì, khác chatbot chỗ nào và nên thả dây tới đâu",
+      "summary": "AI agent là model tự dùng tool theo vòng lặp tới khi xong việc. Bài này so agent với chatbot và workflow, chỉ năm mức tự chủ và những rào chắn nên đặt trước.",
       "date": "2026-06-12",
-      "readingMinutes": 11,
+      "readingMinutes": 17,
       "tags": [
         "AI",
         "AI Agent",
@@ -2563,10 +2563,10 @@
     {
       "slug": "tdd-bdd-ddd-driven-development",
       "category": "ways-of-working",
-      "title": "TDD vs BDD vs DDD: mỗi cái \"-Driven\" dẫn đường cho thứ gì",
-      "summary": "So sánh nhanh TDD vs BDD vs DDD: mỗi cái lấy gì dẫn đường, cần ai ngồi cùng bàn và vì sao một tính năng checkout có thể dùng cả ba phương pháp cùng lúc.",
+      "title": "TDD vs BDD vs DDD vs ATDD: khác nhau ở đâu, bắt đầu từ cái nào",
+      "summary": "Một bug freeship 200k có ba nguyên nhân, ứng đúng với TDD, BDD và DDD. Bảng so sánh, ví dụ đời thường và cách chọn cái nào nên làm trước cho team của bạn.",
       "date": "2026-06-09",
-      "readingMinutes": 12,
+      "readingMinutes": 15,
       "tags": [
         "TDD",
         "BDD",
@@ -2714,10 +2714,10 @@
     {
       "slug": "how-to-review-code-kindly",
       "category": "culture",
-      "title": "Review code tử tế mà vẫn bắt được bug",
-      "summary": "Review tử tế là review cụ thể: nên soi gì trong PR, viết comment sao cho người nhận sửa được ngay, gắn nhãn nit hay blocker và vì sao PR nhỏ dễ merge.",
+      "title": "Cách review code tử tế mà vẫn bắt được bug, kèm ví dụ comment",
+      "summary": "Cách review code tử tế mà vẫn giữ chuẩn: comment vào code, nói lý do kèm hướng sửa, gắn nhãn nit hay blocker, giữ PR nhỏ. Có bảng viết lại comment mẫu.",
       "date": "2026-06-01",
-      "readingMinutes": 11,
+      "readingMinutes": 15,
       "tags": [
         "Văn hoá kỹ thuật",
         "Code Review",
@@ -2845,10 +2845,10 @@
     {
       "slug": "context-engineering",
       "category": "ai",
-      "title": "Context engineering, hay cách brief AI như brief người mới vào team",
-      "summary": "AI trả lời chung chung thường do thiếu context, ít khi do câu chữ. Trong context window có gì, checklist năm phần để lấp đủ và vì sao nhồi nhiều token lại hại.",
+      "title": "Context engineering là gì, khác prompt engineering ở đâu?",
+      "summary": "Context engineering là chọn những gì AI được thấy trước khi trả lời. Khác prompt engineering ở đâu, brief năm phần ra sao và vì sao nhồi nhiều token lại hại.",
       "date": "2026-06-07",
-      "readingMinutes": 11,
+      "readingMinutes": 18,
       "tags": [
         "AI",
         "Context Engineering",
@@ -2861,10 +2861,10 @@
     {
       "slug": "generative-ai-everyday-uses",
       "category": "ai",
-      "title": "Dùng generative AI mỗi ngày, từ email khó viết tới bữa tối",
-      "summary": "Gần 80% cuộc chat với ChatGPT là hỏi cách làm, tra thông tin và nhờ viết. Bài này gom các cách dùng AI ở chỗ làm lẫn đời sống, kèm vài nguyên tắc nên giữ.",
+      "title": "Dùng generative AI mỗi ngày, kèm prompt mẫu dùng được luôn",
+      "summary": "Dùng generative AI ở chỗ làm lẫn ở nhà: prompt mẫu cho email, thực đơn đi chợ, giấy xét nghiệm, lộ trình học, kèm những thứ không nên dán và cách kiểm tra lại.",
       "date": "2026-06-08",
-      "readingMinutes": 10,
+      "readingMinutes": 13,
       "tags": [
         "AI",
         "Generative AI",
