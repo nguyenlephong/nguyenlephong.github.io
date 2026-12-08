@@ -1836,10 +1836,10 @@
     {
       "slug": "mentorship-vs-sponsorship",
       "category": "culture",
-      "title": "Mentorship vs Sponsorship: Who Talks With You, Who Speaks Up for You",
-      "summary": "A mentor gives you advice. A sponsor puts your name forward in rooms you're not in. What the research says, small ways to sponsor, and how to make your work easy to back.",
+      "title": "Mentor vs Sponsor: The Difference and How to Find a Sponsor",
+      "summary": "Mentor vs sponsor: a mentor advises you, a sponsor puts your name forward in rooms you're not in. What the research shows, and how to find or be a sponsor at work.",
       "date": "2026-09-12",
-      "readingMinutes": 6,
+      "readingMinutes": 10,
       "tags": [
         "Engineering Culture",
         "Mentorship",
@@ -1962,10 +1962,10 @@
     {
       "slug": "saga-pattern-for-distributed-transactions",
       "category": "architecture",
-      "title": "The Saga Pattern, or How to Undo Half a Checkout",
-      "summary": "A saga splits one business transaction into local steps, each with a way back. How to order steps around the pivot, choose orchestration or choreography and debug it.",
+      "title": "Saga Pattern in Microservices: How to Undo Half a Checkout",
+      "summary": "The saga pattern in plain words: why 2PC is a poor fit across services, how compensating transactions undo a step, and choreography vs orchestration.",
       "date": "2026-08-04",
-      "readingMinutes": 6,
+      "readingMinutes": 11,
       "tags": [
         "Software Architecture",
         "Saga Pattern",
@@ -2360,10 +2360,10 @@
     {
       "slug": "event-driven-architecture-and-messaging",
       "category": "architecture",
-      "title": "Event-Driven Architecture, Explained Without the Hype",
-      "summary": "When to call a service and when to publish an event, what brokers really guarantee, how to survive duplicate messages, and when events only add complexity.",
+      "title": "Event-Driven Architecture: Events vs Requests, Queues vs Streams",
+      "summary": "Event-driven architecture in plain words: events vs requests, event notification vs state transfer, message queue vs event stream, and idempotent consumers.",
       "date": "2026-06-18",
-      "readingMinutes": 12,
+      "readingMinutes": 11,
       "tags": [
         "Software Architecture",
         "Event-Driven Architecture",
@@ -3178,10 +3178,10 @@
     {
       "slug": "ports-and-adapters",
       "category": "architecture",
-      "title": "Ports and Adapters, Explained With One Checkout",
-      "summary": "Hexagonal architecture in plain words: what Cockburn meant by ports and adapters, the one dependency rule behind it, and how much of it your codebase really needs.",
+      "title": "Hexagonal Architecture (Ports and Adapters), Explained With Code",
+      "summary": "What hexagonal architecture is, how ports and adapters work in real code, how it compares to Clean and Onion architecture, and when a codebase should skip it.",
       "date": "2026-06-05",
-      "readingMinutes": 12,
+      "readingMinutes": 11,
       "tags": [
         "Software Architecture",
         "Hexagonal Architecture",
@@ -3287,10 +3287,10 @@
     {
       "slug": "monolith-to-microservices",
       "category": "architecture",
-      "title": "When to Split a Monolith Into Microservices (and When to Wait)",
-      "summary": "Most teams should start with a monolith, enforce module boundaries next, and split out services only when team or scaling pain is real. Here's how to tell.",
+      "title": "Monolith vs Microservices: When to Split and When to Wait",
+      "summary": "Monolith vs microservices without the hype: what a modular monolith is, the signs you should split or wait, what Segment and Prime Video learned, and the strangler fig.",
       "date": "2026-06-02",
-      "readingMinutes": 12,
+      "readingMinutes": 10,
       "tags": [
         "Software Architecture",
         "Microservices",
@@ -3396,8 +3396,8 @@
     {
       "slug": "how-to-write-a-great-pull-request",
       "category": "culture",
-      "title": "How to Write a Pull Request That’s Easy to Say Yes To",
-      "summary": "One change per PR, a title that says what it does, a description with the why and a test plan, and a self-review before you ping anyone. The author’s side of review.",
+      "title": "How to Write a Good Pull Request (Template and Examples)",
+      "summary": "How to write a good pull request: one change per PR, a title that says what it does, and a description with why, how to test and risks. Template and examples.",
       "date": "2026-05-31",
       "readingMinutes": 11,
       "tags": [
@@ -4038,10 +4038,10 @@
     {
       "slug": "definition-of-done-vs-ready",
       "category": "ways-of-working",
-      "title": "Definition of Ready vs. Done: Safe to Start, Honest to Finish",
-      "summary": "Ready says you know enough to start; Done says you've done enough to finish. What the Scrum Guide says about each, where they go wrong and how to keep both lists short.",
+      "title": "Definition of Ready vs Definition of Done, With Examples",
+      "summary": "Definition of Ready vs Definition of Done: what each means, what the Scrum Guide actually says, and small DoR and DoD checklists your team can copy and adapt.",
       "date": "2026-09-07",
-      "readingMinutes": 6,
+      "readingMinutes": 10,
       "tags": [
         "Agile",
         "Definition of Done",
@@ -4368,10 +4368,10 @@
     {
       "slug": "continuous-integration-vs-continuous-delivery",
       "category": "ways-of-working",
-      "title": "Continuous Integration vs. Continuous Delivery",
-      "summary": "CI keeps shared code working every day, continuous delivery keeps every good build releasable, and continuous deployment ships it. How to tell which one your team needs.",
+      "title": "Continuous Integration vs Continuous Delivery vs Deployment",
+      "summary": "CI vs CD, explained: what continuous integration, continuous delivery and continuous deployment each automate, who presses deploy, and what your team needs first.",
       "date": "2026-08-24",
-      "readingMinutes": 6,
+      "readingMinutes": 10,
       "tags": [
         "Continuous Integration",
         "Continuous Delivery",
@@ -4654,10 +4654,10 @@
     {
       "slug": "evaluating-llm-performance",
       "category": "ai",
-      "title": "How to Evaluate an LLM Feature Before Your Users Do It for You",
-      "summary": "Evaluating an LLM feature for real: build eval sets from messy logs, write a rubric, test your LLM judge, run it on every change, and track latency and cost too.",
+      "title": "How to Evaluate an LLM App: Evals, Graders and LLM-as-a-Judge",
+      "summary": "How to evaluate an LLM app: build a small golden set from real failures, grade it with code checks, LLM-as-a-judge and people, then rerun it in CI on every change.",
       "date": "2026-08-10",
-      "readingMinutes": 7,
+      "readingMinutes": 13,
       "tags": [
         "AI",
         "LLM",

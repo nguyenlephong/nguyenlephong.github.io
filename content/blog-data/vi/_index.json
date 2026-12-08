@@ -1508,10 +1508,10 @@
     {
       "slug": "mentorship-vs-sponsorship",
       "category": "culture",
-      "title": "Mentor và sponsor: người chỉ đường, người lên tiếng thay bạn",
-      "summary": "Mentor cho bạn lời khuyên, sponsor nhắc tên bạn ở phòng họp bạn không có mặt. Nghiên cứu nói gì, sponsor từ việc nhỏ ra sao, làm sao để mình dễ được đề cử.",
+      "title": "Mentor và sponsor khác nhau thế nào? Cách tìm sponsor ở công ty",
+      "summary": "Mentor và sponsor khác nhau ở đâu: mentor cho lời khuyên, sponsor nhắc tên bạn ở phòng họp bạn vắng mặt. Nghiên cứu nói gì, cách tìm sponsor và làm sponsor.",
       "date": "2026-09-12",
-      "readingMinutes": 6,
+      "readingMinutes": 12,
       "tags": [
         "Engineering Culture",
         "Mentorship",
@@ -1610,10 +1610,10 @@
     {
       "slug": "saga-pattern-for-distributed-transactions",
       "category": "architecture",
-      "title": "Saga pattern: hoàn tác nửa cái checkout sao cho gọn",
-      "summary": "Saga chia một giao dịch nghiệp vụ thành nhiều bước cục bộ, bước nào cũng có đường lui. Cách xếp bước quanh pivot, chọn orchestration hay choreography, và debug.",
+      "title": "Saga pattern là gì: hoàn tác nửa cái checkout sao cho gọn",
+      "summary": "Saga pattern là gì, vì sao 2PC không hợp khi dữ liệu chia ra nhiều service, compensating transaction hoàn tác ra sao và chọn choreography hay orchestration.",
       "date": "2026-08-04",
-      "readingMinutes": 6,
+      "readingMinutes": 13,
       "tags": [
         "Software Architecture",
         "Saga Pattern",
@@ -1933,10 +1933,10 @@
     {
       "slug": "event-driven-architecture-and-messaging",
       "category": "architecture",
-      "title": "Event-driven architecture: lúc nào gọi, lúc nào thông báo",
-      "summary": "Lúc nào nên gọi thẳng service, lúc nào nên publish event, broker thật ra bảo đảm được gì, xử lý message trùng ra sao và khi nào event chỉ làm hệ thống rối thêm.",
+      "title": "Kiến trúc hướng sự kiện là gì: lúc nào gọi, lúc nào bắn event",
+      "summary": "Kiến trúc hướng sự kiện là gì, khác request-driven ở đâu, queue với stream khác nhau ra sao và vì sao consumer nào cũng phải chịu được message trùng lặp.",
       "date": "2026-06-18",
-      "readingMinutes": 12,
+      "readingMinutes": 13,
       "tags": [
         "Software Architecture",
         "Event-Driven Architecture",
@@ -2599,10 +2599,10 @@
     {
       "slug": "ports-and-adapters",
       "category": "architecture",
-      "title": "Hiểu Ports and Adapters qua một hàm checkout",
-      "summary": "Hexagonal architecture nói cho dễ hiểu: Cockburn muốn gì khi đặt ra port và adapter, quy tắc chiều dependency đứng sau và codebase của bạn cần áp dụng tới đâu.",
+      "title": "Hexagonal architecture (kiến trúc lục giác) là gì, dùng khi nào?",
+      "summary": "Hexagonal architecture là gì, port và adapter chạy ra sao trong code thật, khác gì Clean và Onion architecture. Kèm cả lúc nào codebase của bạn nên bỏ qua nó.",
       "date": "2026-06-05",
-      "readingMinutes": 12,
+      "readingMinutes": 11,
       "tags": [
         "Kiến trúc phần mềm",
         "Hexagonal Architecture",
@@ -2676,10 +2676,10 @@
     {
       "slug": "monolith-to-microservices",
       "category": "architecture",
-      "title": "Khi nào nên tách monolith thành microservices, khi nào nên đợi",
-      "summary": "Đa số team nên bắt đầu bằng monolith, dựng ranh giới module cho chắc, chỉ tách service khi có nỗi đau thật về team hoặc tải. Bài này chỉ cách nhận ra lúc đó.",
+      "title": "Monolith hay microservices: khi nào nên tách, khi nào nên đợi",
+      "summary": "Monolith hay microservices: modular monolith là gì, dấu hiệu nên tách hay nên đợi, bài học từ Segment, Prime Video và cách tách dần theo kiểu strangler fig.",
       "date": "2026-06-02",
-      "readingMinutes": 12,
+      "readingMinutes": 10,
       "tags": [
         "Kiến trúc phần mềm",
         "Microservices",
@@ -2753,8 +2753,8 @@
     {
       "slug": "how-to-write-a-great-pull-request",
       "category": "culture",
-      "title": "Viết PR sao cho reviewer dễ gật đầu",
-      "summary": "Mỗi PR một việc, title nói rõ đổi gì, description có lý do và cách test, tự review trước khi nhờ ai. Phần việc của người viết PR để review nhanh mà vẫn kỹ.",
+      "title": "Cách viết pull request tốt: template và ví dụ trước, sau",
+      "summary": "Cách viết pull request tốt: mỗi PR một việc, title nói rõ làm gì, description ghi vì sao, cách test và rủi ro. Kèm template copy được và ví dụ sửa trước, sau.",
       "date": "2026-05-31",
       "readingMinutes": 11,
       "tags": [
@@ -3218,10 +3218,10 @@
     {
       "slug": "definition-of-done-vs-ready",
       "category": "ways-of-working",
-      "title": "Definition of Ready và Done: đủ rõ để bắt đầu, đủ kỹ để gọi là xong",
-      "summary": "Ready là biết đủ để bắt đầu, Done là làm đủ để gọi là xong. Scrum Guide nói gì về từng cái, chúng hay hỏng ở đâu và cách giữ cả hai danh sách thật ngắn.",
+      "title": "Definition of Done là gì? So sánh với Definition of Ready",
+      "summary": "Definition of Done là gì, khác Definition of Ready ra sao, Scrum Guide nói gì về hai cái. Kèm checklist DoR và DoD ngắn gọn để team copy về dùng ngay.",
       "date": "2026-09-07",
-      "readingMinutes": 6,
+      "readingMinutes": 11,
       "tags": [
         "Agile",
         "Definition of Done",
@@ -3488,10 +3488,10 @@
     {
       "slug": "continuous-integration-vs-continuous-delivery",
       "category": "ways-of-working",
-      "title": "Continuous integration và continuous delivery khác nhau ở đâu?",
-      "summary": "CI giữ code chung chạy được mỗi ngày, continuous delivery giữ bản build nào cũng release được, continuous deployment thì ship luôn. Team bạn đang thiếu cái nào?",
+      "title": "CI/CD là gì? Continuous integration, delivery và deployment",
+      "summary": "CI/CD là gì, CI khác CD chỗ nào? So sánh continuous integration, continuous delivery và continuous deployment: tự động khâu nào, ai bấm deploy, cần gì trước.",
       "date": "2026-08-24",
-      "readingMinutes": 6,
+      "readingMinutes": 12,
       "tags": [
         "Continuous Integration",
         "Continuous Delivery",
@@ -3722,10 +3722,10 @@
     {
       "slug": "evaluating-llm-performance",
       "category": "ai",
-      "title": "Đánh giá tính năng LLM trước khi người dùng chấm điểm thay bạn",
-      "summary": "Đánh giá tính năng LLM cho ra hồn: gom bộ eval từ log thật, viết rubric, kiểm giám khảo LLM, chạy lại mỗi lần đổi prompt hay model, đo cả độ trễ lẫn chi phí.",
+      "title": "Đánh giá LLM như thế nào? Eval, cách chấm và LLM-as-a-judge",
+      "summary": "Đánh giá LLM như thế nào cho sát: gom golden set từ lỗi thật, chấm bằng code, LLM-as-a-judge và người, rồi chạy lại trong CI mỗi lần đổi prompt hay đổi model.",
       "date": "2026-08-10",
-      "readingMinutes": 7,
+      "readingMinutes": 16,
       "tags": [
         "AI",
         "LLM",
