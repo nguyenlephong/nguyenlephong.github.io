@@ -2452,10 +2452,10 @@
     {
       "slug": "observability-at-scale",
       "category": "architecture",
-      "title": "Observability at Scale, One Request at a Time",
-      "summary": "When one request crosses ten services, no single log tells the story. Trace IDs, RED metrics, SLOs, burn-rate alerts and sampling, explained with sources.",
+      "title": "Observability at Scale: Logs, Metrics, Traces and Picking a Tool",
+      "summary": "Observability at scale in plain words: what logs, metrics and traces each answer, how one trace ID ties them, and how to test a tool before you grow.",
       "date": "2026-06-19",
-      "readingMinutes": 11,
+      "readingMinutes": 14,
       "tags": [
         "Software Architecture",
         "Observability",
@@ -2498,10 +2498,10 @@
     {
       "slug": "cognitive-debt-ai-assisted-development",
       "category": "ai",
-      "title": "Cognitive Debt: When AI Writes Code Faster Than Your Team Can Understand It",
-      "summary": "AI can produce code faster than a team can understand it. What cognitive debt is, what the 2026 research says, and the review habits that keep code explainable.",
+      "title": "Cognitive Debt in AI Coding: What It Is and How to Pay It Back",
+      "summary": "Cognitive debt is code your team ships but can't explain. Why AI coding grows it, what MIT, Anthropic and METR found, and habits that pay it back.",
       "date": "2026-07-03",
-      "readingMinutes": 10,
+      "readingMinutes": 14,
       "tags": [
         "AI",
         "Cognitive Debt",
@@ -3050,10 +3050,10 @@
     {
       "slug": "ai-agents-explained",
       "category": "ai",
-      "title": "What an AI Agent Actually Is, and How Much Rope to Give One",
-      "summary": "An AI agent is a model plus tools plus a loop. How that loop works, five levels of autonomy, good first tasks, and the failure modes to plan for before it acts.",
+      "title": "What Is an AI Agent, and How Is It Different From a Chatbot?",
+      "summary": "An AI agent is a model that uses tools in a loop until the job is done. How it differs from a chatbot and a workflow, and the guardrails to set first.",
       "date": "2026-06-12",
-      "readingMinutes": 11,
+      "readingMinutes": 15,
       "tags": [
         "AI",
         "AI Agents",
@@ -3134,10 +3134,10 @@
     {
       "slug": "tdd-bdd-ddd-driven-development",
       "category": "ways-of-working",
-      "title": "TDD vs BDD vs DDD: What Each \"-Driven\" Actually Drives",
-      "summary": "TDD vs BDD vs DDD side by side: what each one drives, who needs to be in the room, and how a single checkout feature ends up using all three.",
+      "title": "TDD vs BDD vs DDD vs ATDD: The Difference and Where to Start",
+      "summary": "TDD vs BDD vs DDD vs ATDD, explained through one free-delivery bug with three causes. A side-by-side table, plain examples and which one to start with.",
       "date": "2026-06-09",
-      "readingMinutes": 12,
+      "readingMinutes": 14,
       "tags": [
         "TDD",
         "BDD",
@@ -3341,10 +3341,10 @@
     {
       "slug": "how-to-review-code-kindly",
       "category": "culture",
-      "title": "How to Review Code Kindly (and Still Catch the Bugs)",
-      "summary": "Kind review is specific review. What to check in a PR, how to word comments people can act on, how to label nits and blockers, and what the data says about PR size.",
+      "title": "How to Review Code Kindly and Still Catch Bugs (With Examples)",
+      "summary": "How to review code kindly: comment on the code, give a reason and a fix direction, label nits and blockers, and keep PRs small. With real comment rewrites.",
       "date": "2026-06-01",
-      "readingMinutes": 11,
+      "readingMinutes": 14,
       "tags": [
         "Engineering Culture",
         "Code Review",
@@ -3520,10 +3520,10 @@
     {
       "slug": "context-engineering",
       "category": "ai",
-      "title": "Context Engineering Is Briefing a Smart New Hire",
-      "summary": "Most weak AI answers come from thin context, not bad wording. What sits in the context window, a five-part checklist to fill it, and why more tokens can hurt.",
+      "title": "Context Engineering vs Prompt Engineering, Explained Simply",
+      "summary": "Context engineering is choosing what an AI model sees before it answers. How it differs from prompt engineering, a five-part brief, and why more tokens can hurt.",
       "date": "2026-06-07",
-      "readingMinutes": 11,
+      "readingMinutes": 15,
       "tags": [
         "AI",
         "Context Engineering",
@@ -3546,10 +3546,10 @@
     {
       "slug": "generative-ai-everyday-uses",
       "category": "ai",
-      "title": "Everyday Generative AI, From Awkward Emails to Dinner Plans",
-      "summary": "Most chatbot use is advice, looking things up and writing. A tour of everyday AI uses at work and at home, the habit that improves them, and the rules to keep.",
+      "title": "Everyday Uses of Generative AI, With Prompts You Can Copy",
+      "summary": "Everyday uses of generative AI at work and at home: prompts to copy for emails, meal plans, medical letters and study, what never to paste, and how to check answers.",
       "date": "2026-06-08",
-      "readingMinutes": 10,
+      "readingMinutes": 11,
       "tags": [
         "AI",
         "Generative AI",
