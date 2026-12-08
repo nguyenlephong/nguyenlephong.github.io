@@ -294,10 +294,12 @@ export function renderC4Figure(spec, locale) {
 
 const FIGURE_PATTERN = /<figure\b[^>]*\bdata-blog-diagram="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/figure>/g
 
-/** Replace every diagram figure (or its empty placeholder) in post HTML with a fresh render. */
+/** Replace every C4 figure (or its empty placeholder) in post HTML with a fresh render. */
 export function fillDiagramFigures(html, specsById, locale) {
   return html.replace(FIGURE_PATTERN, (match, id) => {
     const spec = specsById.get(id)
+    // A hand-drawn figure brings its own <svg> and only borrows the viewer; an unknown empty placeholder is a typo.
+    if (!spec && /<svg\b/.test(match)) return match
     if (!spec) throw new Error(`[c4] post references unknown diagram ${id}`)
     return renderC4Figure(spec, locale)
   })
