@@ -4,6 +4,7 @@
   "title": "Có cần service mesh không? Xem lại các sự cố của team trước đã",
   "summary": "Service mesh làm được gì, không sửa được gì, nên lấy số liệu nào trước khi quyết, mesh mang thêm kiểu hỏng nào và cách chạy thử nhỏ mà vẫn còn đường lui.",
   "date": "2026-09-16",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

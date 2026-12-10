@@ -4,6 +4,7 @@
   "title": "Timeout, retry, circuit breaker: đừng để một service chậm kéo sập cả hệ thống",
   "summary": "Gọi qua mạng thì có thể treo, lỗi hoặc chạy hai lần. Bài này nói cách dùng timeout, retry có jitter, idempotency key và circuit breaker để lỗi không lan rộng.",
   "date": "2026-06-17",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

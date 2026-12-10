@@ -4,6 +4,7 @@
   "title": "Reading Code Is Harder Than Writing It",
   "summary": "Developers spend most of their time understanding code, and that counts as real work. How to trace one path, pin behavior with a test and hold off on the rewrite.",
   "date": "2026-08-06",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

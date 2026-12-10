@@ -4,6 +4,7 @@
   "title": "The Case for a Boring Tech Stack",
   "summary": "Boring tech is tech whose failure modes you already know. Why that helps on-call, hiring and maintenance, how to spend innovation tokens, and when boring turns into debt.",
   "date": "2026-07-28",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

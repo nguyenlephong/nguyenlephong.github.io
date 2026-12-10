@@ -4,6 +4,7 @@
   "title": "Refactoring Toward a Clearer Core, One Small Step at a Time",
   "summary": "Trace one business rule, pin its behavior with characterization tests, give it one home and one name, and ship small refactors that make the next change easy.",
   "date": "2026-10-08",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

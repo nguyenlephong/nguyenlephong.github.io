@@ -4,6 +4,7 @@
   "title": "Cache: chọn chiến lược nào và những cái bẫy hay gặp",
   "summary": "So sánh cache-aside, read-through, write-through, write-behind, cách đặt TTL, thứ tự xoá cache, chống cache stampede và mấy số liệu cho biết cache có giúp thật.",
   "date": "2026-08-31",
+  "updated": "2026-11-18",
   "readingMinutes": 10,
   "tags": [
     "Software Architecture",

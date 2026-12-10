@@ -4,6 +4,7 @@
   "title": "Architecture Decision Records for Your Future Teammates",
   "summary": "Code shows a system's shape but never the reason. A one-page decision record keeps the context, the options you rejected and the signal that says to revisit it.",
   "date": "2026-10-05",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

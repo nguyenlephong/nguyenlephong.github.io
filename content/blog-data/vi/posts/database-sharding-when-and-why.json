@@ -4,6 +4,7 @@
   "title": "Database sharding: khi nào đáng làm và phải trả giá những gì",
   "summary": "Sharding chia một database ra nhiều máy. Khi nào đáng làm, chọn shard key sao cho khỏi bị dồn tải và tách rồi thì join, transaction, rebalance khó hơn ra sao.",
   "date": "2026-08-26",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Reducing Hallucinations in LLMs, One Layer at a Time",
   "summary": "Hallucinations rarely look wrong. How to cut them in a real AI feature: tighter tasks, better retrieval, quote-backed citations, room to say 'I don't know' and evals.",
   "date": "2026-09-13",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

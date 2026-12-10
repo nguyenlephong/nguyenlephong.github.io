@@ -4,6 +4,7 @@
   "title": "Nới quyền tự chủ cho AI agent từng nấc một",
   "summary": "AI agent dùng được tool thì cần hơn một prompt hay: quyền hẹp, thang tự chủ rõ ràng, eval chạy thật, người duyệt ở cửa quan trọng. Có bằng chứng rồi mới nới.",
   "date": "2026-08-28",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

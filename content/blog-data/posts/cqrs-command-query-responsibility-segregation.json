@@ -4,6 +4,7 @@
   "title": "CQRS: How Far Should You Split Reads From Writes?",
   "summary": "CQRS separates the code that changes data from the code that reads it. Where the idea came from, what each side looks like, and how far to split before it costs too much.",
   "date": "2026-09-10",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "TDD có đáng bỏ công không? Số liệu nói gì",
   "summary": "TDD tốn thêm công lúc đầu và chỉ trả lại ở một số loại code. Nghiên cứu đo được gì, viết test trước có lời ở đâu, cản đường khi nào, và cách quyết cho nhanh.",
   "date": "2026-08-07",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "TDD",

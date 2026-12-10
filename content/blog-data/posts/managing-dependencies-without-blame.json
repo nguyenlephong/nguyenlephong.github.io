@@ -4,6 +4,7 @@
   "title": "Managing Dependencies Without Finding Someone to Blame",
   "summary": "Late dependencies turn into blame. Write each one down, make \"owner\" mean the next action, plan handoffs with slack and design the fallback before you need it.",
   "date": "2026-10-08",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Ways of Working",

@@ -4,6 +4,7 @@
   "title": "Cái gì nên nằm trong API gateway, cái gì không",
   "summary": "API gateway nên lo routing, kiểm tra token, rate limit và trace. Khi nào cần thêm BFF, và làm sao để gateway không phình thành một monolith mới ở rìa hệ thống.",
   "date": "2026-07-30",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

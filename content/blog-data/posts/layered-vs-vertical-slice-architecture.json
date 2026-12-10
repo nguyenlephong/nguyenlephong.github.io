@@ -4,6 +4,7 @@
   "title": "Layered or Vertical Slices? Follow Where Your Changes Land",
   "summary": "Layered code groups files by kind; vertical slices group them by request. How each shapes coupling, when sharing pays off, and how to switch one feature at a time.",
   "date": "2026-07-16",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

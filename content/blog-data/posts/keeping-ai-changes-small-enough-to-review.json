@@ -4,6 +4,7 @@
   "title": "Keep AI Changes Small Enough to Actually Review",
   "summary": "AI makes big diffs cheap to write, not cheap to review. How to prompt for small changes, split mixed intent and review AI-assisted PRs with real evidence.",
   "date": "2026-11-01",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

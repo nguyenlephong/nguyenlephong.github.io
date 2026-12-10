@@ -4,6 +4,7 @@
   "title": "Observability Is a Design Decision",
   "summary": "Whether production can explain itself depends on choices made before release: event names, one trace ID through every hop, and alerts that point at user pain.",
   "date": "2026-09-24",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

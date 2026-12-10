@@ -4,6 +4,7 @@
   "title": "What a Local LLM Keeps Private, and What It Doesn't",
   "summary": "A local model keeps prompts on your machine, but privacy depends on the whole workflow: what stays local, what still leaks, the hardware it needs and how to start.",
   "date": "2026-09-03",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

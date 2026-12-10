@@ -4,6 +4,7 @@
   "title": "Viết commit message cho người đọc sau này",
   "summary": "Diff đã cho thấy đổi gì, message phải nói vì sao. Cách viết subject dễ search, body nói rõ lý do, chuỗi commit có đầu có đuôi và chỗ AI chưa viết thay bạn được.",
   "date": "2026-08-15",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

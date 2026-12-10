@@ -4,6 +4,7 @@
   "title": "Observability khi hệ thống lớn: log, metric, trace và cách chọn tool",
   "summary": "Observability cho hệ thống lớn, nói dễ hiểu: log, metric, trace trả lời câu gì, trace ID nối chúng lại ra sao, cách thử tool trước khi hệ thống phình to.",
   "date": "2026-06-19",
+  "updated": "2026-12-08",
   "readingMinutes": 17,
   "tags": [
     "Software Architecture",

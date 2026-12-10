@@ -23,5 +23,6 @@
       "q": "Code lặp lại có luôn xấu không?",
       "a": "Không. Sandi Metz cho rằng code lặp lại rẻ hơn nhiều so với một abstraction sai. Hai bản copy đơn giản thường an toàn hơn một helper dùng chung cứ phình thêm tham số và if. Đợi tới khi phần chung thật sự rõ rồi hẵng tách."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

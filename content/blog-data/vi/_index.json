@@ -151,6 +151,7 @@
       "title": "Hôm nay ăn gì, ở đâu? Mình làm app chọn quán ăn gần bạn",
       "summary": "Hôm nay ăn gì, ở đâu? Ăn Gì là app miễn phí chọn giùm một quán ăn gần bạn hoặc ở nơi bạn sắp tới, kèm chỉ đường. Dữ liệu lấy từ đâu và vì sao mình làm app.",
       "date": "2026-11-17",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Side Projects",
@@ -168,6 +169,7 @@
       "title": "Năm phút đầu của buổi system design interview",
       "summary": "Trước khi vẽ cái hộp đầu tiên: hỏi câu nào làm đổi thiết kế, ước lượng quy mô trong một phút, nói giả định thành lời và soi khoảng trống giữa các hộp.",
       "date": "2026-11-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -185,6 +187,7 @@
       "title": "Giữ lại những gì team học được qua code review",
       "summary": "Review kỹ thường đào ra lệnh test, edge case và lý do quyết định, rồi để tất cả chìm trong thread PR. Cách chọn cái đáng giữ, giữ ở đâu và giữ sao cho nhẹ.",
       "date": "2026-11-12",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -202,6 +205,7 @@
       "title": "Ba mươi ngày ghi chú nhỏ cho bạn thấy gì",
       "summary": "Mỗi ngày một dòng trong một tháng: nghiên cứu về nhật ký công việc nói gì, nên ghi gì, đọc lại cả xấp vào ngày 30 ra sao và 326 ghi chú quán ăn đã thành app.",
       "date": "2026-11-12",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -219,6 +223,7 @@
       "title": "Để AI tìm rộng hơn, còn phán đoán thì giữ lại",
       "summary": "AI liệt kê hướng nghi rất nhanh nhưng chọn nguồn đáng tin thì yếu. Cách tách việc tìm kiếm khỏi phán đoán, kèm một ví dụ sự cố và mẫu prompt đòi AI đưa nguồn.",
       "date": "2026-11-11",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -236,6 +241,7 @@
       "title": "Giữ sự tập trung cho một team lúc nào cũng bận",
       "summary": "Mất tập trung là chuyện của cả team, nên mẹo cá nhân chỉ giúp được tới đó. Nghiên cứu nói gì về chuyện bị cắt ngang và vài quy ước trả lại thời gian để nghĩ.",
       "date": "2026-11-10",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -253,6 +259,7 @@
       "title": "Thiết kế default sao cho lỡ hỏng vẫn an toàn",
       "summary": "Default quyết định mọi thứ khi không ai quyết. Cách chọn default an toàn: đóng với phân quyền, tắt với flag mới, timeout rõ ràng, fallback có người thấy.",
       "date": "2026-11-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -270,6 +277,7 @@
       "title": "Bàn giao nói thật cả những gì chưa biết",
       "summary": "Vì sao chữ \"chắc ổn\" trong bản bàn giao đang giấu một phỏng đoán và cách gắn nhãn đã kiểm chứng, đang giả định, chưa biết để người nhận biết tin gì, test gì.",
       "date": "2026-11-09",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -287,6 +295,7 @@
       "title": "Xong thật là khi người khác làm tiếp được",
       "summary": "\"Cơ bản là xong\" là chỗ dừng khá rủi ro. Xong tử tế gồm những gì, vì sao việc dở dang quay lại làm phiền và năm câu hỏi cần trả lời trước khi đóng ticket.",
       "date": "2026-11-08",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -304,6 +313,7 @@
       "title": "Bắt AI nói ra nó đang giả định gì",
       "summary": "AI hay tự đoán những chỗ câu hỏi còn thiếu mà chẳng nói ra. Vì sao model làm vậy, một prompt để nó khai hết giả định, và cách kiểm mấy cái code đang dựa vào.",
       "date": "2026-11-08",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -321,6 +331,7 @@
       "title": "Ghi friction log trước khi cả team quay ra trách nhau",
       "summary": "Mấy chỗ trễ nhỏ để lâu sẽ thành chuyện trách nhau. Cách cả team ghi friction log trong hai tuần, script đo thời gian chờ review và cách chọn chỗ sửa trước.",
       "date": "2026-11-07",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -338,6 +349,7 @@
       "title": "Giữ data contract đủ nhỏ để còn tin được",
       "summary": "Data contract càng rộng, team khác càng bám vào những chỗ không ai tính trước. Giữ API, event gọn: mỗi field một nghĩa, test theo consumer, sửa schema an toàn.",
       "date": "2026-11-07",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -355,6 +367,7 @@
       "title": "Để checklist ở ngay cạnh công việc",
       "summary": "Checklist nằm xa thì chẳng ai mở. Đặt checklist ngắn, cụ thể ở điểm dừng của công việc: PR template, bước deploy, runbook, lúc bàn giao, rồi giao người giữ.",
       "date": "2026-11-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -372,6 +385,7 @@
       "title": "Trước khi quyết, vẽ sẵn đường lui",
       "summary": "Nhiều quyết định trông như không thể đổi chỉ vì chưa ai vẽ ra đường lui. Cách phân biệt cửa một chiều với cửa hai chiều và cách dựng sẵn đường quay lại.",
       "date": "2026-11-05",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -389,6 +403,7 @@
       "title": "Gợi ý của AI chỉ là bằng chứng nháp",
       "summary": "Gợi ý của AI thường nghe rất đúng mà hoá ra chỉ gần đúng. Coi mỗi gợi ý là một manh mối, đối chiếu với log, test hoặc source code rồi mới làm theo nó.",
       "date": "2026-11-05",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -406,6 +421,7 @@
       "title": "Chừa chỗ cho người review ít lên tiếng",
       "summary": "Review trực tiếp hay ưu ái người nói trước. Gửi bối cảnh sớm, dành vài phút đọc, hỏi cụ thể, đặt hạn chót rõ ràng để người review kỹ cũng đổi được quyết định.",
       "date": "2026-11-04",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -423,6 +439,7 @@
       "title": "Chủ động chọn những ranh giới nhàm chán",
       "summary": "Vì sao ranh giới module tốt trông khá nhàm: mỗi thay đổi nằm một chỗ, không có abstraction đầy flag, vạch theo ngôn ngữ và theo team, rõ cái gì được đi qua.",
       "date": "2026-11-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -440,6 +457,7 @@
       "title": "Viết status update sao cho người đọc biết phải làm gì",
       "summary": "Status update là công cụ để phối hợp. Nói điều cần nhờ ngay dòng đầu, có bằng chứng, có người phụ trách, hẹn giờ cập nhật tiếp và nói rõ việc gì không cần làm.",
       "date": "2026-11-03",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -457,6 +475,7 @@
       "title": "Đợi đủ câu chuyện rồi hẵng kết luận",
       "summary": "Project trễ thì hôm nay cứ xử lý, kết luận để sau. Cách tách hai hạn chót đó, viết timeline theo chiều xuôi và nhắn gì cho khách, cho sếp khi chưa rõ lý do.",
       "date": "2026-11-02",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -474,6 +493,7 @@
       "title": "Giữ thay đổi do AI viết đủ nhỏ để review cho thật",
       "summary": "Có AI, viết một diff to giờ rẻ, còn review thì vẫn đắt như cũ. Cách dặn AI ra diff nhỏ, tách các ý đồ trộn lẫn và review PR có AI tham gia dựa trên bằng chứng.",
       "date": "2026-11-01",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -491,6 +511,7 @@
       "title": "Ownership tốt trông thế nào mỗi ngày",
       "summary": "Own một việc là gọi tên được quyết định tiếp theo, bàn giao sao cho người khác nhặt lên được và nói thật cái mình chưa biết. Online suốt ngày là chuyện khác.",
       "date": "2026-11-01",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -508,6 +529,7 @@
       "title": "Thiết kế lối thoát hiểm trước khi ai đó tự mở cửa sau",
       "summary": "Hệ thống production nào cũng cần đường khẩn cấp. Cách làm lối thoát hiểm hẹp, có log, được diễn tập, để cú sửa lúc 2 giờ sáng không thành cửa sau giấu kín.",
       "date": "2026-10-30",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -525,6 +547,7 @@
       "title": "Đóng vòng việc cũ rồi hẵng mở vòng mới",
       "summary": "Trước khi sang task mới, dành năm phút cho task vừa xong: đã đổi gì, sao biết nó chạy, còn lại gì. Người sau đỡ khổ, kế hoạch rõ hơn, bạn cũng tập trung hơn.",
       "date": "2026-10-29",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -542,6 +565,7 @@
       "title": "Có những tiến bộ đến từ việc bỏ bớt",
       "summary": "Mình hay mặc định thêm vào: thêm task, thêm chart, thêm code. Nghiên cứu cho thấy người ta hay quên phép trừ, mà xoá bớt nhiều khi mới là bước tiến thật.",
       "date": "2026-10-28",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -559,6 +583,7 @@
       "title": "Để AI lo bản nháp đầu, phần chán nhất của việc viết",
       "summary": "AI giỏi gom ghi chú rời rạc thành bản nháp đơn giản để team góp ý. Cách brief cho nó, vì sao bản trơn dùng được hơn bản bóng bẩy, và người soát cần kiểm gì.",
       "date": "2026-10-27",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -576,6 +601,7 @@
       "title": "Hỏi sớm khi vấn đề còn nhỏ",
       "summary": "Hỏi giúp sớm thì hơi ngại, nhưng người ta sẵn lòng giúp hơn mình tưởng. Khi nào nên hỏi, hỏi sao cho gọn trong hai dòng, và trả lời sao để team dám hỏi sớm.",
       "date": "2026-10-27",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -593,6 +619,7 @@
       "title": "Khi hệ thống đuối, giao diện nên nói thật",
       "summary": "Chậm, mới xong một phần, dữ liệu cũ hay chưa chắc kết quả: cách đưa giới hạn thật của hệ thống lên màn hình, backend cần gì để làm vậy và nên viết câu ra sao.",
       "date": "2026-10-26",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -610,6 +637,7 @@
       "title": "Để biên bản họp nằm ngay cạnh quyết định",
       "summary": "Một khối quyết định năm dòng viết cuối buổi họp, chép vào ticket và PR, giúp người đến sau khỏi phải hỏi lại vì sao team chọn cách này. Viết nhanh, dùng lâu.",
       "date": "2026-10-25",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -627,6 +655,7 @@
       "title": "Gọi đúng tên vấn đề, cả team thở phào",
       "summary": "\"Vấn đề giao tiếp\" chẳng sửa được gì. Vì sao gọi đúng tên giúp bớt đổ lỗi, chỉ ra bước tiếp theo và cách gói lời than mơ hồ thành một việc cụ thể để làm.",
       "date": "2026-10-23",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -644,6 +673,7 @@
       "title": "Hỏi AI: câu này bạn dựa vào file nào?",
       "summary": "Câu trả lời trơn tru của AI dựng trên hai file nhìn y hệt câu dựng trên hai chục file. Muốn tin thì hỏi nó dựa vào file, log, test nào, rồi tự mở ra kiểm lại.",
       "date": "2026-10-23",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -661,6 +691,7 @@
       "title": "Team tốt nói ra rủi ro từ sớm, lúc sửa còn rẻ",
       "summary": "Rủi ro càng giấu lâu càng đắt. Cách team tốt gọi tên rủi ro từ sớm, viết sao cho test được, chạy premortem và phản ứng sao để mọi người còn dám lên tiếng.",
       "date": "2026-10-22",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -678,6 +709,7 @@
       "title": "Thiết kế cho những thay đổi đã thấy tận mắt",
       "summary": "Abstraction nào cũng có chi phí nuôi. Cách tìm ra những thay đổi code đã thật sự trải qua, chỗ nào đáng làm linh hoạt và khi nào một ghi chú ngắn là đủ.",
       "date": "2026-10-21",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -695,6 +727,7 @@
       "title": "Viết bước tiếp theo để việc không treo sau cuộc họp",
       "summary": "Câu \"mình follow up sau\" chưa phải bước tiếp theo. Cần một người phụ trách, một động từ rõ, thứ phải mang về và điểm dừng, để sáng mai việc chạy tiếp được ngay.",
       "date": "2026-10-21",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -712,6 +745,7 @@
       "title": "Chưa chắc chắn mà vẫn làm tiếp được",
       "summary": "Điều chưa biết không buộc dự án phải dừng. Gọi tên cụ thể, xem nó có chặn việc không, giao người theo, đặt lần kiểm tra tiếp và quyết khi đã ghi rõ chỗ còn mở.",
       "date": "2026-10-20",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -729,6 +763,7 @@
       "title": "Để AI viết nháp, còn bản đồ hệ thống thì team giữ",
       "summary": "AI viết patch trong vài giây, còn biết nó nên nằm ở đâu vẫn là việc của team. Naur và METR nói gì về khoảng trống này, kèm vài thói quen nên tập từ tuần này.",
       "date": "2026-10-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -746,6 +781,7 @@
       "title": "Một lượt review nhỏ dạy team những gì",
       "summary": "PR mười dòng hiếm khi làm sản phẩm khác đi, nhưng lượt review trên nó dạy cả team cách nói về chất lượng. Nghiên cứu của Google nói gì và team bạn nên đổi gì.",
       "date": "2026-10-19",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -763,6 +799,7 @@
       "title": "Đặt tên cho ranh giới xong, nhớ kèm vài ví dụ",
       "summary": "Tên một layer trên sơ đồ nghe rõ, cho tới khi ticket thật đầu tiên tới. Vài ví dụ cụ thể mới cho thấy ai sở hữu gì, cái gì được đi qua và ranh giới nào đặt sai.",
       "date": "2026-10-18",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -780,6 +817,7 @@
       "title": "Bàn giao sao cho người nhận bắt tay vào việc được ngay",
       "summary": "Bàn giao cần gì để người sau bắt đầu trong vài phút: trạng thái nói trước, quyết định kèm lý do, rủi ro ghi rõ, bước tiếp theo rõ, rồi để người nhận tự nói lại.",
       "date": "2026-10-18",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -797,6 +835,7 @@
       "title": "Nói mơ hồ thì ai trả giá?",
       "summary": "Những chữ như \"gọn hơn\", \"sớm thôi\" nghe vô hại trong buổi họp rồi kéo theo việc làm lại. Cái giá của lời nói mơ hồ rơi vào ai và vài thói quen nhỏ để giảm nó.",
       "date": "2026-10-17",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -814,6 +853,7 @@
       "title": "Những gì AI không thể biết nếu chỉ đọc prompt",
       "summary": "Prompt rõ đến mấy cũng thiếu code xung quanh, log thật, luật nghiệp vụ và lý do đằng sau chúng. Bài này chỉ ra AI không thấy được gì và nên đưa bằng chứng nào.",
       "date": "2026-10-16",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -831,6 +871,7 @@
       "title": "Niềm tin lớn lên từ những việc nhỏ được làm tới nơi",
       "summary": "Niềm tin trong team ít khi đến từ pha cứu nguy lớn. Nó lớn lên từ lời hứa nhỏ được giữ, tin báo sớm khi trễ hạn và sửa sai thẳng thắn, kèm mẫu tin nhắn.",
       "date": "2026-10-15",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -848,6 +889,7 @@
       "title": "Giữ quyết định kiến trúc đủ nhỏ để còn sửa được",
       "summary": "Quyết định kiến trúc càng to càng khó gỡ. Cách nhận ra đâu là cửa một chiều, chia phần còn lại thành các bản ghi nhỏ, và ghi rõ lúc nào thì cần xem lại.",
       "date": "2026-10-14",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -865,6 +907,7 @@
       "title": "Gỡ việc mơ hồ bằng một trang ghi chú chung",
       "summary": "Yêu cầu nhỏ mà cứ mọc thêm ngóc ngách thì mở một trang chung: đổi gì, ai bị ảnh hưởng, ví dụ thật, câu hỏi còn mở kèm người nhận, cùng những gì đã chốt tới giờ.",
       "date": "2026-10-14",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -882,6 +925,7 @@
       "title": "Trả lời chậm một nhịp, đỡ phải làm lại mấy vòng",
       "summary": "Câu trả lời đầu tiên trong thread hay kéo cả team đi theo nó. Bài này bàn chuyện dừng một chút có mục đích và cách xin thêm thời gian mà không im lặng.",
       "date": "2026-10-13",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -899,6 +943,7 @@
       "title": "Dùng AI mà vẫn giữ quyền quyết cho mình",
       "summary": "AI vẽ luồng code và nháp patch chỉ trong vài giây. Nghiên cứu nói gì về sự tự tin, bảo mật và chuyện học nghề, kèm vài thói quen giữ quyết định ở phía bạn.",
       "date": "2026-10-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -916,6 +961,7 @@
       "title": "Nói \"chưa\" trước giờ release mà không thành người cản đường",
       "summary": "Một câu \"chưa\" tốt phải nói rõ còn thiếu gì, ai lo, khi nào quyết lại. Cách dừng release có căn cứ, và những lựa chọn nằm giữa ship ngay với chờ thêm.",
       "date": "2026-10-12",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -933,6 +979,7 @@
       "title": "Interface sống lâu hơn phần code phía sau nó",
       "summary": "Thiết kế interface trụ được qua nhiều lần viết lại: giấu thứ dễ đổi, để ý Hyrum's Law, đừng vội publish, test đúng lời hứa và đổi contract mà caller không vỡ.",
       "date": "2026-10-12",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -950,6 +997,7 @@
       "title": "Scope đổi giữa chừng? Hỏi trước: việc gì phải ra",
       "summary": "Request mới sẽ còn rơi vào giữa sprint. Bày kế hoạch ra, hỏi việc gì phải nhường chỗ, gọt request cho gọn và nói rõ đánh đổi để team khỏi ôm hết rồi im lặng.",
       "date": "2026-10-11",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -967,6 +1015,7 @@
       "title": "Giữ thói quen thế nào khi tuần nào cũng có biến",
       "summary": "Lỡ một ngày gần như chẳng mất gì. Nghiên cứu về thói quen và chuyện GitHub gỡ bộ đếm streak cho thấy điều đó, kèm cách rút gọn bốn thói quen dev cho ngày tệ.",
       "date": "2026-10-10",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -984,6 +1033,7 @@
       "title": "Dùng AI đọc codebase người khác viết, mà vẫn tự hiểu",
       "summary": "Dùng AI thế nào trong những ngày đầu với một codebase lạ: prompt lần theo luồng thật, cách kiểm lại điều tool nói và những chỗ vẫn nên tự đọc từng dòng.",
       "date": "2026-10-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1001,6 +1051,7 @@
       "title": "Reviewer là người đọc tương lai, chỉ là đến sớm",
       "summary": "Reviewer là người đầu tiên đọc thay đổi mà không có trí nhớ của bạn. Tận dụng lúc đó để đưa context đang ẩn vào tên biến, test và PR trước khi nó trôi mất.",
       "date": "2026-10-09",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -1018,6 +1069,7 @@
       "title": "Refactor để phần lõi bớt rối, từng bước nhỏ một",
       "summary": "Lần theo một luật nghiệp vụ, chốt hành vi bằng characterization test, gom luật về một chỗ có tên rõ ràng, rồi refactor từng bước nhỏ để lần sửa sau dễ thở hơn.",
       "date": "2026-10-08",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1035,6 +1087,7 @@
       "title": "Phụ thuộc giữa các team: thấy sớm, khỏi đi tìm người để trách",
       "summary": "Phụ thuộc lộ muộn thì dễ thành đổ lỗi. Cách ghi mỗi phụ thuộc thành ghi chú ngắn, hiểu đúng chữ phụ trách, bàn giao có chừa dư và chuẩn bị sẵn đường lui.",
       "date": "2026-10-08",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -1052,6 +1105,7 @@
       "title": "Chắc 90% là chắc cỡ nào?",
       "summary": "Dev nói chắc 90% thì thường chỉ đúng khoảng 60 tới 70% số lần. Cách hỏi estimate cho ra câu trả lời thật hơn, cách ghi sổ dự đoán và khi nào nên tin linh cảm.",
       "date": "2026-10-07",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -1069,6 +1123,7 @@
       "title": "Từ bản demo AI chạy ngon tới sản phẩm người dùng dựa vào được",
       "summary": "Từ demo AI lên production cần thêm gì: spec hành vi rõ ràng, bộ eval sát thực tế, đường lui khi sai, guardrail khi model bị lừa, theo dõi và ghim version model.",
       "date": "2026-10-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1086,6 +1141,7 @@
       "title": "Khi team im lặng, đó là một tín hiệu",
       "summary": "Ba giây im lặng sau câu \"có ai lo gì không?\" chưa chắc là đồng ý. Im lặng trong team có thể mang nghĩa gì, vì sao lên tiếng thấy rủi ro và cách nghe ra sớm.",
       "date": "2026-10-06",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1103,6 +1159,7 @@
       "title": "Ghi lại quyết định kiến trúc cho người đến sau",
       "summary": "Code cho thấy hình dạng hệ thống nhưng không nói vì sao. Một ADR dài một trang giữ lại bối cảnh, các phương án đã loại và tín hiệu báo khi nào cần xem lại.",
       "date": "2026-10-05",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Software Architecture",
@@ -1120,6 +1177,7 @@
       "title": "Decision log cho team bận: vài dòng đỡ phải cãi lại từ đầu",
       "summary": "Decision log là vài dòng cho mỗi quyết định: chọn gì, bỏ gì, vì sao, ai lo, khi nào xem lại. Cách ghi đủ gọn để team bận vẫn giữ được thói quen lâu dài.",
       "date": "2026-10-05",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -1137,6 +1195,7 @@
       "title": "Ghi chú cũ, đọc lại mới thấy hay",
       "summary": "Có những ghi chú vài tháng sau mới có nghĩa. Vì sao trí nhớ hay tự sửa quá khứ, viết sao cho mình của sau này dùng được, và đọc lại rồi thì làm gì với chúng.",
       "date": "2026-10-03",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -1154,6 +1213,7 @@
       "title": "Vòng phản hồi giúp team làm việc với AI tốt hơn mỗi tuần",
       "summary": "Bản nháp đầu của AI có rất nhanh. Giá trị nằm ở phía sau: kiểm với bằng chứng, ghi lại chỗ nó bỏ sót và đưa bài học vào repo để lần nhờ sau tốt hơn hẳn.",
       "date": "2026-10-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1171,6 +1231,7 @@
       "title": "Nhờ giúp sao cho người ta dễ gật đầu",
       "summary": "Người ta sẵn lòng giúp nhiều hơn mình hay đoán. Cách gói một lời nhờ cho rõ, nên hỏi ai và khi được nhờ thì giúp sao cho khỏi giành luôn bàn phím của bạn mình.",
       "date": "2026-10-01",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -1188,6 +1249,7 @@
       "title": "Chọn ranh giới trước, chọn công cụ sau",
       "summary": "Trước khi chọn queue, database hay framework, hãy chốt ai sở hữu từng quy tắc, dữ liệu nào phải nhất quán, từ nào mỗi team hiểu một kiểu. Rồi mới chọn công cụ.",
       "date": "2026-09-29",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -1205,6 +1267,7 @@
       "title": "Khi roadmap chạm vào sức làm thật của team",
       "summary": "Roadmap chỉ có ích khi team dám nói thật về sức làm: đếm cả việc không có ticket, tách việc quan trọng khỏi việc làm trước, nói \"chưa\" cho khéo, soát mỗi tuần.",
       "date": "2026-09-27",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Roadmap Planning",
@@ -1222,6 +1285,7 @@
       "title": "Dám viết dòng nháp đầu tiên",
       "summary": "Vì sao dòng nháp đầu tiên khó viết nhất, Paul Graham và Anne Lamott nói gì về bản nháp dở, kèm khuôn bốn dòng giúp bạn đưa một ý còn lộn xộn lên trang giấy.",
       "date": "2026-09-26",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Writing",
@@ -1239,6 +1303,7 @@
       "title": "Cái giá của việc tin một câu trả lời AI quá trôi chảy",
       "summary": "Câu trả lời AI càng mượt càng dễ được cho qua trước khi ai kịp kiểm. Vì sao văn trơn tru nghe như thật, số liệu nói gì về cái giá và năm thói quen để soi kỹ.",
       "date": "2026-09-26",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1256,6 +1321,7 @@
       "title": "Góp ý chuyện khó sao cho thẳng mà vẫn giữ được người",
       "summary": "Góp ý chuyện khó sẽ dễ hơn khi có kịch bản: ghi ra điều bạn thấy và ảnh hưởng của nó, hỏi phía bạn ấy, chốt một thay đổi rõ ràng, rồi nhớ theo dõi tiếp.",
       "date": "2026-09-25",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1273,6 +1339,7 @@
       "title": "Observability là một quyết định thiết kế",
       "summary": "Production có tự kể được chuyện gì xảy ra hay không là do lựa chọn trước release: tên event, một trace ID đi qua mọi chặng và alert chỉ đúng nỗi đau người dùng.",
       "date": "2026-09-24",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1290,6 +1357,7 @@
       "title": "Team cross-functional: đủ người, chung một bài toán",
       "summary": "Team cross-functional chạy được khi cùng giữ một kết quả: ít bàn giao, việc nào cũng có người nhận, chuyên gia vẫn giữ nghề và bất đồng được nói ra cụ thể.",
       "date": "2026-09-23",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Cross-Functional Teams",
@@ -1307,6 +1375,7 @@
       "title": "Làm dev một mình thì ai review cho bạn?",
       "summary": "Làm phần mềm một mình thì nhanh và tự do, nhưng thiếu người góp ý, mọi quyết định dồn về một người. Vài thói quen nhỏ giúp bạn đi đường dài mà không cần team.",
       "date": "2026-09-22",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Solo Developer",
@@ -1324,6 +1393,7 @@
       "title": "Vector database làm gì, và hay vấp ở đâu",
       "summary": "Vì sao vector database tìm ra \"hoàn tiền\" khi khách gõ \"lấy lại tiền\": embedding, cách đo khoảng cách, index HNSW, bộ lọc, tìm kết hợp và chi phí lưu trữ.",
       "date": "2026-09-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1341,6 +1411,7 @@
       "title": "Đổi mới trong team bắt đầu từ những chỗ vướng nhỏ",
       "summary": "Đổi mới trong team hay bắt đầu từ chỗ vướng nhỏ ai đó dám nói ra. Cảm giác an toàn, chút thời gian, gần người dùng, thử nhỏ và ràng buộc rõ giúp ý tưởng đi xa.",
       "date": "2026-09-21",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -1358,6 +1429,7 @@
       "title": "Outbox Pattern: để event không thất lạc giữa commit và publish",
       "summary": "Vì sao ghi database xong mới publish lên broker có thể làm mất event, transactional outbox lấp khoảng hở đó ra sao và relay với consumer còn phải lo gì.",
       "date": "2026-09-21",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1375,6 +1447,7 @@
       "title": "Viết OKR cho team kỹ thuật sao cho đo được thay đổi thật",
       "summary": "Cách team kỹ thuật viết OKR cho ra hồn: Key Result là bằng chứng, phân biệt cam kết với tham vọng, dùng metric DORA mà không bị lách, và xem lại giữa quý.",
       "date": "2026-09-20",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "OKRs",
@@ -1392,6 +1465,7 @@
       "title": "Mỗi năm học thêm một ngôn ngữ, không cần thành thạo",
       "summary": "Vì sao mỗi năm học thêm một ngôn ngữ lập trình hay ngoại ngữ vẫn đáng, dù chẳng bao giờ dùng nó trên production: chọn ngôn ngữ nào, học tới đâu và tránh bẫy gì.",
       "date": "2026-09-19",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Learning",
@@ -1409,6 +1483,7 @@
       "title": "AI trong an ninh mạng: bên phòng thủ dùng, bên tấn công cũng dùng",
       "summary": "AI giúp team bảo mật lọc cảnh báo, soi code, ứng phó sự cố nhanh hơn, nhưng kẻ tấn công cũng dùng nó. Cách giữ AI tool trong giới hạn để khỏi thành lỗ hổng mới.",
       "date": "2026-09-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1426,6 +1501,7 @@
       "title": "Chính trị văn phòng: chơi đẹp và chơi công khai",
       "summary": "Chính trị văn phòng nổi lên khi dữ kiện chưa đủ để chốt việc. Cách nhìn ra sức ép phía sau, trao đổi trước công khai, phản biện rồi cùng làm và biết lúc nên đi.",
       "date": "2026-09-18",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1443,6 +1519,7 @@
       "title": "Có cần service mesh không? Xem lại các sự cố của team trước đã",
       "summary": "Service mesh làm được gì, không sửa được gì, nên lấy số liệu nào trước khi quyết, mesh mang thêm kiểu hỏng nào và cách chạy thử nhỏ mà vẫn còn đường lui.",
       "date": "2026-09-16",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1460,6 +1537,7 @@
       "title": "Trunk-based development: merge nhỏ, merge mỗi ngày",
       "summary": "Trunk-based development giữ branch ngắn, merge thay đổi nhỏ mỗi ngày. DORA nói gì, flag che phần việc dở ra sao, và team cần thói quen test, review thế nào.",
       "date": "2026-09-15",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Trunk-Based Development",
@@ -1477,6 +1555,7 @@
       "title": "Khi nghiên cứu mãi mà vẫn chưa dám chốt",
       "summary": "Tìm hiểu kỹ là tốt, cho tới lúc nó thành cách né việc chọn. Tách quyết định một chiều với hai chiều, hỏi điều gì làm mình đổi ý rồi thử một spike ngắn.",
       "date": "2026-09-13",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Decision Making",
@@ -1494,6 +1573,7 @@
       "title": "Giảm chuyện LLM trả lời bịa bằng nhiều lớp kiểm tra",
       "summary": "Câu bịa của LLM hiếm khi trông sai. Cách giảm nó trong tính năng AI thật: đề bài chặt, truy xuất tốt, trích dẫn kiểm được, quyền nói \"không biết\" và có eval.",
       "date": "2026-09-13",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1511,6 +1591,7 @@
       "title": "Mentor và sponsor khác nhau thế nào? Cách tìm sponsor ở công ty",
       "summary": "Mentor và sponsor khác nhau ở đâu: mentor cho lời khuyên, sponsor nhắc tên bạn ở phòng họp bạn vắng mặt. Nghiên cứu nói gì, cách tìm sponsor và làm sponsor.",
       "date": "2026-09-12",
+      "updated": "2026-12-08",
       "readingMinutes": 12,
       "tags": [
         "Engineering Culture",
@@ -1528,6 +1609,7 @@
       "title": "Event Sourcing cho người mới: giữ lại cả câu chuyện",
       "summary": "Event Sourcing lưu mọi thay đổi thành event rồi dựng trạng thái từ lịch sử đó. Cách nó chạy, giữ lịch sử thì được gì, tốn gì, và khi nào CRUD bình thường là đủ.",
       "date": "2026-09-10",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1545,6 +1627,7 @@
       "title": "TDD có đáng bỏ công không? Số liệu nói gì",
       "summary": "TDD tốn thêm công lúc đầu và chỉ trả lại ở một số loại code. Nghiên cứu đo được gì, viết test trước có lời ở đâu, cản đường khi nào, và cách quyết cho nhanh.",
       "date": "2026-08-07",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "TDD",
@@ -1562,6 +1645,7 @@
       "title": "Vì sao đọc code thường mệt hơn viết code?",
       "summary": "Dev mất phần lớn thời gian để hiểu code, mà đó cũng là làm việc. Cách lần theo từng luồng, chốt hành vi bằng test, chưa hiểu hết code cũ thì khoan viết lại.",
       "date": "2026-08-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -1579,6 +1663,7 @@
       "title": "Prompting, RAG hay fine-tuning: gọi đúng tên lỗi trước đã",
       "summary": "Prompt sửa chỉ dẫn mơ hồ, RAG bù kiến thức còn thiếu, fine-tuning giữ một hành vi model không tự giữ được. Cách nhận ra lỗi nào trước khi chọn công cụ để sửa.",
       "date": "2026-08-05",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -1596,6 +1681,7 @@
       "title": "Onboarding sao cho người mới đỡ phải tự bơi",
       "summary": "Onboarding tốt cho người mới một tấm bản đồ, một buddy, vài task nhỏ mà thật và chỗ để hỏi thoải mái. Nên chuẩn bị gì, nghiên cứu nói gì, làm sao biết hiệu quả.",
       "date": "2026-08-04",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -1613,6 +1699,7 @@
       "title": "Saga pattern là gì: hoàn tác nửa cái checkout sao cho gọn",
       "summary": "Saga pattern là gì, vì sao 2PC không hợp khi dữ liệu chia ra nhiều service, compensating transaction hoàn tác ra sao và chọn choreography hay orchestration.",
       "date": "2026-08-04",
+      "updated": "2026-12-08",
       "readingMinutes": 13,
       "tags": [
         "Software Architecture",
@@ -1630,6 +1717,7 @@
       "title": "Retro sao cho tuần sau có gì đó khác đi",
       "summary": "Retro hay xong là thôi, note dán kín tường mà tuần sau vẫn y cũ. Cách chọn một experiment nhỏ, giao người theo, giữ cho ai cũng dám nói thật, tuần sau xem lại.",
       "date": "2026-08-02",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Retrospective",
@@ -1647,6 +1735,7 @@
       "title": "Kèm junior: thứ các bạn ấy cần nhất là context",
       "summary": "Junior mới đi làm code được, cái thiếu là context và sự mạnh dạn hỏi sớm. Cách giao task, nói to cách nghĩ, cho sai ở chỗ an toàn, đọc câu hỏi như tín hiệu.",
       "date": "2026-08-02",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Engineering",
@@ -1664,6 +1753,7 @@
       "title": "AI product có tâm bắt đầu từ feature brief",
       "summary": "Đạo đức AI phần lớn là việc của product: consent, giới hạn dữ liệu, soi bias theo nhóm, human review có thực chất, giải thích rõ ràng và metric đo được tác hại.",
       "date": "2026-07-31",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -1681,6 +1771,7 @@
       "title": "Giao tiếp async cho remote team",
       "summary": "Remote team chạy được nhờ những tin nhắn nửa ngày sau người khác vẫn làm tiếp được. Cách viết trọn ý, ghi lại quyết định, chia mức phản hồi và bàn giao cho gọn.",
       "date": "2026-07-31",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -1698,6 +1789,7 @@
       "title": "Cái gì nên nằm trong API gateway, cái gì không",
       "summary": "API gateway nên lo routing, kiểm tra token, rate limit và trace. Khi nào cần thêm BFF, và làm sao để gateway không phình thành một monolith mới ở rìa hệ thống.",
       "date": "2026-07-30",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1715,6 +1807,7 @@
       "title": "RAG nhập môn: tìm trước, trả lời sau",
       "summary": "RAG chạy thế nào, từ cắt chunk, embedding tới câu trả lời có trích nguồn. Khi câu trả lời sai thì làm sao biết hỏng ở khâu tìm, ở tài liệu hay ở model.",
       "date": "2026-07-29",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -1732,6 +1825,7 @@
       "title": "Chọn tech stack nhàm chán, team đỡ mệt hơn",
       "summary": "Công nghệ nhàm chán là thứ bạn đã biết nó hỏng kiểu gì. Nó giúp on-call, tuyển người, bảo trì ra sao, đồ mới nên dùng ở đâu và lúc nào nhàm chán thành nợ.",
       "date": "2026-07-28",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -1749,6 +1843,7 @@
       "title": "Làm Hexagonal Architecture cho một feature thật, từ đầu tới cuối",
       "summary": "Một nút refund làm theo kiểu hexagonal: viết rule thành một câu, đặt tên port theo feature, test core bằng fake và biết lúc nào nên bỏ qua pattern này.",
       "date": "2026-07-28",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1766,6 +1861,7 @@
       "title": "Viết acceptance criteria sao cho ai cũng test được",
       "summary": "Acceptance criteria là thứ team chốt lại sau khi bàn với nhau. Bài nói nó từ đâu ra, viết sao cho kiểm được, cần edge case nào, khi nào dùng Given/When/Then.",
       "date": "2026-07-26",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Acceptance Criteria",
@@ -1783,6 +1879,7 @@
       "title": "Kanban hay Scrum? Nhìn cách việc đổ về team trước đã",
       "summary": "Kanban và Scrum trả lời hai câu hỏi khác nhau. Chọn bên nào thì nhìn cách việc đổ về team, số việc đang mở cùng lúc và kiểu cam kết mà stakeholder cần.",
       "date": "2026-07-25",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Kanban",
@@ -1800,6 +1897,7 @@
       "title": "Đừng đuổi theo code hoàn hảo",
       "summary": "Ngồi chuốt thêm một lượt cho đoạn code đã chạy đúng nghe như cẩn thận, nhưng thường chỉ làm feedback tới trễ. Hãy nhắm vào code mà team đọc, review và sửa được.",
       "date": "2026-07-23",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -1816,6 +1914,7 @@
       "title": "Vì sao chat với AI càng lâu càng lạc đề",
       "summary": "Context window to tới đâu thì đầy lên vẫn làm AI trả lời kém đi. Nghiên cứu nói gì về input dài, và cách chọn working set, ghi trạng thái, mở chat mới đúng lúc.",
       "date": "2026-07-23",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1833,6 +1932,7 @@
       "title": "Khi người giỏi nhất team lại khó làm việc cùng nhất",
       "summary": "Giỏi, nhanh mà khó làm việc cùng. Nghiên cứu nói gì về cái giá của một người gây hại, vì sao team cứ chịu trả và cách đặt ranh giới mà vẫn chừa đường sửa.",
       "date": "2026-07-22",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -1850,6 +1950,7 @@
       "title": "Tuyển vì tiềm năng hay kinh nghiệm? Nhìn bằng chứng trước đã",
       "summary": "Số năm kinh nghiệm dự đoán hiệu quả công việc rất kém. Cân tiềm năng với kinh nghiệm bằng điều tận mắt thấy, việc team cần năm tới và thời gian kèm người mới.",
       "date": "2026-07-22",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -1867,6 +1968,7 @@
       "title": "Câu trả lời của AI cần test kỹ tới đâu?",
       "summary": "Câu trả lời của AI chỉ là giả thuyết cho tới khi có thứ ngoài model xác nhận. Kiểm kỹ tới đâu thì tuỳ cái giá nếu sai, kèm một bug mẫu, một bảng và một mẫu PR.",
       "date": "2026-07-20",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1885,6 +1987,7 @@
       "title": "Chuẩn bị kỹ thì trông như chẳng có gì xảy ra",
       "summary": "Chuẩn bị tốt là bản release chẳng ai nhớ tới. Vì sao team khen người chữa cháy hơn người phòng cháy, premortem giúp gì và cách để lại dấu vết cho phần việc đó.",
       "date": "2026-07-19",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Personal Growth",
@@ -1901,6 +2004,7 @@
       "title": "Daily standup giúp team chốt được quyết định",
       "summary": "Standup ai cũng update xong mà chẳng chốt được gì thì mới làm nửa việc. Cách khép buổi họp bằng quyết định rõ: việc nào xong trước, việc nào chờ, ai giúp ai.",
       "date": "2026-07-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -1918,6 +2022,7 @@
       "title": "Ý tưởng AI hay nhất nằm ngay trong mấy việc lặt vặt mỗi tuần",
       "summary": "Ý tưởng AI dùng được lâu thường đến từ việc lặt vặt lặp lại mỗi tuần. Cách tách phần đọc khỏi phần quyết, thử trước khi build và luôn có người duyệt cuối.",
       "date": "2026-07-17",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1936,6 +2041,7 @@
       "title": "Kiến trúc hướng sự kiện là gì: lúc nào gọi, lúc nào bắn event",
       "summary": "Kiến trúc hướng sự kiện là gì, khác request-driven ở đâu, queue với stream khác nhau ra sao và vì sao consumer nào cũng phải chịu được message trùng lặp.",
       "date": "2026-06-18",
+      "updated": "2026-12-08",
       "readingMinutes": 13,
       "tags": [
         "Software Architecture",
@@ -1955,6 +2061,7 @@
       "title": "Tách service rồi, dữ liệu ai giữ?",
       "summary": "Thôi dùng chung database là mất JOIN và transaction xuyên service. Bài này bàn service nào nên giữ dữ liệu nào, và pattern nào lấp từng khoảng trống đó.",
       "date": "2026-06-18",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Software Architecture",
@@ -1974,6 +2081,7 @@
       "title": "Timeout, retry, circuit breaker: đừng để một service chậm kéo sập cả hệ thống",
       "summary": "Gọi qua mạng thì có thể treo, lỗi hoặc chạy hai lần. Bài này nói cách dùng timeout, retry có jitter, idempotency key và circuit breaker để lỗi không lan rộng.",
       "date": "2026-06-17",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -1993,6 +2101,7 @@
       "title": "Scale database từng nấc một, shard để sau cùng",
       "summary": "Database chậm thì đừng vội shard. Đi lần lượt từng nấc: đọc query plan, thêm index, nâng máy, read replica, cache, rồi mới tới shard, kèm cái giá của mỗi bước.",
       "date": "2026-06-20",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -2012,6 +2121,7 @@
       "title": "Observability khi hệ thống lớn: log, metric, trace và cách chọn tool",
       "summary": "Observability cho hệ thống lớn, nói dễ hiểu: log, metric, trace trả lời câu gì, trace ID nối chúng lại ra sao, cách thử tool trước khi hệ thống phình to.",
       "date": "2026-06-19",
+      "updated": "2026-12-08",
       "readingMinutes": 17,
       "tags": [
         "Software Architecture",
@@ -2031,6 +2141,7 @@
       "title": "Hoá đơn thật của microservices, từng dòng một",
       "summary": "Microservices cho các team bớt chờ nhau, đổi lại là hoá đơn về vận hành, dữ liệu, observability, test và phối hợp. Từng khoản tốn gì, lúc nào team đã sẵn sàng.",
       "date": "2026-07-10",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2050,6 +2161,7 @@
       "title": "Cognitive debt khi code với AI là gì và team trả nợ thế nào",
       "summary": "Cognitive debt là khi team ship code mà không ai giải thích nổi. Vì sao code với AI làm khoản nợ này dồn nhanh, nghiên cứu nói gì và cách team trả dần.",
       "date": "2026-07-03",
+      "updated": "2026-12-08",
       "readingMinutes": 16,
       "tags": [
         "AI",
@@ -2068,6 +2180,7 @@
       "title": "LLM thật ra hiểu tới đâu?",
       "summary": "LLM làm được nhiều hơn autocomplete nhưng chưa phải đồng nghiệp. Nghiên cứu nói gì về cách model xử lý ngôn ngữ, chỗ nào nó hụt và nên kiểm tra kỹ tới đâu.",
       "date": "2026-07-10",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -2086,6 +2199,7 @@
       "title": "Lean Business Analysis: tìm nhu cầu thật đằng sau mỗi request",
       "summary": "Trước khi viết requirement, tìm nhu cầu thật đằng sau request. Lean BA gồm value, needs assessment, 5 Whys và một business case gọn mà người duyệt dùng được.",
       "date": "2026-06-29",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2106,6 +2220,7 @@
       "title": "Lean BA Planning: học từ ai và học thế nào",
       "summary": "BA planning theo kiểu Lean: chốt cần học gì, hiểu rõ từng stakeholder, chọn nhịp predictive hay adaptive và chọn cách elicitation hợp với câu hỏi đang có.",
       "date": "2026-06-30",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2126,6 +2241,7 @@
       "title": "Requirements modeling: vẽ ra để thấy chỗ hở trước khi code",
       "summary": "Năm nhóm model scope, process, rule, data, interface, minh hoạ từng nhóm qua luồng hoàn tiền. Câu chữ bắt đầu lấn cấn thì vẽ ra, bắt chỗ hở khi sửa còn rẻ.",
       "date": "2026-06-30",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Business Analysis",
@@ -2146,6 +2262,7 @@
       "title": "Sau sign-off: requirement có chất lượng, truy được nguồn và chạy đúng ngoài đời",
       "summary": "Sign-off chỉ là một trạm dừng. Viết requirement sao cho test được, ưu tiên thật lòng, truy vết khi có thay đổi và kiểm tra giải pháp đã giao có chạy thật không.",
       "date": "2026-07-01",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2166,6 +2283,7 @@
       "title": "Data: số liệu phải là tấm kính chắn gió sạch",
       "summary": "Vài con số mỗi tuần, mỗi số một người lo, giúp người điều hành thấy sớm vấn đề. Ghi chép từ sách Data của EOS: kiểm chứng trực giác, đòi bằng chứng cho hy vọng.",
       "date": "2026-06-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2186,6 +2304,7 @@
       "title": "Data: Scorecard, một trang số để thấy vấn đề từ sớm",
       "summary": "Scorecard trong EOS: 5 đến 15 con số theo tuần, mỗi số một người phụ trách, đi ngược từ kết quả để chọn số, xem 13 tuần liền để thấy xu hướng và né vài bẫy.",
       "date": "2026-06-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2206,6 +2325,7 @@
       "title": "Data: mỗi người một con số, để khỏi phải đoán ý nhau",
       "summary": "Everyone Has a Number trong EOS: một con số chọn đúng cho mỗi người biết thế nào là làm tốt, giúp manager bớt soi từng bước và coach đúng chỗ khi số lệch.",
       "date": "2026-06-23",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Data",
@@ -2226,6 +2346,7 @@
       "title": "Data: doanh thu chưa phải tiền, lãi trên giấy cũng vậy",
       "summary": "Đọc chương Cash của cuốn Data: vì sao công ty bán tốt, có lãi vẫn hụt tiền, tăng trưởng ngốn tiền ra sao, và cách giao từng cash driver cho đúng một người.",
       "date": "2026-06-24",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2246,6 +2367,7 @@
       "title": "Software Measurement and Estimation: đo để quyết định, estimate theo khoảng",
       "summary": "Ghi chép từ sách của Laird và Brennan: chọn metric từ quyết định thật, estimate theo khoảng kèm giả định, đọc bug như dữ liệu về quy trình, bỏ bớt chart cũ.",
       "date": "2026-06-28",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Measurement",
@@ -2264,6 +2386,7 @@
       "title": "Agile Estimating and Planning: estimate là để cả team nói chuyện",
       "summary": "Những ý dùng được ngay từ sách của Mike Cohn: story point để ước độ lớn, velocity để tính ngày, planning poker làm lộ giả định ngầm, ideal day khác ngày lịch.",
       "date": "2026-06-26",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "Agile Estimating",
@@ -2282,6 +2405,7 @@
       "title": "Release planning kiểu Mike Cohn: làm gì trước, cắt ở đâu",
       "summary": "Ghi chép từ Agile Estimating and Planning của Mike Cohn: xếp việc theo giá trị và rủi ro, tách story thật mỏng, kẻ sẵn đường cắt, báo thật khi phạm vi phình.",
       "date": "2026-06-26",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Agile Planning",
@@ -2300,6 +2424,7 @@
       "title": "Agile đã chết, Agile muôn năm",
       "summary": "Người ta bảo Agile chết rồi thường là đang chán ceremony và velocity chart. Bài này giúp bạn tìm ra vòng feedback nào đã gãy và cách sửa nhỏ cho từng vòng một.",
       "date": "2026-07-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -2318,6 +2443,7 @@
       "title": "Design of Everyday Things: màn hình tự nói nó làm gì",
       "summary": "Đọc The Design of Everyday Things của Don Norman bằng mắt dev: signifier, mapping, feedback và cách màn hình dạy người dùng hiểu sản phẩm chạy ra sao.",
       "date": "2026-06-25",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "UX Design",
@@ -2336,6 +2462,7 @@
       "title": "“Lỗi con người” nhiều khi là lỗi thiết kế",
       "summary": "Đọc chương về lỗi con người của Don Norman cho team phần mềm: slip, mistake, nhầm production với staging, forcing function, undo, tìm nguyên nhân không đổ lỗi.",
       "date": "2026-06-24",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Human Error",
@@ -2354,6 +2481,7 @@
       "title": "Ba nấc dùng AI: từ hỏi cho trọn tới điều phối agent",
       "summary": "Ba nấc làm việc với AI: hỏi một lần cho trọn, dựng quy trình chạy lại được, điều phối agent trong giới hạn rõ. Kèm cách biết khi nào nên đứng yên ở nấc dưới.",
       "date": "2026-07-07",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "AI",
@@ -2372,6 +2500,7 @@
       "title": "Sợ AI hay không, tuỳ kế hoạch của bạn lớn cỡ nào",
       "summary": "Khi AI làm phần mềm rẻ đi, kế hoạch nhỏ thấy bị doạ, kế hoạch lớn có thêm lực. Vì sao nên nhắm lớn hơn, Jevons thật ra nói gì, số liệu tuyển dụng cảnh báo gì.",
       "date": "2026-06-16",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -2390,6 +2519,7 @@
       "title": "Từ Software Engineer lên Technical Manager: ba thói quen phải viết lại",
       "summary": "Lên quản lý là phải viết lại mấy thói quen từng giúp bạn được lên chức: cách nhìn code, cách đo một ngày làm việc và cách giao việc, kèm ví dụ dùng được ngay.",
       "date": "2026-06-16",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Văn hoá Kỹ thuật",
@@ -2408,6 +2538,7 @@
       "title": "Từ SDLC sang ADLC: agent viết code thì việc của mình đổi ra sao",
       "summary": "Có agent rồi thì các giai đoạn SDLC vẫn còn, cái đổi là ai làm từng bước, phản hồi về nhanh cỡ nào và người kiểm tra ở đâu. Số liệu thật, cách bắt đầu thật.",
       "date": "2026-06-14",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "AI",
@@ -2426,6 +2557,7 @@
       "title": "Big corp, startup hay outsourcing: cùng chức danh, khác hẳn công việc",
       "summary": "Cùng là Senior Engineer mà ở big corp, startup và outsourcing là ba kiểu việc khác nhau: việc từ đâu tới, ai quyết, quy trình nặng hay nhẹ. Nơi nào hợp với bạn?",
       "date": "2026-06-10",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Cách làm việc",
@@ -2446,6 +2578,7 @@
       "title": "Làm ở big corp mà không thấy mình là con ốc vít",
       "summary": "Big corp chậm là có lý do: blast radius lớn, phối hợp tốn kém, hệ thống sống lâu hơn team. Cách thống nhất với các team, ship qua vòng duyệt và lên level ở đây.",
       "date": "2026-06-10",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Cách làm việc",
@@ -2466,6 +2599,7 @@
       "title": "Làm ở startup: khi mơ hồ chính là công việc",
       "summary": "Startup vẫn đang đi tìm mô hình kinh doanh. Làm ở đó nghĩa là đội nhiều mũ, quyết nhanh việc đảo ngược được, chủ động chọn nợ kỹ thuật và ghi lại cho kịp.",
       "date": "2026-06-11",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Cách làm việc",
@@ -2486,6 +2620,7 @@
       "title": "Làm outsourcing phần mềm: chuyện scope, client và giao đúng cam kết",
       "summary": "Làm outsourcing là xây sản phẩm cho người khác theo thoả thuận. Scope, change request, chuyện tiền và lệch múi giờ chi phối nghề ra sao, đường đi tiếp thế nào.",
       "date": "2026-06-11",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Cách làm việc",
@@ -2506,6 +2641,7 @@
       "title": "AI agent là gì, khác chatbot chỗ nào và nên thả dây tới đâu",
       "summary": "AI agent là model tự dùng tool theo vòng lặp tới khi xong việc. Bài này so agent với chatbot và workflow, chỉ năm mức tự chủ và những rào chắn nên đặt trước.",
       "date": "2026-06-12",
+      "updated": "2026-12-08",
       "readingMinutes": 17,
       "tags": [
         "AI",
@@ -2526,6 +2662,7 @@
       "title": "Dựng AI workflow nhỏ để mỗi tuần đỡ được vài tiếng",
       "summary": "Prompt hay chỉ giúp một lần, workflow lưu sẵn thì giúp mỗi tuần. Bài này chỉ cách chọn việc đáng làm, giữ bước người duyệt, bắt đầu không cần code và đo cho rõ.",
       "date": "2026-06-13",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "AI",
@@ -2546,6 +2683,7 @@
       "title": "5 thay đổi AI đáng để tâm năm 2026 và cách dùng cho ra việc",
       "summary": "Năm thay đổi AI đáng để tâm trong năm 2026, có đối chiếu nguồn, kèm một bộ lọc cho tin AI mới, một cái thang để quyết giao cho AI tới đâu và kế hoạch 30 ngày.",
       "date": "2026-06-13",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "AI",
@@ -2566,6 +2704,7 @@
       "title": "TDD vs BDD vs DDD vs ATDD: khác nhau ở đâu, bắt đầu từ cái nào",
       "summary": "Một bug freeship 200k có ba nguyên nhân, ứng đúng với TDD, BDD và DDD. Bảng so sánh, ví dụ đời thường và cách chọn cái nào nên làm trước cho team của bạn.",
       "date": "2026-06-09",
+      "updated": "2026-12-08",
       "readingMinutes": 15,
       "tags": [
         "TDD",
@@ -2584,6 +2723,7 @@
       "title": "Scrum chạy ngoài đời thế nào, từ story point tới retro",
       "summary": "Giải thích những từ trên Scrum board: epic, story, point, Done, năm sự kiện và các biểu đồ, kèm kiểu chỉnh nào giúp team chạy tốt, kiểu nào âm ỉ làm hỏng.",
       "date": "2026-06-09",
+      "updated": "2026-11-18",
       "readingMinutes": 13,
       "tags": [
         "Agile",
@@ -2602,6 +2742,7 @@
       "title": "Hexagonal architecture (kiến trúc lục giác) là gì, dùng khi nào?",
       "summary": "Hexagonal architecture là gì, port và adapter chạy ra sao trong code thật, khác gì Clean và Onion architecture. Kèm cả lúc nào codebase của bạn nên bỏ qua nó.",
       "date": "2026-06-05",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2622,6 +2763,7 @@
       "title": "Clean, Onion hay Hexagonal: ba cách vẽ cho cùng một quy tắc",
       "summary": "Hexagonal, Onion và Clean Architecture chung một quy tắc: phụ thuộc chỉ vào trong. Mỗi kiểu thêm gì, thuật ngữ khớp nhau ra sao, team bạn cần áp dụng tới đâu.",
       "date": "2026-06-04",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2641,6 +2783,7 @@
       "title": "Dependency Injection và IoC: hiểu bản chất trước khi dùng framework",
       "summary": "DI là một bước nhỏ: đừng để class tự tạo dependency mà hãy đưa vào từ ngoài. Bài nói về constructor injection, composition root, container và mấy lỗi hay gặp.",
       "date": "2026-06-03",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2660,6 +2803,7 @@
       "title": "Xếp code theo layer hay theo feature? Nhìn lần sửa tới là ra",
       "summary": "Thư mục trên cùng quyết định một thay đổi đụng bao nhiêu chỗ. Khi nào chia theo layer vẫn ổn, khi nào nên chia theo feature hay domain và giữ ranh giới ra sao.",
       "date": "2026-06-02",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2679,6 +2823,7 @@
       "title": "Monolith hay microservices: khi nào nên tách, khi nào nên đợi",
       "summary": "Monolith hay microservices: modular monolith là gì, dấu hiệu nên tách hay nên đợi, bài học từ Segment, Prime Video và cách tách dần theo kiểu strangler fig.",
       "date": "2026-06-02",
+      "updated": "2026-12-08",
       "readingMinutes": 10,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2698,6 +2843,7 @@
       "title": "Micro-frontend: khi nào nên tách, tách rồi tốn những gì",
       "summary": "Micro-frontend cho mỗi team tự deploy phần UI của mình. Bài này nói các cách ghép, chi phí thật khi vận hành và lúc nào một monorepo gọn gàng là đủ dùng.",
       "date": "2026-06-01",
+      "updated": "2026-11-18",
       "readingMinutes": 13,
       "tags": [
         "Kiến trúc phần mềm",
@@ -2717,6 +2863,7 @@
       "title": "Cách review code tử tế mà vẫn bắt được bug, kèm ví dụ comment",
       "summary": "Cách review code tử tế mà vẫn giữ chuẩn: comment vào code, nói lý do kèm hướng sửa, gắn nhãn nit hay blocker, giữ PR nhỏ. Có bảng viết lại comment mẫu.",
       "date": "2026-06-01",
+      "updated": "2026-12-08",
       "readingMinutes": 15,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2737,6 +2884,7 @@
       "title": "Kỹ sư tử tế vẫn dám nói điều khó nghe",
       "summary": "Tử tế khác với dễ chịu. Cách một kỹ sư tử tế góp ý thẳng, làm postmortem không đổ lỗi, từ chối sớm và để ý tới đồng đội, kèm nghiên cứu giải thích vì sao.",
       "date": "2026-05-31",
+      "updated": "2026-11-17",
       "readingMinutes": 11,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2756,6 +2904,7 @@
       "title": "Cách viết pull request tốt: template và ví dụ trước, sau",
       "summary": "Cách viết pull request tốt: mỗi PR một việc, title nói rõ làm gì, description ghi vì sao, cách test và rủi ro. Kèm template copy được và ví dụ sửa trước, sau.",
       "date": "2026-05-31",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2775,6 +2924,7 @@
       "title": "PR mà reviewer dám bấm approve",
       "summary": "Diff gọn chưa đủ để reviewer yên tâm. Nói rõ hành vi nào đổi, vì sao cách mới an toàn hơn, bằng chứng ở đâu và cái gì giữ nguyên, để approve không còn là đoán.",
       "date": "2026-07-18",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2792,6 +2942,7 @@
       "title": "Góp ý cho đồng nghiệp và nghe góp ý mà không xù lông",
       "summary": "Góp ý sao cho người ta sửa được, nghe góp ý sao cho khỏi xù lông: khung SBI, vì sao feedback có khi làm người ta tệ đi, khen cho đúng và góp ý cho sếp.",
       "date": "2026-05-29",
+      "updated": "2026-11-17",
       "readingMinutes": 11,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2811,6 +2962,7 @@
       "title": "Mentor junior sao cho bạn ấy tự đứng được, mà mình không làm hộ",
       "summary": "Mentor là kỹ năng luyện được: chọn việc vượt sức một bậc, nói to cách mình nghĩ khi làm, rồi rút dần sự hỗ trợ tới khi bạn junior tự gánh được việc lớn hơn.",
       "date": "2026-05-29",
+      "updated": "2026-11-17",
       "readingMinutes": 12,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -2830,6 +2982,7 @@
       "title": "AI đang thay đổi từng vai trò trong team phần mềm ra sao",
       "summary": "AI giờ nháp được tài liệu, code và test. Phần còn lại cho BA, PO, PM, designer, dev và QA là đặt bài toán, chấm kết quả và chịu trách nhiệm. Xem từng vai trò.",
       "date": "2026-06-08",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "AI",
@@ -2848,6 +3001,7 @@
       "title": "Context engineering là gì, khác prompt engineering ở đâu?",
       "summary": "Context engineering là chọn những gì AI được thấy trước khi trả lời. Khác prompt engineering ở đâu, brief năm phần ra sao và vì sao nhồi nhiều token lại hại.",
       "date": "2026-06-07",
+      "updated": "2026-12-08",
       "readingMinutes": 18,
       "tags": [
         "AI",
@@ -2864,6 +3018,7 @@
       "title": "Dùng generative AI mỗi ngày, kèm prompt mẫu dùng được luôn",
       "summary": "Dùng generative AI ở chỗ làm lẫn ở nhà: prompt mẫu cho email, thực đơn đi chợ, giấy xét nghiệm, lộ trình học, kèm những thứ không nên dán và cách kiểm tra lại.",
       "date": "2026-06-08",
+      "updated": "2026-12-08",
       "readingMinutes": 13,
       "tags": [
         "AI",
@@ -2880,7 +3035,7 @@
       "title": "Pre-mortem: hỏi vì sao hỏng trước khi bắt đầu",
       "summary": "Pre-mortem là coi như kế hoạch đã hỏng rồi hỏi vì sao. Bài này kể nguồn gốc, lý do nó hiệu quả và cách chạy một buổi cho release, sự nghiệp lẫn mục tiêu riêng.",
       "date": "2026-06-21",
-      "updated": "2026-06-21",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Pre-mortem",
@@ -2899,6 +3054,7 @@
       "title": "Lần đầu làm hỏng production",
       "summary": "Lần đầu làm hỏng production, ai cũng thấy như bị gọi tên giữa phòng. Giờ đầu nên làm gì, vì sao rollback trước khi tìm nguyên nhân và team học được gì sau đó.",
       "date": "2026-07-09",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Personal Growth",
@@ -2916,6 +3072,7 @@
       "title": "Hoàng Ngưu Sơn: lên đỉnh, xuống núi và mang năng lượng về công việc",
       "summary": "Một ngày trekking Hoàng Ngưu Sơn 972 m cùng hơn 150 đồng đội Zalo, và điều mình mang về công việc: gặp khó thì chỉnh nhịp, lên đỉnh xong thì xuống núi nhìn lại.",
       "date": "2026-06-21",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Personal Growth",
@@ -2925,8 +3082,7 @@
         "Resilience"
       ],
       "author": "Nguyen Le Phong",
-      "featured": false,
-      "updated": "2026-06-21"
+      "featured": false
     },
     {
       "slug": "over-managed-and-under-led",
@@ -2939,7 +3095,8 @@
         "Quản lý",
         "Engineering Culture"
       ],
-      "date": "2026-07-03"
+      "date": "2026-07-03",
+      "updated": "2026-11-17"
     },
     {
       "slug": "vision-without-craft",
@@ -2952,7 +3109,8 @@
         "Thực thi",
         "Engineering Culture"
       ],
-      "date": "2026-07-04"
+      "date": "2026-07-04",
+      "updated": "2026-11-17"
     },
     {
       "slug": "signals-or-messages",
@@ -2965,7 +3123,8 @@
         "Engineering Culture",
         "Team Collaboration"
       ],
-      "date": "2026-07-05"
+      "date": "2026-07-05",
+      "updated": "2026-11-17"
     },
     {
       "slug": "sitting-with-the-problem",
@@ -2978,7 +3137,8 @@
         "Incident",
         "Engineering Culture"
       ],
-      "date": "2026-07-06"
+      "date": "2026-07-06",
+      "updated": "2026-11-17"
     },
     {
       "slug": "pull-dont-push",
@@ -2991,7 +3151,8 @@
         "Giao tiếp",
         "Engineering Culture"
       ],
-      "date": "2026-07-06"
+      "date": "2026-07-06",
+      "updated": "2026-11-17"
     },
     {
       "slug": "why-culture-fit-is-often-a-trap",
@@ -2999,6 +3160,7 @@
       "title": "Khi \"không hợp văn hoá\" thật ra là \"không giống tụi mình\"",
       "summary": "Culture fit nghe rất có trách nhiệm, nhưng một nghiên cứu cho thấy nó dễ thành \"giống mình\". Đổi cảm giác mơ hồ ra hành vi kiểm được, rồi xem nên tuyển vì gì.",
       "date": "2026-07-07",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -3017,6 +3179,7 @@
       "title": "Layered hay vertical slice? Nhìn chỗ một thay đổi phải chạm vào",
       "summary": "Layered xếp code theo loại, vertical slice xếp theo request. Mỗi kiểu dồn coupling về đâu, khi nào mới nên gộp code dùng chung, và cách chuyển dần từng feature.",
       "date": "2026-07-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Kiến trúc phần mềm",
@@ -3037,6 +3200,7 @@
       "title": "Dependency direction nói cho dễ hiểu: import nên chỉ về phía nào?",
       "summary": "Dependency direction là quy tắc ai được biết gì: rule nghiệp vụ không import framework, database hay SDK của vendor. Ví dụ refund cho thấy vì sao nên làm.",
       "date": "2026-07-17",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Kiến trúc phần mềm",
@@ -3057,6 +3221,7 @@
       "title": "Eventual consistency: đúng hết, chỉ là chưa đúng cùng lúc",
       "summary": "Eventual consistency nhìn từ phía người dùng: mỗi tính năng được trễ bao lâu, màn hình nên báo đang xử lý ra sao, và cách bắt dữ liệu mãi không bắt kịp.",
       "date": "2026-07-18",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Kiến trúc phần mềm",
@@ -3077,6 +3242,7 @@
       "title": "Buổi 1:1 đáng giữ trên lịch trông ra sao",
       "summary": "1:1 tốt là buổi của bạn engineer: danh sách của họ đi trước, gặp đều đặn, nói chuyện thật thay vì báo tiến độ và cuối buổi ghi lại bước tiếp theo cho cả hai.",
       "date": "2026-07-15",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -3095,6 +3261,7 @@
       "title": "Viết prompt phần lớn là chuyện giao tiếp cho rõ",
       "summary": "Prompt tốt giống bản brief cho một đồng nghiệp mới mà giỏi: bối cảnh, việc cần làm, lý do, ví dụ và feedback. Các hãng AI khuyên gì, kèm prompt trước và sau.",
       "date": "2026-07-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -3113,6 +3280,7 @@
       "title": "Làm dev, học cách từ chối mà không thành người khó chịu",
       "summary": "Gật đầu với yêu cầu phút chót thì kiểu gì cũng trả giá. Cách nói rõ được mất, tách việc gấp thật với việc chỉ ồn ào, đưa phương án nhỏ hơn và từ chối cho sớm.",
       "date": "2026-07-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Personal Growth",
@@ -3131,6 +3299,7 @@
       "title": "Daily standup: bớt báo cáo, nhìn board nhiều hơn",
       "summary": "Một nghiên cứu về daily standup: câu \"hôm qua làm gì\" tốn thời gian nhất trong ba câu mà hiếm khi dẫn tới đâu. Thử đi qua board để thấy việc nào đang kẹt.",
       "date": "2026-07-11",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -3149,6 +3318,7 @@
       "title": "CQRS: tách đọc và ghi tới đâu là vừa",
       "summary": "CQRS tách phần code đổi dữ liệu khỏi phần code đọc dữ liệu. Ý tưởng này từ đâu ra, mỗi phía trông thế nào trong code, và nên tách tới mức nào thì vừa.",
       "date": "2026-09-10",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -3167,6 +3337,7 @@
       "title": "Hỏng việc rồi thì nên ăn mừng điều gì?",
       "summary": "Chẳng ai nên vỗ tay cho một vụ sập hệ thống. Google, Eli Lilly và nghiên cứu của Amy Edmondson gợi ý nên thưởng điều gì sau sự cố và làm sao để bài học ở lại.",
       "date": "2026-09-09",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -3185,6 +3356,7 @@
       "title": "AI trong QA: sinh test sao cho bắt được bug thật",
       "summary": "AI giúp QA ở đâu (scenario, edge case, bản nháp test), vì sao test AI viết dễ khoá luôn bug hiện tại và team nhỏ học được gì từ cách Meta dùng LLM sinh test.",
       "date": "2026-09-08",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -3203,6 +3375,7 @@
       "title": "Khi nào nên rời một project",
       "summary": "Project nào cũng có đoạn giữa khó nhằn, nhưng có project là ngõ cụt thật. Cách phân biệt hai loại, thử cứu một lần, đặt điều kiện dừng và rời đi cho đàng hoàng.",
       "date": "2026-09-07",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Career Growth",
@@ -3221,6 +3394,7 @@
       "title": "Definition of Done là gì? So sánh với Definition of Ready",
       "summary": "Definition of Done là gì, khác Definition of Ready ra sao, Scrum Guide nói gì về hai cái. Kèm checklist DoR và DoD ngắn gọn để team copy về dùng ngay.",
       "date": "2026-09-07",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Agile",
@@ -3239,6 +3413,7 @@
       "title": "Serverless: giao đi gì, giữ lại gì",
       "summary": "Serverless gánh giùm phần server nhưng dời việc sang retry, giới hạn, cold start và hoá đơn. Phần nào vẫn của bạn, kèm số liệu Lambda và lúc nên dùng cách khác.",
       "date": "2026-09-05",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -3257,6 +3432,7 @@
       "title": "Xây team đa dạng: ký offer xong mới là bắt đầu",
       "summary": "Team đa dạng bắt được nhiều lỗi hơn, với điều kiện góc nhìn khác biệt đi tới quyết định. Nghiên cứu nói gì, cùng thói quen tuyển người, họp và review nên có.",
       "date": "2026-09-05",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -3275,6 +3451,7 @@
       "title": "Chạy LLM local để giữ dữ liệu riêng tư: được gì, hở ở đâu",
       "summary": "Model chạy trên máy mình thì prompt không ra ngoài, nhưng riêng tư hay không còn tuỳ cả workflow: cái gì ở lại, chỗ nào vẫn lọt, cần máy gì, bắt đầu ra sao.",
       "date": "2026-09-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -3293,6 +3470,7 @@
       "title": "Dev 10x có thật không? Nghiên cứu đo được gì",
       "summary": "Con số 28:1 đến từ 12 lập trình viên thời thập niên 60. Dữ liệu tốt hơn cho thấy dev chênh nhau bao nhiêu và điều gì mới giúp cả team làm được nhiều hơn.",
       "date": "2026-09-02",
+      "updated": "2026-12-05",
       "readingMinutes": 6,
       "tags": [
         "Software Engineering",
@@ -3311,6 +3489,7 @@
       "title": "Pair programming: yêu hay ghét?",
       "summary": "Nghiên cứu nói gì về pair programming, việc nào đáng để hai người cùng ngồi và cách chạy một buổi pair, tại chỗ hay từ xa, mà cả hai không bị đuối sức.",
       "date": "2026-09-02",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Pair Programming",
@@ -3329,6 +3508,7 @@
       "title": "Cache: chọn chiến lược nào và những cái bẫy hay gặp",
       "summary": "So sánh cache-aside, read-through, write-through, write-behind, cách đặt TTL, thứ tự xoá cache, chống cache stampede và mấy số liệu cho biết cache có giúp thật.",
       "date": "2026-08-31",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Software Architecture",
@@ -3347,6 +3527,7 @@
       "title": "Managing up: nói chuyện với lãnh đạo không rành kỹ thuật",
       "summary": "Sếp hỏi \"gần xong chưa em?\" thì trả lời sao cho họ quyết được: kết luận trước, ảnh hưởng trước cơ chế, vài phương án rõ ràng và một con số cho độ chắc chắn.",
       "date": "2026-08-30",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -3365,6 +3546,7 @@
       "title": "Nới quyền tự chủ cho AI agent từng nấc một",
       "summary": "AI agent dùng được tool thì cần hơn một prompt hay: quyền hẹp, thang tự chủ rõ ràng, eval chạy thật, người duyệt ở cửa quan trọng. Có bằng chứng rồi mới nới.",
       "date": "2026-08-28",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -3383,6 +3565,7 @@
       "title": "Vì sao một side project nho nhỏ đáng để làm",
       "summary": "Side project cho bạn tự đi hết từ ý tưởng tới release. Bài này điểm qua nghiên cứu về chuyện lấy lại sức sau giờ làm và cách giữ nó vui, đừng thành job thứ hai.",
       "date": "2026-08-28",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -3401,6 +3584,7 @@
       "title": "Feature flag: deploy trước, mở cho người dùng sau",
       "summary": "Feature flag tách deploy khỏi release: cách mở dần cho từng nhóm nhỏ, giữ sẵn kill switch, dọn flag cũ trước khi thành nợ, và khi nào một flag là chưa đủ.",
       "date": "2026-08-27",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Feature Flags",
@@ -3419,6 +3603,7 @@
       "title": "Database sharding: khi nào đáng làm và phải trả giá những gì",
       "summary": "Sharding chia một database ra nhiều máy. Khi nào đáng làm, chọn shard key sao cho khỏi bị dồn tải và tách rồi thì join, transaction, rebalance khó hơn ra sao.",
       "date": "2026-08-26",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -3437,6 +3622,7 @@
       "title": "Performance review sao cho người được review dùng được",
       "summary": "Đa số buổi review tới muộn và nói chung chung. Cách viết review từ bằng chứng, không để có bất ngờ, tự soi thiên kiến khi calibration và lập kế hoạch làm được.",
       "date": "2026-08-26",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -3455,6 +3641,7 @@
       "title": "Trước khi dán ticket của khách vào tool AI",
       "summary": "Dữ liệu đi những đâu khi bạn dùng AI ở chỗ làm, và mấy thói quen giữ nó an toàn: gửi ít thôi, đúng mục đích, RAG theo phân quyền, log có hạn sống rõ ràng.",
       "date": "2026-08-25",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -3473,6 +3660,7 @@
       "title": "Chuyển sang ngành tech mà không phải làm lại từ số 0",
       "summary": "Đổi nghề sang tech hay đổi vai trong ngành, khúc giữa luôn khó chịu nhất. Cảm giác mình là đồ giả gặp ở rất nhiều người. Cứ làm thử trước rồi hẵng quyết.",
       "date": "2026-08-25",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Career Growth",
@@ -3491,6 +3679,7 @@
       "title": "CI/CD là gì? Continuous integration, delivery và deployment",
       "summary": "CI/CD là gì, CI khác CD chỗ nào? So sánh continuous integration, continuous delivery và continuous deployment: tự động khâu nào, ai bấm deploy, cần gì trước.",
       "date": "2026-08-24",
+      "updated": "2026-12-08",
       "readingMinutes": 12,
       "tags": [
         "Continuous Integration",
@@ -3509,6 +3698,7 @@
       "title": "GraphQL hay REST? Bắt đầu từ chuyện ai quyết hình dạng dữ liệu",
       "summary": "REST cho bạn resource và cache HTTP gần như miễn phí. GraphQL để mỗi màn hình hỏi đúng thứ nó cần, đổi lại server gánh thêm chi phí. Chọn sao cho hợp team bạn.",
       "date": "2026-08-22",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -3527,6 +3717,7 @@
       "title": "Nhận ra burnout từ sớm, trước khi cả team đuối",
       "summary": "Burnout thường bắt đầu từ những tuần trông bình thường. Cách nhận ra tín hiệu sớm, đưa khối lượng việc ra bàn và lên lịch hồi phục như một phần của delivery.",
       "date": "2026-08-21",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -3545,6 +3736,7 @@
       "title": "Multimodal AI: khi model nhìn được ảnh và nghe được tiếng",
       "summary": "Screenshot, clip quay màn hình, voice note giờ đưa thẳng cho AI được. Nó giúp team sản phẩm ở đâu, model nhìn và nghe còn hay sai chỗ nào và nên duyệt ra sao.",
       "date": "2026-08-21",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -3563,6 +3755,7 @@
       "title": "Sống chung với legacy code mà không phải đập đi làm lại",
       "summary": "Legacy code nhìn kỳ cục thường do chứa các bản sửa bug cũ. Ghi lại hành vi bằng characterization test, sửa từng bước nhỏ, thay dần từng phần trước khi viết lại.",
       "date": "2026-08-20",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -3581,6 +3774,7 @@
       "title": "Shift-left security bắt đầu từ vài câu hỏi đúng lúc",
       "summary": "Shift-left security là hỏi những câu rủi ro khi code còn rẻ để sửa: bốn câu hỏi threat modeling, mặc định an toàn, soi bảo mật lúc review và tool team chịu đọc.",
       "date": "2026-08-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Shift-Left Security",
@@ -3599,6 +3793,7 @@
       "title": "Thiết kế API idempotent để bấm hai lần vẫn chỉ trừ tiền một lần",
       "summary": "Retry và bấm hai lần là chuyện thường ngày. Cách dùng idempotency key, fingerprint của request và update có điều kiện để một lần thanh toán không biến ra hai.",
       "date": "2026-08-18",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -3617,6 +3812,7 @@
       "title": "Văn hoá blameless bắt đầu từ phút đầu buổi postmortem",
       "summary": "Blameless không có nghĩa là không ai chịu trách nhiệm. Review sự cố bằng câu \"như thế nào\" thay vì \"ai\", viết action item sửa hệ thống, giữ team dám nói thật.",
       "date": "2026-08-18",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -3635,6 +3831,7 @@
       "title": "Nhờ AI refactor mà code vẫn chạy y như cũ",
       "summary": "Dùng AI để vẽ bản đồ side effect, viết nháp characterization test và so phương án. Việc cơ học để IDE lo, còn refactor thì đi từng bước nhỏ, kiểm tra kỹ.",
       "date": "2026-08-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -3653,6 +3850,7 @@
       "title": "Viết commit message cho người đọc sau này",
       "summary": "Diff đã cho thấy đổi gì, message phải nói vì sao. Cách viết subject dễ search, body nói rõ lý do, chuỗi commit có đầu có đuôi và chỗ AI chưa viết thay bạn được.",
       "date": "2026-08-15",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -3671,6 +3869,7 @@
       "title": "BDD: chốt ví dụ trước, tự động hoá sau",
       "summary": "BDD ra đời để team nói chuyện về hành vi cho rõ. Ngồi example mapping, viết scenario mà người làm nghiệp vụ đọc hiểu, rồi chọn đúng tầng test cho từng scenario.",
       "date": "2026-08-14",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "BDD",
@@ -3689,6 +3888,7 @@
       "title": "Rate limiting và throttling: chia tài nguyên hệ thống cho công bằng",
       "summary": "Đếm theo cái gì, chọn thuật toán nào, trả 429 ra sao và vì sao retry phía client quan trọng ngang limit phía server. Có số liệu từ Stripe, GitHub, Cloudflare.",
       "date": "2026-08-13",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -3707,6 +3907,7 @@
       "title": "Góp ý xây dựng sao cho người nhận dùng được",
       "summary": "Góp ý xây dựng là góp ý người ta cầm lên làm được: kể điều bạn thấy thay vì dán nhãn, nói ảnh hưởng, đưa một đề nghị rõ, nói vì sao bạn góp ý và nhớ theo sát.",
       "date": "2026-08-11",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -3725,6 +3926,7 @@
       "title": "Đánh giá LLM như thế nào? Eval, cách chấm và LLM-as-a-judge",
       "summary": "Đánh giá LLM như thế nào cho sát: gom golden set từ lỗi thật, chấm bằng code, LLM-as-a-judge và người, rồi chạy lại trong CI mỗi lần đổi prompt hay đổi model.",
       "date": "2026-08-10",
+      "updated": "2026-12-08",
       "readingMinutes": 16,
       "tags": [
         "AI",
@@ -3743,6 +3945,7 @@
       "title": "Vì sao mình thích viết tài liệu",
       "summary": "Một note ngắn trong repo có thể trả lời câu hỏi lúc 9 giờ tối trước giờ release. Vì sao tài liệu nhỏ mà đúng lại hơn manual dày và cách giữ docs luôn mới.",
       "date": "2026-08-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Documentation",
@@ -3761,6 +3964,7 @@
       "title": "Bảy cái bẫy khi làm MVP và câu hỏi giúp bạn thoát ra",
       "summary": "MVP là công cụ để học nhưng rất dễ dùng sai. Bảy cái bẫy hay gặp từ cắt quá tay tới quên vận hành, kèm cách khoanh bản đầu tiên đủ để team học điều cần học.",
       "date": "2026-08-08",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "MVP",

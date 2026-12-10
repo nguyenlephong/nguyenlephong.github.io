@@ -4,6 +4,7 @@
   "title": "Nhờ AI refactor mà code vẫn chạy y như cũ",
   "summary": "Dùng AI để vẽ bản đồ side effect, viết nháp characterization test và so phương án. Việc cơ học để IDE lo, còn refactor thì đi từng bước nhỏ, kiểm tra kỹ.",
   "date": "2026-08-16",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

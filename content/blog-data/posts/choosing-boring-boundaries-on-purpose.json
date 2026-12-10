@@ -4,6 +4,7 @@
   "title": "Choose Boring Boundaries, on Purpose",
   "summary": "Why good module boundaries look plain: each change lands in one place, no flag-stuffed abstractions, lines follow language and teams, and a clear rule for what crosses.",
   "date": "2026-11-03",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Is TDD Worth the Time? What the Evidence Says",
   "summary": "TDD costs time up front and pays it back on some code, not all. What the studies found, where test-first earns its keep, where it gets in the way, and how to decide.",
   "date": "2026-08-07",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "TDD",

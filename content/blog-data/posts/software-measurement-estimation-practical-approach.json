@@ -4,6 +4,7 @@
   "title": "Software Measurement and Estimation: Numbers That Help You Decide",
   "summary": "Notes from Laird and Brennan's book: pick metrics from a real decision, give estimates as ranges with assumptions, read bugs as process data and retire stale charts.",
   "date": "2026-06-28",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Measurement",

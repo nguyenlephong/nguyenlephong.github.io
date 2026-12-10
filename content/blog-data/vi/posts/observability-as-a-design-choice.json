@@ -32,5 +32,6 @@
       "q": "Team nên bắt đầu observability từ đâu?",
       "a": "Chọn một luồng quan trọng. Đặt tên các event nghiệp vụ chính, cho một trace ID đi hết đường, thêm metric rate, errors, duration cho từng service liên quan, dựng một dashboard nhìn từ phía người dùng, và thêm một alert mà lẽ ra đã giúp được trong sự cố gần nhất."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

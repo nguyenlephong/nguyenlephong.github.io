@@ -4,6 +4,7 @@
   "title": "Sau sign-off: requirement có chất lượng, truy được nguồn và chạy đúng ngoài đời",
   "summary": "Sign-off chỉ là một trạm dừng. Viết requirement sao cho test được, ưu tiên thật lòng, truy vết khi có thay đổi và kiểm tra giải pháp đã giao có chạy thật không.",
   "date": "2026-07-01",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Business Analysis",

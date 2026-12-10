@@ -4,6 +4,7 @@
   "title": "Saga Pattern in Microservices: How to Undo Half a Checkout",
   "summary": "The saga pattern in plain words: why 2PC is a poor fit across services, how compensating transactions undo a step, and choreography vs orchestration.",
   "date": "2026-08-04",
+  "updated": "2026-12-08",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

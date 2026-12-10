@@ -28,5 +28,6 @@
       "q": "Fallback lúc nào cũng tốt à?",
       "a": "Không hẳn. Jacob Gabrielson ở AWS kể chuyện một fallback từ cache xuống database đã khiến một sự cố cục bộ lan thành sập toàn bộ trang bán lẻ của Amazon vào khoảng năm 2001. Đường fallback khó test, nên ưu tiên làm đường chính đáng tin hơn. Nếu vẫn giữ fallback thì cho nó chạy thường xuyên trên production và đặt alert."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

@@ -4,6 +4,7 @@
   "title": "TDD vs BDD vs DDD vs ATDD: khác nhau ở đâu, bắt đầu từ cái nào",
   "summary": "Một bug freeship 200k có ba nguyên nhân, ứng đúng với TDD, BDD và DDD. Bảng so sánh, ví dụ đời thường và cách chọn cái nào nên làm trước cho team của bạn.",
   "date": "2026-06-09",
+  "updated": "2026-12-08",
   "readingMinutes": 15,
   "tags": [
     "TDD",

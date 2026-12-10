@@ -4,6 +4,7 @@
   "title": "Hexagonal Architecture (Ports and Adapters), Explained With Code",
   "summary": "What hexagonal architecture is, how ports and adapters work in real code, how it compares to Clean and Onion architecture, and when a codebase should skip it.",
   "date": "2026-06-05",
+  "updated": "2026-12-08",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

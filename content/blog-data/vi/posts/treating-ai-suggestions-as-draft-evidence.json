@@ -32,5 +32,6 @@
       "q": "Dùng trợ lý AI có ảnh hưởng tới độ an toàn của code không?",
       "a": "Một nghiên cứu ở Stanford (Perry và cộng sự, ACM CCS 2023) thấy người có trợ lý AI viết code kém an toàn hơn, lại dễ tin code mình an toàn hơn. Người ít tin AI và chịu chỉnh prompt nhiều hơn thì code ít lỗ hổng hơn. Công cụ giờ đã khác nhiều, nhưng rủi ro tự tin quá đà thì vẫn nên đề phòng."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

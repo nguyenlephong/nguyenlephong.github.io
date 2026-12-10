@@ -4,6 +4,7 @@
   "title": "Using AI to Read a Codebase You Didn't Write",
   "summary": "How to use AI in your first days on an unfamiliar codebase: prompts that trace real flows, how to check what the tool tells you and which paths to read yourself.",
   "date": "2026-10-10",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

@@ -4,6 +4,7 @@
   "title": "Prompting, RAG or Fine-Tuning? Name the Failure First",
   "summary": "Prompting fixes unclear instructions, RAG fixes missing knowledge and fine-tuning fixes behavior a model can't hold. How to tell which failure you're actually looking at.",
   "date": "2026-08-05",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "AI",

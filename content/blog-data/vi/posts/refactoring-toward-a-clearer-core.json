@@ -32,5 +32,6 @@
       "q": "Cái gì nên nằm trong phần lõi?",
       "a": "Luật nghiệp vụ và tên gọi của chúng: giới hạn, trạng thái, cách tính, cái gì được phép. Đọc request, format response, query database và gọi service khác thì để ở rìa, và phần rìa phụ thuộc vào lõi chứ lõi không phụ thuộc ngược lại."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

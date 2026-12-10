@@ -4,6 +4,7 @@
   "title": "Choose the Boundary Before You Choose the Tool",
   "summary": "Before you pick a queue, a database or a framework, name who owns each rule, what must stay consistent and which words mean different things. Then pick tools.",
   "date": "2026-09-29",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

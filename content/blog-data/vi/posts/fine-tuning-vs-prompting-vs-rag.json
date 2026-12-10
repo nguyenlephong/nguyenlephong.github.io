@@ -4,6 +4,7 @@
   "title": "Prompting, RAG hay fine-tuning: gọi đúng tên lỗi trước đã",
   "summary": "Prompt sửa chỉ dẫn mơ hồ, RAG bù kiến thức còn thiếu, fine-tuning giữ một hành vi model không tự giữ được. Cách nhận ra lỗi nào trước khi chọn công cụ để sửa.",
   "date": "2026-08-05",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "AI",

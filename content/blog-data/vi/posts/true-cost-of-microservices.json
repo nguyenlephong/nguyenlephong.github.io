@@ -4,6 +4,7 @@
   "title": "Hoá đơn thật của microservices, từng dòng một",
   "summary": "Microservices cho các team bớt chờ nhau, đổi lại là hoá đơn về vận hành, dữ liệu, observability, test và phối hợp. Từng khoản tốn gì, lúc nào team đã sẵn sàng.",
   "date": "2026-07-10",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Kiến trúc phần mềm",
