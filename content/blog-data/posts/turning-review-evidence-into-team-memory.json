@@ -4,6 +4,7 @@
   "title": "Keep what your code reviews learn",
   "summary": "Good reviews dig up commands, edge cases and reasons, then bury them in a PR thread. How to pick what's worth keeping, where it should live, and how to keep it light.",
   "date": "2026-11-12",
+  "updated": "2026-11-18",
   "readingMinutes": 4,
   "tags": [
     "Ways of Working",

@@ -4,6 +4,7 @@
   "title": "Working With Legacy Code Without Starting Over",
   "summary": "Odd legacy code usually encodes old bug fixes. Pin its behavior with characterization tests, make small safe changes and replace it slice by slice before you rewrite.",
   "date": "2026-08-20",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

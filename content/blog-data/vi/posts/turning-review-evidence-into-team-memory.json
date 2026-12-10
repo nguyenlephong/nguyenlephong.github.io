@@ -24,5 +24,6 @@
       "q": "Làm sao để review không thành gánh viết tài liệu?",
       "a": "Chỉ giữ thứ giúp tiết kiệm thời gian thật hoặc tránh lỗi thật khi chủ đề quay lại và đặt nó ở chỗ mọi người vốn hay nhìn: comment trong code, test, runbook, checklist hoặc decision log. Cuốn SRE của Google cũng nhìn postmortem như vậy: viết tốn công, nên team chọn có chủ đích khi nào mới viết."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

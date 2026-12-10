@@ -4,6 +4,7 @@
   "title": "Do You Need a Service Mesh? Ask Your Incidents First",
   "summary": "What a service mesh really does, what it can't fix, which production numbers to pull first, the failures it adds and how to pilot one with a rollback.",
   "date": "2026-09-16",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

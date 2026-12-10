@@ -4,6 +4,7 @@
   "title": "Designing Defaults That Fail Safely",
   "summary": "Defaults decide what happens when nobody decides. How to pick ones that fail safely: closed for access, off for new flags, explicit timeouts, and fallbacks you can see.",
   "date": "2026-11-10",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

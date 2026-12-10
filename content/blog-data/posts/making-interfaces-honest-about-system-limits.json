@@ -4,6 +4,7 @@
   "title": "Let the Interface Tell the Truth When the System Is Struggling",
   "summary": "Slow, partial, stale or uncertain: how to show real system limits on screen, what the backend must track to do it, and how to word the message so users trust it.",
   "date": "2026-10-26",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

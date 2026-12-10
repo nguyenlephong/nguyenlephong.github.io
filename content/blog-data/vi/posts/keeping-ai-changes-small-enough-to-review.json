@@ -28,5 +28,6 @@
       "q": "Reviewer nên hỏi gì ở một PR có AI tham gia?",
       "a": "Một câu mô tả hành vi thay đổi, các test hay lệnh đã chạy, context đã đưa cho model, những gợi ý đã bị bỏ, và revert thay đổi thì cái gì sẽ hỏng. Lời model tự giải thích diff chỉ nên coi là bản nháp, vẫn phải đọc chính code."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

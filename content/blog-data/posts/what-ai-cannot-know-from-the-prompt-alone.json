@@ -4,6 +4,7 @@
   "title": "What AI Can't Know From the Prompt Alone",
   "summary": "A clear prompt still leaves out the code, the logs, the domain rules and the history behind them. What a model can't see, and which evidence to hand it instead.",
   "date": "2026-10-16",
+  "updated": "2026-11-18",
   "readingMinutes": 4,
   "tags": [
     "AI",

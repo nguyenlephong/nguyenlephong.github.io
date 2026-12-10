@@ -4,6 +4,7 @@
   "title": "Viết acceptance criteria sao cho ai cũng test được",
   "summary": "Acceptance criteria là thứ team chốt lại sau khi bàn với nhau. Bài nói nó từ đâu ra, viết sao cho kiểm được, cần edge case nào, khi nào dùng Given/When/Then.",
   "date": "2026-07-26",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Acceptance Criteria",

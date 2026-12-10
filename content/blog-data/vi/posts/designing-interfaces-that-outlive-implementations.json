@@ -32,5 +32,6 @@
       "q": "Test interface thay vì test implementation là thế nào?",
       "a": "Đặt tên và viết test theo hành vi sản phẩm, mô tả những gì mọi implementation sau này vẫn phải giữ, ví dụ địa chỉ chưa hỗ trợ thì không có mức giá và không báo lỗi. Khi team khác dùng interface, consumer-driven contract test cho mỗi bên dùng ghi kỳ vọng thành test để bên cung cấp chạy ở mọi lần build."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

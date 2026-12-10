@@ -159,6 +159,7 @@
       "title": "Where to Eat in Vietnam: I Built an App That Picks One Place",
       "summary": "Where to eat in Vietnam? Ăn Gì is a free web app that picks one place near you or where you are heading, with directions and a food-by-province guide.",
       "date": "2026-11-17",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Side Projects",
@@ -180,6 +181,7 @@
       "title": "The First Five Minutes of a System Design Interview",
       "summary": "Before you draw a box: the questions that change a design, a one-minute scale estimate, how to say assumptions out loud and where the gaps between boxes hide.",
       "date": "2026-11-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -201,6 +203,7 @@
       "title": "Keep what your code reviews learn",
       "summary": "Good reviews dig up commands, edge cases and reasons, then bury them in a PR thread. How to pick what's worth keeping, where it should live, and how to keep it light.",
       "date": "2026-11-12",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -222,6 +225,7 @@
       "title": "What Thirty Days of Small Notes Can Teach You",
       "summary": "One line a day for a month: what diary studies found, what to write in each note, how to read the pile on day 30, and how 326 food notes turned into an app.",
       "date": "2026-11-12",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -243,6 +247,7 @@
       "title": "Let AI Widen the Search. Keep the Judgment.",
       "summary": "AI is great at listing leads fast and weak at choosing which source to trust. How to split search from judgment, with an incident example and a source receipt prompt.",
       "date": "2026-11-11",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -264,6 +269,7 @@
       "title": "Protecting Focus in a Busy Team",
       "summary": "Focus breaks down at the team level, so solo hacks only go so far. What research on interruptions shows, and the norms that give engineers real thinking time back.",
       "date": "2026-11-10",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -285,6 +291,7 @@
       "title": "Designing Defaults That Fail Safely",
       "summary": "Defaults decide what happens when nobody decides. How to pick ones that fail safely: closed for access, off for new flags, explicit timeouts, and fallbacks you can see.",
       "date": "2026-11-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -306,6 +313,7 @@
       "title": "Making Handoffs Honest About What Is Unknown",
       "summary": "Why \"should be fine\" in a handoff hides a guess, and how to label each claim as verified, assumed or unknown so the next owner knows what to trust and what to test.",
       "date": "2026-11-09",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -327,6 +335,7 @@
       "title": "Done Means Someone Else Can Pick It Up",
       "summary": "\"Basically done\" is a risky place to stop. What finishing properly includes, why loose ends come back to bite, and five questions to answer before you close a ticket.",
       "date": "2026-11-08",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -348,6 +357,7 @@
       "title": "Ask the AI to Name Its Assumptions First",
       "summary": "AI fills the gaps in your question with guesses it rarely mentions. Why models do that, a prompt that brings them out, and how to check the ones your code rests on.",
       "date": "2026-11-08",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -369,6 +379,7 @@
       "title": "Keep a Friction Log Before the Blame Starts",
       "summary": "Small delays turn into stories about people. A two-week friction log for your team, a script that measures PR review wait, and how to pick the first fix.",
       "date": "2026-11-07",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -390,6 +401,7 @@
       "title": "Keep Data Contracts Small Enough to Trust",
       "summary": "Wide data contracts get depended on in ways nobody planned. How to keep APIs and events small: one meaning per field, consumer-driven tests and safe schema changes.",
       "date": "2026-11-07",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -411,6 +423,7 @@
       "title": "Keep Checklists Close to the Work",
       "summary": "A checklist nobody opens can't catch anything. Put short, concrete checklists at the pause points where work happens: PR templates, deploy steps, runbooks, handoffs.",
       "date": "2026-11-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -432,6 +445,7 @@
       "title": "Find the Way Back Before You Decide",
       "summary": "Many decisions feel permanent only because nobody has described how to undo them. How to tell one-way doors from two-way doors, and how to build the way back.",
       "date": "2026-11-05",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -453,6 +467,7 @@
       "title": "Treat AI Suggestions as Draft Evidence",
       "summary": "AI suggestions often sound right and turn out almost right. Treat each one as a lead: turn the claim into a check against logs, tests or source before you act on it.",
       "date": "2026-11-05",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -474,6 +489,7 @@
       "title": "Making Room for the Reviewer Who Doesn't Speak First",
       "summary": "Live reviews reward whoever talks first. Written context, a few minutes of reading, specific prompts and clear deadlines let careful reviewers shape the decision too.",
       "date": "2026-11-04",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -495,6 +511,7 @@
       "title": "Choose Boring Boundaries, on Purpose",
       "summary": "Why good module boundaries look plain: each change lands in one place, no flag-stuffed abstractions, lines follow language and teams, and a clear rule for what crosses.",
       "date": "2026-11-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -516,6 +533,7 @@
       "title": "Status Updates People Can Actually Act On",
       "summary": "A status update is a coordination tool. Lead with the ask, show evidence, name an owner, give a next-update time and say what readers don't need to do.",
       "date": "2026-11-03",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -537,6 +555,7 @@
       "title": "Wait for the Whole Story Before You Call It",
       "summary": "When a project slips, act today and judge later. How to split those two clocks, write the timeline forward and send a useful message before you know why.",
       "date": "2026-11-02",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -558,6 +577,7 @@
       "title": "Keep AI Changes Small Enough to Actually Review",
       "summary": "AI makes big diffs cheap to write, not cheap to review. How to prompt for small changes, split mixed intent and review AI-assisted PRs with real evidence.",
       "date": "2026-11-01",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -579,6 +599,7 @@
       "title": "What Good Ownership Looks Like Day to Day",
       "summary": "Owning work means a clear next decision, handoffs someone else can pick up, and honest updates on what you don’t know yet. Being online all day is a different job.",
       "date": "2026-11-01",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -600,6 +621,7 @@
       "title": "Design the Escape Hatch Before Someone Builds a Back Door",
       "summary": "Every production system needs emergency paths. How to build ones that are narrow, logged and rehearsed, so the 2 a.m. fix never becomes a hidden back door.",
       "date": "2026-10-30",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -621,6 +643,7 @@
       "title": "Close the Loop Before You Start the Next One",
       "summary": "Before jumping to the next task, spend five minutes on the last one: what changed, how you know, what is left. It helps the next person, your planning and your own focus.",
       "date": "2026-10-29",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -642,6 +665,7 @@
       "title": "Sometimes Progress Means Taking Things Away",
       "summary": "People default to adding: more tasks, more charts, more code. What research on subtraction found, why deleting counts as progress, and how to spot weight worth removing.",
       "date": "2026-10-28",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -663,6 +687,7 @@
       "title": "Let AI Write the Boring First Draft",
       "summary": "AI is great at turning scattered notes into a plain first draft people can argue with. How to brief it, why plain beats polished and what the human pass must check.",
       "date": "2026-10-27",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -684,6 +709,7 @@
       "title": "Ask for Help While the Problem Is Still Small",
       "summary": "Asking early feels exposed, yet people say yes more often than we expect. When to ask, how to ask in two lines, and how to answer so your team keeps asking early.",
       "date": "2026-10-27",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -705,6 +731,7 @@
       "title": "Let the Interface Tell the Truth When the System Is Struggling",
       "summary": "Slow, partial, stale or uncertain: how to show real system limits on screen, what the backend must track to do it, and how to word the message so users trust it.",
       "date": "2026-10-26",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -726,6 +753,7 @@
       "title": "Keep Meeting Notes Close to the Decisions They Made",
       "summary": "A five-line decision block at the end of each meeting, copied into the ticket and the PR, saves the next teammate from asking why the team chose what it chose.",
       "date": "2026-10-25",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -747,6 +775,7 @@
       "title": "The Relief of Finally Naming the Problem",
       "summary": "\"Communication issue\" fixes nothing. Why a precise problem name cuts blame, points to a next step, and how to shrink a vague complaint to one sentence people can act on.",
       "date": "2026-10-23",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -768,6 +797,7 @@
       "title": "Ask Your AI Assistant What Its Answer Stands On",
       "summary": "A fluent AI answer built on two files looks the same as one built on twenty. Ask which files, logs and tests it used. That beats asking it to explain itself.",
       "date": "2026-10-23",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -789,6 +819,7 @@
       "title": "Why Good Teams Surface Risk Early (Without the Panic)",
       "summary": "Hidden risk only gets more expensive. How good teams name risks early, write them so they can be tested, run a premortem and react so people keep speaking up.",
       "date": "2026-10-22",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -810,6 +841,7 @@
       "title": "Designing for the Change You Can Actually See",
       "summary": "Every abstraction has a running cost. How to find the changes your code has really seen, where flexibility pays off, and when a short note beats another layer.",
       "date": "2026-10-21",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -831,6 +863,7 @@
       "title": "Writing Next Steps That Actually Help",
       "summary": "\"We'll follow up\" isn't a next step. Give it one owner, a visible verb, the evidence to bring back and a clear point to stop, and the work moves the very next morning.",
       "date": "2026-10-21",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -852,6 +885,7 @@
       "title": "Carrying Uncertainty Without Stalling the Work",
       "summary": "Unknowns don't have to stop a project. Name each one specifically, decide whether it blocks, give it an owner and a next check, and decide with open questions on record.",
       "date": "2026-10-20",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -873,6 +907,7 @@
       "title": "Letting AI Draft While Humans Keep the Map",
       "summary": "AI can draft a patch in seconds. Knowing where it belongs is still the team's job: what Naur and METR say about that gap, and habits for context and review.",
       "date": "2026-10-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -894,6 +929,7 @@
       "title": "What Small Code Reviews Teach Your Team",
       "summary": "A ten-line PR rarely matters to the product, but its review teaches the team how to talk about quality. What Google's research found, and what to change in yours.",
       "date": "2026-10-19",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -915,6 +951,7 @@
       "title": "Name a Boundary, Then Give It Examples",
       "summary": "A layer name on a diagram feels clear until the first real ticket arrives. Concrete examples show who owns what, what may cross and where a boundary sits wrong.",
       "date": "2026-10-18",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -936,6 +973,7 @@
       "title": "Making Handoffs Easier to Receive",
       "summary": "What a handoff needs so the next person can start in minutes: status first, decisions with reasons, named risks, a clear next step, and a playback from the receiver.",
       "date": "2026-10-18",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -957,6 +995,7 @@
       "title": "What Vague Words Cost Your Team",
       "summary": "Words like \"cleaner\" or \"soon\" feel harmless in a meeting and turn into rework later. Where the cost of vague language lands, and the simple habits that keep it small.",
       "date": "2026-10-17",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -978,6 +1017,7 @@
       "title": "What AI Can't Know From the Prompt Alone",
       "summary": "A clear prompt still leaves out the code, the logs, the domain rules and the history behind them. What a model can't see, and which evidence to hand it instead.",
       "date": "2026-10-16",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "AI",
@@ -999,6 +1039,7 @@
       "title": "How Trust Grows in Ordinary Follow-Through",
       "summary": "Team trust rarely comes from big rescues. It grows from small promises kept, early heads-ups when dates slip and honest repair, with messages you can copy.",
       "date": "2026-10-15",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -1020,6 +1061,7 @@
       "title": "Keep Architecture Decisions Small Enough to Revisit",
       "summary": "Big architecture decisions are hard to undo. How to spot the one-way doors, split the rest into small records, and write down the signal that says it's time to revisit.",
       "date": "2026-10-14",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -1041,6 +1083,7 @@
       "title": "A Fuzzy Request Deserves One Shared Page",
       "summary": "When a quick request grows corners, write one shared page: what changes, who it affects, real examples, open questions with owners, and the decisions made so far.",
       "date": "2026-10-14",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Ways of Working",
@@ -1062,6 +1105,7 @@
       "title": "The Case for a Slightly Slower First Answer",
       "summary": "The first answer in a thread tends to anchor everything after it. Why a short pause with a purpose beats a fast guess, and how to buy that time without going silent.",
       "date": "2026-10-13",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -1083,6 +1127,7 @@
       "title": "Using AI Without Handing Over Your Judgment",
       "summary": "AI can map a code path and draft a patch in seconds. What research says about confidence, security and learning, and the habits that keep the final call with you.",
       "date": "2026-10-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1104,6 +1149,7 @@
       "title": "How to Say \"Not Yet\" to a Release Without Becoming the Blocker",
       "summary": "A good \"not yet\" names what's missing, who owns it and when you'll decide again. How to pause a release with evidence, and the options between shipping and waiting.",
       "date": "2026-10-12",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1125,6 +1171,7 @@
       "title": "Interfaces That Outlive the Code Behind Them",
       "summary": "How to design an interface that survives rewrites: hide what's likely to change, mind Hyrum's Law, publish late, test the promise, evolve it without breaking callers.",
       "date": "2026-10-12",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -1146,6 +1193,7 @@
       "title": "When Scope Changes, Ask What Moves Out",
       "summary": "New work will land mid-sprint. Make the plan visible, ask what moves out, hammer the request down and name the trade-off out loud so nobody absorbs it in silence.",
       "date": "2026-10-11",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -1167,6 +1215,7 @@
       "title": "How to Stay Consistent When the Week Falls Apart",
       "summary": "One missed day costs almost nothing. What habit research and the removal of GitHub streaks show, plus a bad-day version of four developer habits.",
       "date": "2026-10-10",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -1188,6 +1237,7 @@
       "title": "Using AI to Read a Codebase You Didn't Write",
       "summary": "How to use AI in your first days on an unfamiliar codebase: prompts that trace real flows, how to check what the tool tells you and which paths to read yourself.",
       "date": "2026-10-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1209,6 +1259,7 @@
       "title": "Your Reviewer Is the Code's First Future Reader",
       "summary": "Your reviewer is the first person to read the change without your memory of it. Use that moment to move hidden context into names, tests and the PR before it fades.",
       "date": "2026-10-09",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -1230,6 +1281,7 @@
       "title": "Refactoring Toward a Clearer Core, One Small Step at a Time",
       "summary": "Trace one business rule, pin its behavior with characterization tests, give it one home and one name, and ship small refactors that make the next change easy.",
       "date": "2026-10-08",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1251,6 +1303,7 @@
       "title": "Managing Dependencies Without Finding Someone to Blame",
       "summary": "Late dependencies turn into blame. Write each one down, make \"owner\" mean the next action, plan handoffs with slack and design the fallback before you need it.",
       "date": "2026-10-08",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -1272,6 +1325,7 @@
       "title": "How Sure Is 90% Sure? Confidence vs Evidence",
       "summary": "Developers who say 90% sure are right about 60 to 70% of the time. A better way to ask for estimates, a prediction log, and when to trust a gut feeling.",
       "date": "2026-10-07",
+      "updated": "2026-12-05",
       "readingMinutes": 5,
       "tags": [
         "Reflection",
@@ -1293,6 +1347,7 @@
       "title": "From a Great AI Demo to Behavior Users Can Depend On",
       "summary": "What changes between an AI demo and production: a written behavior spec, real evals, recovery paths, guardrails for a model that gets fooled, monitoring, pinned models.",
       "date": "2026-10-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1314,6 +1369,7 @@
       "title": "When Silence in a Team Becomes a Signal",
       "summary": "Three seconds of silence after \"any concerns?\" isn’t always a yes. What team silence can mean, why speaking up feels risky, and simple ways to hear it early.",
       "date": "2026-10-06",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1335,6 +1391,7 @@
       "title": "Architecture Decision Records for Your Future Teammates",
       "summary": "Code shows a system's shape but never the reason. A one-page decision record keeps the context, the options you rejected and the signal that says to revisit it.",
       "date": "2026-10-05",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -1356,6 +1413,7 @@
       "title": "A Decision Log Busy Teams Will Actually Keep",
       "summary": "A decision log is a few lines per decision: what you chose, what you dropped, why, who owns it and when to revisit. A format busy teams actually keep up with.",
       "date": "2026-10-05",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Ways of Working",
@@ -1377,6 +1435,7 @@
       "title": "The Note You Come Back To",
       "summary": "Some notes only make sense months later. Why hindsight rewrites your memory, how to write a note your future self can use, and what to do when you read it again.",
       "date": "2026-10-03",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Reflection",
@@ -1398,6 +1457,7 @@
       "title": "The Feedback Loop That Makes AI Work Better Every Week",
       "summary": "The first AI draft is cheap. The value comes after: check it against evidence, record what it missed and feed that lesson back so the next request starts smarter.",
       "date": "2026-10-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1419,6 +1479,7 @@
       "title": "How to Ask for Help So It's Easy to Say Yes",
       "summary": "People agree to help more often than we expect. How to package a clear ask, who to ask, and how to help a teammate without taking over their keyboard.",
       "date": "2026-10-01",
+      "updated": "2026-11-17",
       "readingMinutes": 4,
       "tags": [
         "Engineering Culture",
@@ -1440,6 +1501,7 @@
       "title": "Choose the Boundary Before You Choose the Tool",
       "summary": "Before you pick a queue, a database or a framework, name who owns each rule, what must stay consistent and which words mean different things. Then pick tools.",
       "date": "2026-09-29",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Architecture",
@@ -1461,6 +1523,7 @@
       "title": "When the Roadmap Meets Real Capacity",
       "summary": "A roadmap only helps once it survives a talk about real capacity. Count the hidden work, keep priority apart from order, say no cleanly and check the plan every week.",
       "date": "2026-09-27",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Roadmap Planning",
@@ -1482,6 +1545,7 @@
       "title": "It Takes a Little Nerve to Write the First Rough Note",
       "summary": "Why the first rough note is the hardest one to write, what Paul Graham and Anne Lamott say about bad first drafts, and a four-line template to get a messy idea down.",
       "date": "2026-09-26",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Writing",
@@ -1503,6 +1567,7 @@
       "title": "The Cost of Trusting a Fluent AI Answer",
       "summary": "Smooth AI answers feel finished before anyone checks them. Why fluency reads as truth, what the data shows it costs, and five habits that get past the polish.",
       "date": "2026-09-26",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -1524,6 +1589,7 @@
       "title": "A Simple Script for Hard Feedback Conversations",
       "summary": "Hard feedback goes better with a script: write down what you saw and its impact, ask for their side, agree on one visible change, then follow up when it works.",
       "date": "2026-09-25",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1545,6 +1611,7 @@
       "title": "Observability Is a Design Decision",
       "summary": "Whether production can explain itself depends on choices made before release: event names, one trace ID through every hop, and alerts that point at user pain.",
       "date": "2026-09-24",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1566,6 +1633,7 @@
       "title": "Cross-Functional Teams Work When They Share One Outcome",
       "summary": "What makes a cross-functional team real: a shared outcome, fewer handoffs, ownership with names attached, specialists who stay specialists, and disagreement put to work.",
       "date": "2026-09-23",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Cross-Functional Teams",
@@ -1587,6 +1655,7 @@
       "title": "When You're the Only Developer on the Project",
       "summary": "Building software alone is fast and free, but feedback goes missing and every decision lands on you. A few habits help: decision records, borrowed review, firm basics.",
       "date": "2026-09-22",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Solo Developer",
@@ -1608,6 +1677,7 @@
       "title": "What a Vector Database Actually Does, and Where It Trips Up",
       "summary": "How vector databases let 'money back' find 'refund': embeddings, distance, approximate indexes like HNSW, filters, hybrid search, freshness and storage cost.",
       "date": "2026-09-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1629,6 +1699,7 @@
       "title": "Innovation in Teams Starts With Noticing Friction",
       "summary": "Most team innovation starts with someone noticing friction. How safety, slack time, user context, small experiments and clear constraints help good ideas ship.",
       "date": "2026-09-21",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -1650,6 +1721,7 @@
       "title": "The Outbox Pattern: Stop Losing Events Between Commit and Publish",
       "summary": "Why saving to the database and then publishing to a broker can lose events, how a transactional outbox closes the gap, and what relays and consumers still need.",
       "date": "2026-09-21",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -1671,6 +1743,7 @@
       "title": "Engineering OKRs That Measure Real Change",
       "summary": "How engineering teams can write OKRs that work: key results as evidence, committed vs aspirational goals, DORA metrics without gaming, and a mid-quarter check-in.",
       "date": "2026-09-20",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "OKRs",
@@ -1692,6 +1765,7 @@
       "title": "One New Language a Year, No Fluency Required",
       "summary": "Why learning one new programming or spoken language a year pays off even if you never ship it, how to pick one that stretches you, and how to keep the year small.",
       "date": "2026-09-19",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Learning",
@@ -1713,6 +1787,7 @@
       "title": "AI in Cybersecurity, on Both Sides of the Alert",
       "summary": "How AI helps security teams triage alerts, review code and run incidents, how attackers use it as of November 2026, and how to keep the AI tool from becoming the hole.",
       "date": "2026-09-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1734,6 +1809,7 @@
       "title": "Office Politics, Played in Daylight",
       "summary": "Politics is what happens when facts alone can't settle a decision. How to read incentives, pre-align in the open, disagree and commit, and know when to walk away.",
       "date": "2026-09-18",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -1755,6 +1831,7 @@
       "title": "Do You Need a Service Mesh? Ask Your Incidents First",
       "summary": "What a service mesh really does, what it can't fix, which production numbers to pull first, the failures it adds and how to pilot one with a rollback.",
       "date": "2026-09-16",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1776,6 +1853,7 @@
       "title": "Trunk-Based Development: Merge Small, Merge Daily",
       "summary": "Trunk-based development keeps branches short and merges small changes daily. What DORA found, how flags hide unfinished work, and the review and test habits it needs.",
       "date": "2026-09-15",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Trunk-Based Development",
@@ -1797,6 +1875,7 @@
       "title": "How to Get Unstuck From Analysis Paralysis",
       "summary": "Research that started as care can turn into a way to avoid choosing. Sort one-way from two-way doors, ask what would change your mind, and run a timeboxed spike.",
       "date": "2026-09-13",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Decision Making",
@@ -1818,6 +1897,7 @@
       "title": "Reducing Hallucinations in LLMs, One Layer at a Time",
       "summary": "Hallucinations rarely look wrong. How to cut them in a real AI feature: tighter tasks, better retrieval, quote-backed citations, room to say 'I don't know' and evals.",
       "date": "2026-09-13",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -1839,6 +1919,7 @@
       "title": "Mentor vs Sponsor: The Difference and How to Find a Sponsor",
       "summary": "Mentor vs sponsor: a mentor advises you, a sponsor puts your name forward in rooms you're not in. What the research shows, and how to find or be a sponsor at work.",
       "date": "2026-09-12",
+      "updated": "2026-12-08",
       "readingMinutes": 10,
       "tags": [
         "Engineering Culture",
@@ -1860,6 +1941,7 @@
       "title": "Event Sourcing for Beginners: Keep the Whole Story",
       "summary": "Event Sourcing stores every change as an event and rebuilds state from that history. How it works, what it buys you, what it costs, and where plain CRUD is fine.",
       "date": "2026-09-10",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -1881,6 +1963,7 @@
       "title": "Is TDD Worth the Time? What the Evidence Says",
       "summary": "TDD costs time up front and pays it back on some code, not all. What the studies found, where test-first earns its keep, where it gets in the way, and how to decide.",
       "date": "2026-08-07",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "TDD",
@@ -1902,6 +1985,7 @@
       "title": "Reading Code Is Harder Than Writing It",
       "summary": "Developers spend most of their time understanding code, and that counts as real work. How to trace one path, pin behavior with a test and hold off on the rewrite.",
       "date": "2026-08-06",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -1923,6 +2007,7 @@
       "title": "Prompting, RAG or Fine-Tuning? Name the Failure First",
       "summary": "Prompting fixes unclear instructions, RAG fixes missing knowledge and fine-tuning fixes behavior a model can't hold. How to tell which failure you're actually looking at.",
       "date": "2026-08-05",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -1944,6 +2029,7 @@
       "title": "Onboarding That Actually Helps New Teammates",
       "summary": "Good onboarding gives new teammates a map, a buddy, small real tasks and a safe place to ask. What to prepare, what research says, and how to tell if it's working.",
       "date": "2026-08-04",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -1965,6 +2051,7 @@
       "title": "Saga Pattern in Microservices: How to Undo Half a Checkout",
       "summary": "The saga pattern in plain words: why 2PC is a poor fit across services, how compensating transactions undo a step, and choreography vs orchestration.",
       "date": "2026-08-04",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -1986,6 +2073,7 @@
       "title": "Retros That Actually Change How the Team Works",
       "summary": "Most retros end with a wall of notes and no next move. How to pick one small experiment, give it an owner, keep it safe to speak up, and check next week that it worked.",
       "date": "2026-08-02",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Retrospectives",
@@ -2007,6 +2095,7 @@
       "title": "What Junior Developers Actually Need From a Mentor",
       "summary": "New grads can code. They get stuck on context and on asking for help. How to brief a task, show your reasoning, allow safe mistakes and read their questions as signals.",
       "date": "2026-08-02",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Engineering",
@@ -2028,6 +2117,7 @@
       "title": "Ethics in AI Products Starts in the Feature Brief",
       "summary": "AI ethics is mostly product work: consent, data limits, fairness checks, real human review, honest explanations and harm metrics, plus the laws in force as of Nov 2026.",
       "date": "2026-07-31",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -2049,6 +2139,7 @@
       "title": "Async Communication for Remote Teams",
       "summary": "A remote team runs on messages someone can act on half a day later. How to write the whole thought, record decisions, set reply tiers and leave a handoff that works.",
       "date": "2026-07-31",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -2070,6 +2161,7 @@
       "title": "What Belongs in Your API Gateway (and What Doesn't)",
       "summary": "What an API gateway should own (routing, token checks, rate limits, tracing), when a BFF earns its keep, and how to keep the gateway from becoming your next monolith.",
       "date": "2026-07-30",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -2091,6 +2183,7 @@
       "title": "RAG Basics: Search First, Answer Second",
       "summary": "How retrieval-augmented generation works, from chunks and embeddings to cited answers, and how to tell which layer broke when a RAG answer comes back wrong.",
       "date": "2026-07-29",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -2112,6 +2205,7 @@
       "title": "The Case for a Boring Tech Stack",
       "summary": "Boring tech is tech whose failure modes you already know. Why that helps on-call, hiring and maintenance, how to spend innovation tokens, and when boring turns into debt.",
       "date": "2026-07-28",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -2133,6 +2227,7 @@
       "title": "Hexagonal Architecture on One Real Feature, Start to Finish",
       "summary": "One refund button, built the hexagonal way: write the rule as a sentence, name ports after the feature, test the core with fakes, and know when to skip it.",
       "date": "2026-07-28",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -2154,6 +2249,7 @@
       "title": "Writing Acceptance Criteria People Can Actually Test",
       "summary": "Acceptance criteria are the written trace of a conversation. Where they come from, how to make them observable, which edge cases matter, and when Given/When/Then helps.",
       "date": "2026-07-26",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Acceptance Criteria",
@@ -2175,6 +2271,7 @@
       "title": "Kanban or Scrum? Start With How Work Reaches Your Team",
       "summary": "Kanban and Scrum answer different questions. Pick by looking at how work arrives, how much is in progress and what kind of promise your stakeholders need.",
       "date": "2026-07-25",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Kanban",
@@ -2196,6 +2293,7 @@
       "title": "Perfect Code Is the Wrong Target",
       "summary": "One more polish pass on working code feels like care, yet it mostly delays feedback. Why better beats perfect, and how to aim for code your team can review and change.",
       "date": "2026-07-23",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -2216,6 +2314,7 @@
       "title": "Why Long AI Chats Lose the Thread",
       "summary": "Bigger context windows still degrade as they fill up. What the research says about long inputs, and how to keep a working set, write state notes and restart chats.",
       "date": "2026-07-23",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -2237,6 +2336,7 @@
       "title": "When Your Best Engineer Is Hard to Work With",
       "summary": "Fast, skilled and hard to work with. What research says about the cost of one harmful teammate, why teams keep paying it, and how to set boundaries with room to repair.",
       "date": "2026-07-22",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
@@ -2258,6 +2358,7 @@
       "title": "Hiring for Potential or Experience? Look at the Evidence First",
       "summary": "Years of experience predict job performance only weakly. How to weigh potential against experience using real evidence, the team's next year and the coaching you have.",
       "date": "2026-07-22",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -2279,6 +2380,7 @@
       "title": "How Much Testing Does an AI Answer Need?",
       "summary": "An AI answer is a claim until something outside the model backs it up. How to size the check to the cost of being wrong, with a bug walkthrough, a table and a PR note.",
       "date": "2026-07-20",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -2301,6 +2403,7 @@
       "title": "Why Good Preparation Looks Like Nothing Happened",
       "summary": "Good prep shows up as a release nobody remembers. Why teams reward firefighting over prevention, how a premortem helps, and how to leave a trace of the work behind it.",
       "date": "2026-07-19",
+      "updated": "2026-11-18",
       "readingMinutes": 4,
       "tags": [
         "Personal Growth",
@@ -2321,6 +2424,7 @@
       "title": "The Daily Standup That Changes Decisions",
       "summary": "A standup where everyone updates but nothing gets decided has done half its job. How to end yours with a clear call: what finishes first, what waits, who helps whom.",
       "date": "2026-07-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -2342,6 +2446,7 @@
       "title": "The Best AI Ideas Start in Your Most Boring Chores",
       "summary": "Useful AI ideas come from the chores you repeat every week. How to split work into reading and deciding, test the jagged frontier and pilot with a human gate.",
       "date": "2026-07-17",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -2363,6 +2468,7 @@
       "title": "Event-Driven Architecture: Events vs Requests, Queues vs Streams",
       "summary": "Event-driven architecture in plain words: events vs requests, event notification vs state transfer, message queue vs event stream, and idempotent consumers.",
       "date": "2026-06-18",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -2386,6 +2492,7 @@
       "title": "Who Owns the Data Once Your Services Split Up?",
       "summary": "When services stop sharing a database, you lose JOINs and cross-service transactions. Here's who should own what, and which pattern fills each gap.",
       "date": "2026-06-18",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Software Architecture",
@@ -2409,6 +2516,7 @@
       "title": "Timeouts, Retries and Circuit Breakers: Stop One Slow Service From Taking Down the Rest",
       "summary": "A call that leaves your process can hang, fail or run twice. How timeouts, jittered retries, idempotency keys and circuit breakers stop that failure from spreading.",
       "date": "2026-06-17",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -2432,6 +2540,7 @@
       "title": "Scaling a Database: Climb the Ladder Before You Shard",
       "summary": "Before you shard, read the query plan. The order that works for scaling a database: indexes, a bigger box, read replicas, a cache, then sharding, and what each costs.",
       "date": "2026-06-20",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -2455,6 +2564,7 @@
       "title": "Observability at Scale: Logs, Metrics, Traces and Picking a Tool",
       "summary": "Observability at scale in plain words: what logs, metrics and traces each answer, how one trace ID ties them, and how to test a tool before you grow.",
       "date": "2026-06-19",
+      "updated": "2026-12-08",
       "readingMinutes": 14,
       "tags": [
         "Software Architecture",
@@ -2478,6 +2588,7 @@
       "title": "The Real Bill for Microservices, Line by Line",
       "summary": "Microservices give teams room to move, and the bill comes in operations, data, observability, testing and coordination. What each line costs and how to tell you're ready.",
       "date": "2026-07-10",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -2501,6 +2612,7 @@
       "title": "Cognitive Debt in AI Coding: What It Is and How to Pay It Back",
       "summary": "Cognitive debt is code your team ships but can't explain. Why AI coding grows it, what MIT, Anthropic and METR found, and habits that pay it back.",
       "date": "2026-07-03",
+      "updated": "2026-12-08",
       "readingMinutes": 14,
       "tags": [
         "AI",
@@ -2523,6 +2635,7 @@
       "title": "What LLMs Actually Understand (and What They Don't)",
       "summary": "LLMs do more than autocomplete and less than a colleague. What research shows about how they handle language, where it breaks and how to match your checks to the stakes.",
       "date": "2026-07-10",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -2545,6 +2658,7 @@
       "title": "Lean Business Analysis: Start with the Need Behind the Request",
       "summary": "Before anyone writes a requirement, find the need behind the request. A practical look at Lean BA: value, needs assessment, five whys and a business case people use.",
       "date": "2026-06-29",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2569,6 +2683,7 @@
       "title": "Lean BA Planning: Who to Learn From, and How",
       "summary": "Lean BA planning in practice: decide what you need to learn, map stakeholders beyond names, pick predictive or adaptive rhythm and match elicitation to the question.",
       "date": "2026-06-30",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2593,6 +2708,7 @@
       "title": "Requirements Modeling: Five Kinds of Pictures That Catch Gaps Early",
       "summary": "Scope, process, rule, data and interface models, worked through one refund flow. When a sentence starts to wobble, draw it and find the gaps while they're cheap.",
       "date": "2026-06-30",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Business Analysis",
@@ -2617,6 +2733,7 @@
       "title": "Requirements after sign-off: quality, traceability and checking that it worked",
       "summary": "Sign-off is a checkpoint. How to write requirements people can test, prioritize honestly, trace them through change, and check that the shipped solution worked.",
       "date": "2026-07-01",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Analysis",
@@ -2641,6 +2758,7 @@
       "title": "Data: Your Numbers Should Work Like a Clean Windshield",
       "summary": "A few weekly numbers, each with an owner, let leaders spot trouble early. Notes on the EOS book Data: testing gut feel, swapping hope for evidence, fewer surprises.",
       "date": "2026-06-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2665,6 +2783,7 @@
       "title": "Data: A One-Page Scorecard That Spots Trouble Early",
       "summary": "How the EOS Scorecard works: five to 15 weekly numbers, one owner each, picked by working backward from results, read as a 13-week trend, and the traps to avoid.",
       "date": "2026-06-22",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2689,6 +2808,7 @@
       "title": "Data: Everyone Has a Number, So Nobody Has to Guess",
       "summary": "Everyone Has a Number from EOS: one well-chosen number tells each person what doing well looks like, lets managers stop hovering and shows where to coach when it slips.",
       "date": "2026-06-23",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Business Data",
@@ -2713,6 +2833,7 @@
       "title": "Data: Revenue Isn't Cash, and Neither Is Paper Profit",
       "summary": "Notes on the Cash chapter of Data: why a company that sells well and shows a profit can still run short, how growth eats cash, and how to give each cash driver one owner.",
       "date": "2026-06-24",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Business Data",
@@ -2737,6 +2858,7 @@
       "title": "Software Measurement and Estimation: Numbers That Help You Decide",
       "summary": "Notes from Laird and Brennan's book: pick metrics from a real decision, give estimates as ranges with assumptions, read bugs as process data and retire stale charts.",
       "date": "2026-06-28",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Measurement",
@@ -2759,6 +2881,7 @@
       "title": "Agile Estimating and Planning: Treat Every Estimate as a Conversation",
       "summary": "Mike Cohn's most useful planning ideas: story points for size, velocity for dates, planning poker to surface hidden assumptions, and why ideal days aren't calendar days.",
       "date": "2026-06-26",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "Agile Estimating",
@@ -2781,6 +2904,7 @@
       "title": "Agile Release Planning That Bends Without Breaking",
       "summary": "Notes from Mike Cohn's Agile Estimating and Planning: rank work by value and risk, slice stories thin, keep a visible cut line and report scope growth honestly.",
       "date": "2026-06-26",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Agile Planning",
@@ -2803,6 +2927,7 @@
       "title": "Agile Is Dead, Long Live Agile",
       "summary": "When people say Agile is dead, they usually mean the ceremonies and the velocity charts. Here's how to tell which feedback loop broke, and a small way to repair each one.",
       "date": "2026-07-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -2825,6 +2950,7 @@
       "title": "Design of Everyday Things: Screens That Explain Themselves",
       "summary": "Don Norman's Design of Everyday Things, read for software teams: discoverability, signifiers, mapping, feedback and the mental model your screens teach users.",
       "date": "2026-06-25",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "UX Design",
@@ -2847,6 +2973,7 @@
       "title": "When “Human Error” Is Really a Design Problem",
       "summary": "Don Norman's chapter on human error, read for software teams: slips vs mistakes, prod-vs-staging mode errors, forcing functions, undo and root causes without blame.",
       "date": "2026-06-24",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Human Error",
@@ -2869,6 +2996,7 @@
       "title": "Three Levels of AI Literacy, From Prompts to Agents",
       "summary": "Three levels of working with AI: one well-framed request, a workflow you can rerun, and a small agent system with clear limits. Plus when to stay at the simpler level.",
       "date": "2026-07-07",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "AI",
@@ -2891,6 +3019,7 @@
       "title": "Your Fear of AI Is About the Size of Your Plans",
       "summary": "When AI makes building cheap, small plans feel threatened and big ones get fuel. Why to aim bigger, what Jevons really found, and what the hiring data warns.",
       "date": "2026-06-16",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -2913,6 +3042,7 @@
       "title": "From Software Engineer to Technical Manager: Three Habits to Rewrite",
       "summary": "Moving into management rewrites the habits that got you promoted: how you see code, how you count a good day and how you hand off work, with real examples.",
       "date": "2026-06-16",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
@@ -2935,6 +3065,7 @@
       "title": "From SDLC to ADLC: What Changes When Agents Write the Code",
       "summary": "Agents don't erase the SDLC phases. They change who runs each step, how fast feedback comes back and where a person checks the work. Sourced, with a way to start.",
       "date": "2026-06-14",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "AI",
@@ -2957,6 +3088,7 @@
       "title": "Big Corp, Startup or Outsourcing: Same Title, Different Job",
       "summary": "The same engineering title means three different jobs in a big corp, a startup and an outsourcing shop. Where work comes from, who decides, and how to pick a fit.",
       "date": "2026-06-10",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Ways of Working",
@@ -2981,6 +3113,7 @@
       "title": "Working in a Big Corp Without Feeling Like a Cog",
       "summary": "Big companies feel slow for real reasons: blast radius, coordination cost and systems that outlive teams. How to align, ship through the gates and grow on the ladder.",
       "date": "2026-06-10",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Ways of Working",
@@ -3005,6 +3138,7 @@
       "title": "Working in a Startup, Where Ambiguity Is the Job",
       "summary": "A startup is still searching for its business. What that means day to day: many hats, decisions you can undo, tech debt you choose, and writing things down in time.",
       "date": "2026-06-11",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Ways of Working",
@@ -3029,6 +3163,7 @@
       "title": "Working in software outsourcing: scope, clients and shipping on contract",
       "summary": "In outsourcing you build someone else's product to an agreement. How scope, change requests, billing and time zones shape the job, and how to grow a career there.",
       "date": "2026-06-11",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Ways of Working",
@@ -3053,6 +3188,7 @@
       "title": "What Is an AI Agent, and How Is It Different From a Chatbot?",
       "summary": "An AI agent is a model that uses tools in a loop until the job is done. How it differs from a chatbot and a workflow, and the guardrails to set first.",
       "date": "2026-06-12",
+      "updated": "2026-12-08",
       "readingMinutes": 15,
       "tags": [
         "AI",
@@ -3081,6 +3217,7 @@
       "title": "Small AI Workflows That Actually Save You Hours",
       "summary": "A prompt helps once. A saved AI workflow helps every week. How to pick the chores worth saving, keep a human review step, start without code and measure the real payoff.",
       "date": "2026-06-13",
+      "updated": "2026-11-18",
       "readingMinutes": 9,
       "tags": [
         "AI",
@@ -3109,6 +3246,7 @@
       "title": "Five AI Shifts Worth Your Time in 2026 (and What to Do With Them)",
       "summary": "Five AI shifts worth your attention in 2026, each checked against a source, plus a filter for new launches, a ladder for how much to hand over and a 30-day plan.",
       "date": "2026-06-13",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "AI",
@@ -3137,6 +3275,7 @@
       "title": "TDD vs BDD vs DDD vs ATDD: The Difference and Where to Start",
       "summary": "TDD vs BDD vs DDD vs ATDD, explained through one free-delivery bug with three causes. A side-by-side table, plain examples and which one to start with.",
       "date": "2026-06-09",
+      "updated": "2026-12-08",
       "readingMinutes": 14,
       "tags": [
         "TDD",
@@ -3159,6 +3298,7 @@
       "title": "How Scrum Really Runs, from Story Points to Retros",
       "summary": "A field guide to the words on your Scrum board: epics, stories, points, Done, the five events and the charts, plus which team tweaks help and which break it.",
       "date": "2026-06-09",
+      "updated": "2026-11-18",
       "readingMinutes": 13,
       "tags": [
         "Agile",
@@ -3181,6 +3321,7 @@
       "title": "Hexagonal Architecture (Ports and Adapters), Explained With Code",
       "summary": "What hexagonal architecture is, how ports and adapters work in real code, how it compares to Clean and Onion architecture, and when a codebase should skip it.",
       "date": "2026-06-05",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -3209,6 +3350,7 @@
       "title": "Clean, Onion and Hexagonal Architecture Are One Rule Drawn Three Ways",
       "summary": "Hexagonal, Onion and Clean Architecture share one rule: dependencies point inward. What each one adds, how their terms map, and how much your team needs.",
       "date": "2026-06-04",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -3236,6 +3378,7 @@
       "title": "Dependency Injection and Inversion of Control, Without the Magic",
       "summary": "DI is one small move: stop letting a class build its own dependencies and hand them in. Constructor injection, the composition root, containers and the usual traps.",
       "date": "2026-06-03",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "Software Architecture",
@@ -3263,6 +3406,7 @@
       "title": "Group Code by Feature or by Layer? Let the Next Change Decide",
       "summary": "Your top-level folders decide how many places one change touches. When layer-first is fine, when feature or domain folders win, and how to keep boundaries honest.",
       "date": "2026-06-02",
+      "updated": "2026-11-18",
       "readingMinutes": 11,
       "tags": [
         "Software Architecture",
@@ -3290,6 +3434,7 @@
       "title": "Monolith vs Microservices: When to Split and When to Wait",
       "summary": "Monolith vs microservices without the hype: what a modular monolith is, the signs you should split or wait, what Segment and Prime Video learned, and the strangler fig.",
       "date": "2026-06-02",
+      "updated": "2026-12-08",
       "readingMinutes": 10,
       "tags": [
         "Software Architecture",
@@ -3317,6 +3462,7 @@
       "title": "When Micro-Frontends Are Worth It (and What You Pay)",
       "summary": "Micro-frontends let each team ship its own slice of the UI. How the pieces get stitched together, what it really costs to run, and when a tidy monorepo is enough.",
       "date": "2026-06-01",
+      "updated": "2026-11-18",
       "readingMinutes": 13,
       "tags": [
         "Software Architecture",
@@ -3344,6 +3490,7 @@
       "title": "How to Review Code Kindly and Still Catch Bugs (With Examples)",
       "summary": "How to review code kindly: comment on the code, give a reason and a fix direction, label nits and blockers, and keep PRs small. With real comment rewrites.",
       "date": "2026-06-01",
+      "updated": "2026-12-08",
       "readingMinutes": 14,
       "tags": [
         "Engineering Culture",
@@ -3372,6 +3519,7 @@
       "title": "Kind Engineers Still Say the Hard Thing",
       "summary": "Kind and nice aren't the same. How kind engineers give honest feedback, run blameless incidents, say no early and back their teammates, plus the research behind it.",
       "date": "2026-05-31",
+      "updated": "2026-11-17",
       "readingMinutes": 11,
       "tags": [
         "Engineering Culture",
@@ -3399,6 +3547,7 @@
       "title": "How to Write a Good Pull Request (Template and Examples)",
       "summary": "How to write a good pull request: one change per PR, a title that says what it does, and a description with why, how to test and risks. Template and examples.",
       "date": "2026-05-31",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "Engineering Culture",
@@ -3426,6 +3575,7 @@
       "title": "Pull Requests Reviewers Can Approve Without Guessing",
       "summary": "A tidy diff isn't enough. Name the behavior you changed, say why the new way is safer, show evidence and note what stayed the same, so approval isn't a guess.",
       "date": "2026-07-18",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -3447,6 +3597,7 @@
       "title": "How to Give Feedback, and How to Take It",
       "summary": "Feedback runs both ways. The SBI model, when feedback makes work worse, how to make praise useful, and how to hear hard notes without getting defensive.",
       "date": "2026-05-29",
+      "updated": "2026-11-17",
       "readingMinutes": 11,
       "tags": [
         "Engineering Culture",
@@ -3474,6 +3625,7 @@
       "title": "How to Mentor Engineers Without Doing Their Work for Them",
       "summary": "Mentoring is a skill you can practice: pick work one step past someone's reach, say your reasoning out loud, then pull your support back one rung at a time.",
       "date": "2026-05-29",
+      "updated": "2026-11-17",
       "readingMinutes": 12,
       "tags": [
         "Engineering Culture",
@@ -3501,6 +3653,7 @@
       "title": "How AI Is Changing Every Role on a Software Team",
       "summary": "AI now drafts the docs, code and tests. What's left for BAs, POs, PMs, designers, devs and QA is framing, judging and owning the result. A role-by-role look.",
       "date": "2026-06-08",
+      "updated": "2026-11-18",
       "readingMinutes": 12,
       "tags": [
         "AI",
@@ -3523,6 +3676,7 @@
       "title": "Context Engineering vs Prompt Engineering, Explained Simply",
       "summary": "Context engineering is choosing what an AI model sees before it answers. How it differs from prompt engineering, a five-part brief, and why more tokens can hurt.",
       "date": "2026-06-07",
+      "updated": "2026-12-08",
       "readingMinutes": 15,
       "tags": [
         "AI",
@@ -3549,6 +3703,7 @@
       "title": "Everyday Uses of Generative AI, With Prompts You Can Copy",
       "summary": "Everyday uses of generative AI at work and at home: prompts to copy for emails, meal plans, medical letters and study, what never to paste, and how to check answers.",
       "date": "2026-06-08",
+      "updated": "2026-12-08",
       "readingMinutes": 11,
       "tags": [
         "AI",
@@ -3571,6 +3726,7 @@
       "title": "Pre-Mortems: Ask Why the Plan Failed Before You Start",
       "summary": "A pre-mortem asks your team to imagine the plan already failed and explain why. Where it comes from, why it works, and how to run one for releases, careers and goals.",
       "date": "2026-06-21",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Pre-mortem",
@@ -3593,6 +3749,7 @@
       "title": "Breaking Production for the First Time",
       "summary": "Your first production incident feels personal. What to do in the first hour, why rollback beats a rushed hotfix, and how a team turns one bad deploy into guardrails.",
       "date": "2026-07-09",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Personal Growth",
@@ -3614,6 +3771,7 @@
       "title": "Hoang Nguu Son: Reach the Summit, Come Down, Keep Going",
       "summary": "A day on Hoang Nguu Son (972 m) with 150+ Zalo teammates, and what I took back to work: adjust the pace when it's hard, then come down properly before the next climb.",
       "date": "2026-06-21",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Personal Growth",
@@ -3624,7 +3782,6 @@
       ],
       "author": "Nguyen Le Phong",
       "featured": false,
-      "updated": "2026-06-21",
       "locales": [
         "en",
         "vi"
@@ -3636,6 +3793,7 @@
       "title": "When a Busy Team Is Over-Managed and Under-Led",
       "summary": "A team can hit every sprint and still drift. John Kotter's split between management and leadership, how to spot the gap, and small habits that bring direction back.",
       "date": "2026-07-03",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Leadership",
@@ -3659,6 +3817,7 @@
       "title": "Why a Vision Needs a Feel for the Work",
       "summary": "Bennis said leaders do the right thing. Robert Sutton added a corollary: you can't pick the right thing without knowing what it takes to build it. How to stay close.",
       "date": "2026-07-04",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Leadership",
@@ -3682,6 +3841,7 @@
       "title": "Signals or Messages: Why \"Can We Talk?\" Ruins a Weekend",
       "summary": "Vague messages feel safe to send and land as worry. What Zaleznik meant by signals and messages, what uncertainty does to stress, and how to write the clear version.",
       "date": "2026-07-05",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Leadership",
@@ -3705,6 +3865,7 @@
       "title": "Sitting With a Problem You Can't Solve Yet",
       "summary": "When the dashboard goes red, the urge is to do something now. How to stop the bleeding fast, keep the cause question open, and avoid the first idea that sticks.",
       "date": "2026-07-06",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Leadership",
@@ -3728,6 +3889,7 @@
       "title": "Pull, Don't Push: Hand Over the Why With the Work",
       "summary": "Deadlines get work done. A real reason gets people to care about it. What motivation research says about push and pull, and how to hand off work with its why.",
       "date": "2026-07-06",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Leadership",
@@ -3751,6 +3913,7 @@
       "title": "When \"Not a Culture Fit\" Really Means \"Not Like Us\"",
       "summary": "Culture fit sounds careful, but in a well-known study it mostly meant \"similar to me.\" How to turn a vague hunch into named behaviors you can check, and what to hire for.",
       "date": "2026-07-07",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -3773,6 +3936,7 @@
       "title": "Layered or Vertical Slices? Follow Where Your Changes Land",
       "summary": "Layered code groups files by kind; vertical slices group them by request. How each shapes coupling, when sharing pays off, and how to switch one feature at a time.",
       "date": "2026-07-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -3801,6 +3965,7 @@
       "title": "Dependency Direction in Plain Language: Which Way Should Your Imports Point?",
       "summary": "Dependency direction is one rule about who may know what: business rules don't import frameworks, databases or vendor SDKs. A refund example shows why it pays off.",
       "date": "2026-07-17",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -3825,6 +3990,7 @@
       "title": "Eventual Consistency Is a Promise About Time",
       "summary": "Eventual consistency from the user's side: how stale each feature may be, how the screen should say pending, and how to catch data that never catches up.",
       "date": "2026-07-18",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -3849,6 +4015,7 @@
       "title": "How to Run a 1:1 Worth Showing Up For",
       "summary": "A good 1:1 belongs to the engineer: their agenda first, a steady rhythm, real topics instead of status, and a written next step. What Grove, GitLab and the research say.",
       "date": "2026-07-15",
+      "updated": "2026-11-17",
       "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
@@ -3875,6 +4042,7 @@
       "title": "Prompt Engineering Is Mostly Clear Communication",
       "summary": "A good prompt reads like a brief for a sharp new teammate: situation, task, the why, an example and feedback. What vendor guides say, with before-and-after prompts.",
       "date": "2026-07-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -3901,6 +4069,7 @@
       "title": "Saying No as a Developer Without Becoming the Difficult One",
       "summary": "Every yes to a late request gets paid for somehow. How to name the trade-off, tell urgent from loud, offer a smaller shape and say no while there is still time to adjust.",
       "date": "2026-07-13",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Personal Growth",
@@ -3927,6 +4096,7 @@
       "title": "Daily Standup: Stop Reporting, Start Walking the Board",
       "summary": "A study of daily standups found 'what I did yesterday' took the most time of the three questions and rarely led anywhere. Try a board walk that shows what's stuck.",
       "date": "2026-07-11",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Agile",
@@ -3953,6 +4123,7 @@
       "title": "CQRS: How Far Should You Split Reads From Writes?",
       "summary": "CQRS separates the code that changes data from the code that reads it. Where the idea came from, what each side looks like, and how far to split before it costs too much.",
       "date": "2026-09-10",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Software Architecture",
@@ -3975,6 +4146,7 @@
       "title": "What to Celebrate When Something Breaks",
       "summary": "Nobody should cheer an outage. What Google, Eli Lilly and Amy Edmondson's research suggest teams reward after something breaks, and how to make the lessons stick.",
       "date": "2026-09-09",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -3997,6 +4169,7 @@
       "title": "AI in QA: Generating Tests That Actually Catch Bugs",
       "summary": "Where AI helps QA (scenarios, edge cases, test drafts), why generated tests can lock in today's bugs, and what Meta's test generation numbers teach small teams.",
       "date": "2026-09-08",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -4019,6 +4192,7 @@
       "title": "When to Walk Away from a Project",
       "summary": "Every project has a hard middle, and some are real dead ends. How to tell them apart, try one honest fix, set kill criteria with a date, and leave well if you go.",
       "date": "2026-09-07",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Career Growth",
@@ -4041,6 +4215,7 @@
       "title": "Definition of Ready vs Definition of Done, With Examples",
       "summary": "Definition of Ready vs Definition of Done: what each means, what the Scrum Guide actually says, and small DoR and DoD checklists your team can copy and adapt.",
       "date": "2026-09-07",
+      "updated": "2026-12-08",
       "readingMinutes": 10,
       "tags": [
         "Agile",
@@ -4063,6 +4238,7 @@
       "title": "Serverless Trade-offs: What You Hand Over and What You Still Own",
       "summary": "Serverless takes servers off your plate and moves work to retries, limits, cold starts and the bill. What you still own, with real Lambda numbers, and when to skip it.",
       "date": "2026-09-05",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -4085,6 +4261,7 @@
       "title": "Diverse Engineering Teams Start After the Offer Letter",
       "summary": "A diverse team catches more problems, but only when difference reaches the decision. What the research says, plus hiring, meeting and review habits that help.",
       "date": "2026-09-05",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -4107,6 +4284,7 @@
       "title": "What a Local LLM Keeps Private, and What It Doesn't",
       "summary": "A local model keeps prompts on your machine, but privacy depends on the whole workflow: what stays local, what still leaks, the hardware it needs and how to start.",
       "date": "2026-09-03",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -4129,6 +4307,7 @@
       "title": "Are 10x Developers Real? What the Studies Measured",
       "summary": "The 28:1 legend came from 12 programmers in the 1960s. What better data says about the gap between developers, and what really multiplies a team's work.",
       "date": "2026-09-02",
+      "updated": "2026-12-05",
       "readingMinutes": 6,
       "tags": [
         "Software Engineering",
@@ -4151,6 +4330,7 @@
       "title": "Pair Programming: Love It or Hate It?",
       "summary": "What studies found about pairing, which work is worth two people's attention, and how to run sessions (in person or remote) that don't leave everyone drained.",
       "date": "2026-09-02",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Pair Programming",
@@ -4173,6 +4353,7 @@
       "title": "Caching Strategies and the Pitfalls That Bite Later",
       "summary": "Cache-aside, read-through, write-through and write-behind compared, plus TTLs, invalidation order, stampedes and the metrics that show a cache actually helps.",
       "date": "2026-08-31",
+      "updated": "2026-11-18",
       "readingMinutes": 10,
       "tags": [
         "Software Architecture",
@@ -4195,6 +4376,7 @@
       "title": "Managing Up: Talking to Non-Technical Leaders",
       "summary": "When a leader asks \"are we almost done?\", give an answer they can decide on: the conclusion first, impact before mechanism, real options and a number for confidence.",
       "date": "2026-08-30",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -4217,6 +4399,7 @@
       "title": "AI Agents Should Earn Their Autonomy",
       "summary": "Agents that call tools need more than a good prompt. How to grant autonomy step by step: narrow permissions, a clear trust ladder, real evals and a human approver.",
       "date": "2026-08-28",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -4239,6 +4422,7 @@
       "title": "What a Small Side Project Teaches You",
       "summary": "Side projects show you the whole path from idea to release. What recovery research says about them, and how to keep one fun instead of turning it into a second job.",
       "date": "2026-08-28",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -4261,6 +4445,7 @@
       "title": "Feature Flags: Deploy Today, Release When You're Ready",
       "summary": "Feature flags split deploy from release. How to roll out in small steps, keep a kill switch within reach, clean up stale flags and spot when a flag isn't enough.",
       "date": "2026-08-27",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Feature Flags",
@@ -4283,6 +4468,7 @@
       "title": "Database Sharding: When It's Worth It and What It Costs",
       "summary": "Sharding splits one database across many. When it's worth the cost, how to pick a shard key that avoids hot spots, and what gets harder: joins, transactions, rebalancing.",
       "date": "2026-08-26",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -4305,6 +4491,7 @@
       "title": "Performance Reviews People Can Actually Use",
       "summary": "Most reviews arrive late and vague. How to build one from evidence, keep surprises out, check your own bias in calibration and write a growth plan people can act on.",
       "date": "2026-08-26",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -4327,6 +4514,7 @@
       "title": "Before You Paste That Ticket Into an AI Tool",
       "summary": "Where your data goes when you use AI at work, and the habits that keep it safe: send less, respect purpose, keep RAG permission-aware and put an end date on logs.",
       "date": "2026-08-25",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "AI",
@@ -4349,6 +4537,7 @@
       "title": "Switching Into Tech Without Starting From Zero",
       "summary": "Moving into tech, or to a new role inside it, comes with an awkward middle. What research says about feeling like a fraud, and why trying comes before deciding.",
       "date": "2026-08-25",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Career Growth",
@@ -4371,6 +4560,7 @@
       "title": "Continuous Integration vs Continuous Delivery vs Deployment",
       "summary": "CI vs CD, explained: what continuous integration, continuous delivery and continuous deployment each automate, who presses deploy, and what your team needs first.",
       "date": "2026-08-24",
+      "updated": "2026-12-08",
       "readingMinutes": 10,
       "tags": [
         "Continuous Integration",
@@ -4393,6 +4583,7 @@
       "title": "GraphQL or REST? Start With Who Shapes the Data",
       "summary": "REST gives you resources and HTTP caching almost for free. GraphQL lets each screen ask for its exact shape and moves the cost to the server. How to choose.",
       "date": "2026-08-22",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -4415,6 +4606,7 @@
       "title": "How to Catch Burnout Before It Catches Your Team",
       "summary": "Burnout starts as patterns in ordinary weeks: one person on every incident, late-night replies. How to spot it, make load visible and plan recovery as real work.",
       "date": "2026-08-21",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -4437,6 +4629,7 @@
       "title": "Multimodal AI: What Changes When the Model Can See and Hear",
       "summary": "Screenshots, recordings and voice notes can now go straight into an AI model. What that unlocks, where vision and audio models still slip, and how to review the output.",
       "date": "2026-08-21",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "AI",
@@ -4459,6 +4652,7 @@
       "title": "Working With Legacy Code Without Starting Over",
       "summary": "Odd legacy code usually encodes old bug fixes. Pin its behavior with characterization tests, make small safe changes and replace it slice by slice before you rewrite.",
       "date": "2026-08-20",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -4481,6 +4675,7 @@
       "title": "Shift-Left Security Starts With Better Questions",
       "summary": "Shift-left security means asking the risky questions while code is still cheap to change: four threat-model questions, safe defaults, review checks and tools people read.",
       "date": "2026-08-19",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "Shift-Left Security",
@@ -4503,6 +4698,7 @@
       "title": "Designing APIs That Survive the Second Click",
       "summary": "Retries and double clicks are normal. How idempotency keys, request fingerprints, conditional updates and boring responses keep one payment from becoming two.",
       "date": "2026-08-18",
+      "updated": "2026-11-18",
       "readingMinutes": 8,
       "tags": [
         "Software Architecture",
@@ -4525,6 +4721,7 @@
       "title": "A Blameless Culture Starts in the First Minute of the Postmortem",
       "summary": "Blameless doesn't mean nobody's accountable. How to run incident reviews that ask how instead of who, write action items that fix systems and keep people honest.",
       "date": "2026-08-18",
+      "updated": "2026-11-17",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -4547,6 +4744,7 @@
       "title": "Using AI to Refactor Without Changing What the Code Does",
       "summary": "Use AI to map side effects, draft characterization tests and compare options, keep mechanical moves in your IDE, and ship refactors in small, verified steps.",
       "date": "2026-08-16",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "AI",
@@ -4569,6 +4767,7 @@
       "title": "Commit Messages That Explain the Why",
       "summary": "The diff already shows what changed. How to write commit subjects you can search, bodies that explain why, commits that tell a story, and where AI drafts fall short.",
       "date": "2026-08-15",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Software Engineering",
@@ -4591,6 +4790,7 @@
       "title": "Behavior-Driven Development: Agree on Examples First, Automate Second",
       "summary": "BDD started as a better way to talk about behavior. Run example mapping, write scenarios the business can read, and choose the right test level for each one.",
       "date": "2026-08-14",
+      "updated": "2026-11-18",
       "readingMinutes": 6,
       "tags": [
         "BDD",
@@ -4613,6 +4813,7 @@
       "title": "Rate Limiting and Throttling Without Punishing Real Users",
       "summary": "What to count, which algorithm to pick, how to word a 429, and why client retries matter as much as server limits, with real numbers from Stripe, GitHub and Cloudflare.",
       "date": "2026-08-13",
+      "updated": "2026-11-18",
       "readingMinutes": 7,
       "tags": [
         "Software Architecture",
@@ -4635,6 +4836,7 @@
       "title": "Giving Constructive Feedback People Can Use",
       "summary": "Constructive feedback is feedback someone can act on. Say what you saw instead of a label, name the impact, make one clear ask, say why you care and follow up later.",
       "date": "2026-08-11",
+      "updated": "2026-11-17",
       "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
@@ -4657,6 +4859,7 @@
       "title": "How to Evaluate an LLM App: Evals, Graders and LLM-as-a-Judge",
       "summary": "How to evaluate an LLM app: build a small golden set from real failures, grade it with code checks, LLM-as-a-judge and people, then rerun it in CI on every change.",
       "date": "2026-08-10",
+      "updated": "2026-12-08",
       "readingMinutes": 13,
       "tags": [
         "AI",
@@ -4679,6 +4882,7 @@
       "title": "Why I Love Writing Documentation",
       "summary": "A short note in the repo can answer the question nobody can answer at 9 p.m. before a release. Why small, current docs beat big manuals, and how to keep them fresh.",
       "date": "2026-08-10",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "Documentation",
@@ -4701,6 +4905,7 @@
       "title": "Seven MVP traps, and the question that gets you out of them",
       "summary": "An MVP is a tool for learning, and it's easy to misuse. Seven common traps, from cutting too much to forgetting operations, and how to scope a first version that teaches.",
       "date": "2026-08-08",
+      "updated": "2026-11-18",
       "readingMinutes": 5,
       "tags": [
         "MVP",

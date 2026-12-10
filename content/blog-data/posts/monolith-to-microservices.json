@@ -4,6 +4,7 @@
   "title": "Monolith vs Microservices: When to Split and When to Wait",
   "summary": "Monolith vs microservices without the hype: what a modular monolith is, the signs you should split or wait, what Segment and Prime Video learned, and the strangler fig.",
   "date": "2026-06-02",
+  "updated": "2026-12-08",
   "readingMinutes": 10,
   "tags": [
     "Software Architecture",

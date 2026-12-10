@@ -4,6 +4,7 @@
   "title": "Trunk-Based Development: Merge Small, Merge Daily",
   "summary": "Trunk-based development keeps branches short and merges small changes daily. What DORA found, how flags hide unfinished work, and the review and test habits it needs.",
   "date": "2026-09-15",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Trunk-Based Development",

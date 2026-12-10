@@ -4,6 +4,7 @@
   "title": "Đánh giá LLM như thế nào? Eval, cách chấm và LLM-as-a-judge",
   "summary": "Đánh giá LLM như thế nào cho sát: gom golden set từ lỗi thật, chấm bằng code, LLM-as-a-judge và người, rồi chạy lại trong CI mỗi lần đổi prompt hay đổi model.",
   "date": "2026-08-10",
+  "updated": "2026-12-08",
   "readingMinutes": 16,
   "tags": [
     "AI",

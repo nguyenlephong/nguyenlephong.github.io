@@ -4,6 +4,7 @@
   "title": "Feature flag: deploy trước, mở cho người dùng sau",
   "summary": "Feature flag tách deploy khỏi release: cách mở dần cho từng nhóm nhỏ, giữ sẵn kill switch, dọn flag cũ trước khi thành nợ, và khi nào một flag là chưa đủ.",
   "date": "2026-08-27",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Feature Flags",

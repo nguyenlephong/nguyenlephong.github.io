@@ -4,6 +4,7 @@
   "title": "What a Vector Database Actually Does, and Where It Trips Up",
   "summary": "How vector databases let 'money back' find 'refund': embeddings, distance, approximate indexes like HNSW, filters, hybrid search, freshness and storage cost.",
   "date": "2026-09-22",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

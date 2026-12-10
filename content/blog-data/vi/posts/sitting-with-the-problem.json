@@ -33,5 +33,6 @@
       "a": "Tập trên mấy bug nhỏ hằng ngày. Trước khi sửa, thử giải thích nguyên nhân trong một câu. Ghi thêm hai khả năng khác ngoài ý đầu tiên. Ticket nào chỉ được xử lý bằng restart hay retry thì để mở với nhãn mitigated, tới khi có người giải thích được nguyên nhân."
     }
   ],
-  "date": "2026-07-06"
+  "date": "2026-07-06",
+  "updated": "2026-11-17"
 }

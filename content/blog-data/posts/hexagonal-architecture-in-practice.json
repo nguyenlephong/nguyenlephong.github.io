@@ -4,6 +4,7 @@
   "title": "Hexagonal Architecture on One Real Feature, Start to Finish",
   "summary": "One refund button, built the hexagonal way: write the rule as a sentence, name ports after the feature, test the core with fakes, and know when to skip it.",
   "date": "2026-07-28",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

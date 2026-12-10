@@ -4,7 +4,6 @@
   "title": "Pre-mortem: hỏi vì sao hỏng trước khi bắt đầu",
   "summary": "Pre-mortem là coi như kế hoạch đã hỏng rồi hỏi vì sao. Bài này kể nguồn gốc, lý do nó hiệu quả và cách chạy một buổi cho release, sự nghiệp lẫn mục tiêu riêng.",
   "readingMinutes": 10,
-  "updated": "2026-06-21",
   "tags": [
     "Pre-mortem",
     "Quản lý rủi ro",
@@ -36,5 +35,6 @@
       "a": "Được. Hỏi mình: \"Hết kỳ review mà không được lên level, vì sao?\" hoặc \"Bước ra khỏi phòng phỏng vấn là biết trượt, trượt ở phần nào?\". Câu trả lời thường chỉ ra khoảng trống cụ thể như impact không ai thấy, chưa có người kế nhiệm phần việc hiện tại, hay bài system design thiếu tradeoff. Khoảng trống nào cũng gợi ra một việc sửa được ngay."
     }
   ],
-  "date": "2026-06-21"
+  "date": "2026-06-21",
+  "updated": "2026-11-18"
 }

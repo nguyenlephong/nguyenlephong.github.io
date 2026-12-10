@@ -4,6 +4,7 @@
   "title": "Database Sharding: When It's Worth It and What It Costs",
   "summary": "Sharding splits one database across many. When it's worth the cost, how to pick a shard key that avoids hot spots, and what gets harder: joins, transactions, rebalancing.",
   "date": "2026-08-26",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Pull Requests Reviewers Can Approve Without Guessing",
   "summary": "A tidy diff isn't enough. Name the behavior you changed, say why the new way is safer, show evidence and note what stayed the same, so approval isn't a guess.",
   "date": "2026-07-18",
+  "updated": "2026-11-17",
   "readingMinutes": 6,
   "tags": [
     "Engineering Culture",

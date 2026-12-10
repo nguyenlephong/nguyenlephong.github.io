@@ -467,7 +467,8 @@ test("notes expose one canonical slug set across English and Vietnamese", () => 
   assert.match(sitemapSource, /lastModifiedForLocale/);
   assert.match(sitemapSource, /latestNonFutureDate/);
   assert.doesNotMatch(sitemapSource, /Vietnamese-only notes/);
-  assert.match(robotsSource, /sitemap:\s*`\$\{SITE_URL\}\/sitemap\.xml`/);
+  assert.match(robotsSource, /'\/sitemap\.xml'/);
+  assert.match(robotsSource, /sitemap:\s*SITEMAPS\.map\(\(path\) => `\$\{SITE_URL\}\$\{path\}`\)/);
   assert.doesNotMatch(robotsSource, /host:/i);
   assert.match(rootLayoutSource, /metadataBase:\s*new URL\(SITE_URL\)/);
   assert.match(notePage, /getNoteContentLocales/);

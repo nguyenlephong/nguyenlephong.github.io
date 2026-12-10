@@ -4,6 +4,7 @@
   "title": "When “Human Error” Is Really a Design Problem",
   "summary": "Don Norman's chapter on human error, read for software teams: slips vs mistakes, prod-vs-staging mode errors, forcing functions, undo and root causes without blame.",
   "date": "2026-06-24",
+  "updated": "2026-11-18",
   "readingMinutes": 12,
   "tags": [
     "Human Error",

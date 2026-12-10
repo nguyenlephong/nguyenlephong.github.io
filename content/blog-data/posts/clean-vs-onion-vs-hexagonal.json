@@ -4,6 +4,7 @@
   "title": "Clean, Onion and Hexagonal Architecture Are One Rule Drawn Three Ways",
   "summary": "Hexagonal, Onion and Clean Architecture share one rule: dependencies point inward. What each one adds, how their terms map, and how much your team needs.",
   "date": "2026-06-04",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

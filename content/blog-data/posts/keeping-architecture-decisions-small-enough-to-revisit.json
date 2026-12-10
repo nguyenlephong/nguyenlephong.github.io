@@ -4,6 +4,7 @@
   "title": "Keep Architecture Decisions Small Enough to Revisit",
   "summary": "Big architecture decisions are hard to undo. How to spot the one-way doors, split the rest into small records, and write down the signal that says it's time to revisit.",
   "date": "2026-10-14",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

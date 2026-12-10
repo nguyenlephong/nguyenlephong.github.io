@@ -4,6 +4,7 @@
   "title": "Scaling a Database: Climb the Ladder Before You Shard",
   "summary": "Before you shard, read the query plan. The order that works for scaling a database: indexes, a bigger box, read replicas, a cache, then sharding, and what each costs.",
   "date": "2026-06-20",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

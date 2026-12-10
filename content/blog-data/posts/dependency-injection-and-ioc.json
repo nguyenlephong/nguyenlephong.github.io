@@ -4,6 +4,7 @@
   "title": "Dependency Injection and Inversion of Control, Without the Magic",
   "summary": "DI is one small move: stop letting a class build its own dependencies and hand them in. Constructor injection, the composition root, containers and the usual traps.",
   "date": "2026-06-03",
+  "updated": "2026-11-18",
   "readingMinutes": 12,
   "tags": [
     "Software Architecture",

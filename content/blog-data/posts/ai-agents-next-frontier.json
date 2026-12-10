@@ -4,6 +4,7 @@
   "title": "AI Agents Should Earn Their Autonomy",
   "summary": "Agents that call tools need more than a good prompt. How to grant autonomy step by step: narrow permissions, a clear trust ladder, real evals and a human approver.",
   "date": "2026-08-28",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

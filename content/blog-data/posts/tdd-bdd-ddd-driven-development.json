@@ -4,6 +4,7 @@
   "title": "TDD vs BDD vs DDD vs ATDD: The Difference and Where to Start",
   "summary": "TDD vs BDD vs DDD vs ATDD, explained through one free-delivery bug with three causes. A side-by-side table, plain examples and which one to start with.",
   "date": "2026-06-09",
+  "updated": "2026-12-08",
   "readingMinutes": 14,
   "tags": [
     "TDD",

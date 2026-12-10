@@ -4,6 +4,7 @@
   "title": "Context Engineering vs Prompt Engineering, Explained Simply",
   "summary": "Context engineering is choosing what an AI model sees before it answers. How it differs from prompt engineering, a five-part brief, and why more tokens can hurt.",
   "date": "2026-06-07",
+  "updated": "2026-12-08",
   "readingMinutes": 15,
   "tags": [
     "AI",

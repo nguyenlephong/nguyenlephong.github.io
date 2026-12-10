@@ -24,5 +24,6 @@
       "q": "Làm sao dùng AI mà vẫn giữ quyền quyết cho mình?",
       "a": "Hỏi những thứ kiểm được: các cách giải thích khác, giả định của nó, file hay dòng log đứng sau từng ý. Hỏi cái gì sẽ chứng minh câu trả lời sai rồi đi tìm. Viết test cho các edge case AI gợi ý, đọc patch của AI như đọc PR của đồng nghiệp và gặp code chưa hiểu thì hỏi lại vì sao trước khi merge."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

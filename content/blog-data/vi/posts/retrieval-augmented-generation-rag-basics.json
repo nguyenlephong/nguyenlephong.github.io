@@ -4,6 +4,7 @@
   "title": "RAG nhập môn: tìm trước, trả lời sau",
   "summary": "RAG chạy thế nào, từ cắt chunk, embedding tới câu trả lời có trích nguồn. Khi câu trả lời sai thì làm sao biết hỏng ở khâu tìm, ở tài liệu hay ở model.",
   "date": "2026-07-29",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "AI",

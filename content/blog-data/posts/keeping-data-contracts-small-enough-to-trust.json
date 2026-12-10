@@ -4,6 +4,7 @@
   "title": "Keep Data Contracts Small Enough to Trust",
   "summary": "Wide data contracts get depended on in ways nobody planned. How to keep APIs and events small: one meaning per field, consumer-driven tests and safe schema changes.",
   "date": "2026-11-07",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

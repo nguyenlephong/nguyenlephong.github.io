@@ -4,6 +4,7 @@
   "title": "Who Owns the Data Once Your Services Split Up?",
   "summary": "When services stop sharing a database, you lose JOINs and cross-service transactions. Here's who should own what, and which pattern fills each gap.",
   "date": "2026-06-18",
+  "updated": "2026-11-18",
   "readingMinutes": 12,
   "tags": [
     "Software Architecture",

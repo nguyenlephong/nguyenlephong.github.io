@@ -4,6 +4,7 @@
   "title": "Requirements after sign-off: quality, traceability and checking that it worked",
   "summary": "Sign-off is a checkpoint. How to write requirements people can test, prioritize honestly, trace them through change, and check that the shipped solution worked.",
   "date": "2026-07-01",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Business Analysis",

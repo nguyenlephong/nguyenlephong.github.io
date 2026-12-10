@@ -32,5 +32,6 @@
       "q": "Nên để decision log ở đâu?",
       "a": "Để sát chỗ làm việc. Quyết định về code và kiến trúc để trong repo cạnh code, đây cũng là lời khuyên phổ biến cho ADR. Quyết định về sản phẩm và rollout để trong epic, ticket hoặc một trang log chung mà cả team bookmark. Mỗi loại quyết định chọn một chỗ và báo cho cả team, để log không lại rải rác thành từng mẩu."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

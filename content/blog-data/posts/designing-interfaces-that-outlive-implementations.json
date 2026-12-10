@@ -4,6 +4,7 @@
   "title": "Interfaces That Outlive the Code Behind Them",
   "summary": "How to design an interface that survives rewrites: hide what's likely to change, mind Hyrum's Law, publish late, test the promise, evolve it without breaking callers.",
   "date": "2026-10-12",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

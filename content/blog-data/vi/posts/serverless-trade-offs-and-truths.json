@@ -4,6 +4,7 @@
   "title": "Serverless: giao đi gì, giữ lại gì",
   "summary": "Serverless gánh giùm phần server nhưng dời việc sang retry, giới hạn, cold start và hoá đơn. Phần nào vẫn của bạn, kèm số liệu Lambda và lúc nên dùng cách khác.",
   "date": "2026-09-05",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

@@ -24,5 +24,6 @@
       "q": "Test phần core trong Hexagonal Architecture thế nào?",
       "a": "Gọi thẳng use case và truyền vào các fake cho từng port, tức là object nhỏ chạy trong bộ nhớ, làm được việc nhưng đi đường tắt. Nhờ vậy rule nghiệp vụ test được mà không cần database hay mạng. Adapter thật thì test riêng với database thật hoặc test mode của vendor, số lượng ít hơn và chậm hơn."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

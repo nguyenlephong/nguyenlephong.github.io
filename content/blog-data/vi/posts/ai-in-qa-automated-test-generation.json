@@ -4,6 +4,7 @@
   "title": "AI trong QA: sinh test sao cho bắt được bug thật",
   "summary": "AI giúp QA ở đâu (scenario, edge case, bản nháp test), vì sao test AI viết dễ khoá luôn bug hiện tại và team nhỏ học được gì từ cách Meta dùng LLM sinh test.",
   "date": "2026-09-08",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

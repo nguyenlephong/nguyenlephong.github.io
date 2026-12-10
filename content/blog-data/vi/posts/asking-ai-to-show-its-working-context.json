@@ -24,5 +24,6 @@
       "q": "Hỏi thế nào để AI khai ra bằng chứng?",
       "a": "Thử: \"Trước khi viết bản sửa, liệt kê các file và khoảng dòng bạn đang dựa vào, cộng thêm những file bạn chưa mở mà có thể liên quan.\" Hoặc: \"Với từng nhận định, chỉ ra dòng log, test hay đoạn code chống lưng cho nó, nhận định nào không chỉ ra được thì bỏ.\" Sau đó tự mở ít nhất một file nó dẫn ra."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

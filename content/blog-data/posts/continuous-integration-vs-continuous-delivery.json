@@ -4,6 +4,7 @@
   "title": "Continuous Integration vs Continuous Delivery vs Deployment",
   "summary": "CI vs CD, explained: what continuous integration, continuous delivery and continuous deployment each automate, who presses deploy, and what your team needs first.",
   "date": "2026-08-24",
+  "updated": "2026-12-08",
   "readingMinutes": 10,
   "tags": [
     "Continuous Integration",

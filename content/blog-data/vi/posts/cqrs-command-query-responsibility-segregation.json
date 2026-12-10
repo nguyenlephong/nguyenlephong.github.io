@@ -4,6 +4,7 @@
   "title": "CQRS: tách đọc và ghi tới đâu là vừa",
   "summary": "CQRS tách phần code đổi dữ liệu khỏi phần code đọc dữ liệu. Ý tưởng này từ đâu ra, mỗi phía trông thế nào trong code, và nên tách tới mức nào thì vừa.",
   "date": "2026-09-10",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Breaking Production for the First Time",
   "summary": "Your first production incident feels personal. What to do in the first hour, why rollback beats a rushed hotfix, and how a team turns one bad deploy into guardrails.",
   "date": "2026-07-09",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Personal Growth",

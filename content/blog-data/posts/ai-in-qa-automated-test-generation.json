@@ -4,6 +4,7 @@
   "title": "AI in QA: Generating Tests That Actually Catch Bugs",
   "summary": "Where AI helps QA (scenarios, edge cases, test drafts), why generated tests can lock in today's bugs, and what Meta's test generation numbers teach small teams.",
   "date": "2026-09-08",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

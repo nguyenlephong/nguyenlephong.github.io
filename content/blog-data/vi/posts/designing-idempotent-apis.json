@@ -4,6 +4,7 @@
   "title": "Thiết kế API idempotent để bấm hai lần vẫn chỉ trừ tiền một lần",
   "summary": "Retry và bấm hai lần là chuyện thường ngày. Cách dùng idempotency key, fingerprint của request và update có điều kiện để một lần thanh toán không biến ra hai.",
   "date": "2026-08-18",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",
