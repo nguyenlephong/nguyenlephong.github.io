@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '12 0 * * *'
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Send every sitemap URL to IndexNow instead of only recent lastmod changes
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -62,6 +67,10 @@ jobs:
       - name: Build production static export
         run: npm run build
 
+      # Search Console stopped re-reading /sitemap.xml; the same file under a new URL gets fetched fresh.
+      - name: Publish sitemap alias
+        run: cp out/sitemap.xml out/sitemap-pages.xml
+
       - name: Verify architecture and SEO budgets
         run: npm run verify:artifact
 
@@ -110,3 +119,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    name: Notify IndexNow of changed URLs
+    if: github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      # Pages CDN caches for up to 10 minutes; the 2-day lastmod window lets the next daily run catch up.
+      - name: Submit changed URLs
+        run: node scripts/submit-indexnow.mjs ${{ inputs.indexnow_all && '--all' || '--since-days 2' }}
