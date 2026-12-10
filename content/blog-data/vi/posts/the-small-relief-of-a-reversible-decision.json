@@ -24,5 +24,6 @@
       "q": "Feature flag có mặt trái không?",
       "a": "Có. Mỗi toggle thêm nhánh điều kiện và thêm việc test. Pete Hodgson khuyên coi toggle như hàng tồn kho có chi phí lưu giữ, và gợi ý release toggle thường không nên tồn tại quá một hai tuần."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

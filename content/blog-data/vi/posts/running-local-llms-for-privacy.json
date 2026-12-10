@@ -4,6 +4,7 @@
   "title": "Chạy LLM local để giữ dữ liệu riêng tư: được gì, hở ở đâu",
   "summary": "Model chạy trên máy mình thì prompt không ra ngoài, nhưng riêng tư hay không còn tuỳ cả workflow: cái gì ở lại, chỗ nào vẫn lọt, cần máy gì, bắt đầu ra sao.",
   "date": "2026-09-03",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

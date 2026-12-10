@@ -4,6 +4,7 @@
   "title": "Saga pattern là gì: hoàn tác nửa cái checkout sao cho gọn",
   "summary": "Saga pattern là gì, vì sao 2PC không hợp khi dữ liệu chia ra nhiều service, compensating transaction hoàn tác ra sao và chọn choreography hay orchestration.",
   "date": "2026-08-04",
+  "updated": "2026-12-08",
   "readingMinutes": 13,
   "tags": [
     "Software Architecture",

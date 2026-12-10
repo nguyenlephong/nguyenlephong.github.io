@@ -23,5 +23,6 @@
       "q": "Làm sao phân biệt chuẩn bị với trì hoãn?",
       "a": "Chuẩn bị thì trả lời một câu hỏi cụ thể và có điểm dừng, ví dụ \"Migration này có khoá bảng orders không? Mai chạy thử là biết\". Nếu không gọi tên được câu hỏi hay không nói được khi nào dừng, nhiều khả năng bạn đang trì hoãn."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

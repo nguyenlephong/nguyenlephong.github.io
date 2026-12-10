@@ -4,6 +4,7 @@
   "title": "Eventual Consistency Is a Promise About Time",
   "summary": "Eventual consistency from the user's side: how stale each feature may be, how the screen should say pending, and how to catch data that never catches up.",
   "date": "2026-07-18",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

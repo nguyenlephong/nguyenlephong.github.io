@@ -4,6 +4,7 @@
   "title": "RAG Basics: Search First, Answer Second",
   "summary": "How retrieval-augmented generation works, from chunks and embeddings to cited answers, and how to tell which layer broke when a RAG answer comes back wrong.",
   "date": "2026-07-29",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "AI",

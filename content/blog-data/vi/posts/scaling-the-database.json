@@ -4,6 +4,7 @@
   "title": "Scale database từng nấc một, shard để sau cùng",
   "summary": "Database chậm thì đừng vội shard. Đi lần lượt từng nấc: đọc query plan, thêm index, nâng máy, read replica, cache, rồi mới tới shard, kèm cái giá của mỗi bước.",
   "date": "2026-06-20",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

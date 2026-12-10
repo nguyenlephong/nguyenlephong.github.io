@@ -32,5 +32,6 @@
       "q": "Description của PR có AI hỗ trợ nên ghi gì?",
       "a": "Vài dòng dấu vết do người viết: thay đổi dựa trên file hay sự cố nào, bảo vệ luật gì, ai đã tự kiểm tra cái gì và dấu hiệu nào thì rollback. Người đọc sau không bao giờ thấy prompt, nên mấy dòng này phải tự đứng được."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

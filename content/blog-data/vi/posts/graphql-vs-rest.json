@@ -32,5 +32,6 @@
       "q": "Có nên dùng GraphQL và REST cùng lúc không?",
       "a": "Nhiều hệ thống làm vậy. REST hợp với webhook, upload file, API công khai và gọi giữa các service. GraphQL hợp với màn hình sản phẩm cần ghép dữ liệu từ nhiều domain. Quyết theo từng ranh giới, và chỗ nào cũng phải có người sở hữu rõ ràng."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

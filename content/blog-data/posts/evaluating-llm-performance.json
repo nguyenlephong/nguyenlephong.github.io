@@ -4,6 +4,7 @@
   "title": "How to Evaluate an LLM App: Evals, Graders and LLM-as-a-Judge",
   "summary": "How to evaluate an LLM app: build a small golden set from real failures, grade it with code checks, LLM-as-a-judge and people, then rerun it in CI on every change.",
   "date": "2026-08-10",
+  "updated": "2026-12-08",
   "readingMinutes": 13,
   "tags": [
     "AI",

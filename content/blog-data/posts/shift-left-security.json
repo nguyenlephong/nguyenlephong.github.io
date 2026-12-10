@@ -4,6 +4,7 @@
   "title": "Shift-Left Security Starts With Better Questions",
   "summary": "Shift-left security means asking the risky questions while code is still cheap to change: four threat-model questions, safe defaults, review checks and tools people read.",
   "date": "2026-08-19",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Shift-Left Security",

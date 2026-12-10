@@ -28,5 +28,6 @@
       "q": "Mới nhận một codebase cũ thì bắt đầu từ đâu?",
       "a": "Đọc trước khi viết. Lần theo một luồng từ đầu tới cuối, xem git log và ticket cũ với những điều kiện lạ, thêm characterization test quanh đoạn cần sửa, rồi làm một cải thiện nhỏ và an toàn."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

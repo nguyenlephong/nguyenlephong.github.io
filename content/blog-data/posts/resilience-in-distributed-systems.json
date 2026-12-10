@@ -4,6 +4,7 @@
   "title": "Timeouts, Retries and Circuit Breakers: Stop One Slow Service From Taking Down the Rest",
   "summary": "A call that leaves your process can hang, fail or run twice. How timeouts, jittered retries, idempotency keys and circuit breakers stop that failure from spreading.",
   "date": "2026-06-17",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

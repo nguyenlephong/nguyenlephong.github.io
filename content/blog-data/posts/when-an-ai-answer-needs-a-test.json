@@ -4,6 +4,7 @@
   "title": "How Much Testing Does an AI Answer Need?",
   "summary": "An AI answer is a claim until something outside the model backs it up. How to size the check to the cost of being wrong, with a bug walkthrough, a table and a PR note.",
   "date": "2026-07-20",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

@@ -4,6 +4,7 @@
   "title": "Vì sao đọc code thường mệt hơn viết code?",
   "summary": "Dev mất phần lớn thời gian để hiểu code, mà đó cũng là làm việc. Cách lần theo từng luồng, chốt hành vi bằng test, chưa hiểu hết code cũ thì khoan viết lại.",
   "date": "2026-08-06",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

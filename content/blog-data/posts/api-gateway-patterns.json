@@ -4,6 +4,7 @@
   "title": "What Belongs in Your API Gateway (and What Doesn't)",
   "summary": "What an API gateway should own (routing, token checks, rate limits, tracing), when a BFF earns its keep, and how to keep the gateway from becoming your next monolith.",
   "date": "2026-07-30",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

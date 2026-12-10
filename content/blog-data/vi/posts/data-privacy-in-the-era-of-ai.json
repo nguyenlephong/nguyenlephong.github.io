@@ -4,6 +4,7 @@
   "title": "Trước khi dán ticket của khách vào tool AI",
   "summary": "Dữ liệu đi những đâu khi bạn dùng AI ở chỗ làm, và mấy thói quen giữ nó an toàn: gửi ít thôi, đúng mục đích, RAG theo phân quyền, log có hạn sống rõ ràng.",
   "date": "2026-08-25",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "AI",

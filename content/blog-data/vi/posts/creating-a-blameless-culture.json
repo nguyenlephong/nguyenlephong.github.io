@@ -4,6 +4,7 @@
   "title": "Văn hoá blameless bắt đầu từ phút đầu buổi postmortem",
   "summary": "Blameless không có nghĩa là không ai chịu trách nhiệm. Review sự cố bằng câu \"như thế nào\" thay vì \"ai\", viết action item sửa hệ thống, giữ team dám nói thật.",
   "date": "2026-08-18",
+  "updated": "2026-11-17",
   "readingMinutes": 6,
   "tags": [
     "Engineering Culture",

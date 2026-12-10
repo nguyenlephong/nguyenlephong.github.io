@@ -32,5 +32,6 @@
       "q": "Khi nào không nên dùng Event Sourcing?",
       "a": "Khi chỉ là CRUD đơn giản không cần lịch sử, khi làm MVP hay dự án sống ngắn, khi màn hình phải thấy thay đổi ngay tức thì, khi dữ liệu gần như không đổi, hoặc khi team chưa quen hệ event-driven. Bạn cũng có thể chỉ dùng cho một phần, như sổ cái thanh toán, phần còn lại giữ bảng bình thường."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

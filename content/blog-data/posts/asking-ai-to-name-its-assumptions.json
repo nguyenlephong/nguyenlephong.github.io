@@ -4,6 +4,7 @@
   "title": "Ask the AI to Name Its Assumptions First",
   "summary": "AI fills the gaps in your question with guesses it rarely mentions. Why models do that, a prompt that brings them out, and how to check the ones your code rests on.",
   "date": "2026-11-08",
+  "updated": "2026-11-18",
   "readingMinutes": 4,
   "tags": [
     "AI",

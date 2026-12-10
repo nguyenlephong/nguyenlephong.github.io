@@ -4,6 +4,7 @@
   "title": "Lean Business Analysis: tìm nhu cầu thật đằng sau mỗi request",
   "summary": "Trước khi viết requirement, tìm nhu cầu thật đằng sau request. Lean BA gồm value, needs assessment, 5 Whys và một business case gọn mà người duyệt dùng được.",
   "date": "2026-06-29",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Business Analysis",

@@ -24,5 +24,6 @@
       "q": "Có nên để junior mắc lỗi không?",
       "a": "Nên, miễn là phạm vi ảnh hưởng nhỏ. Cứ để bạn ấy chọn hướng làm hoặc sót một edge case ở chỗ ít rủi ro, rồi ngồi lại bàn xem dấu hiệu nào lẽ ra thấy sớm hơn. Thanh toán, migration dữ liệu và config dùng chung thì luôn có checkpoint."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

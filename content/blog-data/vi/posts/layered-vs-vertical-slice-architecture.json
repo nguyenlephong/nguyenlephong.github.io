@@ -4,6 +4,7 @@
   "title": "Layered hay vertical slice? Nhìn chỗ một thay đổi phải chạm vào",
   "summary": "Layered xếp code theo loại, vertical slice xếp theo request. Mỗi kiểu dồn coupling về đâu, khi nào mới nên gộp code dùng chung, và cách chuyển dần từng feature.",
   "date": "2026-07-16",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Kiến trúc phần mềm",

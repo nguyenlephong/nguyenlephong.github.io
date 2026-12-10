@@ -4,6 +4,7 @@
   "title": "Dependency Direction in Plain Language: Which Way Should Your Imports Point?",
   "summary": "Dependency direction is one rule about who may know what: business rules don't import frameworks, databases or vendor SDKs. A refund example shows why it pays off.",
   "date": "2026-07-17",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

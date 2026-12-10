@@ -4,6 +4,7 @@
   "title": "Name a Boundary, Then Give It Examples",
   "summary": "A layer name on a diagram feels clear until the first real ticket arrives. Concrete examples show who owns what, what may cross and where a boundary sits wrong.",
   "date": "2026-10-18",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Architecture",

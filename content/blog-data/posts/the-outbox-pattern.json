@@ -4,6 +4,7 @@
   "title": "The Outbox Pattern: Stop Losing Events Between Commit and Publish",
   "summary": "Why saving to the database and then publishing to a broker can lose events, how a transactional outbox closes the gap, and what relays and consumers still need.",
   "date": "2026-09-21",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

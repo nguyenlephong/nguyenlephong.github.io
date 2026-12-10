@@ -4,6 +4,7 @@
   "title": "Serverless Trade-offs: What You Hand Over and What You Still Own",
   "summary": "Serverless takes servers off your plate and moves work to retries, limits, cold starts and the bill. What you still own, with real Lambda numbers, and when to skip it.",
   "date": "2026-09-05",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "GraphQL or REST? Start With Who Shapes the Data",
   "summary": "REST gives you resources and HTTP caching almost for free. GraphQL lets each screen ask for its exact shape and moves the cost to the server. How to choose.",
   "date": "2026-08-22",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

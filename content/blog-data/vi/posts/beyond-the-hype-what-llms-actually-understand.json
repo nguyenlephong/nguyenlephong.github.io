@@ -4,6 +4,7 @@
   "title": "LLM thật ra hiểu tới đâu?",
   "summary": "LLM làm được nhiều hơn autocomplete nhưng chưa phải đồng nghiệp. Nghiên cứu nói gì về cách model xử lý ngôn ngữ, chỗ nào nó hụt và nên kiểm tra kỹ tới đâu.",
   "date": "2026-07-10",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

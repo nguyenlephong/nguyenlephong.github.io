@@ -4,6 +4,7 @@
   "title": "The Real Bill for Microservices, Line by Line",
   "summary": "Microservices give teams room to move, and the bill comes in operations, data, observability, testing and coordination. What each line costs and how to tell you're ready.",
   "date": "2026-07-10",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

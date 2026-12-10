@@ -4,6 +4,7 @@
   "title": "When Micro-Frontends Are Worth It (and What You Pay)",
   "summary": "Micro-frontends let each team ship its own slice of the UI. How the pieces get stitched together, what it really costs to run, and when a tidy monorepo is enough.",
   "date": "2026-06-01",
+  "updated": "2026-11-18",
   "readingMinutes": 13,
   "tags": [
     "Software Architecture",

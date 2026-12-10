@@ -4,6 +4,7 @@
   "title": "Designing APIs That Survive the Second Click",
   "summary": "Retries and double clicks are normal. How idempotency keys, request fingerprints, conditional updates and boring responses keep one payment from becoming two.",
   "date": "2026-08-18",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

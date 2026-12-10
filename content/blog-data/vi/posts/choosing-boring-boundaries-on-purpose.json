@@ -32,5 +32,6 @@
       "q": "Cái gì nên được đi qua một ranh giới?",
       "a": "Dữ liệu thuần như ID, số tiền, và ý định như giữ hàng cho order này. Object của framework, entity của ORM hay kiểu response của vendor nên ở yên bên phía của chúng, vì lọt qua rồi thì mỗi lần chúng đổi, mọi bên phụ thuộc vào ranh giới đều phải đổi theo."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

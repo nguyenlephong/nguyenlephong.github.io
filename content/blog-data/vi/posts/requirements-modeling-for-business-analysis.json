@@ -4,6 +4,7 @@
   "title": "Requirements modeling: vẽ ra để thấy chỗ hở trước khi code",
   "summary": "Năm nhóm model scope, process, rule, data, interface, minh hoạ từng nhóm qua luồng hoàn tiền. Câu chữ bắt đầu lấn cấn thì vẽ ra, bắt chỗ hở khi sửa còn rẻ.",
   "date": "2026-06-30",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Business Analysis",

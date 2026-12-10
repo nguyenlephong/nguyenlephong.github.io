@@ -4,6 +4,7 @@
   "title": "BDD: chốt ví dụ trước, tự động hoá sau",
   "summary": "BDD ra đời để team nói chuyện về hành vi cho rõ. Ngồi example mapping, viết scenario mà người làm nghiệp vụ đọc hiểu, rồi chọn đúng tầng test cho từng scenario.",
   "date": "2026-08-14",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "BDD",

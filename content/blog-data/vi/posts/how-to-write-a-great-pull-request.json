@@ -38,5 +38,6 @@
       "a": "Nên, nhất là khi team squash lúc merge, vì title PR sẽ thành commit. Theo Conventional Commits, fix ứng với bản PATCH, feat ứng với bản MINOR, còn dấu ! hoặc footer BREAKING CHANGE đánh dấu thay đổi phá vỡ tương thích, nhờ vậy tool tự sinh được changelog và chọn version tiếp theo."
     }
   ],
-  "date": "2026-05-31"
+  "date": "2026-05-31",
+  "updated": "2026-12-08"
 }

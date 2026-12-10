@@ -4,6 +4,7 @@
   "title": "Writing Acceptance Criteria People Can Actually Test",
   "summary": "Acceptance criteria are the written trace of a conversation. Where they come from, how to make them observable, which edge cases matter, and when Given/When/Then helps.",
   "date": "2026-07-26",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Acceptance Criteria",

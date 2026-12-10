@@ -32,5 +32,6 @@
       "q": "Có nên viết ví dụ về ranh giới thành test không?",
       "a": "Làm được thì nên. Một test nhỏ đặt cạnh phần code sở hữu hành vi đó giữ cho thoả thuận luôn hiện trong repo, và người mới chỉ cần đọc mấy case là biết ranh giới chấp nhận những gì."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

@@ -4,6 +4,7 @@
   "title": "Rate limiting và throttling: chia tài nguyên hệ thống cho công bằng",
   "summary": "Đếm theo cái gì, chọn thuật toán nào, trả 429 ra sao và vì sao retry phía client quan trọng ngang limit phía server. Có số liệu từ Stripe, GitHub, Cloudflare.",
   "date": "2026-08-13",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",
