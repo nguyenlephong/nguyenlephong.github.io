@@ -28,5 +28,6 @@
       "q": "Sao model hay đoán thay vì nói \"không biết\"?",
       "a": "Một bài báo năm 2025 của nhóm nghiên cứu OpenAI cho rằng quá trình huấn luyện và đa số benchmark chỉ chấm đúng hoặc sai, nên từ chối thì được 0 điểm còn đoán thì có lúc trúng. Model học cách đoán. Khi tự làm eval, cho điểm công bằng với câu từ chối trung thực sẽ tránh dựng lại đúng động cơ đó."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

@@ -4,6 +4,7 @@
   "title": "Caching Strategies and the Pitfalls That Bite Later",
   "summary": "Cache-aside, read-through, write-through and write-behind compared, plus TTLs, invalidation order, stampedes and the metrics that show a cache actually helps.",
   "date": "2026-08-31",
+  "updated": "2026-11-18",
   "readingMinutes": 10,
   "tags": [
     "Software Architecture",

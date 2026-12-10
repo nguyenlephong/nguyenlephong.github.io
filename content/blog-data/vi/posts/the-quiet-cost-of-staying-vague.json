@@ -28,5 +28,6 @@
       "q": "RFC 2119 thì liên quan gì tới giao tiếp trong team?",
       "a": "RFC 2119 định nghĩa các từ như MUST và SHOULD để spec internet có cùng một nghĩa với mọi người đọc. Team có thể học theo: thống nhất nghĩa của những chữ hay gây hiểu lầm như \"xong\" hay \"ổn định\" trước khi làm."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

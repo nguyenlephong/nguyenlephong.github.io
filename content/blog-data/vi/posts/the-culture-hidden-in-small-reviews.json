@@ -32,5 +32,6 @@
       "q": "Người viết PR làm gì để review giữ được tinh thần hợp tác?",
       "a": "Trả lời từng comment, dù ngắn, và giải thích những lựa chọn mà code chưa tự nói rõ. Mặc định reviewer có năng lực và có thể biết bối cảnh bạn chưa biết. Một câu như \"chuẩn rồi, đã thêm test\" là đủ giữ thread thành cuộc trao đổi."
     }
-  ]
+  ],
+  "updated": "2026-11-17"
 }

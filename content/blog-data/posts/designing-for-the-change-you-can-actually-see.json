@@ -4,6 +4,7 @@
   "title": "Designing for the Change You Can Actually See",
   "summary": "Every abstraction has a running cost. How to find the changes your code has really seen, where flexibility pays off, and when a short note beats another layer.",
   "date": "2026-10-21",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

@@ -32,5 +32,6 @@
       "q": "Làm sao để scanner bảo mật không thành tiếng ồn?",
       "a": "Bắt đầu với ít rule, mỗi finding có người phụ trách và một quyết định rõ (sửa ngay, tạm chấp nhận kèm lý do và ngày xem lại, bỏ qua vì báo nhầm, hoặc đẩy lên), rồi chỉ bật thêm rule khi team đã tin tín hiệu."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

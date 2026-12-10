@@ -4,6 +4,7 @@
   "title": "Using AI to Refactor Without Changing What the Code Does",
   "summary": "Use AI to map side effects, draft characterization tests and compare options, keep mechanical moves in your IDE, and ship refactors in small, verified steps.",
   "date": "2026-08-16",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

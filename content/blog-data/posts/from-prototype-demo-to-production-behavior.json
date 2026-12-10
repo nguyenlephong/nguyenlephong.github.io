@@ -4,6 +4,7 @@
   "title": "From a Great AI Demo to Behavior Users Can Depend On",
   "summary": "What changes between an AI demo and production: a written behavior spec, real evals, recovery paths, guardrails for a model that gets fooled, monitoring, pinned models.",
   "date": "2026-10-06",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

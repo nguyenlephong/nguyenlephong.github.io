@@ -28,5 +28,6 @@
       "q": "Khi điều tra lỗi, nguồn nào đáng tin nhất?",
       "a": "Bắt đầu từ hệ thống của chính bạn (log, metric, trace, code đang chạy), rồi tới docs và changelog chính thức của đúng version, issue tracker của project, bài viết của người maintain. Mọi nguồn khác, kể cả tutorial nổi tiếng, chỉ nên coi là manh mối cần kiểm."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

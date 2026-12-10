@@ -4,6 +4,7 @@
   "title": "Event Sourcing for Beginners: Keep the Whole Story",
   "summary": "Event Sourcing stores every change as an event and rebuilds state from that history. How it works, what it buys you, what it costs, and where plain CRUD is fine.",
   "date": "2026-09-10",
+  "updated": "2026-11-18",
   "readingMinutes": 8,
   "tags": [
     "Software Architecture",

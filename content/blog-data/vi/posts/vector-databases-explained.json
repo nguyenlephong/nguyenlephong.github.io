@@ -4,6 +4,7 @@
   "title": "Vector database làm gì, và hay vấp ở đâu",
   "summary": "Vì sao vector database tìm ra \"hoàn tiền\" khi khách gõ \"lấy lại tiền\": embedding, cách đo khoảng cách, index HNSW, bộ lọc, tìm kết hợp và chi phí lưu trữ.",
   "date": "2026-09-22",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

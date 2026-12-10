@@ -4,6 +4,7 @@
   "title": "Câu trả lời của AI cần test kỹ tới đâu?",
   "summary": "Câu trả lời của AI chỉ là giả thuyết cho tới khi có thứ ngoài model xác nhận. Kiểm kỹ tới đâu thì tuỳ cái giá nếu sai, kèm một bug mẫu, một bảng và một mẫu PR.",
   "date": "2026-07-20",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "AI",

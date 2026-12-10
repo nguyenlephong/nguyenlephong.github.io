@@ -4,6 +4,7 @@
   "title": "Group Code by Feature or by Layer? Let the Next Change Decide",
   "summary": "Your top-level folders decide how many places one change touches. When layer-first is fine, when feature or domain folders win, and how to keep boundaries honest.",
   "date": "2026-06-02",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Behavior-Driven Development: Agree on Examples First, Automate Second",
   "summary": "BDD started as a better way to talk about behavior. Run example mapping, write scenarios the business can read, and choose the right test level for each one.",
   "date": "2026-08-14",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "BDD",

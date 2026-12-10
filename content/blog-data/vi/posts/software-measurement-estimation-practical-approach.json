@@ -4,6 +4,7 @@
   "title": "Software Measurement and Estimation: đo để quyết định, estimate theo khoảng",
   "summary": "Ghi chép từ sách của Laird và Brennan: chọn metric từ quyết định thật, estimate theo khoảng kèm giả định, đọc bug như dữ liệu về quy trình, bỏ bớt chart cũ.",
   "date": "2026-06-28",
+  "updated": "2026-11-18",
   "readingMinutes": 11,
   "tags": [
     "Software Measurement",

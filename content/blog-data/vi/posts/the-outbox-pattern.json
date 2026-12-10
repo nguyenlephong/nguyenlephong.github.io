@@ -4,6 +4,7 @@
   "title": "Outbox Pattern: để event không thất lạc giữa commit và publish",
   "summary": "Vì sao ghi database xong mới publish lên broker có thể làm mất event, transactional outbox lấp khoảng hở đó ra sao và relay với consumer còn phải lo gì.",
   "date": "2026-09-21",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

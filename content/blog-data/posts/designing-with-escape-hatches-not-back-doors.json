@@ -4,6 +4,7 @@
   "title": "Design the Escape Hatch Before Someone Builds a Back Door",
   "summary": "Every production system needs emergency paths. How to build ones that are narrow, logged and rehearsed, so the 2 a.m. fix never becomes a hidden back door.",
   "date": "2026-10-30",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "Software Architecture",

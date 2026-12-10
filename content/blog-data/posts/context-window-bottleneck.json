@@ -4,6 +4,7 @@
   "title": "Why Long AI Chats Lose the Thread",
   "summary": "Bigger context windows still degrade as they fill up. What the research says about long inputs, and how to keep a working set, write state notes and restart chats.",
   "date": "2026-07-23",
+  "updated": "2026-11-18",
   "readingMinutes": 6,
   "tags": [
     "AI",

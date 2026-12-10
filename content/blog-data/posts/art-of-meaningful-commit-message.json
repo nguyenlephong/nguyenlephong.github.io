@@ -4,6 +4,7 @@
   "title": "Commit Messages That Explain the Why",
   "summary": "The diff already shows what changed. How to write commit subjects you can search, bodies that explain why, commits that tell a story, and where AI drafts fall short.",
   "date": "2026-08-15",
+  "updated": "2026-11-18",
   "readingMinutes": 5,
   "tags": [
     "Software Engineering",

@@ -28,5 +28,6 @@
       "q": "Có nên ghim version model trên production không?",
       "a": "Nên. Dùng một version model cụ thể thay vì alias tự nhảy, và lên kế hoạch nâng cấp. Các hãng cho model nghỉ hưu theo lịch: tính tới tháng 11/2026, Anthropic cam kết báo trước ít nhất 60 ngày trước khi retire một model đã phát hành công khai và khuyên test model thay thế từ sớm. Chạy bộ eval trên version mới trước khi chuyển."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

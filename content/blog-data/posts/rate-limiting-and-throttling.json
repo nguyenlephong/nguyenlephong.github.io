@@ -4,6 +4,7 @@
   "title": "Rate Limiting and Throttling Without Punishing Real Users",
   "summary": "What to count, which algorithm to pick, how to word a 429, and why client retries matter as much as server limits, with real numbers from Stripe, GitHub and Cloudflare.",
   "date": "2026-08-13",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Software Architecture",

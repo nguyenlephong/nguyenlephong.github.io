@@ -4,6 +4,7 @@
   "title": "Event-Driven Architecture: Events vs Requests, Queues vs Streams",
   "summary": "Event-driven architecture in plain words: events vs requests, event notification vs state transfer, message queue vs event stream, and idempotent consumers.",
   "date": "2026-06-18",
+  "updated": "2026-12-08",
   "readingMinutes": 11,
   "tags": [
     "Software Architecture",

@@ -4,6 +4,7 @@
   "title": "Feature Flags: Deploy Today, Release When You're Ready",
   "summary": "Feature flags split deploy from release. How to roll out in small steps, keep a kill switch within reach, clean up stale flags and spot when a flag isn't enough.",
   "date": "2026-08-27",
+  "updated": "2026-11-18",
   "readingMinutes": 7,
   "tags": [
     "Feature Flags",

@@ -4,6 +4,7 @@
   "title": "Tách service rồi, dữ liệu ai giữ?",
   "summary": "Thôi dùng chung database là mất JOIN và transaction xuyên service. Bài này bàn service nào nên giữ dữ liệu nào, và pattern nào lấp từng khoảng trống đó.",
   "date": "2026-06-18",
+  "updated": "2026-11-18",
   "readingMinutes": 12,
   "tags": [
     "Software Architecture",

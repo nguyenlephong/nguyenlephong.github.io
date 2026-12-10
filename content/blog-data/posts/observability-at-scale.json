@@ -4,6 +4,7 @@
   "title": "Observability at Scale: Logs, Metrics, Traces and Picking a Tool",
   "summary": "Observability at scale in plain words: what logs, metrics and traces each answer, how one trace ID ties them, and how to test a tool before you grow.",
   "date": "2026-06-19",
+  "updated": "2026-12-08",
   "readingMinutes": 14,
   "tags": [
     "Software Architecture",

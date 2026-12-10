@@ -4,6 +4,7 @@
   "title": "Treat AI Suggestions as Draft Evidence",
   "summary": "AI suggestions often sound right and turn out almost right. Treat each one as a lead: turn the claim into a check against logs, tests or source before you act on it.",
   "date": "2026-11-05",
+  "updated": "2026-11-18",
   "readingMinutes": 4,
   "tags": [
     "AI",

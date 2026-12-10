@@ -28,5 +28,6 @@
       "q": "Kill switch có phải là một kiểu lối thoát hiểm không?",
       "a": "Có, và là kiểu dễ chịu. Pete Hodgson mô tả các ops toggle sống lâu như circuit breaker điều khiển bằng tay, giúp operator tắt hoặc giảm tải một feature ngay trên production. Ship thay đổi rủi ro ở trạng thái mặc định tắt sau kill switch thì lúc khẩn cấp chỉ cần đổi config."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

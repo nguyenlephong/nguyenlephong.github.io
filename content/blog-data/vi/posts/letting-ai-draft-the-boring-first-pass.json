@@ -28,5 +28,6 @@
       "q": "Người soát cần kiểm gì trong bản nháp AI viết?",
       "a": "Đối chiếu từng nhận định với nguồn, xem ví dụ có thật không, tìm đánh đổi bị làm mượt đi, bổ sung bối cảnh chỉ team mới biết, và bỏ những gì không nên đưa ra ngoài. Với việc nằm ngay ngoài khả năng của model, AI có thể làm câu trả lời tệ đi, nên bản nháp trông đẹp chưa chứng minh được là nó đúng."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

@@ -4,6 +4,7 @@
   "title": "CI/CD là gì? Continuous integration, delivery và deployment",
   "summary": "CI/CD là gì, CI khác CD chỗ nào? So sánh continuous integration, continuous delivery và continuous deployment: tự động khâu nào, ai bấm deploy, cần gì trước.",
   "date": "2026-08-24",
+  "updated": "2026-12-08",
   "readingMinutes": 12,
   "tags": [
     "Continuous Integration",

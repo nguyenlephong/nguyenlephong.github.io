@@ -4,6 +4,7 @@
   "title": "Kiến trúc hướng sự kiện là gì: lúc nào gọi, lúc nào bắn event",
   "summary": "Kiến trúc hướng sự kiện là gì, khác request-driven ở đâu, queue với stream khác nhau ra sao và vì sao consumer nào cũng phải chịu được message trùng lặp.",
   "date": "2026-06-18",
+  "updated": "2026-12-08",
   "readingMinutes": 13,
   "tags": [
     "Software Architecture",

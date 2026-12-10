@@ -28,5 +28,6 @@
       "q": "Bounded context là gì?",
       "a": "Là pattern của Domain-Driven Design do Eric Evans đưa ra. Hệ thống lớn được chia thành nhiều context, mỗi context có model và bộ từ vựng nhất quán riêng, vì một model chung cho tất cả là không khả thi. Khi một từ như khách hàng mang nghĩa khác nhau ở hai team, đó là dấu hiệu cần hai context."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

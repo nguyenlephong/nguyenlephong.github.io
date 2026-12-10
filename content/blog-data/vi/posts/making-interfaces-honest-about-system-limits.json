@@ -24,5 +24,6 @@
       "q": "API nên xử lý request chạy lâu thế nào để giao diện hiện được tiến độ?",
       "a": "Dùng pattern Asynchronous Request-Reply: kiểm tra request, trả 202 Accepted kèm header Location trỏ tới status endpoint và gợi ý Retry-After, rồi trả về trạng thái có tài liệu rõ ràng, timestamp và phần trăm hoàn thành nếu có, cho tới khi xong thì redirect tới kết quả."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

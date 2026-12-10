@@ -24,5 +24,6 @@
       "q": "Có danh sách giả định rồi thì làm gì?",
       "a": "Chia thành bốn nhóm: ổn, cần mở nguồn ra xem, sai, thiếu context. Cái gì đụng tới bảo mật, tiền bạc hay dữ liệu của người khác thì kiểm dù nghe hiển nhiên. Cái nào sai thì sửa prompt hoặc code. Danh sách đã kiểm thì dán vào PR để reviewer cùng thấy."
     }
-  ]
+  ],
+  "updated": "2026-11-18"
 }

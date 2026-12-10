@@ -4,6 +4,7 @@
   "title": "Context engineering là gì, khác prompt engineering ở đâu?",
   "summary": "Context engineering là chọn những gì AI được thấy trước khi trả lời. Khác prompt engineering ở đâu, brief năm phần ra sao và vì sao nhồi nhiều token lại hại.",
   "date": "2026-06-07",
+  "updated": "2026-12-08",
   "readingMinutes": 18,
   "tags": [
     "AI",

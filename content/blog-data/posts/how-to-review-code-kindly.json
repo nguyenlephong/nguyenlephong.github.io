@@ -4,6 +4,7 @@
   "title": "How to Review Code Kindly and Still Catch Bugs (With Examples)",
   "summary": "How to review code kindly: comment on the code, give a reason and a fix direction, label nits and blockers, and keep PRs small. With real comment rewrites.",
   "date": "2026-06-01",
+  "updated": "2026-12-08",
   "readingMinutes": 14,
   "tags": [
     "Engineering Culture",
