@@ -11,6 +11,7 @@ import type {
 } from '@/app/[locale]/(site)/apps/apps.data'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
+import AppsDock from './AppsDock'
 import DishReel from './DishReel'
 import GlanceDemo from './GlanceDemo'
 import WishJar from './WishJar'
@@ -38,6 +39,7 @@ export default function AppsConsole({ apps, copy, copyLocale }: AppsConsoleProps
   return (
     <>
       <header className="apps-header">
+        <div className="apps-header-copy">
         <h1 className="apps-title">
           {/* Words rise in one by one on load; the heading text stays whole for readers and search. */}
           {copy.title.split(' ').map((word, i) => (
@@ -60,18 +62,47 @@ export default function AppsConsole({ apps, copy, copyLocale }: AppsConsoleProps
         >
           {copy.back}
         </Link>
+        </div>
+        {/* A mouse toy that mirrors the dock: drag the icons, click to launch, scroll and they fly into the dock.
+            Hidden from assistive tech and the tab order; the dock below carries the same links. */}
+        <div className="apps-hero-apps" aria-hidden="true">
+          {apps.map((app) => (
+            <a
+              key={app.id}
+              href={`#app-${app.id}`}
+              tabIndex={-1}
+              draggable={false}
+              className="apps-hero-app"
+              data-app={app.id}
+            >
+              <span className="apps-hero-fly" data-app={app.id}>
+                <span className="apps-hero-drag">
+                  <span className="apps-hero-bob">
+                    <span className="apps-stage-icon apps-hero-icon" />
+                  </span>
+                </span>
+              </span>
+              <span className="apps-hero-name">{app.name}</span>
+            </a>
+          ))}
+          <p className="apps-hero-hint">{copy.heroHint}</p>
+        </div>
       </header>
 
-      <div className="apps-list">
-        {apps.map((app, index) => (
-          <AppStage
-            key={app.id}
-            app={app}
-            position={index + 1}
-            copy={copy}
-            copyLocale={copyLocale}
-          />
-        ))}
+      {/* The dock sits after the list so CSS sticky pins it to the viewport bottom while the stages scroll by. */}
+      <div className="apps-body">
+        <div className="apps-list">
+          {apps.map((app, index) => (
+            <AppStage
+              key={app.id}
+              app={app}
+              position={index + 1}
+              copy={copy}
+              copyLocale={copyLocale}
+            />
+          ))}
+        </div>
+        <AppsDock apps={apps} label={copy.dock} />
       </div>
 
       <footer className="apps-lab-note">
