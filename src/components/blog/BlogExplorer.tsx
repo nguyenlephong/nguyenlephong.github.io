@@ -13,6 +13,8 @@ import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/Explor
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import type { BlogAccent } from '@/lib/blog/types'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
+import BlogConstellation from './BlogConstellation'
+import type { StarTuple } from './constellationLayout'
 import {
   fetchVersionedSearchIndex,
   isBlogSearchIndex,
@@ -46,6 +48,8 @@ interface BlogExplorerProps {
   viewThreshold?: number
   /** Unfiltered-only content above the list (Start here, list heading). */
   lead?: ReactNode
+  /** Every article as a compact tuple for the constellation above the search box (page 1 only). */
+  stars?: readonly StarTuple[]
 }
 
 /**
@@ -63,6 +67,7 @@ export default function BlogExplorer({
   searchIndexUrl,
   viewThreshold = 100,
   lead,
+  stars,
 }: BlogExplorerProps) {
   const t = useTranslations('Pages.blog')
   useBlogCardClickTracking()
@@ -198,6 +203,15 @@ export default function BlogExplorer({
     void loadSearchIndex()
   }, [explorer.initialSearchIntent, loadSearchIndex, signalBrowsingIntent])
 
+  // Dim only once the full-corpus search has answered; before that `filtered` is just the current page.
+  const constellationActive = useMemo(
+    () =>
+      explorer.isStaticBrowsing
+        ? null
+        : new Set(explorer.filtered.map((card) => card.post.slug)),
+    [explorer.isStaticBrowsing, explorer.filtered],
+  )
+
   const labels: ExplorerLabels = {
     searchPlaceholder: t('controls.searchPlaceholder'),
     searchLabel: t('controls.searchLabel'),
@@ -218,6 +232,10 @@ export default function BlogExplorer({
   }
 
   return (
+    <>
+    {stars && stars.length > 0 && (
+      <BlogConstellation stars={stars} categories={categories} active={constellationActive} />
+    )}
     <ExplorerShell<CardMeta>
       explorer={explorer}
       filters={filters}
@@ -248,5 +266,6 @@ export default function BlogExplorer({
         />
       )}
     />
+    </>
   )
 }
