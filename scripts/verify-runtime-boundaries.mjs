@@ -78,7 +78,8 @@ const PUBLIC_CSS_RUNTIME_CASES = [
   { name: "home", path: "/en", selector: ".hero", property: "position", value: "relative", stylesheets: 3 },
   { name: "about", path: "/en/about", selector: ".about-intro", property: "paddingTop", notValue: "0px", stylesheets: 3 },
   { name: "gallery", path: "/en/gallery", selector: ".gallery-showcase", property: "overflowX", value: "clip", stylesheets: 3 },
-  { name: "apps", path: "/en/apps", selector: ".apps-page", property: "position", value: "relative", stylesheets: 3 },
+  // 4: the client-only dock (AppsDock.css) loads after hydration; initial CSS stays 3 files, budgeted in verify-performance-artifact.
+  { name: "apps", path: "/en/apps", selector: ".apps-page", property: "position", value: "relative", stylesheets: 4 },
   { name: "english", path: "/en/apps/english", selector: ".english-page", property: "position", value: "relative", stylesheets: 3 },
   { name: "offline", path: "/en/offline", selector: ".offline-page-shell", property: "display", value: "grid", stylesheets: 3 },
   { name: "blogArchive", path: "/en/blog", selector: ".blog-home", property: "paddingBottom", notValue: "0px", stylesheets: 3 },
