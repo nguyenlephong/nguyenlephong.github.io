@@ -408,6 +408,9 @@
       },
       "verified": "Nguồn",
       "original": "Ảnh gốc",
+      "lightboxClose": "Đóng",
+      "lightboxPrev": "Ảnh trước",
+      "lightboxNext": "Ảnh sau",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "Ghi nhận",

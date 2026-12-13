@@ -237,6 +237,235 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* ---- constellation: every article as a star, grouped by category ----
+   Decorative (aria-hidden); the list below carries every link. The map keeps the
+   viewBox aspect so labels and the tooltip can sit on it in percentages. */
+.blog-constellation {
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+}
+.blog-constellation__map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 440;
+  margin-inline: auto;
+}
+.blog-constellation__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.blog-constellation__star,
+.blog-constellation__label,
+.blog-constellation__back,
+.blog-constellation__titles text {
+  --blog-accent-ink: color-mix(in oklab, var(--blog-accent) 55%, var(--fg));
+}
+/* The culture accent is violet on the cards; the map uses a warm coral instead. */
+.blog-constellation .blog-card--violet {
+  --blog-accent: #e0614a;
+}
+.blog-constellation__star {
+  cursor: pointer;
+  outline: none;
+}
+.blog-constellation__hit {
+  fill: transparent;
+}
+.blog-constellation__core {
+  fill: var(--blog-accent);
+  fill-opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.blog-constellation__star:hover .blog-constellation__core {
+  transform: scale(1.9);
+  fill-opacity: 1;
+}
+.blog-constellation__star[data-state='on'] .blog-constellation__core {
+  fill-opacity: 1;
+  filter: drop-shadow(0 0 3px var(--blog-accent));
+}
+.blog-constellation__star[data-state='off'] {
+  opacity: 0.15;
+}
+.blog-constellation__star[data-state='off']:hover {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blog-constellation__star {
+    transition: opacity 0.3s ease;
+  }
+  .blog-constellation__core {
+    transition:
+      transform 0.2s ease,
+      fill-opacity 0.2s ease;
+  }
+}
+.blog-constellation__label {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: 9em;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blog-accent-ink);
+  pointer-events: none;
+}
+/* Below 640px the map is ~140px tall: labels would sit on the clusters. The cluster colours
+   match the category chips on the cards right below, so the map reads without them. */
+@media (max-width: 639px) {
+  .blog-constellation__label { display: none; }
+}
+@media (min-width: 640px) {
+  .blog-constellation__label {
+    font-size: var(--text-xs);
+  }
+}
+/* Motion layer: depth, dust, hover lines, cluster zoom and the warp exit. None of it exists under reduced
+   motion, where the map stays the still one above. */
+.blog-constellation__layer,
+.blog-constellation__links,
+.blog-constellation__warp,
+.blog-constellation__dust {
+  pointer-events: none;
+}
+.blog-constellation__layer > a {
+  pointer-events: auto;
+}
+.blog-constellation__dust circle {
+  fill: var(--fg-subtle);
+}
+.blog-constellation__link {
+  fill: none;
+  stroke: var(--blog-accent);
+  stroke-width: 0.9;
+  stroke-opacity: 0.75;
+  stroke-linecap: round;
+}
+.blog-constellation__streak {
+  fill: none;
+  stroke: var(--blog-accent);
+  stroke-opacity: 0.9;
+  stroke-linecap: round;
+}
+.blog-constellation__flare {
+  fill: var(--blog-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px var(--blog-accent));
+}
+.blog-constellation__titles {
+  pointer-events: none;
+}
+.blog-constellation__titles text {
+  fill: var(--blog-accent-ink);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 0.3em;
+  stroke-linejoin: round;
+}
+.blog-constellation__back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--blog-accent) 40%, var(--border));
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--blog-accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blog-constellation__svg {
+    overflow: hidden;
+  }
+  .blog-constellation__dust {
+    animation: blog-constellation-dust 7s ease-in-out infinite alternate;
+  }
+  .blog-constellation[data-zoom] .blog-constellation__star:not([data-zoomed]) {
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .blog-constellation[data-zoom] .blog-constellation__label {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .blog-constellation__label {
+    transition: opacity 0.3s ease;
+  }
+  .blog-constellation__titles text {
+    animation: blog-constellation-title 0.5s ease 0.55s both;
+  }
+  .blog-constellation__back {
+    animation: blog-constellation-title 0.3s ease 0.4s both;
+  }
+  .blog-constellation[data-warp] {
+    pointer-events: none;
+  }
+}
+/* Cluster labels are zoom buttons, but only where there is a pointer and motion to zoom with. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .blog-constellation__label {
+    pointer-events: auto;
+    cursor: zoom-in;
+  }
+  .blog-constellation__label:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+@keyframes blog-constellation-dust {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+@keyframes blog-constellation-title {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.blog-constellation__tip {
+  --tx: -50%;
+  --ty: calc(-100% - 14px);
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: min(16rem, 80vw);
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  transform: translate(var(--tx), var(--ty));
+  pointer-events: none;
+}
+.blog-constellation__tip[data-edge='start'] {
+  --tx: -12px;
+}
+.blog-constellation__tip[data-edge='end'] {
+  --tx: calc(-100% + 12px);
+}
+.blog-constellation__tip[data-flip] {
+  --ty: 14px;
+}
+
 /* ---- archive first: search, Start here, latest (MEP-36) ---- */
 .blog-home__archive {
   margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
@@ -2600,4 +2829,10 @@
 .blog-home__section-title:lang(vi) {
   text-transform: none;
   letter-spacing: 0.02em;
+}
+
+/* Warp exit: the cluster labels go with the stars, so the map is not left as floating words while the next page loads. */
+.blog-constellation[data-warp] .blog-constellation__label {
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }

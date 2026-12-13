@@ -259,6 +259,7 @@ export default async function BlogCollectionPage({
                 'blog',
                 searchRevision,
               )}
+              constellation={page === 1}
               lead={
                 <>
                   <BlogStartHere

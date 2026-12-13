@@ -220,10 +220,11 @@ test("message catalogs contain SEO copy only where the route has real localized 
   }
 });
 
-test("all six Gallery catalogs own the complete visible 32-leaf message shape", () => {
+test("all six Gallery catalogs own the complete visible 35-leaf message shape", () => {
   const englishLeaves = collectStringLeaves(messages.en.Pages.gallery);
   const expectedPaths = [...englishLeaves.keys()].sort();
-  assert.equal(expectedPaths.length, 32);
+  // 35 since the lightbox added lightboxClose, lightboxPrev and lightboxNext.
+  assert.equal(expectedPaths.length, 35);
 
   for (const locale of locales) {
     assert.equal(

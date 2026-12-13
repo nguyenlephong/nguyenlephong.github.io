@@ -64,6 +64,23 @@ function Checklist({ checklist, content }: Readonly<{ checklist: StudioWorkflowC
         ))}
       </div>
       <aside className="studio-part__aside">
+        {/* Fills as steps are ticked; StudioChecklistTicks keeps the count and the aria values in step. */}
+        <div
+          className="studio-meter"
+          data-studio-meter={checklist.id}
+          role="progressbar"
+          aria-label={checklist.title}
+          aria-valuemin={0}
+          aria-valuemax={steps}
+          aria-valuenow={0}
+        >
+          <span className="studio-meter__track">
+            <span className="studio-meter__fill" />
+          </span>
+          <span className="studio-mono studio-meter__count">
+            <span data-studio-done>0</span>/{steps}
+          </span>
+        </div>
         <StudioCopyButton
           sourceId={sourceId}
           label={ui.copyMarkdown}
