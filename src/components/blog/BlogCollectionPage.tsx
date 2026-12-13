@@ -259,14 +259,7 @@ export default async function BlogCollectionPage({
                 'blog',
                 searchRevision,
               )}
-              stars={
-                page === 1
-                  ? posts.map(
-                      (post) =>
-                        [post.slug, post.category, post.readingMinutes, post.title] as const,
-                    )
-                  : undefined
-              }
+              constellation={page === 1}
               lead={
                 <>
                   <BlogStartHere

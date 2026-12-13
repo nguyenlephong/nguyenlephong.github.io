@@ -13,8 +13,7 @@ import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/Explor
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import type { BlogAccent } from '@/lib/blog/types'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
-import BlogConstellation from './BlogConstellation'
-import type { StarTuple } from './constellationLayout'
+import BlogConstellationLazy from './BlogConstellationLazy'
 import {
   fetchVersionedSearchIndex,
   isBlogSearchIndex,
@@ -48,8 +47,8 @@ interface BlogExplorerProps {
   viewThreshold?: number
   /** Unfiltered-only content above the list (Start here, list heading). */
   lead?: ReactNode
-  /** Every article as a compact tuple for the constellation above the search box (page 1 only). */
-  stars?: readonly StarTuple[]
+  /** Draw the article star map above the search box (page 1 only); it loads from the search index. */
+  constellation?: boolean
 }
 
 /**
@@ -67,7 +66,7 @@ export default function BlogExplorer({
   searchIndexUrl,
   viewThreshold = 100,
   lead,
-  stars,
+  constellation = false,
 }: BlogExplorerProps) {
   const t = useTranslations('Pages.blog')
   useBlogCardClickTracking()
@@ -233,8 +232,8 @@ export default function BlogExplorer({
 
   return (
     <>
-    {stars && stars.length > 0 && (
-      <BlogConstellation stars={stars} categories={categories} active={constellationActive} />
+    {constellation && (
+      <BlogConstellationLazy searchIndexUrl={searchIndexUrl} categories={categories} active={constellationActive} />
     )}
     <ExplorerShell<CardMeta>
       explorer={explorer}

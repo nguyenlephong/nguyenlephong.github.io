@@ -440,12 +440,20 @@ html[data-reading-background] .notes-reading {
   max-height: 260px;
   pointer-events: none;
 }
+/* GardenBedLazy holds the bed's space while it reads the search index (matches the WIDE and NARROW viewBoxes). */
+.notes-bed__placeholder {
+  aspect-ratio: 1000 / 230;
+}
 @media (max-width: 639px) {
   .notes-bed__svg--wide {
     display: none;
   }
   .notes-bed__svg--narrow {
     display: block;
+  }
+  .notes-bed__placeholder {
+    aspect-ratio: 400 / 220;
+    max-height: 260px;
   }
 }
 .notes-bed__soil {
@@ -495,9 +503,6 @@ html[data-reading-background] .notes-reading {
   box-shadow: 0 10px 24px -16px color-mix(in oklab, var(--ink) 55%, transparent);
   transform: translate(-50%, calc(-100% - 0.6rem));
   pointer-events: none;
-}
-.notes-bed__tip[hidden] {
-  display: none;
 }
 .notes-bed__tip-title,
 .notes-bed__tip-topic {

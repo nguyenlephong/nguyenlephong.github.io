@@ -11,10 +11,14 @@ import type {
 } from '@/app/[locale]/(site)/apps/apps.data'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
-import AppsDock from './AppsDock'
+import dynamic from 'next/dynamic'
 import DishReel from './DishReel'
 import GlanceDemo from './GlanceDemo'
 import WishJar from './WishJar'
+
+// Client-only: the dock and its CSS stay out of the first paint and the /apps CSS budget.
+// Without JavaScript the hero icons are plain jump links to each stage.
+const AppsDock = dynamic(() => import('./AppsDock'), { ssr: false })
 
 type LinkKind = keyof AppLinks
 
