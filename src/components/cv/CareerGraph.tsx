@@ -58,6 +58,7 @@ function measure(list: HTMLElement): Geometry | null {
 export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
   const [g, setG] = useState<Geometry | null>(null);
   const pulse = useRef<SVGCircleElement>(null);
+  const head = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const list = listRef.current;
@@ -107,7 +108,9 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
   useEffect(() => {
     const svg = svgRef.current;
     const list = listRef.current;
-    if (!svg || !list || !g || !window.matchMedia(MOTION_OK).matches) return;
+    const tip = head.current;
+    if (!svg || !list || !tip || !g || !window.matchMedia(MOTION_OK).matches)
+      return;
     let cancelled = false;
     let revert = () => {};
     const cancelIdle = whenIdle(async () => {
@@ -117,17 +120,49 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
       mm.add(MOTION_OK, () => {
         // GSAP owns the draw: the CSS view() timeline would override its inline clip-path.
         svg.style.animation = "none";
-        const nodes = gsap.utils.toArray<SVGCircleElement>(".xp-graph-node", svg);
+        const nodes = gsap.utils.toArray<SVGCircleElement>(
+          ".xp-graph-node",
+          svg
+        );
+        // Date lines in node order: the row whose node the pen passed last is the one being read.
+        const rows = Array.from(
+          list.querySelectorAll<HTMLElement>("[data-node]"),
+          (el) => el.closest<HTMLElement>(".xp-row")
+        );
+        const moveTip = gsap.quickTo(tip, "y", {
+          duration: 0.35,
+          ease: "power3.out"
+        });
+        let headRow: HTMLElement | null = null;
+        const follow = (pen: number) => {
+          moveTip(Math.min(pen, g.nodes[g.nodes.length - 1]?.y ?? pen));
+          let index = -1;
+          g.nodes.forEach((n, i) => {
+            if (n.y <= pen + 4) index = i;
+          });
+          const row = rows[index] ?? null;
+          if (row === headRow) return;
+          headRow?.removeAttribute("data-head");
+          row?.setAttribute("data-head", "");
+          headRow = row;
+        };
+        tip.style.visibility = "visible";
         const reached = new Set<SVGCircleElement>();
         const reach = (pen: number, pop: boolean) => {
           for (const node of nodes) {
-            if (reached.has(node) || Number(node.getAttribute("cy")) > pen + 4) continue;
+            if (reached.has(node) || Number(node.getAttribute("cy")) > pen + 4)
+              continue;
             reached.add(node);
             if (pop)
               gsap.fromTo(
                 node,
                 { scale: 0.3 },
-                { scale: 1, duration: 0.45, ease: "back.out(2.5)", transformOrigin: "50% 50%" }
+                {
+                  scale: 1,
+                  duration: 0.45,
+                  ease: "back.out(2.5)",
+                  transformOrigin: "50% 50%"
+                }
               );
           }
         };
@@ -142,14 +177,20 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
               start: "top 50%",
               end: "bottom 50%",
               scrub: 0.4,
-              onUpdate: (self) => reach(self.progress * g.h, true)
+              onUpdate: (self) => {
+                reach(self.progress * g.h, true);
+                follow(self.progress * g.h);
+              }
             }
           }
         );
         // Nodes the pen has already passed when the page loads mid-way stay quiet.
         reach((tween.scrollTrigger?.progress ?? 0) * g.h, false);
+        follow((tween.scrollTrigger?.progress ?? 0) * g.h);
         return () => {
           svg.style.animation = "";
+          tip.style.visibility = "";
+          headRow?.removeAttribute("data-head");
         };
       });
       revert = () => mm.revert();
@@ -176,54 +217,73 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
       : null;
 
   return (
-    <svg
-      ref={svgRef}
-      className="xp-graph"
-      width={w}
-      height={h}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {first && last && (
-        <path className="xp-graph-main" d={`M${x0} ${first.y} V${last.y}`} />
-      )}
-      {branch && <path className="xp-graph-branch" d={branch} />}
-      {merge && fork && (
-        <>
-          <text
-            className="xp-graph-note"
-            transform={`translate(${mid + 4} ${merge.y + BEND + 8}) rotate(-90)`}
-            textAnchor="end"
-          >
-            {mergeNote}
-          </text>
-          <text
-            className="xp-graph-note"
-            transform={`translate(${mid + 4} ${fork.y - BEND - 8}) rotate(-90)`}
-            textAnchor="start"
-          >
-            {forkNote}
-          </text>
-        </>
-      )}
-      {nodes.map((n, i) => (
-        <circle
-          key={i}
-          className={`xp-graph-node is-${n.kind}`}
-          cx={n.kind === "branch" ? x1 : x0}
-          cy={n.y}
-          r={n.kind === "merge" ? 6.5 : n.kind === "leaf" ? 3.5 : 5}
-        />
-      ))}
-      {merge && (
-        <circle
-          ref={pulse}
-          className="xp-graph-pulse"
-          cx={x0}
-          cy={merge.y}
-          r={6.5}
-        />
-      )}
-    </svg>
+    <>
+      <svg
+        ref={svgRef}
+        className="xp-graph"
+        width={w}
+        height={h}
+        aria-hidden="true"
+        focusable="false"
+      >
+        {first && last && (
+          <path className="xp-graph-main" d={`M${x0} ${first.y} V${last.y}`} />
+        )}
+        {branch && <path className="xp-graph-branch" d={branch} />}
+        {merge && fork && (
+          <>
+            <text
+              className="xp-graph-note"
+              transform={`translate(${mid + 4} ${merge.y + BEND + 8}) rotate(-90)`}
+              textAnchor="end"
+            >
+              {mergeNote}
+            </text>
+            <text
+              className="xp-graph-note"
+              transform={`translate(${mid + 4} ${fork.y - BEND - 8}) rotate(-90)`}
+              textAnchor="start"
+            >
+              {forkNote}
+            </text>
+          </>
+        )}
+        {nodes.map((n, i) => (
+          <circle
+            key={i}
+            className={`xp-graph-node is-${n.kind}`}
+            cx={n.kind === "branch" ? x1 : x0}
+            cy={n.y}
+            r={n.kind === "merge" ? 6.5 : n.kind === "leaf" ? 3.5 : 5}
+          />
+        ))}
+        {merge && (
+          <circle
+            ref={pulse}
+            className="xp-graph-pulse"
+            cx={x0}
+            cy={merge.y}
+            r={6.5}
+          />
+        )}
+      </svg>
+      {/* HEAD: the pen tip riding the main line. Its own SVG so the draw clip does not cut it in half; hidden without motion. */}
+      <svg
+        className="xp-graph xp-graph-tip"
+        width={w}
+        height={h}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g
+          ref={head}
+          className="xp-graph-head"
+          transform={`translate(${x0} 0)`}
+        >
+          <circle className="xp-graph-head-halo" r={11} />
+          <circle className="xp-graph-head-dot" r={4} />
+        </g>
+      </svg>
+    </>
   );
 }

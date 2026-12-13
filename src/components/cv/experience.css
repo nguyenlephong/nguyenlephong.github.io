@@ -202,6 +202,11 @@
   font-size: 12px;
   fill: var(--fg-subtle);
 }
+.xp-graph-head { visibility: hidden; }
+.xp-graph-head-dot { fill: var(--accent); }
+.xp-graph-head-halo { fill: var(--accent); opacity: 0.22; }
+.xp-dates { transition: color var(--d-base) var(--ease); }
+.xp-row[data-head] > .xp-dates { color: var(--accent); }
 .xp-graph-pulse {
   fill: none;
   stroke: var(--accent);
@@ -243,7 +248,7 @@
   /* One view() timeline for the whole graph: the pen sits at the middle of the
      viewport. Without support the graph is simply complete. */
   @supports (animation-timeline: view()) {
-    .xp-graph {
+    .xp-graph:not(.xp-graph-tip) {
       animation: xp-draw linear both;
       animation-timeline: view();
       animation-range: cover 50vh cover calc(100% - 50vh);
