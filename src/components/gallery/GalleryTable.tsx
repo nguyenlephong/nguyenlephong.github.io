@@ -35,7 +35,8 @@ export default function GalleryTable({ photos, onOpen }: Props) {
     if (!table || !window.matchMedia(MOTION_OK).matches) return
     let cancelled = false
     let revert = () => {}
-    Promise.all([loadGsap(), import('gsap/Draggable'), import('gsap/InertiaPlugin')]).then(
+    // If GSAP fails to load, the pile just stays where the CSS put it; clicks still open the lightbox.
+    void Promise.all([loadGsap(), import('gsap/Draggable'), import('gsap/InertiaPlugin')]).then(
       ([{ gsap }, { Draggable }, { InertiaPlugin }]) => {
         if (cancelled) return
         gsap.registerPlugin(Draggable, InertiaPlugin)
@@ -55,25 +56,28 @@ export default function GalleryTable({ photos, onOpen }: Props) {
         })
         mm.add(`${MOTION_OK} and ${HOVER_OK}`, () => {
           const items = gsap.utils.toArray<HTMLElement>('.gallery-polaroid', table)
-          const drags = Draggable.create(items, {
-            type: 'x,y',
-            bounds: table,
-            inertia: true,
-            edgeResistance: 0.75,
-            onPress() {
-              gsap.to(this['target'], { scale: 1.06, boxShadow: '0 30px 60px -18px rgb(0 0 0 / 0.55)', duration: 0.2 })
-            },
-            onDragStart() {
-              dragged.current = true
-            },
-            onRelease() {
-              gsap.to(this['target'], { scale: 1, boxShadow: '0 14px 30px -14px rgb(0 0 0 / 0.5)', duration: 0.35 })
-              // The click that ends a drag must not open the lightbox.
-              window.setTimeout(() => {
-                dragged.current = false
-              }, 0)
-            },
-          })
+          // One Draggable per polaroid, so each callback closes over its own element instead of using `this`.
+          const drags = items.flatMap((item) =>
+            Draggable.create(item, {
+              type: 'x,y',
+              bounds: table,
+              inertia: true,
+              edgeResistance: 0.75,
+              onPress: () => {
+                gsap.to(item, { scale: 1.06, boxShadow: '0 30px 60px -18px rgb(0 0 0 / 0.55)', duration: 0.2 })
+              },
+              onDragStart: () => {
+                dragged.current = true
+              },
+              onRelease: () => {
+                gsap.to(item, { scale: 1, boxShadow: '0 14px 30px -14px rgb(0 0 0 / 0.5)', duration: 0.35 })
+                // The click that ends a drag must not open the lightbox.
+                window.setTimeout(() => {
+                  dragged.current = false
+                }, 0)
+              },
+            })
+          )
           return () => drags.forEach((d) => d.kill())
         })
         revert = () => mm.revert()

@@ -51,7 +51,8 @@ export default function AppsDock({ apps, label }: Readonly<AppsDockProps>) {
     let cancelled = false
     let revert = () => {}
 
-    Promise.all([loadGsap(), import('gsap/Draggable')]).then(([{ gsap, ScrollTrigger }, { Draggable }]) => {
+    // If GSAP fails to load, the page simply stays the finished still page with a plain jump-list dock.
+    void Promise.all([loadGsap(), import('gsap/Draggable')]).then(([{ gsap, ScrollTrigger }, { Draggable }]) => {
       if (cancelled) return
       gsap.registerPlugin(Draggable)
       const mm = gsap.matchMedia(page)

@@ -86,7 +86,7 @@ export const soilTop = (view: GardenView): number => view.h - BASE_MARGIN - (vie
 export function layoutGarden(notes: readonly GardenNote[], topicOrder: readonly string[], view: GardenView): Garden {
   const groups = new Map<string, GardenNote[]>(topicOrder.map((topic): [string, GardenNote[]] => [topic, []]))
   // Topics the caller did not list come last, in a fixed order.
-  for (const topic of [...new Set(notes.map((note) => note.topic))].filter((id) => !groups.has(id)).sort()) {
+  for (const topic of [...new Set(notes.map((note) => note.topic))].filter((id) => !groups.has(id)).sort((a, b) => a.localeCompare(b))) {
     groups.set(topic, [])
   }
   for (const note of notes) groups.get(note.topic)?.push(note)
