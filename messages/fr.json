@@ -515,6 +515,9 @@
       },
       "verified": "Source",
       "original": "Image d'origine",
+      "lightboxClose": "Fermer",
+      "lightboxPrev": "Photo précédente",
+      "lightboxNext": "Photo suivante",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "Distinctions",

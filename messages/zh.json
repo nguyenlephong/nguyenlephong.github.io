@@ -515,6 +515,9 @@
       },
       "verified": "来源",
       "original": "原图",
+      "lightboxClose": "关闭",
+      "lightboxPrev": "上一张",
+      "lightboxNext": "下一张",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "荣誉",
