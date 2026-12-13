@@ -32,6 +32,7 @@ const CLIENT_PROVIDER_CONSUMER_ROUTES = {
   "src/components/LocaleSwitcher.tsx": "site",
   "src/components/apps/AppsConsole.tsx": "site",
   "src/components/apps/english/EnglishPracticeApp.tsx": "site",
+  "src/components/blog/BlogConstellation.tsx": "blog",
   "src/components/blog/BlogExplorer.tsx": "blog",
   "src/components/blog/BlogPagination.tsx": "blog",
   "src/components/content/ArticleRelatedLinks.tsx": "site",
