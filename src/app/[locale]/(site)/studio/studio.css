@@ -218,18 +218,13 @@
   box-shadow: inset 0 0 0 2.5px var(--bg);
 }
 .studio-step input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.studio-step > span {
-  text-decoration: line-through 1.5px transparent;
-  transition: color var(--d-base) var(--ease), text-decoration-color var(--d-base) var(--ease);
-}
-.studio-step:has(input:checked) > span { color: var(--fg-muted); text-decoration-color: var(--fg-subtle); }
+.studio-step:has(input:checked) > span { color: var(--fg-muted); text-decoration: line-through var(--fg-subtle); }
 
 /* Per-checklist meter: --done is the ticked share (0..1), set by StudioChecklistTicks. */
 .studio-meter {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  width: 100%;
   margin-bottom: 1rem;
 }
 .studio-meter__track {
@@ -249,15 +244,9 @@
   transform-origin: 0 50%;
 }
 .studio-meter[data-complete] .studio-meter__fill { background: var(--accent); }
-.studio-meter[data-complete] .studio-meter__count { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .studio-meter__fill { transition: transform 600ms cubic-bezier(0.2, 1.2, 0.4, 1), background var(--d-base) var(--ease); }
-  .studio-step input:checked { animation: studio-tick 320ms cubic-bezier(0.2, 1.6, 0.4, 1); }
-  /* A finished list gives one small cheer: the meter pops once. */
-  .studio-meter[data-complete] { animation: studio-done 700ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .studio-meter__fill { transition: transform 600ms cubic-bezier(0.2, 1.2, 0.4, 1); }
 }
-@keyframes studio-tick { from { scale: 0.6; } }
-@keyframes studio-done { 40% { scale: 1.06; } }
 .studio-step__detail { color: var(--fg-muted); }
 
 .studio-copy {

@@ -716,65 +716,14 @@ kbd {
 }
 .dish-card:not([data-pos='0']) .dish-card-tag { opacity: 0; }
 
-/* ---------------------------------------------------------
-   Hero icons: the same three icons as the dock, large. A mouse toy:
-   drag them, click to launch, scroll and they fly into the dock.
-   --------------------------------------------------------- */
+/* Hero icons: their look lives in AppsDock.css, loaded with the client-only dock (the icons only mean
+   something once the drag and launch JS runs). Here they just hold their exact space, hidden, so nothing
+   moves when that CSS arrives. --hero-extra is the tallest item's offset, gap and name line, plus padding. */
 .apps-hero-apps {
   --hero-icon: 6.5rem;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
-  padding-bottom: 2.5rem;
-}
-.apps-hero-app {
-  display: grid;
-  justify-items: center;
-  gap: 0.875rem;
-  color: var(--fg-muted);
-  text-decoration: none;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-drag: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.apps-hero-app:active { cursor: grabbing; }
-@media (prefers-reduced-motion: no-preference) {
-  .apps-hero-icon { transition: scale 380ms cubic-bezier(0.2, 1.4, 0.4, 1); }
-  .apps-hero-app:hover .apps-hero-icon { scale: 1.06; }
-}
-/* A loose cluster, not a row of tiles. */
-.apps-hero-app:nth-child(2) { margin-top: 3.25rem; }
-.apps-hero-app:nth-child(3) { margin-top: 1rem; }
-.apps-hero-fly,
-.apps-hero-drag,
-.apps-hero-bob { display: block; }
-/* Top-left origin keeps the flight maths a plain translate plus scale. */
-.apps-hero-fly { position: relative; z-index: 2; transform-origin: 0 0; }
-.apps-hero-icon {
-  display: grid;
-  width: var(--hero-icon);
-  height: var(--hero-icon);
-  border-radius: calc(var(--hero-icon) * 0.27);
-  box-shadow: 0 26px 50px -14px rgb(0 0 0 / 0.5);
-}
-[data-app='an-gi'] .apps-hero-icon { box-shadow: inset 0 -4px 0 rgb(30 26 21 / 0.18), 0 26px 50px -14px rgb(0 0 0 / 0.5); }
-[data-app='wishjar'] .apps-hero-icon { box-shadow: inset 0 0 0 calc(var(--hero-icon) * 0.05) #3b2a8c, 0 26px 50px -14px rgb(0 0 0 / 0.5); }
-[data-app='glance'] .apps-hero-icon::after { font-size: calc(var(--hero-icon) * 0.38); }
-.apps-hero-name { font-size: var(--text-sm); font-weight: 600; }
-.apps-hero-hint {
-  position: absolute;
-  inset: auto 0 0;
-  margin: 0;
-  color: var(--fg-subtle);
-  font-size: var(--text-sm);
-  text-align: center;
-}
-/* The hint talks about dragging, which only a mouse does here. */
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .apps-hero-hint { display: none; }
+  --hero-extra: 8.5rem;
+  min-height: calc(var(--hero-icon) + var(--hero-extra));
+  visibility: hidden;
 }
 @media (min-width: 960px) {
   /* The hero owns the first screen; the first stage starts at the fold. */
@@ -787,117 +736,9 @@ kbd {
   .apps-title { font-size: clamp(3.5rem, 1.2rem + 5vw, 6.5rem); }
 }
 @media (max-width: 640px) {
-  .apps-hero-apps { --hero-icon: 4.5rem; justify-content: flex-start; padding-bottom: 0; }
-  .apps-hero-app:nth-child(2) { margin-top: 1.5rem; }
-  .apps-hero-app:nth-child(3) { margin-top: 0.5rem; }
+  .apps-hero-apps { --hero-icon: 4.5rem; --hero-extra: 4.25rem; }
 }
 
-/* The launch cover: the app's own ground, grown out of the clicked icon. */
-.apps-launch {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* ---------------------------------------------------------
-   Dock: pinned to the viewport bottom by sticky while the stages
-   scroll by, then it lands under the last stage. Glass over the stages.
-   --------------------------------------------------------- */
-.apps-dock {
-  position: sticky;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 20;
-  width: fit-content;
-  margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) auto 0;
-  padding: 0.5rem 0.75rem 0.625rem;
-  background: color-mix(in oklab, var(--bg-elevated) 42%, transparent);
-  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
-  border-radius: 22px;
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgb(255 255 255 / 0.12);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-}
-.apps-dock-list {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.apps-dock-link {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  padding-bottom: 0.5rem;
-  color: var(--fg);
-  text-decoration: none;
-  border-radius: 14px;
-}
-.apps-dock-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-.apps-dock-lens {
-  display: block;
-  transform-origin: 50% 100%;
-}
-.apps-dock-icon {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  border-radius: calc(3rem * 0.27);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.22);
-}
-[data-app='an-gi'] .apps-dock-icon { box-shadow: inset 0 -2px 0 rgb(30 26 21 / 0.18), 0 6px 14px rgb(0 0 0 / 0.22); }
-[data-app='wishjar'] .apps-dock-icon { box-shadow: inset 0 0 0 2.5px #3b2a8c, 0 6px 14px rgb(0 0 0 / 0.22); }
-[data-app='glance'] .apps-dock-icon::after { font-size: 17px; }
-/* The app name floats above the icon on hover or focus, like a Mac dock label. */
-.apps-dock-name {
-  position: absolute;
-  bottom: calc(100% + 1.25rem);
-  left: 50%;
-  padding: 0.25rem 0.625rem;
-  color: var(--fg);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  translate: -50% 4px;
-  pointer-events: none;
-  transition: opacity var(--d-fast) var(--ease), translate var(--d-fast) var(--ease);
-}
-.apps-dock-link:hover .apps-dock-name,
-.apps-dock-link:focus-visible .apps-dock-name { opacity: 1; translate: -50% 0; }
-/* The running dot sits under the app whose stage is on screen. */
-.apps-dock-dot {
-  position: absolute;
-  bottom: 0;
-  width: 4px;
-  height: 4px;
-  background: var(--fg);
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity var(--d-base) var(--ease);
-}
-.apps-dock-link[aria-current] .apps-dock-dot { opacity: 0.8; }
-/* Before the hero icons land the dock is see-through; a keyboard user still gets it whole. */
-.apps-dock:focus-within,
-.apps-dock:focus-within .apps-dock-lens { opacity: 1 !important; }
-@media (max-width: 640px) {
-  .apps-dock-list { gap: 0.75rem; }
-  .apps-dock-icon { width: 2.75rem; height: 2.75rem; border-radius: calc(2.75rem * 0.27); }
-}
-@media print {
-  .apps-dock { display: none; }
-}
 
 /* ---------------------------------------------------------
    Layout

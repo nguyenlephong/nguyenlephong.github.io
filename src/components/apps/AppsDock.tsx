@@ -5,6 +5,7 @@ import type { AppShowcaseItem } from '@/app/[locale]/(site)/apps/apps.data'
 import { loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
 import { track } from '@/lib/analytics'
 import { flyIntoDock, HOVER_OK, launchApp, makeIconsDraggable, openStagesFromIcons } from './appsMotion'
+import './AppsDock.css'
 
 interface AppsDockProps {
   apps: AppShowcaseItem[]

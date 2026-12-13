@@ -27,7 +27,7 @@ import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
-import GardenBed from '@/components/notes/GardenBed'
+import GardenBedLazy from '@/components/notes/GardenBedLazy'
 import NotesPlant from '@/components/notes/NotesPlant'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
 
@@ -266,13 +266,8 @@ export default async function NotesCollectionPage({
       </header>
 
       {page === 1 && (
-        <GardenBed
-          notes={notes.map((note) => ({
-            slug: note.slug,
-            title: note.title,
-            topic: note.topic ?? '',
-            minutes: note.readingMinutes,
-          }))}
+        <GardenBedLazy
+          searchIndexUrl={versionedSearchIndexUrl(archiveLocale, 'notes', searchRevision)}
           topicOrder={gardenOrder}
           topicLabels={Object.fromEntries(topics.map((topic) => [topic.id, topic.label]))}
           locale={archiveLocale}
