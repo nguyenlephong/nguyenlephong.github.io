@@ -88,6 +88,10 @@ export interface AppsPageCopy {
   links: Record<keyof AppLinks, string>
   labNote: string
   github: string
+  // aria-label of the dock that jumps between stages.
+  dock: string
+  // Under the hero icons, mouse only.
+  heroHint: string
   dishLead: string
   spin: string
   // {places} is replaced with DishDemo.places.
@@ -110,6 +114,8 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     links: { site: 'Open the app', article: 'Read the story', repo: 'Source', download: 'Download', docs: 'Docs' },
     labNote: 'The rest of my code is on GitHub.',
     github: 'See them on GitHub',
+    dock: 'Jump to an app',
+    heroHint: 'Drag the icons around. Scroll, and they drop into the dock.',
     dishLead: "Today we're having",
     spin: 'Spin',
     openDish: 'Find {places}',
@@ -128,6 +134,8 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     links: { site: 'Mở app', article: 'Đọc bài viết', repo: 'Source code', download: 'Tải về', docs: 'Hướng dẫn' },
     labNote: 'Code các dự án khác tôi để trên GitHub.',
     github: 'Xem trên GitHub',
+    dock: 'Nhảy tới app',
+    heroHint: 'Kéo thử mấy icon này. Cuộn xuống là chúng về dock.',
     dishLead: 'Hôm nay ăn',
     spin: 'Quay đại',
     openDish: 'Xem {places} trên Ăn Gì',

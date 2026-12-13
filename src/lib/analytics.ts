@@ -59,7 +59,7 @@ export type AnalyticsEvent =
   | 'apps_cta_click'
   // Playable demos on /apps: { app_id, action: 'spin' | 'translate', ... }.
   | 'apps_demo_interact'
-  // Unused since MEP-57 removed the app picker; names kept so old dashboards still resolve.
+  // apps_app_select: the dock at the bottom of /apps, { app_id, position, source: 'apps_dock' } (was the MEP-57 picker).
   // apps_filter_click (search and platform filter) was deleted with those controls.
   | 'apps_app_select'
   | 'apps_hotkey_view'
@@ -77,6 +77,8 @@ export type AnalyticsEvent =
   // filter: all | bonbon | recognition | education | outside | earlier (MEP-29; was certificates/awards/projects/activities)
   | 'gallery_tab_click'
   | 'gallery_item_click'
+  // Lightbox prev/next: { direction: 'prev' | 'next', item_id, via: 'button' | 'key' }.
+  | 'gallery_lightbox_nav'
   // About
   | 'about_view'
   | 'about_section_view'
