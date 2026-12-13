@@ -515,6 +515,9 @@
       },
       "verified": "출처",
       "original": "원본 이미지",
+      "lightboxClose": "닫기",
+      "lightboxPrev": "이전 사진",
+      "lightboxNext": "다음 사진",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "수상과 인정",

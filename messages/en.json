@@ -408,6 +408,9 @@
       },
       "verified": "Source",
       "original": "Full image",
+      "lightboxClose": "Close",
+      "lightboxPrev": "Previous photo",
+      "lightboxNext": "Next photo",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "Recognition",

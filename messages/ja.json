@@ -515,6 +515,9 @@
       },
       "verified": "出典",
       "original": "元画像",
+      "lightboxClose": "閉じる",
+      "lightboxPrev": "前の写真",
+      "lightboxNext": "次の写真",
       "categories": {
         "bonbon": "BonBon Mobility",
         "recognition": "受賞・表彰",

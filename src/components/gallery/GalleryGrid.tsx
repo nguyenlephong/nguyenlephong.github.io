@@ -1,10 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { LuArrowUpRight, LuExternalLink } from 'react-icons/lu'
 import type { GalleryPhoto } from '@/content/gallery'
 import { track } from '@/lib/analytics'
+import GalleryLightbox, { type LightboxItem } from './GalleryLightbox'
+import GalleryTable from './GalleryTable'
 
 type Category = {
   id: string
@@ -31,6 +33,21 @@ export default function GalleryGrid({ categories }: Props) {
       : categories.filter((c) => c.id === active)
   // The very first photo of the page is the LCP candidate; everything after it loads lazily.
   const firstSrc = visible[0]?.items[0]?.src
+  // Photos with no outside source open in the lightbox, in page order.
+  const lightboxItems: LightboxItem[] = visible.flatMap((c) =>
+    c.items.filter((p) => !p.refs).map((photo) => ({ photo, caption: t(`captions.${photo.id}`) }))
+  )
+  const [openId, setOpenId] = useState<string | null>(null)
+  const returnTo = useRef<string | null>(null)
+
+  // The lightbox is gone by now; give focus back to the card of the photo it ended on.
+  useEffect(() => {
+    if (openId !== null || !returnTo.current) return
+    document
+      .querySelector<HTMLElement>(`[data-photo-id="${returnTo.current}"]`)
+      ?.focus({ preventScroll: true })
+    returnTo.current = null
+  }, [openId])
 
   const select = (id: string, count: number): void => {
     setActive(id)
@@ -40,8 +57,19 @@ export default function GalleryGrid({ categories }: Props) {
     )
   }
 
+  // Polaroids on the table: the photos the lightbox can open, from every group.
+  const tablePhotos = categories.flatMap((c) => c.items.filter((p) => !p.refs))
+
   return (
     <>
+      <GalleryTable
+        photos={tablePhotos}
+        onOpen={(id) => {
+          // The lightbox walks the visible groups; a polaroid can come from any group.
+          setActive(GALLERY_FILTER_ALL)
+          setOpenId(id)
+        }}
+      />
       <div className="gallery-filter" role="group" aria-label={t('tabsLabel')}>
         {[GALLERY_FILTER_ALL, ...categories.map((c) => c.id)].map((id) => {
           const isAll = id === GALLERY_FILTER_ALL
@@ -81,15 +109,32 @@ export default function GalleryGrid({ categories }: Props) {
                   index={index}
                   eager={photo.src === firstSrc}
                   lead={cat.id === 'bonbon' && index === 0}
+                  onOpen={setOpenId}
                 />
               ))}
             </div>
           </section>
         ))}
       </div>
+
+      {openId !== null && (
+        <GalleryLightbox
+          items={lightboxItems}
+          startId={openId}
+          onClose={(id) => {
+            // A polaroid origin is for one flight only; the next open from the grid flies from the grid.
+            for (const node of document.querySelectorAll('[data-lightbox-origin]')) node.removeAttribute('data-lightbox-origin')
+            returnTo.current = id
+            setOpenId(null)
+          }}
+        />
+      )}
     </>
   )
 }
+
+const isPlainClick = (event: MouseEvent): boolean =>
+  event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 
 function PhotoCard({
   photo,
@@ -97,12 +142,14 @@ function PhotoCard({
   index,
   eager,
   lead,
+  onOpen,
 }: {
   photo: GalleryPhoto
   category: string
   index: number
   eager: boolean
   lead: boolean
+  onOpen: (id: string) => void
 }) {
   const t = useTranslations('Pages.gallery')
   const href = photo.refs ?? photo.src
@@ -116,9 +163,13 @@ function PhotoCard({
       rel={external ? 'noopener noreferrer' : undefined}
       className="gallery-card"
       data-category={category}
+      data-photo-id={photo.id}
+      aria-haspopup={external ? undefined : 'dialog'}
       data-fit={photo.fit}
       aria-label={`${caption} ${external ? t('verified') : t('original')}`}
-      onClick={() =>
+      onClick={(event) => {
+        // A plain click opens the lightbox; modified clicks keep the link's own behavior (new tab, new window).
+        const lightbox = !external && isPlainClick(event)
         track('gallery_item_click', {
           category,
           target: href,
@@ -126,8 +177,12 @@ function PhotoCard({
           alt: photo.alt,
           position: index + 1,
           variant: index === 0 ? 'lead' : 'compact',
+          ...(lightbox && { action: 'lightbox_open' }),
         })
-      }
+        if (!lightbox) return
+        event.preventDefault()
+        onOpen(photo.id)
+      }}
     >
       <figure className="gallery-figure">
         <div className="gallery-frame">
