@@ -27,6 +27,8 @@ import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
+import GardenBed from '@/components/notes/GardenBed'
+import NotesPlant from '@/components/notes/NotesPlant'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
 
 export const FALLBACK_TOPIC_COLOR = '#b45309'
@@ -147,6 +149,14 @@ export default async function NotesCollectionPage({
   const hubTopicIds = new Set(listNoteHubs(archiveLocale).map((hub) => hub.topic))
   const pageData = paginate(notes, page)
   if (!pageData) notFound()
+  // Real note counts per topic: they set how tall each topic's card plant grows.
+  const topicNoteCounts = new Map<string, number>()
+  for (const note of notes) {
+    if (note.topic) topicNoteCounts.set(note.topic, (topicNoteCounts.get(note.topic) ?? 0) + 1)
+  }
+  const fullestTopic = Math.max(1, ...hubCatalog.map((hub) => topicNoteCounts.get(hub.topic) ?? 0))
+  // The garden bed plants every note, topic by topic in the order of the topic cards; the card plants use the same numbers.
+  const gardenOrder = [...new Set([...listNoteHubs(archiveLocale).map((hub) => hub.topic), ...topics.map((topic) => topic.id)])]
   const searchRevision = createSearchIndex(notes.map(toNoteSearchItem)).revision
 
   const topicBySlug = new Map(topics.map((topic) => [topic.id, topic]))
@@ -255,6 +265,20 @@ export default async function NotesCollectionPage({
         </dl>
       </header>
 
+      {page === 1 && (
+        <GardenBed
+          notes={notes.map((note) => ({
+            slug: note.slug,
+            title: note.title,
+            topic: note.topic ?? '',
+            minutes: note.readingMinutes,
+          }))}
+          topicOrder={gardenOrder}
+          topicLabels={Object.fromEntries(topics.map((topic) => [topic.id, topic.label]))}
+          locale={archiveLocale}
+        />
+      )}
+
       {page === 1 && hubCatalog.length > 0 && (
         <section
           className="blog-home__section"
@@ -275,6 +299,11 @@ export default async function NotesCollectionPage({
                 data-content-hub-page="1"
                 data-source="notes_index"
               >
+                <NotesPlant
+                  patch={gardenOrder.indexOf(hub.topic)}
+                  count={topicNoteCounts.get(hub.topic) ?? 0}
+                  max={fullestTopic}
+                />
                 <h3 className="content-hub-catalog__title">{hub.title}</h3>
                 <p className="content-hub-catalog__intro">{hub.intro}</p>
               </a>
