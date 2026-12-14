@@ -1,11 +1,18 @@
 import { getTranslations } from 'next-intl/server'
 import { LuArrowRight } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
-import { email } from '@/content/social'
+import { email, social } from '@/content/social'
+import { feedLocales, feedPath, type FeedKind } from '@/lib/seo/content-feeds'
+import { canonicalFor } from '@/lib/seo/locale'
 
 interface ArticleAuthorProps {
   locale: string
   name: string
+}
+
+interface ArticleAuthorBoxProps extends ArticleAuthorProps {
+  /** The collection the article belongs to: its feed is offered to follow. */
+  feed: FeedKind
 }
 
 /**
@@ -35,7 +42,7 @@ export async function ArticleByline({ locale, name }: ArticleAuthorProps) {
   )
 }
 
-export async function ArticleAuthorBox({ locale, name }: ArticleAuthorProps) {
+export async function ArticleAuthorBox({ locale, name, feed }: ArticleAuthorBoxProps) {
   const [t, hero] = await Promise.all([
     getTranslations({ locale, namespace: 'Author' }),
     getTranslations({ locale, namespace: 'Hero' }),
@@ -85,6 +92,43 @@ export async function ArticleAuthorBox({ locale, name }: ArticleAuthorProps) {
           </a>
         </li>
       </ul>
+      {feedLocales(feed).includes(locale) && (
+        <FollowLinks
+          label={t(feed === 'notes' ? 'followNotes' : 'followBlog')}
+          feedUrl={canonicalFor(locale, feedPath(feed))}
+        />
+      )}
     </section>
+  )
+}
+
+// Readers who just finished a piece are the ones most likely to want the next. One-click subscribe links
+// for the two big feed readers, the raw feed for any other, and LinkedIn for readers who live there.
+function FollowLinks({ label, feedUrl }: Readonly<{ label: string; feedUrl: string }>) {
+  const encoded = encodeURIComponent(feedUrl)
+  return (
+    <ul className="article-author__links article-author__follow">
+      <li className="article-author__follow-label">{label}</li>
+      <li>
+        <a href={`https://feedly.com/i/subscription/feed/${encoded}`} target="_blank" rel="noopener noreferrer" data-author-link="feedly">
+          Feedly
+        </a>
+      </li>
+      <li>
+        <a href={`https://www.inoreader.com/?add_feed=${encoded}`} target="_blank" rel="noopener noreferrer" data-author-link="inoreader">
+          Inoreader
+        </a>
+      </li>
+      <li>
+        <a href={feedUrl} type="application/rss+xml" data-author-link="rss">
+          RSS
+        </a>
+      </li>
+      <li>
+        <a href={social.linkedin} target="_blank" rel="noopener noreferrer" data-author-link="linkedin">
+          LinkedIn
+        </a>
+      </li>
+    </ul>
   )
 }

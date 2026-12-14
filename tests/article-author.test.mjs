@@ -12,7 +12,7 @@ test("authorClickProperties maps known author links and rejects the rest", async
   const { authorClickProperties } = await import(
     "../src/components/analytics/article-author-click.ts"
   );
-  for (const target of ["byline", "cv", "resume", "email"]) {
+  for (const target of ["byline", "cv", "resume", "email", "feedly", "inoreader", "rss", "linkedin"]) {
     assert.deepEqual(authorClickProperties("notes", "notes", "a-note", target), {
       content_surface: "notes",
       content_category: "notes",
@@ -21,7 +21,7 @@ test("authorClickProperties maps known author links and rejects the rest", async
     });
   }
   assert.equal(authorClickProperties("blog", "c", "s", undefined), null);
-  assert.equal(authorClickProperties("blog", "c", "s", "linkedin"), null);
+  assert.equal(authorClickProperties("blog", "c", "s", "twitter"), null);
 });
 
 test("author links fire one blog_author_click and never a related click", () => {

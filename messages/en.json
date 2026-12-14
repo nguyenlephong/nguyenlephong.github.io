@@ -725,7 +725,9 @@
   "Author": {
     "byline": "By <author>{name}</author>, {role}",
     "heading": "About the author",
-    "cvLink": "See my work and résumé"
+    "cvLink": "See my work and résumé",
+    "followBlog": "Follow new posts:",
+    "followNotes": "Follow new notes:"
   },
   "ArticleRelated": {
     "notesHeading": "More notes to read next",

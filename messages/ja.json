@@ -694,7 +694,9 @@
   "Author": {
     "byline": "著者：<author>{name}</author>（{role}）",
     "heading": "著者について",
-    "cvLink": "経歴と履歴書を見る"
+    "cvLink": "経歴と履歴書を見る",
+    "followBlog": "新しい記事をフォロー:",
+    "followNotes": "新しいノートをフォロー:"
   },
   "ArticleRelated": {
     "notesHeading": "関連するノート",

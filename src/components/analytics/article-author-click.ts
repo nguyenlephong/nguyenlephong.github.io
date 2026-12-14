@@ -1,5 +1,5 @@
 /** `data-author-link` values rendered by the article byline and author box. */
-export const AUTHOR_LINK_TARGETS = ['byline', 'cv', 'resume', 'email'] as const
+export const AUTHOR_LINK_TARGETS = ['byline', 'cv', 'resume', 'email', 'feedly', 'inoreader', 'rss', 'linkedin'] as const
 
 export type AuthorLinkTarget = (typeof AUTHOR_LINK_TARGETS)[number]
 

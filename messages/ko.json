@@ -694,7 +694,9 @@
   "Author": {
     "byline": "작성자: <author>{name}</author>, {role}",
     "heading": "글쓴이 소개",
-    "cvLink": "경력과 이력서 보기"
+    "cvLink": "경력과 이력서 보기",
+    "followBlog": "새 글 구독:",
+    "followNotes": "새 노트 구독:"
   },
   "ArticleRelated": {
     "notesHeading": "함께 읽으면 좋은 노트",
