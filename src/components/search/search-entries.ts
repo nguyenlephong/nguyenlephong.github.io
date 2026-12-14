@@ -20,6 +20,8 @@ export interface SearchEntry {
   minutes: number
   tags: string[]
   index: SearchFieldIndex
+  /** Start-here rank, blog only. */
+  pick?: number
 }
 
 async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | null> {
@@ -39,6 +41,7 @@ async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | 
       section,
       minutes: post.readingMinutes,
       tags: post.tags,
+      pick: post.pick,
       index: indexSearchFields({
         title: post.title,
         meta: [section, ...post.tags, post.slug].join(' '),
