@@ -225,7 +225,7 @@ export default async function NotesCollectionPage({
           section={page === 1 ? 'index' : `index_page_${page}`}
         />
       )}
-      <ContinueReading kind="notes" locale={locale} />
+      {page === 1 && hasCuratedHubs ? null : <ContinueReading kind="notes" locale={locale} />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionLd) }}
