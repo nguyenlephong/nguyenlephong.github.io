@@ -1,0 +1,68 @@
+/* "Most read" ranked list (MostReadList.tsx). Lazy: ships with the dynamic chunk only. */
+.most-read__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.most-read__item {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+}
+.most-read__item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.most-read__rank {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--blog-accent, var(--accent));
+}
+.most-read__link {
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.most-read__link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--blog-accent, var(--accent));
+  text-underline-offset: 0.2em;
+}
+.most-read__link:focus-visible {
+  outline: 2px solid var(--blog-accent, var(--accent));
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.most-read__meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  color: var(--fg-muted);
+}
+@media (max-width: 560px) {
+  .most-read__item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .most-read__meta {
+    grid-column: 2;
+    margin-top: 0.2rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .most-read {
+    animation: most-read-in 0.4s ease-out both;
+  }
+}
+@keyframes most-read-in {
+  from {
+    opacity: 0;
+  }
+}

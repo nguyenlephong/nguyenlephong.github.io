@@ -26,6 +26,7 @@ import { noteOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/blog/ContinueReading'
+import MostRead from '@/components/most-read/MostRead'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
 import NotesStartLine, { type StartLine } from '@/components/notes/NotesStartLine'
@@ -306,6 +307,14 @@ export default async function NotesCollectionPage({
             ))}
           </div>
         </section>
+      )}
+
+      {page === 1 && hasCuratedHubs && (
+        <MostRead
+          kind="notes"
+          locale={archiveLocale}
+          searchIndexUrl={versionedSearchIndexUrl(archiveLocale, 'notes', searchRevision)}
+        />
       )}
 
       <ScopedIntlProvider scope="notes">

@@ -12,6 +12,8 @@ export interface EngagementRepository {
     ids: readonly string[],
     limit: number,
   ): Promise<Map<string, PostStats>>
+  /** The most viewed counters across the site, highest first (one bounded list query). */
+  getTopViewed(limit: number): Promise<Array<{ id: string; views: number }>>
   /** Returns true only after the provider confirms the atomic increment. */
   recordView(id: string): Promise<boolean>
   recordShare(id: string): Promise<boolean>

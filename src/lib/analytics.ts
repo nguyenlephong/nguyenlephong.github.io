@@ -157,6 +157,9 @@ export type AnalyticsEvent =
   // A reader copied or shared a link to a selected passage (text fragment); length bucket only, never the text
   | 'quote_link_copy'
   | 'quote_share'
+  // "Most read" ranked list on /blog and /notes (rank only)
+  | 'most_read_shown'
+  | 'most_read_click'
   | 'content_fallback_language_click'
   // Reader controls
   | 'reader_tool_scroll'
