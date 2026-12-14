@@ -46,7 +46,15 @@
       "error": "검색을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
       "empty": "“{query}”와 일치하는 결과가 아직 없습니다.",
       "results": "{count, plural, =0 {결과 없음} other {#개 결과}}",
-      "close": "검색 닫기"
+      "close": "검색 닫기",
+      "recent": "최근 검색",
+      "clearRecent": "지우기",
+      "picks": "여기서 시작해 보세요",
+      "related": "이런 글은 어떠세요",
+      "topics": "주제",
+      "surprise": "아무 글이나 읽기",
+      "seeAll": "{surface} 결과 {count}개 모두 보기",
+      "minutes": "{count}분 읽기"
     }
   },
   "Footer": {

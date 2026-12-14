@@ -155,4 +155,6 @@ export interface GlobalSearchConfig {
   /** Category and topic display names keyed by slug/id. */
   blogSections: Record<string, string>
   notesSections: Record<string, string>
+  /** Curated blog "Start here" slugs, shown before the reader types. */
+  startHere: string[]
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
+import { type RefObject, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useDebouncedValue } from '@/components/blog/useDebouncedValue'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -117,7 +117,9 @@ export function useExplorer<T>(
     'dropdown',
   )
 
+  // The URL waits for a pause; results follow every keystroke at low priority.
   const debouncedQuery = useDebouncedValue(view.query, 200)
+  const deferredQuery = useDeferredValue(view.query)
   const commandRef = useRef<HTMLDivElement>(null)
   const listTopRef = useRef<HTMLDivElement>(null)
   const [urlStateRestored, setUrlStateRestored] = useState(false)
@@ -142,7 +144,13 @@ export function useExplorer<T>(
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setView(next)
     }
-    if (next.query || next.filter || next.tag) setInitialSearchIntent(true)
+    if (next.query || next.filter || next.tag) {
+      setInitialSearchIntent(true)
+      // A deep link (from site search or a tag) lands on the results, not the
+      // hub cards above them, which push them below the fold on a phone.
+      // Instant: the page's smooth scrolling gets cut short while hydration renders.
+      requestAnimationFrame(() => commandRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    }
     // State readiness must change only after the incoming values have been
     // queued. A ref flips inside the original effect flush and lets the URL
     // writer erase a deep link while it still sees INITIAL_VIEW.
@@ -151,8 +159,8 @@ export function useExplorer<T>(
   }, [])
 
   const queryTerms = useMemo(
-    () => parseSearchQuery(debouncedQuery, locale),
-    [debouncedQuery, locale],
+    () => parseSearchQuery(deferredQuery, locale),
+    [deferredQuery, locale],
   )
 
   const hasFilters = Boolean(view.query || view.filter || view.tag)
