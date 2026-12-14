@@ -439,13 +439,6 @@
     "nativeShare": "更多分享方式",
     "copyFailed": "复制失败，链接已选中。",
     "jumpToContents": "跳到目录",
-    "resume": {
-      "eyebrow": "从上次读到的地方继续",
-      "continueEyebrow": "你上次在读",
-      "minutesLeft": "还剩 {minutes} 分钟",
-      "action": "继续阅读",
-      "dismiss": "关闭"
-    },
     "quote": {
       "copy": "复制这段的链接",
       "copied": "链接已复制",

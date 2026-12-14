@@ -439,13 +439,6 @@
     "nativeShare": "Autres moyens de partager",
     "copyFailed": "Copie impossible. Le lien est sélectionné.",
     "jumpToContents": "Aller au sommaire",
-    "resume": {
-      "eyebrow": "Reprendre où vous en étiez",
-      "continueEyebrow": "Vous lisiez",
-      "minutesLeft": "encore {minutes} min",
-      "action": "Continuer",
-      "dismiss": "Masquer"
-    },
     "quote": {
       "copy": "Copier le lien vers ce passage",
       "copied": "Lien copié",

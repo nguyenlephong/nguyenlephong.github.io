@@ -26,7 +26,6 @@ export default async function ArticleReaderTools({
         kind={share.surface ?? 'blog'}
         title={share.title}
         minutes={readingMinutes}
-        labels={await resumeLabels(locale, 'eyebrow')}
       />
       <QuoteShare
         url={share.url}
@@ -54,15 +53,4 @@ export default async function ArticleReaderTools({
       />
     </>
   )
-}
-
-/** Labels for the resume card, shared by articles ('eyebrow') and the /blog and /notes indexes ('continueEyebrow'). */
-export async function resumeLabels(locale: string, eyebrow: 'eyebrow' | 'continueEyebrow') {
-  const t = await getTranslations({ locale, namespace: 'ReaderTools.resume' })
-  return {
-    eyebrow: t(eyebrow),
-    minutesLeft: t('minutesLeft', { minutes: '{minutes}' }),
-    action: t('action'),
-    dismiss: t('dismiss'),
-  }
 }

@@ -715,13 +715,6 @@
     "nativeShare": "Chia sẻ qua ứng dụng khác",
     "copyFailed": "Chưa sao chép được. Liên kết đã được bôi đen sẵn.",
     "jumpToContents": "Tới mục lục",
-    "resume": {
-      "eyebrow": "Đọc tiếp chỗ đang dở",
-      "continueEyebrow": "Bạn đang đọc dở",
-      "minutesLeft": "còn {minutes} phút",
-      "action": "Đọc tiếp",
-      "dismiss": "Ẩn"
-    },
     "quote": {
       "copy": "Copy link tới đoạn này",
       "copied": "Đã copy link",
