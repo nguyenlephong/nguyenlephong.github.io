@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import BlogReaderTools from './BlogReaderTools'
+import ResumeReading from './ResumeReading'
 import type { ArticleShareProps } from './useArticleShare'
 
 /**
@@ -10,24 +11,45 @@ import type { ArticleShareProps } from './useArticleShare'
 export default async function ArticleReaderTools({
   locale,
   share,
+  readingMinutes,
 }: {
   locale: string
   share: ArticleShareProps
+  readingMinutes: number
 }) {
   const t = await getTranslations({ locale, namespace: 'ReaderTools' })
 
   return (
-    <BlogReaderTools
-      share={share}
-      labels={{
-        label: t('label'),
-        reading: t('reading'),
-        scrollTop: t('scrollTop'),
-        scrollBottom: t('scrollBottom'),
-        font: t('font'),
-        background: t('background'),
-        language: t('language'),
-      }}
-    />
+    <>
+      <ResumeReading
+        kind={share.surface ?? 'blog'}
+        title={share.title}
+        minutes={readingMinutes}
+        labels={await resumeLabels(locale, 'eyebrow')}
+      />
+      <BlogReaderTools
+        share={share}
+        labels={{
+          label: t('label'),
+          reading: t('reading'),
+          scrollTop: t('scrollTop'),
+          scrollBottom: t('scrollBottom'),
+          font: t('font'),
+          background: t('background'),
+          language: t('language'),
+        }}
+      />
+    </>
   )
+}
+
+/** Labels for the resume card, shared by articles ('eyebrow') and the /blog and /notes indexes ('continueEyebrow'). */
+export async function resumeLabels(locale: string, eyebrow: 'eyebrow' | 'continueEyebrow') {
+  const t = await getTranslations({ locale, namespace: 'ReaderTools.resume' })
+  return {
+    eyebrow: t(eyebrow),
+    minutesLeft: t('minutesLeft', { minutes: '{minutes}' }),
+    action: t('action'),
+    dismiss: t('dismiss'),
+  }
 }

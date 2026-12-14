@@ -438,7 +438,14 @@
     "reading": "읽기",
     "nativeShare": "다른 방법으로 공유",
     "copyFailed": "복사하지 못했습니다. 링크를 선택해 두었습니다.",
-    "jumpToContents": "목차로 이동"
+    "jumpToContents": "목차로 이동",
+    "resume": {
+      "eyebrow": "읽던 곳부터",
+      "continueEyebrow": "읽던 글",
+      "minutesLeft": "{minutes}분 남음",
+      "action": "이어 읽기",
+      "dismiss": "닫기"
+    }
   },
   "SEO": {
     "home": {

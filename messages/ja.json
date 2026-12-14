@@ -438,7 +438,14 @@
     "reading": "読書",
     "nativeShare": "ほかの方法で共有",
     "copyFailed": "コピーできませんでした。リンクを選択してあります。",
-    "jumpToContents": "目次へ移動"
+    "jumpToContents": "目次へ移動",
+    "resume": {
+      "eyebrow": "前回の続きから",
+      "continueEyebrow": "読みかけの記事",
+      "minutesLeft": "残り{minutes}分",
+      "action": "続きを読む",
+      "dismiss": "閉じる"
+    }
   },
   "SEO": {
     "home": {

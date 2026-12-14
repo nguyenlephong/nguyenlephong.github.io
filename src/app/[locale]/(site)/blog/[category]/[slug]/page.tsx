@@ -617,7 +617,7 @@ export default async function BlogPostPage({ params }: Props) {
           </aside>
         )}
       </main>
-      <ArticleReaderTools locale={locale} share={share} />
+      <ArticleReaderTools locale={locale} share={share} readingMinutes={post.readingMinutes} />
     </EngagementProvider>
   )
 }

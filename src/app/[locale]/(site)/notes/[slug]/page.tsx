@@ -629,7 +629,7 @@ export default async function NotePage({ params }: Props) {
           </aside>
         )}
       </main>
-      <ArticleReaderTools locale={locale} share={share} />
+      <ArticleReaderTools locale={locale} share={share} readingMinutes={note.readingMinutes} />
     </EngagementProvider>
   );
 }
