@@ -715,13 +715,6 @@
     "nativeShare": "More ways to share",
     "copyFailed": "Copy failed. The link is selected.",
     "jumpToContents": "Jump to contents",
-    "resume": {
-      "eyebrow": "Pick up where you left off",
-      "continueEyebrow": "You were reading",
-      "minutesLeft": "{minutes} min left",
-      "action": "Continue",
-      "dismiss": "Dismiss"
-    },
     "quote": {
       "copy": "Copy link to this passage",
       "copied": "Link copied",

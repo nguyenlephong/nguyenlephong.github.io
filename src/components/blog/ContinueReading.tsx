@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { track } from '@/lib/analytics'
 import { latestResumable, loadEntries, minutesLeft, type ReadingEntry } from './reading-progress'
-import type { ResumeLabels } from './ResumeReading'
 
 const ResumePill = dynamic(() => import('./ResumePill'), { ssr: false })
 
@@ -16,10 +15,9 @@ const DISMISSED_KEY = 'reading-progress:dismissed'
 interface ContinueReadingProps {
   kind: ReadingEntry['kind']
   locale: string
-  labels: ResumeLabels
 }
 
-export default function ContinueReading({ kind, locale, labels }: Readonly<ContinueReadingProps>) {
+export default function ContinueReading({ kind, locale }: Readonly<ContinueReadingProps>) {
   const [entry, setEntry] = useState<ReadingEntry | null>(null)
 
   useEffect(() => {
@@ -42,12 +40,11 @@ export default function ContinueReading({ kind, locale, labels }: Readonly<Conti
   if (!entry) return null
   return (
     <ResumePill
-      eyebrow={labels.eyebrow}
+      variant="index"
+      path={entry.path}
       title={entry.title}
-      meta={labels.minutesLeft.replace('{minutes}', String(minutesLeft(entry)))}
+      minutesLeft={minutesLeft(entry)}
       progress={entry.progress}
-      actionLabel={labels.action}
-      dismissLabel={labels.dismiss}
       href={`${entry.path}?resume=1`}
       onAction={() => track('reading_resume_click', { content_surface: kind, source: 'index_link' })}
       onDismiss={() => {

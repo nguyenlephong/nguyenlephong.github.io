@@ -12,19 +12,10 @@ const ResumePill = dynamic(() => import('./ResumePill'), { ssr: false })
 // back to an article they left halfway, offers to jump back to that spot. A link from an index page
 // with ?resume=1 jumps straight there.
 
-export interface ResumeLabels {
-  eyebrow: string
-  /** Meta line with {minutes} left in. */
-  minutesLeft: string
-  action: string
-  dismiss: string
-}
-
 interface ResumeReadingProps {
   kind: ReadingEntry['kind']
   title: string
   minutes: number
-  labels: ResumeLabels
 }
 
 const READ_LINE = 0.3 // the reader's eye sits about a third down the screen
@@ -55,7 +46,7 @@ function jumpTo(progress: number): void {
   window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' })
 }
 
-export default function ResumeReading({ kind, title, minutes, labels }: Readonly<ResumeReadingProps>) {
+export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeReadingProps>) {
   const [offer, setOffer] = useState<ReadingEntry | null>(null)
 
   useEffect(() => {
@@ -114,12 +105,11 @@ export default function ResumeReading({ kind, title, minutes, labels }: Readonly
   if (!offer) return null
   return (
     <ResumePill
-      eyebrow={labels.eyebrow}
+      variant="article"
+      path={offer.path}
       title={offer.heading ?? offer.title}
-      meta={labels.minutesLeft.replace('{minutes}', String(minutesLeft(offer)))}
+      minutesLeft={minutesLeft(offer)}
       progress={offer.progress}
-      actionLabel={labels.action}
-      dismissLabel={labels.dismiss}
       onAction={() => {
         track('reading_resume_click', { content_surface: kind, source: 'article' })
         setOffer(null)
