@@ -2838,3 +2838,11 @@
   opacity: 0;
   transition: opacity 0.3s ease;
 }
+.article-author__follow {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.article-author__follow-label {
+  color: var(--fg-muted);
+}

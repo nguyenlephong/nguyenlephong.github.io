@@ -694,7 +694,9 @@
   "Author": {
     "byline": "Par <author>{name}</author>, {role}",
     "heading": "À propos de l'auteur",
-    "cvLink": "Voir mon parcours et mon CV"
+    "cvLink": "Voir mon parcours et mon CV",
+    "followBlog": "Suivre les nouveaux articles :",
+    "followNotes": "Suivre les nouvelles notes :"
   },
   "ArticleRelated": {
     "notesHeading": "Notes liées",

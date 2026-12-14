@@ -559,7 +559,7 @@ export default async function NotePage({ params }: Props) {
               />
 
               {authorIdentity?.profileUrl && (
-                <ArticleAuthorBox locale={locale} name={authorIdentity.name} />
+                <ArticleAuthorBox locale={locale} name={authorIdentity.name} feed="notes" />
               )}
             </div>
           </div>

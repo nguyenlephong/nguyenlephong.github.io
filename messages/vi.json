@@ -725,7 +725,9 @@
   "Author": {
     "byline": "<author>{name}</author>, {role}",
     "heading": "Người viết",
-    "cvLink": "Xem kinh nghiệm và CV"
+    "cvLink": "Xem kinh nghiệm và CV",
+    "followBlog": "Theo dõi bài mới:",
+    "followNotes": "Theo dõi ghi chép mới:"
   },
   "ArticleRelated": {
     "notesHeading": "Ghi chép liên quan",

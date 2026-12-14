@@ -694,7 +694,9 @@
   "Author": {
     "byline": "作者：<author>{name}</author>，{role}",
     "heading": "关于作者",
-    "cvLink": "查看经历与简历"
+    "cvLink": "查看经历与简历",
+    "followBlog": "关注新文章：",
+    "followNotes": "关注新笔记："
   },
   "ArticleRelated": {
     "notesHeading": "相关笔记",
