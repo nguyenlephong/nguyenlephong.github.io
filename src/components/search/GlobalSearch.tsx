@@ -8,6 +8,21 @@ import { LuSearch } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
 
+// Invisible field that holds the iOS keyboard while the dialog mounts; 16px stops Safari zooming on focus.
+// Inline on purpose: it keeps these bytes out of the shared initial CSS budget.
+const KEYBOARD_PROXY_STYLE = {
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  width: 1,
+  height: 1,
+  padding: 0,
+  border: 0,
+  fontSize: 16,
+  opacity: 0,
+  pointerEvents: 'none',
+} as const
+
 // The dialog, the matcher and both index fetches stay out of the header chunk
 // until the first open (MEP-48).
 const GlobalSearchDialog = dynamic(() => import('./GlobalSearchDialog'), {
@@ -33,6 +48,8 @@ export default function GlobalSearch({ config, muted = false }: GlobalSearchProp
   const keyboardProxyRef = useRef<HTMLInputElement>(null)
   // null on the server and during hydration, so the hint never mismatches.
   const apple = useSyncExternalStore(noSubscription, isApplePlatform, () => null)
+  // false on the server, true from hydration on: the keyboard proxy must exist before the first tap.
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false)
 
   const openSearch = useCallback((trigger: 'button' | 'shortcut') => {
     if (openRef.current) return
@@ -96,15 +113,18 @@ export default function GlobalSearch({ config, muted = false }: GlobalSearchProp
           </kbd>
         )}
       </button>
-      <input
-        ref={keyboardProxyRef}
-        className="nav-search-proxy"
-        type="text"
-        inputMode="search"
-        aria-hidden="true"
-        tabIndex={-1}
-        autoComplete="off"
-      />
+      {/* Client-only: a tap can only happen after hydration, so the SSR HTML skips it. */}
+      {hydrated && (
+        <input
+          ref={keyboardProxyRef}
+          style={KEYBOARD_PROXY_STYLE}
+          type="text"
+          inputMode="search"
+          aria-hidden="true"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      )}
       {mounted &&
         createPortal(
           <GlobalSearchDialog open={open} onClose={closeSearch} config={config} />,

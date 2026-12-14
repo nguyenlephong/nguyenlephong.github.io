@@ -26,9 +26,8 @@ const PICK_LIMIT = 4
  * Two curated blog posts and the two newest notes, interleaved, so a reader
  * who came for life notes sees one in the first two rows.
  */
-function picksFor(config: GlobalSearchConfig, entries: SearchEntry[]): SearchEntry[] {
-  const bySlug = new Map(entries.filter((e) => e.surface === 'blog').map((e) => [e.slug, e]))
-  const curated = config.startHere.flatMap((slug) => bySlug.get(slug) ?? [])
+function picksFor(entries: SearchEntry[]): SearchEntry[] {
+  const curated = entries.filter((e) => e.pick).sort((a, b) => (a.pick ?? 0) - (b.pick ?? 0))
   const notes = entries.filter((e) => e.surface === 'notes')
   const mixed = [0, 1].flatMap((i) => [curated[i], notes[i]]).filter((e): e is SearchEntry => Boolean(e))
   return [...mixed, ...notes.slice(2)].slice(0, PICK_LIMIT)
@@ -51,7 +50,7 @@ export default function GlobalSearchStart({
 }: GlobalSearchStartProps) {
   const t = useTranslations('Nav.search')
   const router = useRouter()
-  const picks = entries ? picksFor(config, entries) : []
+  const picks = entries ? picksFor(entries) : []
   const topics = [
     ...Object.entries(config.notesSections).map(([id, label]) => ({ href: `/notes/topics/${id}`, label })),
     ...Object.entries(config.blogSections).map(([slug, label]) => ({ href: `/blog/${slug}`, label })),
