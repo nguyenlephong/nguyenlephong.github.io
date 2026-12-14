@@ -56,6 +56,11 @@ export async function getPostStatsByIds(
     : new Map<string, PostStats>()
 }
 
+export async function getTopViewedPostStats(limit: number): Promise<Array<{ id: string; views: number }>> {
+  const repository = await loadEngagementRepository()
+  return repository ? repository.getTopViewed(limit) : []
+}
+
 export async function incrementView(id: string): Promise<boolean> {
   const repository = await loadEngagementRepository()
   return repository ? repository.recordView(id) : false

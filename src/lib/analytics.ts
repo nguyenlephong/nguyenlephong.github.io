@@ -150,6 +150,16 @@ export type AnalyticsEvent =
   | 'notes_tag_click'
   // "One line to start" on the notes index: the reader asks for another quoted line
   | 'notes_start_line_shuffle'
+  // Resume reading (position kept in localStorage only): offered, taken, dismissed
+  | 'reading_resume_offer'
+  | 'reading_resume_click'
+  | 'reading_resume_dismiss'
+  // A reader copied or shared a link to a selected passage (text fragment); length bucket only, never the text
+  | 'quote_link_copy'
+  | 'quote_share'
+  // "Most read" ranked list on /blog and /notes (rank only)
+  | 'most_read_shown'
+  | 'most_read_click'
   | 'content_fallback_language_click'
   // Reader controls
   | 'reader_tool_scroll'

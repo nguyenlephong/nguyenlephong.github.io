@@ -111,6 +111,23 @@ export class FirebaseEngagementRepository implements EngagementRepository {
     }
   }
 
+  async getTopViewed(limit: number): Promise<Array<{ id: string; views: number }>> {
+    if (isNavigatorOffline() || !Number.isSafeInteger(limit) || limit < 1) return []
+    const db = await getDb()
+    if (!db) return []
+    try {
+      const { collection, getDocs, limit: take, orderBy, query } = await import('firebase/firestore/lite')
+      // Rules allow a list only with a bounded limit (firestore.rules, postStats).
+      const snapshot = await getDocs(query(collection(db, COLLECTION), orderBy('views', 'desc'), take(Math.min(limit, 200))))
+      return snapshot.docs.flatMap((docSnap) => {
+        const views = normalisePostStats(docSnap.data()).views
+        return views > 0 ? [{ id: docSnap.id, views }] : []
+      })
+    } catch {
+      return []
+    }
+  }
+
   async recordView(id: string): Promise<boolean> {
     if (isNavigatorOffline()) return false
     const db = await getDb()

@@ -829,7 +829,8 @@ polyfill-free measurement plus about 10 percent, rounded up to 1 KiB (Home
 articles 198,065 / 171,572). Both verifiers skip `<script nomodule>`. Home initial CSS grew with
 real revamp content (every home class selector is used by the en, vi or ja HTML
 or a JS chunk; Lighthouse reports 0 unused rules): measured 13,170 Gzip /
-11,518 Brotli, gated at 14,080 / 12,288 (about 7 percent headroom). Blog article
+11,518 Brotli, gated at 14,080 / 12,288 (about 7 percent headroom); the 2026-12-14 home "writing"
+section measured 13,971 / 12,313 and moved the Brotli gate to 12,416. Blog article
 HTML measured 17,419 Gzip, gated at 18,432 (about 6 percent).
 
 The 2026-07-20 complete export measured Blog at 213,534 bytes and Notes at
@@ -860,7 +861,7 @@ export after the Wishjar stage) and hard gates:
 
 | Public route | Stylesheets | Measured raw | Measured Brotli | Brotli gate |
 |--------------|-------------:|-------------:|----------------:|-------------:|
-| Home | 3 | 56,783 | 11,795 | 12,288 |
+| Home | 3 | 59,457 | 12,313 | 12,416 |
 | About | 3 | 40,598 | 8,916 | 9,344 |
 | Gallery | 3 | 39,163 | 8,184 | 8,448 |
 | Apps | 3 | 43,447 | 10,060 | 10,368 |

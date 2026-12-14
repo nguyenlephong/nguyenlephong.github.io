@@ -13,6 +13,8 @@ import Experience from '@/components/cv/Experience'
 import CvMotion from '@/components/cv/CvMotion'
 import Projects from '@/components/cv/Projects'
 import ContactCTA from '@/components/cv/ContactCTA'
+import Writing from '@/components/cv/Writing'
+import { isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
 import { contact } from '@/content/profile'
 import HomeBackdrop from '@/components/cv/HomeBackdrop'
 import PageViewTracker from '@/components/PageViewTracker'
@@ -106,6 +108,8 @@ export default async function MainPage({ params }: Props) {
           <Section id="projects" title={t('projectsTitle')}>
             <Projects data={projects} />
           </Section>
+
+          {isBlogLocaleHidden(locale) ? null : <Writing locale={locale} />}
 
           <div id="contact">
             <ContactCTA phone={contact.phone} />

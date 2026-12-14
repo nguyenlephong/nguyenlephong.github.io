@@ -261,3 +261,7 @@
   .case-figure.is-playing .case-switch,
   .case-figure.is-playing .case-knob { animation: none; }
 }
+
+/* Home "writing" section (Writing.tsx): linked titles in the project index grammar. */
+.writing-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+.writing-link:hover { text-decoration-color: var(--accent); }

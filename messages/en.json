@@ -714,12 +714,20 @@
     "reading": "Reading",
     "nativeShare": "More ways to share",
     "copyFailed": "Copy failed. The link is selected.",
-    "jumpToContents": "Jump to contents"
+    "jumpToContents": "Jump to contents",
+    "quote": {
+      "copy": "Copy link to this passage",
+      "copied": "Link copied",
+      "share": "Share this passage",
+      "failed": "Couldn't copy"
+    }
   },
   "Author": {
     "byline": "By <author>{name}</author>, {role}",
     "heading": "About the author",
-    "cvLink": "See my work and résumé"
+    "cvLink": "See my work and résumé",
+    "followBlog": "Follow new posts:",
+    "followNotes": "Follow new notes:"
   },
   "ArticleRelated": {
     "notesHeading": "More notes to read next",
@@ -767,5 +775,12 @@
     "blogDescription": "Articles on software architecture, AI and how software teams work.",
     "notesTitle": "Nguyen Le Phong: Notes",
     "notesDescription": "Personal notes on life, work and the questions without tidy answers."
+  },
+  "HomeWriting": {
+    "title": "I write to finish a thought.",
+    "lede": "{posts} posts on engineering and {notes} shorter notes on work and life. Four to start with:",
+    "allPosts": "All posts",
+    "allNotes": "All notes",
+    "minutes": "{minutes} min"
   }
 }

@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import BlogReaderTools from './BlogReaderTools'
+import QuoteShare from './QuoteShare'
+import ResumeReading from './ResumeReading'
 import type { ArticleShareProps } from './useArticleShare'
 
 /**
@@ -10,24 +12,45 @@ import type { ArticleShareProps } from './useArticleShare'
 export default async function ArticleReaderTools({
   locale,
   share,
+  readingMinutes,
 }: {
   locale: string
   share: ArticleShareProps
+  readingMinutes: number
 }) {
   const t = await getTranslations({ locale, namespace: 'ReaderTools' })
 
   return (
-    <BlogReaderTools
-      share={share}
-      labels={{
-        label: t('label'),
-        reading: t('reading'),
-        scrollTop: t('scrollTop'),
-        scrollBottom: t('scrollBottom'),
-        font: t('font'),
-        background: t('background'),
-        language: t('language'),
-      }}
-    />
+    <>
+      <ResumeReading
+        kind={share.surface ?? 'blog'}
+        title={share.title}
+        minutes={readingMinutes}
+      />
+      <QuoteShare
+        url={share.url}
+        title={share.title}
+        surface={share.surface ?? 'blog'}
+        slug={share.slug}
+        labels={{
+          copy: t('quote.copy'),
+          copied: t('quote.copied'),
+          share: t('quote.share'),
+          failed: t('quote.failed'),
+        }}
+      />
+      <BlogReaderTools
+        share={share}
+        labels={{
+          label: t('label'),
+          reading: t('reading'),
+          scrollTop: t('scrollTop'),
+          scrollBottom: t('scrollBottom'),
+          font: t('font'),
+          background: t('background'),
+          language: t('language'),
+        }}
+      />
+    </>
   )
 }
