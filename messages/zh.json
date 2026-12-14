@@ -46,7 +46,15 @@
       "error": "搜索暂时无法加载，请稍后再试。",
       "empty": "暂时没有与“{query}”匹配的内容。",
       "results": "{count, plural, =0 {没有结果} other {# 个结果}}",
-      "close": "关闭搜索"
+      "close": "关闭搜索",
+      "recent": "最近搜索",
+      "clearRecent": "清除",
+      "picks": "从这里开始",
+      "related": "你可能会喜欢",
+      "topics": "主题",
+      "surprise": "随机读一篇",
+      "seeAll": "查看{surface}中的全部 {count} 条结果",
+      "minutes": "阅读约 {count} 分钟"
     }
   },
   "Footer": {

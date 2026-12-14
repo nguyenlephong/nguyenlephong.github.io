@@ -26,7 +26,15 @@
       "error": "Search could not load. Try again in a moment.",
       "empty": "Nothing matches “{query}” yet.",
       "results": "{count, plural, =0 {No results} one {# result} other {# results}}",
-      "close": "Close search"
+      "close": "Close search",
+      "recent": "Recent searches",
+      "clearRecent": "Clear",
+      "picks": "Good places to start",
+      "related": "You might like",
+      "topics": "Topics",
+      "surprise": "Read something at random",
+      "seeAll": "See all {count} in {surface}",
+      "minutes": "{count} min read"
     },
     "theme": {
       "label": "Theme",

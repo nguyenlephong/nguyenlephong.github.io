@@ -166,7 +166,7 @@ export default function BlogExplorer({
       tags: (c) => c.post.tags,
       searchFields: (c) => ({
         title: c.post.title,
-        meta: [c.categoryTitle, ...c.post.tags].join(' '),
+        meta: [c.categoryTitle, ...c.post.tags, c.post.slug].join(' '),
         summary: c.post.summary,
       }),
     },

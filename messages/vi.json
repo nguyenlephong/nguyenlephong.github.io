@@ -47,7 +47,15 @@
       "error": "Chưa tải được dữ liệu tìm kiếm. Bạn thử lại sau ít phút nhé.",
       "empty": "Chưa có bài nào khớp với “{query}”.",
       "results": "{count, plural, =0 {Không có kết quả} other {# kết quả}}",
-      "close": "Đóng tìm kiếm"
+      "close": "Đóng tìm kiếm",
+      "recent": "Tìm gần đây",
+      "clearRecent": "Xoá",
+      "picks": "Nên đọc trước",
+      "related": "Có thể bạn sẽ thích",
+      "topics": "Chủ đề",
+      "surprise": "Đọc ngẫu nhiên một bài",
+      "seeAll": "Xem cả {count} kết quả trong {surface}",
+      "minutes": "{count} phút đọc"
     }
   },
   "Footer": {

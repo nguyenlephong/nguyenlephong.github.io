@@ -118,6 +118,118 @@ html:has(.gsearch[open]) { overflow: hidden; }
 }
 .gsearch__section { font-size: var(--text-xs); color: var(--fg-subtle); }
 .gsearch__option[aria-selected='true'] .gsearch__section { color: var(--fg-muted); }
+.gsearch__option:active { background: var(--accent-soft); }
+.gsearch__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+/* Matched letters: a quiet underline-weight wash, not a yellow marker. */
+.gsearch__hit {
+  padding: 0;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+  color: inherit;
+  font-weight: 600;
+}
+
+.gsearch__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+}
+.gsearch__see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+.gsearch__see-all svg { width: 0.875rem; height: 0.875rem; transition: transform var(--d-fast) var(--ease); }
+.gsearch__see-all:hover svg { transform: translateX(3px); }
+.gsearch__see-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* Before the first letter, and when nothing matched. */
+.gsearch__start { display: grid; gap: 1rem; padding-top: 0.25rem; }
+.gsearch__block { display: grid; gap: 0.25rem; }
+.gsearch__block h2 { margin: 0; }
+.gsearch__block-head { display: flex; align-items: center; justify-content: space-between; padding-right: 0.25rem; }
+.gsearch__text-btn {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--fg-subtle);
+  cursor: pointer;
+}
+.gsearch__text-btn:hover { color: var(--fg); background: var(--bg-muted); }
+.gsearch__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  list-style: none;
+}
+.gsearch__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--d-fast), background var(--d-fast), transform var(--d-fast) var(--ease);
+}
+/* 36px visible, 44px to a thumb. */
+.gsearch__chip::before { content: ''; position: absolute; inset: -4px 0; }
+.gsearch__chip svg { width: 0.875rem; height: 0.875rem; color: var(--fg-subtle); }
+.gsearch__chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.gsearch__chip:active { transform: scale(0.97); }
+.gsearch__chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gsearch__surprise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0 0.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: border-color var(--d-fast), color var(--d-fast), background var(--d-fast);
+}
+.gsearch__surprise svg { width: 1rem; height: 1rem; transition: transform 300ms var(--ease); }
+.gsearch__surprise:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.gsearch__surprise:hover svg { transform: rotate(180deg); }
+.gsearch__surprise:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .gsearch__surprise svg, .gsearch__see-all svg, .gsearch__chip { transition: none; }
+}
 
 /* Phones: the dialog is the screen, so the input and results stay in view
    above the on-screen keyboard. */
@@ -127,7 +239,27 @@ html:has(.gsearch[open]) { overflow: hidden; }
     height: 100dvh;
     max-height: none;
     margin: 0;
+    padding-top: env(safe-area-inset-top);
     border: 0;
     border-radius: 0;
   }
+  .gsearch[open] { animation-name: gsearch-up; }
+  .gsearch__list { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .gsearch__option { padding-block: 0.625rem; }
+  /* Two lines of summary on a phone: one line of a narrow column says too little. */
+  .gsearch__summary { -webkit-line-clamp: 2; }
+  /* Topic chips scroll sideways instead of stacking into a wall of pills. */
+  .gsearch__chips--scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    /* The fading edge says the row keeps going. */
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .gsearch__chips--scroll::-webkit-scrollbar { display: none; }
+  .gsearch__chips--scroll li { scroll-snap-align: start; }
+}
+@keyframes gsearch-up {
+  from { opacity: 0; transform: translateY(12px); }
 }

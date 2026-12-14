@@ -1,4 +1,4 @@
-import { listCategories, listPosts } from '@/lib/blog/data'
+import { listCategories, listPosts, listStartHere } from '@/lib/blog/data'
 import { listNotes, listTopics } from '@/lib/notes/data'
 import {
   toBlogSearchItem,
@@ -28,5 +28,6 @@ export function globalSearchConfig(uiLocale: string): GlobalSearchConfig {
     notesSections: Object.fromEntries(
       listTopics(locale).map((topic) => [topic.id, topic.label]),
     ),
+    startHere: listStartHere(locale).map(({ post }) => post.slug),
   }
 }
