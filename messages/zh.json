@@ -742,5 +742,12 @@
     "blogDescription": "关于软件架构、AI 以及软件团队工作方式的文章。",
     "notesTitle": "Nguyen Le Phong：笔记",
     "notesDescription": "关于生活、工作以及没有简单答案的问题的个人笔记。"
+  },
+  "HomeWriting": {
+    "title": "我用写作把一个想法想完。",
+    "lede": "{posts} 篇工程文章，{notes} 篇关于工作与生活的短笔记。先从这四篇开始：",
+    "allPosts": "全部文章",
+    "allNotes": "全部笔记",
+    "minutes": "{minutes} 分钟"
   }
 }

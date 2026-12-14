@@ -742,5 +742,12 @@
     "blogDescription": "소프트웨어 아키텍처, AI, 소프트웨어 팀의 일하는 방식에 대한 글.",
     "notesTitle": "Nguyen Le Phong: 노트",
     "notesDescription": "삶과 일, 깔끔한 답이 없는 질문에 대한 개인 노트."
+  },
+  "HomeWriting": {
+    "title": "생각을 끝까지 하려고 글을 씁니다.",
+    "lede": "엔지니어링 글 {posts}편과 일과 삶에 관한 짧은 노트 {notes}편. 먼저 읽을 네 편:",
+    "allPosts": "모든 글",
+    "allNotes": "모든 노트",
+    "minutes": "{minutes}분"
   }
 }

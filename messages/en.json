@@ -773,5 +773,12 @@
     "blogDescription": "Articles on software architecture, AI and how software teams work.",
     "notesTitle": "Nguyen Le Phong: Notes",
     "notesDescription": "Personal notes on life, work and the questions without tidy answers."
+  },
+  "HomeWriting": {
+    "title": "I write to finish a thought.",
+    "lede": "{posts} posts on engineering and {notes} shorter notes on work and life. Four to start with:",
+    "allPosts": "All posts",
+    "allNotes": "All notes",
+    "minutes": "{minutes} min"
   }
 }
