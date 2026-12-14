@@ -212,7 +212,7 @@ export default async function BlogCollectionPage({
           section={page === 1 ? 'index' : `index_page_${page}`}
         />
       )}
-      <ContinueReading kind="blog" locale={locale} />
+      {page === 1 && hasCuratedHubs ? null : <ContinueReading kind="blog" locale={locale} />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogLd) }}

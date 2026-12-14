@@ -10,6 +10,7 @@ import {
   type BlogSearchIndex,
   type NotesSearchIndex,
 } from '@/lib/content/search-index'
+import ContinueReading from '@/components/blog/ContinueReading'
 import { pickMostRead, type MostReadItem } from './most-read'
 
 const MostReadList = dynamic(() => import('./MostReadList'), { ssr: false })
@@ -17,7 +18,8 @@ const MostReadList = dynamic(() => import('./MostReadList'), { ssr: false })
 // "Most read" on /blog and /notes, from the same Firestore view counters the cards show.
 // Nothing of it is in the page HTML (the notes archive is at its size budget): after the reader starts
 // browsing, it reads the top counters and the search index once, then inserts the list only while its
-// spot is still below the screen, so nothing the reader is looking at moves.
+// spot is still below the screen, so nothing the reader is looking at moves. It also carries the
+// "continue reading" card on these pages: one client island instead of two keeps the page payload in budget.
 
 interface MostReadProps {
   kind: 'blog' | 'notes'
@@ -70,5 +72,10 @@ export default function MostRead({ kind, locale, searchIndexUrl }: Readonly<Most
     }
   }, [kind, locale, searchIndexUrl])
 
-  return <div ref={spot}>{items ? <MostReadList kind={kind} locale={locale} items={items} /> : null}</div>
+  return (
+    <div ref={spot}>
+      <ContinueReading kind={kind} locale={locale} />
+      {items ? <MostReadList kind={kind} locale={locale} items={items} /> : null}
+    </div>
+  )
 }
