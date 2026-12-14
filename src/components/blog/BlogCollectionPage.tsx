@@ -25,6 +25,7 @@ import { blogPostOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/blog/ContinueReading'
+import MostRead from '@/components/most-read/MostRead'
 import PageTracker from '@/components/analytics/PageTracker'
 import BlogCategoryCard from '@/components/blog/BlogCategoryCard'
 import BlogExplorer from '@/components/blog/BlogExplorer'
@@ -284,6 +285,14 @@ export default async function BlogCollectionPage({
           )}
         </ScopedIntlProvider>
       </div>
+
+      {page === 1 && hasCuratedHubs && (
+        <MostRead
+          kind="blog"
+          locale={locale}
+          searchIndexUrl={versionedSearchIndexUrl(locale, 'blog', searchRevision)}
+        />
+      )}
 
       {page === 1 && seriesCatalog.length > 0 && (
         <section
