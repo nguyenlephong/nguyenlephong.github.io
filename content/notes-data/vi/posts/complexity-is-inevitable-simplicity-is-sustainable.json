@@ -25,7 +25,7 @@
       "a": "Mỗi flag mới cần một người phụ trách và một ngày hết hạn ghi ngay trong ticket. Tới ngày đó, người phụ trách gỡ flag hoặc giải thích vì sao phải giữ. Mỗi flag còn nằm trong code làm số tổ hợp đường chạy tăng gấp đôi, năm flag là 32 tổ hợp. Với config, giữ một mặc định tốt và chỉ thêm tuỳ chọn khi có trường hợp thật đang cần. Chốt mỗi buổi design review bằng câu \"có gì xoá được không?\" để thói quen này không bị rơi."
     }
   ],
-  "cardSummary": "Có phần phức tạp đi theo bài toán. Phần còn lại do team tự thêm qua từng quyết định nghe rất hợp lý, và phần đó xoá được.",
+  "cardSummary": "Có phần phức tạp đi theo bài toán. Phần team tự thêm vào thì xoá được.",
   "readingMinutes": 7,
   "date": "2026-07-20",
   "updated": "2026-12-14"

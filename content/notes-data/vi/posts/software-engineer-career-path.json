@@ -33,7 +33,7 @@
       "a": "Tìm bản ladder của công ty (competency matrix hoặc leveling guide). Nếu chưa có, hỏi sếp năm ngoái ai được lên level và họ đã làm gì khác. Đọc level hiện tại và level kế, ghi bằng chứng cho từng dòng kèm link PR, doc, postmortem. Dòng không có bằng chứng là khoảng trống. Mang nó vào 1:1 và hỏi: em thiếu rõ nhất ở dòng nào, quý tới có việc nào giúp lấp dòng đó, tới kỳ review cần thấy bằng chứng gì. Dropbox ghi rõ không có bộ ô nào tick hết là chắc chắn được lên, họ xét kết quả ở level kế tiếp đều đặn trong thời gian đủ dài."
     }
   ],
-  "cardSummary": "Level không đo bằng số năm. Nó đo việc người ta dám giao cho bạn khi việc đó còn chưa rõ đầu đuôi.",
+  "cardSummary": "Level đo bằng độ mơ hồ của việc người ta dám giao cho bạn, số năm chỉ đi kèm.",
   "readingMinutes": 8,
   "date": "2026-06-22",
   "updated": "2026-12-14"
