@@ -172,7 +172,8 @@ html[data-reading-background] .notes-reading {
   gap: 0.3rem;
 }
 
-.notes-archive__stats dt {
+.notes-archive__stats dt,
+.notes-line__heading {
   font-family: var(--font-mono, monospace);
   font-size: 0.66rem;
   letter-spacing: 0.22em;
@@ -365,184 +366,158 @@ html[data-reading-background] .notes-reading {
 }
 
 /* Same reason as the blog section labels: uppercase with wide tracking splits Vietnamese diacritics. */
-.notes-archive__stats dt:lang(vi) {
+.notes-archive__stats dt:lang(vi),
+.notes-line__heading:lang(vi) {
   text-transform: none;
   letter-spacing: 0.02em;
 }
 
 /* ==========================================================================
-   Notes index: the garden bed
-   One plant per published note, planted by topic (GardenBed.tsx). Shapes are SVG symbols placed with <use>,
-   tinted per topic below. No violet: the tints stay in the page's warm range. The bed is decorative
-   (aria-hidden, links out of the tab order); the note list below is the accessible way in.
-   The topic cards carry a small plant of the same family and tint (NotesPlant.tsx).
+   Notes index: "One line to start" (NotesStartLine.tsx)
+   One sentence from a note, set like a pull quote in a book, with the note it came from.
    ========================================================================== */
-.notes-home {
-  --stem-l: 50%;
-  --bloom-l: 72%;
-  --soil: var(--rule-strong);
+/* The header already ends in the stats; the quote reads as their continuation, not a new section. */
+.notes-home .notes-archive__title-page:has(+ .notes-line) {
+  margin-bottom: 0;
 }
-[data-theme='dark'] .notes-home {
-  --stem-l: 68%;
-  --bloom-l: 78%;
+.notes-line {
+  --line-face: var(--font-reading-lora), Georgia, 'Times New Roman', serif;
+  max-width: 44rem;
+  margin: 0 auto clamp(3rem, 7vw, 5rem);
+  text-align: center;
 }
-.notes-home [data-patch='0'] {
-  --stem: oklch(var(--stem-l) 0.09 130);
-  --bloom: oklch(var(--bloom-l) 0.15 85);
+.notes-line__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0 0 clamp(1.1rem, 2.5vw, 1.6rem);
 }
-.notes-home [data-patch='1'] {
-  --stem: oklch(var(--stem-l) 0.07 160);
-  --bloom: oklch(var(--bloom-l) 0.13 40);
+.notes-line__heading::before,
+.notes-line__heading::after {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--rule-strong);
 }
-.notes-home [data-patch='2'] {
-  --stem: oklch(var(--stem-l) 0.1 105);
-  --bloom: oklch(var(--bloom-l) 0.15 60);
+.notes-line__figure {
+  margin: 0;
 }
-.notes-home [data-patch='3'] {
-  --stem: oklch(var(--stem-l) 0.12 142);
-  --bloom: oklch(var(--bloom-l) 0.13 98);
-}
-.notes-home [data-patch='4'] {
-  --stem: oklch(var(--stem-l) 0.08 150);
-  --bloom: oklch(var(--bloom-l) 0.16 30);
-}
-.notes-home [data-patch='5'] {
-  --stem: oklch(var(--stem-l) 0.09 115);
-  --bloom: oklch(var(--bloom-l) 0.14 70);
-}
-.notes-home [data-patch='6'] {
-  --stem: oklch(var(--stem-l) 0.08 145);
-  --bloom: oklch(var(--bloom-l) 0.12 12);
-}
-
-.notes-bed {
-  position: relative;
-  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
-  overflow-x: clip; /* a plant bent past the edge never widens the page */
-}
-.notes-bed__sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-.notes-bed__stage {
-  position: relative;
-}
-.notes-bed__svg {
+.notes-line__mark {
   display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 1.9rem;
+  font-family: var(--line-face);
+  font-size: 4.25rem;
+  line-height: 1;
+  color: var(--gilt);
 }
-.notes-bed__svg--narrow {
-  display: none;
-  max-height: 260px;
-  pointer-events: none;
-}
-/* GardenBedLazy holds the bed's space while it reads the search index (matches the WIDE and NARROW viewBoxes). */
-.notes-bed__placeholder {
-  aspect-ratio: 1000 / 230;
-}
-@media (max-width: 639px) {
-  .notes-bed__svg--wide {
-    display: none;
-  }
-  .notes-bed__svg--narrow {
-    display: block;
-  }
-  .notes-bed__placeholder {
-    aspect-ratio: 400 / 220;
-    max-height: 260px;
-  }
-}
-.notes-bed__soil {
-  fill: color-mix(in oklab, var(--stem) 11%, transparent);
-  stroke: color-mix(in oklab, var(--soil) 55%, transparent);
-  stroke-width: 1;
-}
-
-.nb-plant {
-  color: var(--stem);
-  --pick: var(--bloom);
-  cursor: pointer;
-  outline: none;
-}
-.nb-hit {
-  fill: transparent;
-}
-.nb-plant:hover {
-  color: color-mix(in oklab, var(--stem) 68%, white);
-  --pick: color-mix(in oklab, var(--bloom) 66%, white);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nb-plant {
-    transition:
-      transform 180ms ease,
-      color 180ms ease;
-  }
-  .nb-plant:hover {
-    transform: translateY(-3px);
-  }
-}
-/* Touch has no hover and plants are far smaller than a thumb: the bed is scenery there. */
-@media (hover: none), (pointer: coarse) {
-  .notes-bed__stage {
-    pointer-events: none;
-  }
-}
-
-.notes-bed__tip {
-  position: absolute;
-  z-index: 2;
-  max-width: min(18rem, 56%);
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  background: var(--paper);
-  box-shadow: 0 10px 24px -16px color-mix(in oklab, var(--ink) 55%, transparent);
-  transform: translate(-50%, calc(-100% - 0.6rem));
-  pointer-events: none;
-}
-.notes-bed__tip-title,
-.notes-bed__tip-topic {
-  display: block;
-}
-.notes-bed__tip-title {
-  font-family: var(--notes-font);
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.3;
+.notes-line__quote {
+  display: grid;
+  place-items: center;
+  min-height: calc(3 * 1.38em);
+  margin: 0;
+  font-family: var(--line-face);
+  font-size: clamp(1.32rem, 1.02rem + 1.35vw, 2rem);
+  font-style: italic;
+  line-height: 1.38;
   color: var(--ink);
+  text-wrap: balance;
 }
-.notes-bed__tip-topic {
-  margin-top: 0.15rem;
+.notes-line__source {
+  margin-top: clamp(1rem, 2.5vw, 1.4rem);
+  text-wrap: balance;
+}
+.notes-line__link {
+  /* Inline, so a long title wraps like text and the rule follows each line instead of the whole box. */
+  display: inline;
+  padding-bottom: 0.15rem;
+  line-height: 1.7;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+  text-decoration: none;
+  /* A faint rule marks the link; the strong one draws over it on hover. */
+  background:
+    linear-gradient(var(--gilt), var(--gilt)) 0 100% / 0 1.5px no-repeat,
+    linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 100% 1px no-repeat;
+}
+.notes-line__arrow {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--gilt);
+}
+.notes-line__meta {
+  display: inline-block;
+  margin-left: 0.85rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-faint);
 }
-.notes-bed__tip-topic:lang(vi) {
-  text-transform: none;
-  letter-spacing: 0.02em;
+.notes-line__link:focus-visible,
+.notes-line__next:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 4px;
+}
+.notes-line__next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: clamp(1.4rem, 3vw, 1.9rem);
+  padding: 0 1.15rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.notes-line__next:hover {
+  border-color: color-mix(in oklab, var(--gilt) 70%, var(--rule-strong));
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
-/* Topic card plant: floats right so the title and intro wrap around it; the card keeps its link, size and hover. */
-.notes-plant {
-  float: right;
-  width: 3rem;
-  height: auto;
-  aspect-ratio: 60 / 104;
-  margin: -0.15rem -0.25rem 0.25rem 0.75rem;
-  color: var(--stem);
-  --pick: var(--bloom);
-  pointer-events: none;
+@media (prefers-reduced-motion: no-preference) {
+  .notes-line__link,
+  .notes-line__arrow,
+  .notes-line__next {
+    transition: 0.2s ease-out;
+  }
+  .notes-line__link:hover {
+    background-size:
+      100% 1.5px,
+      100% 1px;
+  }
+  .notes-line__link:hover .notes-line__arrow {
+    transform: translateX(3px);
+  }
+  .notes-line__next:hover {
+    transform: translateY(-1px);
+  }
+  .notes-line__next:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .notes-line__turn {
+    transition: transform 0.45s ease-out;
+  }
+  .notes-line__body {
+    animation: notes-line-in 0.36s ease-out both;
+    transition: 0.17s;
+  }
+  .notes-line__figure[data-leaving] .notes-line__body {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
-.notes-plant__soil {
-  fill: var(--soil);
-  opacity: 0.55;
-}
-.notes-home .content-hub-catalog__link {
-  display: flow-root; /* contain the floated plant */
+@keyframes notes-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
