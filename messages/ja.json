@@ -438,7 +438,13 @@
     "reading": "読書",
     "nativeShare": "ほかの方法で共有",
     "copyFailed": "コピーできませんでした。リンクを選択してあります。",
-    "jumpToContents": "目次へ移動"
+    "jumpToContents": "目次へ移動",
+    "quote": {
+      "copy": "この一節へのリンクをコピー",
+      "copied": "コピーしました",
+      "share": "この一節を共有",
+      "failed": "コピーできませんでした"
+    }
   },
   "SEO": {
     "home": {
@@ -688,7 +694,9 @@
   "Author": {
     "byline": "著者：<author>{name}</author>（{role}）",
     "heading": "著者について",
-    "cvLink": "経歴と履歴書を見る"
+    "cvLink": "経歴と履歴書を見る",
+    "followBlog": "新しい記事をフォロー:",
+    "followNotes": "新しいノートをフォロー:"
   },
   "ArticleRelated": {
     "notesHeading": "関連するノート",
@@ -736,5 +744,12 @@
     "blogDescription": "ソフトウェアアーキテクチャ、AI、チームの働き方についての記事。",
     "notesTitle": "Nguyen Le Phong: ノート",
     "notesDescription": "人生や仕事、すっきりした答えのない問いについての個人的なノート。"
+  },
+  "HomeWriting": {
+    "title": "考えを最後まで詰めるために書いています。",
+    "lede": "エンジニアリングの記事{posts}本と、仕事と暮らしの短いノート{notes}本。まずはこの4本から:",
+    "allPosts": "すべての記事",
+    "allNotes": "すべてのノート",
+    "minutes": "{minutes}分"
   }
 }

@@ -714,12 +714,20 @@
     "reading": "Đọc",
     "nativeShare": "Chia sẻ qua ứng dụng khác",
     "copyFailed": "Chưa sao chép được. Liên kết đã được bôi đen sẵn.",
-    "jumpToContents": "Tới mục lục"
+    "jumpToContents": "Tới mục lục",
+    "quote": {
+      "copy": "Copy link tới đoạn này",
+      "copied": "Đã copy link",
+      "share": "Chia sẻ đoạn này",
+      "failed": "Không copy được"
+    }
   },
   "Author": {
     "byline": "<author>{name}</author>, {role}",
     "heading": "Người viết",
-    "cvLink": "Xem kinh nghiệm và CV"
+    "cvLink": "Xem kinh nghiệm và CV",
+    "followBlog": "Theo dõi bài mới:",
+    "followNotes": "Theo dõi ghi chép mới:"
   },
   "ArticleRelated": {
     "notesHeading": "Ghi chép liên quan",
@@ -767,5 +775,12 @@
     "blogDescription": "Bài viết về software architecture, AI và cách team phần mềm làm việc.",
     "notesTitle": "Nguyễn Lê Phong: Ghi chép",
     "notesDescription": "Ghi chép cá nhân về cuộc sống, công việc và những câu hỏi chưa có lời đáp gọn."
+  },
+  "HomeWriting": {
+    "title": "Tôi viết để nghĩ cho tới nơi.",
+    "lede": "{posts} bài viết về kỹ thuật và {notes} ghi chép ngắn về nghề, về đời. Nếu chưa biết đọc gì, bắt đầu từ bốn bài này:",
+    "allPosts": "Tất cả bài viết",
+    "allNotes": "Tất cả ghi chép",
+    "minutes": "{minutes} phút"
   }
 }

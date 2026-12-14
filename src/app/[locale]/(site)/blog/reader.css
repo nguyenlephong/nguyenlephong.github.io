@@ -693,3 +693,19 @@ html[data-reading-background='night'] {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* A shared passage link (#:~:text=) lands highlighted in the article's accent, not the browser's default. */
+::target-text {
+  background: color-mix(in oklab, var(--blog-accent, var(--accent)) 34%, transparent);
+  color: inherit;
+}
+
+/* Follow row in the article author box (ArticleAuthor.tsx); article pages only, so the indexes skip it. */
+.article-author__follow {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.article-author__follow-label {
+  color: var(--fg-muted);
+}

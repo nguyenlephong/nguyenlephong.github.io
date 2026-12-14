@@ -549,7 +549,7 @@ export default async function BlogPostPage({ params }: Props) {
               )}
 
               {isSiteOwner && (
-                <ArticleAuthorBox locale={locale} name={post.author} />
+                <ArticleAuthorBox locale={locale} name={post.author} feed="blog" />
               )}
             </div>
           </div>
@@ -617,7 +617,7 @@ export default async function BlogPostPage({ params }: Props) {
           </aside>
         )}
       </main>
-      <ArticleReaderTools locale={locale} share={share} />
+      <ArticleReaderTools locale={locale} share={share} readingMinutes={post.readingMinutes} />
     </EngagementProvider>
   )
 }

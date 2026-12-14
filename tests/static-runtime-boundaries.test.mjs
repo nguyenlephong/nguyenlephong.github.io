@@ -146,7 +146,7 @@ test("public runtime and chrome stay in the site layout, outside the root layout
   // The reader cluster is page-owned (it carries the article's share data)
   // and sits after <main> as its own complementary landmark.
   for (const articlePage of [blogArticlePage, notesArticlePage]) {
-    assert.match(articlePage, /<\/main>\s*<ArticleReaderTools locale=\{locale\} share=\{share\} \/>/);
+    assert.match(articlePage, /<\/main>\s*<ArticleReaderTools locale=\{locale\} share=\{share\}[^>]*\/>/);
   }
   assert.doesNotMatch(blogArticleLayout, /\bArticleReaderTools\b/);
   assert.doesNotMatch(notesArticleLayout, /\bArticleReaderTools\b/);

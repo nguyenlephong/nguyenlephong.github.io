@@ -438,7 +438,13 @@
     "reading": "Lecture",
     "nativeShare": "Autres moyens de partager",
     "copyFailed": "Copie impossible. Le lien est sélectionné.",
-    "jumpToContents": "Aller au sommaire"
+    "jumpToContents": "Aller au sommaire",
+    "quote": {
+      "copy": "Copier le lien vers ce passage",
+      "copied": "Lien copié",
+      "share": "Partager ce passage",
+      "failed": "Copie impossible"
+    }
   },
   "SEO": {
     "home": {
@@ -688,7 +694,9 @@
   "Author": {
     "byline": "Par <author>{name}</author>, {role}",
     "heading": "À propos de l'auteur",
-    "cvLink": "Voir mon parcours et mon CV"
+    "cvLink": "Voir mon parcours et mon CV",
+    "followBlog": "Suivre les nouveaux articles :",
+    "followNotes": "Suivre les nouvelles notes :"
   },
   "ArticleRelated": {
     "notesHeading": "Notes liées",
@@ -736,5 +744,12 @@
     "blogDescription": "Articles sur l’architecture logicielle, l’IA et la façon dont les équipes travaillent.",
     "notesTitle": "Nguyen Le Phong : Notes",
     "notesDescription": "Notes personnelles sur la vie, le travail et les questions sans réponse toute faite."
+  },
+  "HomeWriting": {
+    "title": "J'écris pour aller au bout d'une idée.",
+    "lede": "{posts} articles sur l'ingénierie et {notes} notes plus courtes sur le travail et la vie. Quatre pour commencer :",
+    "allPosts": "Tous les articles",
+    "allNotes": "Toutes les notes",
+    "minutes": "{minutes} min"
   }
 }
