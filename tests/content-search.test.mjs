@@ -102,3 +102,45 @@ test('the explorer shell never opens the filter palette from the search field', 
   // While the index loads, the count must not claim the static total matches the query.
   assert.match(shell, /hasFilters && isStaticBrowsing && searchStatus !== 'error'\s*\?\s*labels\.searching/)
 })
+
+const posts = [
+  { slug: 'rag-compare', title: 'Prompting, RAG or Fine-Tuning?', meta: 'AI', summary: '' },
+  { slug: 'rag-basics', title: 'RAG Basics: Search First, Answer Second', meta: 'AI', summary: '' },
+  { slug: 'micro-frontends', title: 'When Micro-Frontends Are Worth It', meta: 'Architecture', summary: '' },
+  { slug: 'resilience', title: 'Timeouts, Retries and Circuit Breakers', meta: 'Architecture', summary: '' },
+  { slug: 'why-taking-notes', title: 'Why Taking Notes?', meta: 'Learning', summary: '' },
+  { slug: 'lam-chu', title: 'Làm chủ sự nghiệp, phát triển bền', meta: 'Sự nghiệp', summary: '' },
+  { slug: 'lam-phat-va-suc-mua', title: 'Lạm phát và sức mua', meta: 'Tài chính', summary: '' },
+].map((post) => ({ slug: post.slug, index: indexSearchFields(post) }))
+
+function rank(query, locale = 'en') {
+  const terms = parseSearchQuery(query, locale)
+  return posts
+    .map(({ slug, index }) => ({ slug, score: scoreSearch(index, terms) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ slug }) => slug)
+}
+
+test('typos in longer unaccented words still find the post, below exact hits', () => {
+  assert.deepEqual(rank('circut breaker'), ['resilience'])
+  assert.deepEqual(rank('brekers'), ['resilience'])
+  // Short words stay exact: "rag" must not fuzz into "rap" or "bag".
+  assert.deepEqual(rank('rug'), [])
+})
+
+test('a glued compound finds the hyphenated title, short terms do not glue', () => {
+  assert.deepEqual(rank('microfrontend'), ['micro-frontends'])
+  assert.deepEqual(rank('mic'), ['micro-frontends'])
+})
+
+test('long queries may miss one word in three, and full matches rank first', () => {
+  assert.deepEqual(rank('why take notes'), ['why-taking-notes'])
+  assert.deepEqual(rank('circuit breaker zzz'), ['resilience'])
+  assert.deepEqual(rank('zzz breaker'), [])
+})
+
+test('title openings and title phrases decide close ties', () => {
+  assert.deepEqual(rank('rag'), ['rag-basics', 'rag-compare'])
+  assert.deepEqual(rank('lam phat', 'vi').slice(0, 2), ['lam-phat-va-suc-mua', 'lam-chu'])
+})

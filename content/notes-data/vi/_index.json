@@ -228,18 +228,20 @@
     },
     {
       "slug": "complexity-is-inevitable-simplicity-is-sustainable",
-      "title": "Sự phức tạp là tất yếu, sự đơn giản là bền vững: bài học từ hệ thống và đời sống",
-      "summary": "Những năm đầu làm kỹ thuật, rất dễ nhầm nhiều công cụ, nhiều abstraction và code clever với kiến trúc tốt hơn. Hệ thống lớn dạy một bài học trầm hơn: tăng trưởng tạo ra phức tạp, nhưng sự rõ ràng mới giữ hệ thống sống được. Bài viết nối essential vs. accidental complexity, technical debt, trade-off và cùng kỷ luật đơn giản trong đời sống bận rộn.",
-      "cardSummary": "Phức tạp tự lớn lên; đơn giản cần được thiết kế và bảo vệ.",
+      "title": "Essential và accidental complexity: phức tạp nào nên giữ, phức tạp nào nên xoá",
+      "summary": "Ticket 1 point mà làm ba ngày thường do phức tạp team tự thêm. Cách phân biệt essential và accidental complexity, cái giá để cắt bớt và vài thói quen nên thử.",
+      "readingMinutes": 7,
+      "cardSummary": "Có phần phức tạp đi theo bài toán. Phần team tự thêm vào thì xoá được.",
       "tags": [
         "Thiết kế hệ thống",
         "Kiến trúc phần mềm",
         "Sự đơn giản",
         "Nợ kỹ thuật",
-        "Triết lý kỹ thuật",
-        "Suy ngẫm"
+        "Kỹ thuật phần mềm",
+        "Ra quyết định"
       ],
-      "date": "2026-07-20"
+      "date": "2026-07-20",
+      "updated": "2026-12-14"
     },
     {
       "slug": "dac-nhan-tam-dale-carnegie",
@@ -257,18 +259,20 @@
     },
     {
       "slug": "dealing-with-people-you-dislike",
-      "title": "Giữ bình tĩnh khi làm việc với người mình thấy khó gần",
-      "summary": "Với người mình thấy khó gần, ta không cần lật mặt, hơn thua hay lớn tiếng. Bài viết giữ bốn ý thực tế: khi giá trị không hợp, dùng ít lời hơn; khi ai đó phản ứng từ so sánh, đừng biến nó thành bản sắc của mình; giữ khoảng cách với sự nhỏ nhen mà không trở nên nhỏ nhen; và hiểu điều đang xảy ra mà không cần phơi bày tất cả. Mục tiêu không phải hơn người, mà là bình an và tự chủ.",
-      "cardSummary": "Người khó gần không cần kịch tính; họ cần ranh giới, sự rõ ràng và tự chủ.",
+      "title": "Ngày nào cũng phải làm việc với đồng nghiệp khó chịu thì làm sao?",
+      "summary": "Phải làm việc hằng ngày với người mình không ưa? Cách tách cảm xúc khỏi việc bị chặn, kiểm tra câu chuyện mình tự kể, nói ranh giới và báo lead bằng dữ kiện.",
+      "readingMinutes": 8,
+      "cardSummary": "Không ưa đồng nghiệp là chuyện thường. Cần xử lý là hành vi đang chặn việc.",
       "tags": [
-        "Suy ngẫm",
-        "Trưởng thành cảm xúc",
-        "Ranh giới",
         "Quan hệ công sở",
-        "Làm chủ bản thân",
-        "Triết lý sống"
+        "Ranh giới",
+        "Giao tiếp",
+        "Công sở",
+        "Làm việc nhóm",
+        "Tâm lý học"
       ],
-      "date": "2026-08-01"
+      "date": "2026-08-01",
+      "updated": "2026-12-14"
     },
     {
       "slug": "different-purposes-of-writing",
@@ -480,24 +484,27 @@
     },
     {
       "slug": "inductive-and-deductive-thinking",
-      "title": "Hai lối tư duy: quy nạp và diễn dịch định hình công việc, sự nghiệp và quan hệ",
-      "summary": "Hai người có thể gặp cùng một ý tưởng nhưng dùng hai công cụ khác nhau: một người tin vào điều đã quan sát, người kia suy luận từ nguyên lý. Bài viết dùng quy nạp và diễn dịch để nhìn lại quyết định nghề nghiệp, product work, First Principles Thinking và cách đọc những người mình cho lại gần. Điểm chính không phải chọn một bên mãi mãi, mà là biết khi nào nên thử nghiệm từ dữ kiện và khi nào nên giữ nguyên lý.",
-      "cardSummary": "Phán đoán tốt đến từ việc biết khi nào quan sát và khi nào đi từ nguyên lý.",
+      "title": "Tư duy quy nạp, diễn dịch và abduction trong công việc hằng ngày của dev",
+      "summary": "Quy nạp, diễn dịch và abduction qua vụ crash sau release, flaky test và ước lượng sprint: mỗi kiểu hỏng ở đâu, kèm một thói quen nhỏ cho con bug tiếp theo.",
+      "readingMinutes": 7,
+      "cardSummary": "Lần debug nào cũng dùng cả ba kiểu suy luận, và mỗi kiểu hỏng ở một chỗ khá dễ đoán.",
       "tags": [
         "Tư duy quy nạp",
         "Tư duy diễn dịch",
-        "Tư duy nguyên lý gốc",
+        "Suy luận abduction",
+        "Gỡ lỗi",
         "Ra quyết định",
-        "Sự nghiệp",
-        "Suy ngẫm"
+        "Kỹ thuật phần mềm"
       ],
-      "date": "2026-09-15"
+      "date": "2026-09-15",
+      "updated": "2026-12-14"
     },
     {
       "slug": "know-your-work-rights",
-      "title": "Quyền lợi khi đi làm: nghỉ việc, chuyển việc, bảo hiểm và thuế tại Việt Nam",
-      "summary": "Mỗi tháng một phần đáng kể tiền lương đi vào bảo hiểm và thuế, nhưng nhiều người đi làm chưa biết mình có thể nhận lại gì. Cẩm nang dễ hiểu này đi qua nghỉ việc, bàn giao, chốt sổ BHXH, nhận trợ cấp thất nghiệp, đọc hợp đồng, ký giấy tờ, onboarding công ty mới, ví dụ tính toán và checklist nên làm/nên tránh.",
-      "cardSummary": "Hiểu quyền lợi đi làm giúp bạn bảo vệ những khoản mình đã đóng góp.",
+      "title": "Nghỉ việc, chuyển việc cần biết gì về báo trước, BHXH, trợ cấp thất nghiệp và thuế",
+      "summary": "Nghỉ việc cần báo trước bao lâu, lấy giấy tờ gì, trợ cấp thất nghiệp 2026, rút BHXH 1 lần và quyết toán thuế TNCN khi đổi việc, theo luật đang áp dụng.",
+      "readingMinutes": 12,
+      "cardSummary": "Nghỉ việc đúng luật: báo trước bao lâu, giấy tờ nào cần cầm về, BHTN và thuế.",
       "tags": [
         "Quyền lợi người lao động",
         "Bảo hiểm xã hội",
@@ -506,7 +513,8 @@
         "Hợp đồng lao động",
         "Nghỉ việc và chuyển việc"
       ],
-      "date": "2026-06-16"
+      "date": "2026-06-16",
+      "updated": "2026-12-14"
     },
     {
       "slug": "lam-viec-bang-cai-tam-va-su-chu-dong",
@@ -750,9 +758,10 @@
     },
     {
       "slug": "questions-before-marriage",
-      "title": "Quyết định tiến tới hôn nhân: 24 cuộc trò chuyện trước khi về chung một nhà",
-      "summary": "Hôn nhân không chỉ là cảm xúc; nó còn là một hệ thống dài hạn hai người cùng thiết kế. Bài viết chia sẻ 24 cuộc trò chuyện trước khi về chung nhà hoặc cưới: tiền bạc, con cái, sự nghiệp, hai bên gia đình, thói quen, riêng tư, xung đột, việc nhà và cách vận hành tổ ấm. Mục tiêu không phải thẩm vấn, mà là giảm kỳ vọng ngầm và thêm bình an.",
-      "cardSummary": "Một cuộc hôn nhân bình tĩnh hơn thường bắt đầu từ kỳ vọng được nói rõ trước.",
+      "title": "Trước khi cưới nên nói với nhau những chuyện gì?",
+      "summary": "Bảy chuyện nên nói trước khi cưới: tiền và nợ, ở với ai, con cái, việc nhà, Tết về nhà ai, chuyển việc, cãi nhau. Kèm câu nên hỏi và thế nào là trả lời ổn.",
+      "readingMinutes": 9,
+      "cardSummary": "Không cần đồng ý mọi thứ, chỉ cần biết hai người khác nhau ở đâu và khi đó tính sao.",
       "tags": [
         "Hôn nhân",
         "Tiền hôn nhân",
@@ -761,7 +770,8 @@
         "Giao tiếp cặp đôi",
         "Kế hoạch cuộc sống"
       ],
-      "date": "2026-06-20"
+      "date": "2026-06-20",
+      "updated": "2026-12-14"
     },
     {
       "slug": "quiet-rules-for-moving-through-the-world",
@@ -892,9 +902,10 @@
     },
     {
       "slug": "software-engineer-career-path",
-      "title": "Hiểu tấm bản đồ: vì sao career path là lợi thế thầm lặng của engineer",
-      "summary": "Nhiều engineer đi từng đợt thăng chức và hy vọng chỉ cần nỗ lực là đủ. Người đi có chủ đích thường làm một việc trước: hiểu bản đồ. Bài viết dùng career ladder software engineering — nhánh IC, nhánh technical, nhánh managerial — để nhìn mỗi nấc thưởng điều gì, chọn hướng ra sao và cải thiện theo ngày, tháng, quý, năm mà không bị so sánh kéo đi.",
-      "cardSummary": "Career map biến tham vọng mơ hồ thành các bước kế tiếp rõ hơn.",
+      "title": "Junior, Middle, Senior engineer khác nhau ở đâu và sau Senior đi đâu",
+      "summary": "Junior, Middle, Senior khác nhau ở độ lớn của việc, độ mơ hồ và số người bạn kéo theo. Sau Senior có nhánh IC và quản lý. Cách đọc ladder và hỏi sếp cho trúng.",
+      "readingMinutes": 8,
+      "cardSummary": "Level đo bằng độ mơ hồ của việc người ta dám giao cho bạn, số năm chỉ đi kèm.",
       "tags": [
         "Sự nghiệp",
         "Kỹ thuật phần mềm",
@@ -903,7 +914,8 @@
         "Lãnh đạo",
         "Cố vấn"
       ],
-      "date": "2026-06-22"
+      "date": "2026-06-22",
+      "updated": "2026-12-14"
     },
     {
       "slug": "software-engineering-fatigue",
@@ -1037,18 +1049,20 @@
     },
     {
       "slug": "the-approval-race",
-      "title": "Vòng lặp tìm công nhận không có vạch đích: năm cách quay về với chính mình",
-      "summary": "Nhiều mệt mỏi đến từ việc cố làm mọi người hài lòng. Sự công nhận, lời khen và ánh nhìn của người khác có thể thành một vòng lặp không có điểm dừng. Bài viết gợi ý năm thực hành nhỏ để quay về với mình: nhìn vào trong, làm vì giá trị hơn là lời khen, đo bằng đường của mình, giữ một kỷ luật nhỏ và chăm các mối quan hệ mà không đánh mất bản thân.",
-      "cardSummary": "Sự công nhận rất dễ đổi chiều; đời sống yên hơn khi tâm điểm quay lại bên trong.",
+      "title": "Làm sao để bớt cần được công nhận ở chỗ làm?",
+      "summary": "Gửi update xong cứ mở group xem lead thả tim chưa? Vì sao ở chỗ làm mình cần được công nhận đến vậy, cái giá phải trả và bốn cách nhỏ để tự chấm bài cho mình.",
+      "readingMinutes": 7,
+      "cardSummary": "Tự đặt chuẩn trước khi ship để thiếu một cái emoji không còn giống bị chấm điểm.",
       "tags": [
-        "Suy ngẫm",
+        "Sự nghiệp",
+        "Công sở",
         "Giá trị bản thân",
-        "Thói quen lành mạnh",
-        "Sức khỏe tinh thần",
-        "Làm chủ bản thân",
-        "Triết lý sống"
+        "Tự nhận thức",
+        "Lãnh đạo",
+        "Phát triển bản thân"
       ],
-      "date": "2026-07-29"
+      "date": "2026-07-29",
+      "updated": "2026-12-14"
     },
     {
       "slug": "the-cost-of-delayed-action",
@@ -1091,18 +1105,20 @@
     },
     {
       "slug": "the-master-who-plays-the-fool",
-      "title": "Người không cần chứng minh: sức mạnh lặng lẽ không cần biểu diễn",
-      "summary": "Có những người không vội cho bạn thấy tất cả những gì họ biết. Họ nghe nhiều hơn giải thích, đứng chậm hơn tiếng ồn một chút và hành động rõ khi thời điểm cần. Bài viết giữ tinh thần của 大智若愚, nhưng đọc theo hướng thực tế: không phải chuyện xa vời, mà là tự chủ, biết thời điểm và không cần thắng trong mọi căn phòng.",
-      "cardSummary": "Sức mạnh lặng lẽ thường là sự tự chủ, đúng thời điểm và không cần biểu diễn.",
+      "title": "Đại trí nhược ngu ở chỗ làm: người giỏi không cần thắng mọi cuộc tranh luận",
+      "summary": "Đại trí nhược ngu đến từ thư Tô Thức. Ở chỗ làm, đó là người hỏi đúng câu trong review, dám nói mình chưa rõ, ghi công đồng đội và đổi ý khi data nói khác.",
+      "readingMinutes": 7,
+      "cardSummary": "Người được team tin thường hỏi đúng câu và ghi công đồng đội bằng tên.",
       "tags": [
-        "Suy ngẫm",
-        "Triết lý sống",
-        "Sức mạnh thầm lặng",
-        "Làm chủ bản thân",
-        "Chiến lược",
-        "Đạo giáo"
+        "Khiêm tốn trí tuệ",
+        "Làm việc nhóm",
+        "Lãnh đạo",
+        "Giao tiếp",
+        "Sự nghiệp",
+        "Suy ngẫm"
       ],
-      "date": "2026-07-29"
+      "date": "2026-07-29",
+      "updated": "2026-12-14"
     },
     {
       "slug": "the-monkey-eight-hours-and-unquestioned-rules",
@@ -1433,18 +1449,20 @@
     },
     {
       "slug": "you-are-not-a-machine",
-      "title": "Bạn không phải cỗ máy: nghỉ ngơi là một phần của làm việc tốt",
-      "summary": "Công việc hiện đại dễ khiến nghỉ ngơi trông như điều đáng nghi, như thể dừng lại là tụt lại. Bài viết nhìn lại vì sao bận rộn hay bị nhầm với giá trị, nghỉ thật khác với lướt điện thoại ra sao, lịch quá kín làm hao người lớn và trẻ em thế nào, và vì sao hồi phục là điều kiện để tiến bộ tiếp tục.",
-      "cardSummary": "Nghỉ ngơi không phải phần thưởng sau khi tạo giá trị; nó là một phần giúp giá trị còn bền.",
+      "title": "Kiệt sức vì công việc và cách nghỉ cho thật sự hồi sức",
+      "summary": "Burnout theo WHO là gì, OT nhiều đổi được bao nhiêu việc, nghỉ kiểu nào mới hồi sức, và vài việc nhỏ cho người chưa thể nghỉ việc mà vẫn phải chạy release.",
+      "readingMinutes": 8,
+      "cardSummary": "Burnout là gì, OT đổi được bao nhiêu việc, và nghỉ kiểu nào mới hồi sức.",
       "tags": [
         "Suy ngẫm",
         "Sức khỏe tinh thần",
         "Nghỉ ngơi và hồi phục",
         "Kiệt sức",
         "Cân bằng công việc và cuộc sống",
-        "Triết lý sống"
+        "Làm thêm giờ"
       ],
-      "date": "2026-07-30"
+      "date": "2026-07-30",
+      "updated": "2026-12-14"
     },
     {
       "slug": "su-ro-rang-la-mot-dang-noi-luc",
@@ -1942,15 +1960,17 @@
     },
     {
       "slug": "bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh",
-      "title": "Những tình huống rủi ro khi mua nhà: từ khoản vay, đặt cọc đến tranh chấp",
-      "summary": "Không ai bước vào giao dịch mua nhà với mong muốn gặp rủi ro, nhưng rủi ro thường xuất hiện khi mình vội, thiếu giấy tờ hoặc tin vào lời nói thay cho kiểm chứng. Bài này giữ lại bản đồ các tình huống cần cẩn trọng: vay vốn, đặt cọc, tài khoản thanh toán, đồng sở hữu, thế chấp, tranh chấp, án phí và các điều khoản hợp đồng cần đọc kỹ.",
-      "cardSummary": "Chuẩn bị trước các tình huống rủi ro giúp mình bình tĩnh hơn khi giao dịch thật.",
+      "title": "Những rủi ro mất tiền khi mua nhà và giấy tờ cần xem trước khi cọc",
+      "summary": "Lãi thả nổi sau ưu đãi, cọc giữ chỗ quá sớm, chậm bàn giao: tiền mất ở đâu khi mua nhà và giấy tờ nào chặn được, theo luật đã kiểm tra ngày 14/12/2026.",
+      "cardSummary": "Tiền mất khi mua nhà thường đi qua một giấy tờ chưa xin hoặc một điều khoản chưa đọc.",
       "date": "2026-06-04",
-      "readingMinutes": 16,
+      "updated": "2026-12-14",
+      "readingMinutes": 11,
       "tags": [
         "Bất động sản",
         "Cảnh báo",
         "Pháp lý",
+        "Vay vốn",
         "Kinh nghiệm"
       ],
       "topic": "mua-nha"

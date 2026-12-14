@@ -9,7 +9,7 @@ export function readUrlParam(key: string): string | null {
 /** The parts of a card that search looks at, in falling weight order. */
 export interface SearchFields {
   title: string
-  /** Topic/category label and tags. */
+  /** Topic/category label, tags and the slug. */
   meta: string
   summary: string
 }
@@ -29,18 +29,33 @@ export type SearchTerm = SearchWord & {
   vietnamese: boolean
 }
 
-export type SearchFieldIndex = Record<keyof SearchFields, SearchWord[]>
+interface FieldIndex {
+  words: SearchWord[]
+  /** Neighbouring words glued together, so "microfrontend" finds "Micro-Frontends". */
+  joined: (SearchWord & { split: number })[]
+}
+
+export type SearchFieldIndex = Record<keyof SearchFields, FieldIndex>
 
 const COMBINING_MARK = /[̀-ͯ]/
 // Vietnamese tones: grave, acute, tilde, hook above, dot below.
-const TONE_MARK = /[\u0300\u0301\u0303\u0309\u0323]/g
+const TONE_MARK = /[̣̀́̃̉]/g
 const WORD_SEPARATOR = /[^\p{L}\p{M}\p{N}]+/u
 const FIELD_WEIGHTS: [keyof SearchFields, number][] = [
   ['title', 3],
   ['meta', 2],
   ['summary', 1],
 ]
-const ALL_IN_TITLE_BONUS = 4
+const EXACT = 1
+const PREFIX = 0.8
+const FUZZY = 0.5
+// Ranking: how many terms matched decides first, relevance only orders within that.
+const PER_MATCHED_TERM = 100
+const ALL_IN_TITLE_BONUS = 2
+const TITLE_PHRASE_BONUS = 1.5
+const TITLE_START_BONUS = 0.5
+const MIN_JOINED_TERM = 5
+const MIN_FUZZY_TERM = 5
 
 function analyzeWord(word: string): SearchWord {
   let base = ''
@@ -61,25 +76,41 @@ function analyzeWord(word: string): SearchWord {
 
 const tonesOf = (marks: string[]) => marks.join('').match(TONE_MARK)?.join('') ?? ''
 
-function splitWords(value: string): SearchWord[] {
-  return value.normalize('NFC').toLowerCase().split(WORD_SEPARATOR).filter(Boolean).map(analyzeWord)
+function splitRaw(value: string): string[] {
+  return value.normalize('NFC').toLowerCase().split(WORD_SEPARATOR).filter(Boolean)
 }
 
 /** `locale` is the reader's UI locale; only 'vi' treats a typed tone as a whole syllable. */
 export function parseSearchQuery(query: string, locale?: string): SearchTerm[] {
-  return splitWords(query).map((word) => ({
-    ...word,
-    shapes: word.marks.map((mark) => mark.replace(TONE_MARK, '')),
-    tones: tonesOf(word.marks),
-    vietnamese: locale === 'vi',
-  }))
+  return splitRaw(query).map((raw) => {
+    const word = analyzeWord(raw)
+    return {
+      ...word,
+      shapes: word.marks.map((mark) => mark.replace(TONE_MARK, '')),
+      tones: tonesOf(word.marks),
+      vietnamese: locale === 'vi',
+    }
+  })
+}
+
+function indexField(value: string, withJoined: boolean): FieldIndex {
+  const raw = splitRaw(value)
+  const words = raw.map(analyzeWord)
+  const joined = withJoined
+    ? words.slice(1).map((word, i) => ({
+        base: words[i].base + word.base,
+        marks: [...words[i].marks, ...word.marks],
+        split: words[i].base.length,
+      }))
+    : []
+  return { words, joined }
 }
 
 export function indexSearchFields(fields: SearchFields): SearchFieldIndex {
   return {
-    title: splitWords(fields.title),
-    meta: splitWords(fields.meta),
-    summary: splitWords(fields.summary),
+    title: indexField(fields.title, true),
+    meta: indexField(fields.meta, true),
+    summary: indexField(fields.summary, false),
   }
 }
 
@@ -88,7 +119,6 @@ export function indexSearchFields(fields: SearchFields): SearchFieldIndex {
  * "ai" no longer matches "lại". Every mark the reader typed must be in the
  * word, extra marks are fine: "đa" finds "Đà", "tâm" finds "tấm", but "nhà" is
  * not "nhắn". Shape marks stay on their letter; tones may sit on either vowel.
- * Returns 0 for no match, 2 for a prefix, 3 for the whole word.
  */
 function matchWord(word: SearchWord, term: SearchTerm): number {
   if (!word.base.startsWith(term.base)) return 0
@@ -99,28 +129,136 @@ function matchWord(word: SearchWord, term: SearchTerm): number {
   if (!term.shapes.every((shape, i) => [...shape].every((mark) => prefix[i].includes(mark)))) return 0
   const wordTones = tonesOf(prefix)
   if (![...term.tones].every((tone) => wordTones.includes(tone))) return 0
-  return word.base.length === term.base.length ? 3 : 2
+  return word.base.length === term.base.length ? EXACT : PREFIX
+}
+
+/** Optimal string alignment distance, or `max + 1` once it cannot stay within `max`. */
+function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1
+  let prevPrev: number[] = []
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i]
+    let rowMin = i
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let value = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        value = Math.min(value, prevPrev[j - 2] + 1)
+      }
+      row.push(value)
+      rowMin = Math.min(rowMin, value)
+    }
+    if (rowMin > max) return max + 1
+    prevPrev = prev
+    prev = row
+  }
+  return prev[b.length]
 }
 
 /**
- * Relevance of one card: every term must match some word, title hits outrank
- * topic/tag hits, which outrank summary hits. 0 means the card is filtered out.
+ * Typo tolerance for unaccented terms of 5+ letters: one edit, two from 8
+ * letters. Compares the whole word and the word cut to the term's length, so a
+ * half-typed misspelling ("dependanc") still finds "dependency".
+ */
+function fuzzyWord(word: SearchWord, term: SearchTerm): boolean {
+  // shortcut: the first letter must be right, which keeps typo search cheap;
+  // drop this check if readers report first-letter typos.
+  if (word.base[0] !== term.base[0]) return false
+  const max = term.base.length >= 8 ? 2 : 1
+  return (
+    editDistance(term.base, word.base, max) <= max ||
+    (word.base.length > term.base.length &&
+      editDistance(term.base, word.base.slice(0, term.base.length), max) <= max)
+  )
+}
+
+/** Best exact/prefix/joined quality of a term in one field; records title positions. */
+function fieldMatch(field: FieldIndex, term: SearchTerm, positions?: number[]): number {
+  let best = 0
+  field.words.forEach((word, i) => {
+    const hit = matchWord(word, term)
+    if (hit) positions?.push(i)
+    best = Math.max(best, hit)
+  })
+  if (best || term.base.length < MIN_JOINED_TERM) return best
+  for (const word of field.joined) {
+    // The term must run past the first word, or "rag" would hit "ra gì".
+    if (term.base.length > word.split) best = Math.max(best, matchWord(word, term))
+  }
+  return best && PREFIX
+}
+
+const canFuzz = (term: SearchTerm) =>
+  term.base.length >= MIN_FUZZY_TERM && term.marks.every((mark) => !mark)
+
+/** Phrase pairs: query neighbours that also sit side by side in the title. */
+function titlePhrases(hits: number[][]): number {
+  let pairs = 0
+  for (let i = 1; i < hits.length; i++) {
+    if (hits[i - 1].some((position) => hits[i].includes(position + 1))) pairs++
+  }
+  return pairs
+}
+
+/**
+ * Relevance of one card; 0 filters it out. Queries of up to two words need
+ * every word, longer ones may miss one word in three ("why take notes" still
+ * finds "Why Taking Notes?"). Cards that match more words always rank higher;
+ * within that, title beats topic/tags/slug beats summary, whole words beat
+ * prefixes beat typos, and title phrases and title openings get a lift.
  */
 export function scoreSearch(index: SearchFieldIndex, terms: SearchTerm[]): number {
   if (!terms.length) return 0
-  let score = 0
-  let allInTitle = true
+  let matched = 0
+  let relevance = 0
+  const titleHits: number[][] = []
   for (const term of terms) {
+    const positions: number[] = []
     let best = 0
     for (const [field, weight] of FIELD_WEIGHTS) {
-      const hit = Math.max(0, ...index[field].map((word) => matchWord(word, term)))
-      if (hit) best = Math.max(best, weight * 2 + hit - 2)
-      if (field === 'title' && !hit) allInTitle = false
+      best = Math.max(best, weight * fieldMatch(index[field], term, field === 'title' ? positions : undefined))
     }
-    if (!best) return 0
-    score += best
+    if (!best && canFuzz(term)) {
+      for (const [field, weight] of FIELD_WEIGHTS) {
+        if (index[field].words.some((word) => fuzzyWord(word, term))) {
+          best = weight * FUZZY
+          break
+        }
+      }
+    }
+    titleHits.push(positions)
+    if (best) {
+      matched++
+      relevance += best
+    }
   }
-  return allInTitle ? score + ALL_IN_TITLE_BONUS : score
+  if (matched < terms.length - Math.floor(terms.length / 3)) return 0
+  if (titleHits.every((positions) => positions.length)) relevance += ALL_IN_TITLE_BONUS
+  if (titleHits[0].includes(0)) relevance += TITLE_START_BONUS
+  return matched * PER_MATCHED_TERM + relevance + titlePhrases(titleHits) * TITLE_PHRASE_BONUS
+}
+
+/**
+ * Splits `text` into plain and matched runs for highlighting. A word is lit
+ * up to the length the reader typed ("tiết" in "tiết kiệm"); NFC keeps one
+ * character per base letter, so the cut lands on the right letter.
+ */
+export function highlightParts(text: string, terms: SearchTerm[]): [string, boolean][] {
+  const parts: [string, boolean][] = []
+  const push = (run: string, hit: boolean) => {
+    if (!run) return
+    const last = parts[parts.length - 1]
+    if (last && last[1] === hit) last[0] += run
+    else parts.push([run, hit])
+  }
+  for (const piece of text.normalize('NFC').split(/([^\p{L}\p{M}\p{N}]+)/u)) {
+    const word = analyzeWord(piece.toLowerCase())
+    const length = Math.max(0, ...terms.map((term) => (matchWord(word, term) ? term.base.length : 0)))
+    push(piece.slice(0, length), true)
+    push(piece.slice(length), false)
+  }
+  return parts
 }
 
 /** The `limit` best entries for the terms, best first; ties keep input order. */

@@ -159,7 +159,7 @@ export default function NotesExplorer({
       tags: (c) => c.note.tags,
       searchFields: (c) => ({
         title: c.note.title,
-        meta: [c.topicLabel, ...c.note.tags].join(' '),
+        meta: [c.topicLabel, ...c.note.tags, c.note.slug].join(' '),
         summary: c.note.cardSummary,
       }),
     },

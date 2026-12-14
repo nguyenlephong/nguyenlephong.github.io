@@ -6,7 +6,10 @@ export const SEARCH_INDEX_VERSION = 1 as const
 export type BlogSearchItem = Pick<
   BlogPostMeta,
   'slug' | 'category' | 'title' | 'summary' | 'date' | 'readingMinutes' | 'tags'
->
+> & {
+  /** Rank in the curated "start here" list; the search dialog suggests these first. */
+  pick?: number
+}
 
 /**
  * Cards show `cardSummary` and search reads it too; the long `summary` stays
@@ -155,4 +158,5 @@ export interface GlobalSearchConfig {
   /** Category and topic display names keyed by slug/id. */
   blogSections: Record<string, string>
   notesSections: Record<string, string>
+  /** Curated blog "Start here" slugs, shown before the reader types. */
 }

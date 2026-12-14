@@ -1,0 +1,91 @@
+import { indexSearchFields, type SearchFieldIndex } from '@/lib/content/search'
+import {
+  fetchVersionedSearchIndex,
+  isBlogSearchIndex,
+  isNotesSearchIndex,
+  type BlogSearchIndex,
+  type GlobalSearchConfig,
+  type NotesSearchIndex,
+} from '@/lib/content/search-index'
+
+export type Surface = 'blog' | 'notes'
+
+export interface SearchEntry {
+  surface: Surface
+  slug: string
+  href: string
+  title: string
+  summary: string
+  section: string
+  minutes: number
+  tags: string[]
+  index: SearchFieldIndex
+  /** Start-here rank, blog only. */
+  pick?: number
+}
+
+async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | null> {
+  const [blog, notes] = await Promise.all([
+    fetchVersionedSearchIndex<BlogSearchIndex>(config.blogIndexUrl, isBlogSearchIndex),
+    fetchVersionedSearchIndex<NotesSearchIndex>(config.notesIndexUrl, isNotesSearchIndex),
+  ])
+  if (!blog && !notes) return null
+  const blogEntries = (blog?.items ?? []).map((post): SearchEntry => {
+    const section = config.blogSections[post.category] ?? post.category
+    return {
+      surface: 'blog',
+      slug: post.slug,
+      href: `/blog/${post.category}/${post.slug}`,
+      title: post.title,
+      summary: post.summary,
+      section,
+      minutes: post.readingMinutes,
+      tags: post.tags,
+      pick: post.pick,
+      index: indexSearchFields({
+        title: post.title,
+        meta: [section, ...post.tags, post.slug].join(' '),
+        summary: post.summary,
+      }),
+    }
+  })
+  const noteEntries = (notes?.items ?? []).map((note): SearchEntry => {
+    const section = (note.topic && config.notesSections[note.topic]) || ''
+    return {
+      surface: 'notes',
+      slug: note.slug,
+      href: `/notes/${note.slug}`,
+      title: note.title,
+      summary: note.cardSummary,
+      section,
+      minutes: note.readingMinutes,
+      tags: note.tags,
+      index: indexSearchFields({
+        title: note.title,
+        meta: [section, ...note.tags, note.slug].join(' '),
+        summary: note.cardSummary,
+      }),
+    }
+  })
+  return [...blogEntries, ...noteEntries]
+}
+
+const loads = new Map<string, Promise<SearchEntry[] | null>>()
+
+/**
+ * Loads and indexes both indexes once per revision. The header calls this on
+ * hover, focus or touch of the search button, so the dialog usually opens on
+ * a ready index; a failed load is forgotten so the next open retries.
+ */
+export function preloadSearch(config: GlobalSearchConfig): Promise<SearchEntry[] | null> {
+  const key = `${config.blogIndexUrl}|${config.notesIndexUrl}`
+  let load = loads.get(key)
+  if (!load) {
+    load = loadEntries(config).catch(() => null)
+    void load.then((loaded) => {
+      if (!loaded) loads.delete(key)
+    })
+    loads.set(key, load)
+  }
+  return load
+}
