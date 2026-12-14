@@ -445,6 +445,12 @@
       "minutesLeft": "{minutes}분 남음",
       "action": "이어 읽기",
       "dismiss": "닫기"
+    },
+    "quote": {
+      "copy": "이 구절 링크 복사",
+      "copied": "링크 복사됨",
+      "share": "이 구절 공유",
+      "failed": "복사하지 못했어요"
     }
   },
   "SEO": {

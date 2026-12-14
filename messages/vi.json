@@ -721,6 +721,12 @@
       "minutesLeft": "còn {minutes} phút",
       "action": "Đọc tiếp",
       "dismiss": "Ẩn"
+    },
+    "quote": {
+      "copy": "Copy link tới đoạn này",
+      "copied": "Đã copy link",
+      "share": "Chia sẻ đoạn này",
+      "failed": "Không copy được"
     }
   },
   "Author": {

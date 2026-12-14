@@ -445,6 +445,12 @@
       "minutesLeft": "残り{minutes}分",
       "action": "続きを読む",
       "dismiss": "閉じる"
+    },
+    "quote": {
+      "copy": "この一節へのリンクをコピー",
+      "copied": "コピーしました",
+      "share": "この一節を共有",
+      "failed": "コピーできませんでした"
     }
   },
   "SEO": {

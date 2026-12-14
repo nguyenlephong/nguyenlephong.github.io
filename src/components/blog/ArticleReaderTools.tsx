@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import BlogReaderTools from './BlogReaderTools'
+import QuoteShare from './QuoteShare'
 import ResumeReading from './ResumeReading'
 import type { ArticleShareProps } from './useArticleShare'
 
@@ -26,6 +27,18 @@ export default async function ArticleReaderTools({
         title={share.title}
         minutes={readingMinutes}
         labels={await resumeLabels(locale, 'eyebrow')}
+      />
+      <QuoteShare
+        url={share.url}
+        title={share.title}
+        surface={share.surface ?? 'blog'}
+        slug={share.slug}
+        labels={{
+          copy: t('quote.copy'),
+          copied: t('quote.copied'),
+          share: t('quote.share'),
+          failed: t('quote.failed'),
+        }}
       />
       <BlogReaderTools
         share={share}

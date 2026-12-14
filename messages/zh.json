@@ -445,6 +445,12 @@
       "minutesLeft": "还剩 {minutes} 分钟",
       "action": "继续阅读",
       "dismiss": "关闭"
+    },
+    "quote": {
+      "copy": "复制这段的链接",
+      "copied": "链接已复制",
+      "share": "分享这段",
+      "failed": "复制失败"
     }
   },
   "SEO": {
