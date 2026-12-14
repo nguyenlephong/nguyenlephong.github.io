@@ -45,6 +45,8 @@ export default function MostRead({ kind, locale, searchIndexUrl }: Readonly<Most
   const [items, setItems] = useState<MostReadItem[] | null>(null)
 
   useEffect(() => {
+    // Save-Data readers skip it, like the cards' counts: no Firebase for an optional list.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
     let cancelled = false
     let pending: MostReadItem[] | null = null
     const belowScreen = () => (spot.current?.getBoundingClientRect().top ?? 0) > window.innerHeight
