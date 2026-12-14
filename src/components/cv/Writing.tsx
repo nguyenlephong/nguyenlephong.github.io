@@ -6,6 +6,8 @@ import { listNotes, NOTE_CONTENT_LOCALES } from '@/lib/notes/data'
 // Home: the bridge from the CV into the writing. The heading is Phong's own stance ("writing is how
 // thinking finishes", owner-voice belief 7); the counts come from the content, and the four picks and
 // their reasons are the curated blog "Start here" list, one per pillar of the profile.
+// Styling is mostly borrowed (project index nodes, .case-links, two inline spacings); its only CSS is the
+// title link treatment in projects.css, because the home CSS sits at its brotli budget.
 const PICKS = [
   'observability-at-scale', // reliability at scale
   'the-outbox-pattern', // multi-party trust: data and events that agree
@@ -22,7 +24,7 @@ export default async function Writing({ locale }: Readonly<{ locale: string }>) 
 
   return (
     <Section id="writing" title={t('title')}>
-      <p className="writing-lede">
+      <p style={{ margin: "0 0 1.5rem", maxWidth: "62ch", color: "var(--fg-muted)" }}>
         {t('lede', { posts: listPosts(locale).length, notes: listNotes(notesLocale).length })}
       </p>
       <ul className="pm-list writing-list">
@@ -43,14 +45,18 @@ export default async function Writing({ locale }: Readonly<{ locale: string }>) 
           </li>
         ))}
       </ul>
-      <p className="writing-more">
-        <a href={`/${locale}/blog`} className="writing-link" data-cross-link data-source="home_writing_all">
-          {t('allPosts')} →
-        </a>
-        <a href={`/${notesLocale}/notes`} className="writing-link" data-cross-link data-source="home_writing_notes">
-          {t('allNotes')} →
-        </a>
-      </p>
+      <ul className="case-links" style={{ marginTop: "1.5rem" }}>
+        <li>
+          <a href={`/${locale}/blog`} data-cross-link data-source="home_writing_all">
+            {t('allPosts')} →
+          </a>
+        </li>
+        <li>
+          <a href={`/${notesLocale}/notes`} data-cross-link data-source="home_writing_notes">
+            {t('allNotes')} →
+          </a>
+        </li>
+      </ul>
     </Section>
   )
 }

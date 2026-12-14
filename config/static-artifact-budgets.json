@@ -208,7 +208,7 @@
           "html": "en.html",
           "maxStylesheetCount": 3,
           "maxGzipBytes": 14080,
-          "maxBrotliBytes": 12288,
+          "maxBrotliBytes": 12416,
           "requiredOwners": ["home"],
           "allowedOwners": ["home"]
         },
