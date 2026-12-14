@@ -231,7 +231,7 @@
       "title": "Essential và accidental complexity: phức tạp nào nên giữ, phức tạp nào nên xoá",
       "summary": "Ticket 1 point mà làm ba ngày thường do phức tạp team tự thêm. Cách phân biệt essential và accidental complexity, cái giá để cắt bớt và vài thói quen nên thử.",
       "readingMinutes": 7,
-      "cardSummary": "Có phần phức tạp đi theo bài toán. Phần còn lại do team tự thêm qua từng quyết định nghe rất hợp lý, và phần đó xoá được.",
+      "cardSummary": "Có phần phức tạp đi theo bài toán. Phần team tự thêm vào thì xoá được.",
       "tags": [
         "Thiết kế hệ thống",
         "Kiến trúc phần mềm",
@@ -262,7 +262,7 @@
       "title": "Ngày nào cũng phải làm việc với đồng nghiệp khó chịu thì làm sao?",
       "summary": "Phải làm việc hằng ngày với người mình không ưa? Cách tách cảm xúc khỏi việc bị chặn, kiểm tra câu chuyện mình tự kể, nói ranh giới và báo lead bằng dữ kiện.",
       "readingMinutes": 8,
-      "cardSummary": "Không ưa một đồng nghiệp là chuyện bình thường. Xử lý hành vi đang chặn việc, kiểm tra câu chuyện mình tự kể rồi báo lead bằng dữ kiện.",
+      "cardSummary": "Không ưa đồng nghiệp là chuyện thường. Cần xử lý là hành vi đang chặn việc.",
       "tags": [
         "Quan hệ công sở",
         "Ranh giới",
@@ -487,7 +487,7 @@
       "title": "Tư duy quy nạp, diễn dịch và abduction trong công việc hằng ngày của dev",
       "summary": "Quy nạp, diễn dịch và abduction qua vụ crash sau release, flaky test và ước lượng sprint: mỗi kiểu hỏng ở đâu, kèm một thói quen nhỏ cho con bug tiếp theo.",
       "readingMinutes": 7,
-      "cardSummary": "Mỗi lần debug, bạn dùng cả ba kiểu suy luận. Biết kiểu nào hỏng ở đâu giúp bạn tránh một lần rollback chẳng sửa được gì.",
+      "cardSummary": "Lần debug nào cũng dùng cả ba kiểu suy luận, và mỗi kiểu hỏng ở một chỗ khá dễ đoán.",
       "tags": [
         "Tư duy quy nạp",
         "Tư duy diễn dịch",
@@ -504,7 +504,7 @@
       "title": "Nghỉ việc, chuyển việc cần biết gì về báo trước, BHXH, trợ cấp thất nghiệp và thuế",
       "summary": "Nghỉ việc cần báo trước bao lâu, lấy giấy tờ gì, trợ cấp thất nghiệp 2026, rút BHXH 1 lần và quyết toán thuế TNCN khi đổi việc, theo luật đang áp dụng.",
       "readingMinutes": 12,
-      "cardSummary": "Đi theo đúng thứ tự bạn sẽ gặp: báo trước, bàn giao, khoảng trống giữa hai việc, nhận việc mới. Mỗi chặng có quyền lợi, hạn chót và bẫy riêng.",
+      "cardSummary": "Nghỉ việc đúng luật: báo trước bao lâu, giấy tờ nào cần cầm về, BHTN và thuế.",
       "tags": [
         "Quyền lợi người lao động",
         "Bảo hiểm xã hội",
@@ -761,7 +761,7 @@
       "title": "Trước khi cưới nên nói với nhau những chuyện gì?",
       "summary": "Bảy chuyện nên nói trước khi cưới: tiền và nợ, ở với ai, con cái, việc nhà, Tết về nhà ai, chuyển việc, cãi nhau. Kèm câu nên hỏi và thế nào là trả lời ổn.",
       "readingMinutes": 9,
-      "cardSummary": "Hai người không cần đồng ý hết mọi thứ trước khi cưới. Cần biết mình khác nhau ở đâu và khi chuyện đó xảy ra thì làm gì.",
+      "cardSummary": "Không cần đồng ý mọi thứ, chỉ cần biết hai người khác nhau ở đâu và khi đó tính sao.",
       "tags": [
         "Hôn nhân",
         "Tiền hôn nhân",
@@ -905,7 +905,7 @@
       "title": "Junior, Middle, Senior engineer khác nhau ở đâu và sau Senior đi đâu",
       "summary": "Junior, Middle, Senior khác nhau ở độ lớn của việc, độ mơ hồ và số người bạn kéo theo. Sau Senior có nhánh IC và quản lý. Cách đọc ladder và hỏi sếp cho trúng.",
       "readingMinutes": 8,
-      "cardSummary": "Level không đo bằng số năm. Nó đo việc người ta dám giao cho bạn khi việc đó còn chưa rõ đầu đuôi.",
+      "cardSummary": "Level đo bằng độ mơ hồ của việc người ta dám giao cho bạn, số năm chỉ đi kèm.",
       "tags": [
         "Sự nghiệp",
         "Kỹ thuật phần mềm",
@@ -1052,7 +1052,7 @@
       "title": "Làm sao để bớt cần được công nhận ở chỗ làm?",
       "summary": "Gửi update xong cứ mở group xem lead thả tim chưa? Vì sao ở chỗ làm mình cần được công nhận đến vậy, cái giá phải trả và bốn cách nhỏ để tự chấm bài cho mình.",
       "readingMinutes": 7,
-      "cardSummary": "Góp ý ở chỗ làm thì hiếm, còn vị trí của ai cũng hiện rõ, nên thiếu một cái emoji cũng thấy như bị chấm điểm. Tự đặt chuẩn trước khi ship và ghi lại việc đã xong.",
+      "cardSummary": "Tự đặt chuẩn trước khi ship để thiếu một cái emoji không còn giống bị chấm điểm.",
       "tags": [
         "Sự nghiệp",
         "Công sở",
@@ -1108,7 +1108,7 @@
       "title": "Đại trí nhược ngu ở chỗ làm: người giỏi không cần thắng mọi cuộc tranh luận",
       "summary": "Đại trí nhược ngu đến từ thư Tô Thức. Ở chỗ làm, đó là người hỏi đúng câu trong review, dám nói mình chưa rõ, ghi công đồng đội và đổi ý khi data nói khác.",
       "readingMinutes": 7,
-      "cardSummary": "Người được team tin nhất thường hỏi đúng câu, dám nói mình chưa rõ và ghi công đồng đội bằng tên.",
+      "cardSummary": "Người được team tin thường hỏi đúng câu và ghi công đồng đội bằng tên.",
       "tags": [
         "Khiêm tốn trí tuệ",
         "Làm việc nhóm",
@@ -1452,7 +1452,7 @@
       "title": "Kiệt sức vì công việc và cách nghỉ cho thật sự hồi sức",
       "summary": "Burnout theo WHO là gì, OT nhiều đổi được bao nhiêu việc, nghỉ kiểu nào mới hồi sức, và vài việc nhỏ cho người chưa thể nghỉ việc mà vẫn phải chạy release.",
       "readingMinutes": 8,
-      "cardSummary": "OT tới một mức thì gần như không ra thêm việc, còn thiếu ngủ làm bạn tụt mà không tự nhận ra. Vài cách hồi sức cho người vẫn phải chạy release.",
+      "cardSummary": "Burnout là gì, OT đổi được bao nhiêu việc, và nghỉ kiểu nào mới hồi sức.",
       "tags": [
         "Suy ngẫm",
         "Sức khỏe tinh thần",
@@ -1962,7 +1962,7 @@
       "slug": "bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh",
       "title": "Những rủi ro mất tiền khi mua nhà và giấy tờ cần xem trước khi cọc",
       "summary": "Lãi thả nổi sau ưu đãi, cọc giữ chỗ quá sớm, chậm bàn giao: tiền mất ở đâu khi mua nhà và giấy tờ nào chặn được, theo luật đã kiểm tra ngày 14/12/2026.",
-      "cardSummary": "Phần lớn tiền mất khi mua nhà đến từ một giấy tờ chưa xin hoặc một điều khoản chưa đọc. Bài này đi theo từng bước, từ khoản vay đến lúc nhận sổ.",
+      "cardSummary": "Tiền mất khi mua nhà thường đi qua một giấy tờ chưa xin hoặc một điều khoản chưa đọc.",
       "date": "2026-06-04",
       "updated": "2026-12-14",
       "readingMinutes": 11,

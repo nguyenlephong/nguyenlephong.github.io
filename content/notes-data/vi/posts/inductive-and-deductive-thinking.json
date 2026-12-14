@@ -29,7 +29,7 @@
       "a": "Trong bài báo năm 1974 trên tạp chí Science, Amos Tversky và Daniel Kahneman cho thấy người ta dùng đúng tỉ lệ nền 70/30 khi không có thông tin gì khác, nhưng bỏ qua nó ngay khi đọc một đoạn mô tả không chứa thông tin hữu ích nào. Ước lượng cũng hỏng như vậy khi câu \"cái này đơn giản\" đè lên lịch sử của team. Bạn bắt đầu từ thời gian thật của vài ticket tương tự gần nhất, rồi mới chỉnh theo phần khác biệt của lần này và nói rõ phần đó là gì."
     }
   ],
-  "cardSummary": "Mỗi lần debug, bạn dùng cả ba kiểu suy luận. Biết kiểu nào hỏng ở đâu giúp bạn tránh một lần rollback chẳng sửa được gì.",
+  "cardSummary": "Lần debug nào cũng dùng cả ba kiểu suy luận, và mỗi kiểu hỏng ở một chỗ khá dễ đoán.",
   "readingMinutes": 7,
   "date": "2026-09-15",
   "updated": "2026-12-14"

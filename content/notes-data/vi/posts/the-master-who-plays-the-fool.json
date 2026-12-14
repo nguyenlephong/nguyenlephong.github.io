@@ -29,7 +29,7 @@
       "a": "Nghiên cứu năm 1999 của Amy Edmondson trên 51 team ở một công ty sản xuất cho thấy an toàn tâm lý đi kèm nhiều hành vi học hỏi hơn, như hỏi nhờ giúp, xin feedback và nói về lỗi. Từ đó, người dẫn có thể nói \"quyết định tuần trước của mình sai\" trước, trả lời người báo bug bằng \"cảm ơn đã báo sớm\" rồi mới hỏi nguyên nhân, và kể lỗi của chính mình trước ở buổi retro. Edmondson không đo trực tiếp chuyện leader nhận sai, nên phần này là suy ra từ nghiên cứu."
     }
   ],
-  "cardSummary": "Người được team tin nhất thường hỏi đúng câu, dám nói mình chưa rõ và ghi công đồng đội bằng tên.",
+  "cardSummary": "Người được team tin thường hỏi đúng câu và ghi công đồng đội bằng tên.",
   "readingMinutes": 7,
   "date": "2026-07-29",
   "updated": "2026-12-14"
