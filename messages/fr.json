@@ -46,7 +46,15 @@
       "error": "La recherche n’a pas pu se charger. Réessayez dans un instant.",
       "empty": "Rien ne correspond à « {query} » pour l’instant.",
       "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
-      "close": "Fermer la recherche"
+      "close": "Fermer la recherche",
+      "recent": "Recherches récentes",
+      "clearRecent": "Effacer",
+      "picks": "Par où commencer",
+      "related": "Vous aimerez peut-être",
+      "topics": "Thèmes",
+      "surprise": "Lire un article au hasard",
+      "seeAll": "Voir les {count} résultats dans {surface}",
+      "minutes": "{count} min de lecture"
     }
   },
   "Footer": {

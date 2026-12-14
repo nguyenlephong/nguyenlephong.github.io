@@ -2311,6 +2311,8 @@
 /* ---- command bar: one calm field; filters sit behind a neutral icon button ---- */
 .blog-command {
   position: relative;
+  /* Clears the sticky header when a deep link scrolls here. */
+  scroll-margin-top: 6rem;
 }
 .blog-command.is-open {
   z-index: 90;

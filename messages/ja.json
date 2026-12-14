@@ -46,7 +46,15 @@
       "error": "検索を読み込めませんでした。少し待ってから再度お試しください。",
       "empty": "「{query}」に一致するものはまだありません。",
       "results": "{count, plural, =0 {結果なし} other {# 件}}",
-      "close": "検索を閉じる"
+      "close": "検索を閉じる",
+      "recent": "最近の検索",
+      "clearRecent": "消去",
+      "picks": "まずはここから",
+      "related": "こちらもおすすめ",
+      "topics": "トピック",
+      "surprise": "ランダムに1本読む",
+      "seeAll": "{surface}の{count}件をすべて見る",
+      "minutes": "{count}分で読めます"
     }
   },
   "Footer": {

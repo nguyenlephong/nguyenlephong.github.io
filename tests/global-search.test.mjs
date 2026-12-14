@@ -3,10 +3,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
+  highlightParts,
   indexSearchFields,
   parseSearchQuery,
   topMatches
 } from "../src/lib/content/search.ts";
+import {
+  clearRecentSearches,
+  readRecentSearches,
+  saveRecentSearch
+} from "../src/components/search/recent-searches.ts";
 import {
   isNotesSearchIndex,
   toNoteSearchItem
@@ -64,8 +70,9 @@ test("the dialog is a modal combobox over a grouped listbox", () => {
   assert.match(dialog, /aria-selected=\{index === activeIndex\}/);
   for (const key of ["ArrowDown", "ArrowUp", "Enter"]) assert.match(dialog, new RegExp(`'${key}'`));
   assert.match(dialog, /const GROUP_LIMIT = 5/);
-  assert.match(dialog, /isBlogSearchIndex/);
-  assert.match(dialog, /isNotesSearchIndex/);
+  const loader = read("src/components/search/search-entries.ts");
+  assert.match(loader, /isBlogSearchIndex/);
+  assert.match(loader, /isNotesSearchIndex/);
 });
 
 test("search analytics send lengths and counts, never the query text", () => {
@@ -75,6 +82,7 @@ test("search analytics send lengths and counts, never the query text", () => {
     "global_search_query",
     "global_search_no_results",
     "global_search_result_click",
+    "global_search_suggestion_click",
     "notes_tag_click"
   ]) {
     assert.match(analytics, new RegExp(`'${name}'`), name);
@@ -85,17 +93,25 @@ test("search analytics send lengths and counts, never the query text", () => {
     /track\('global_search_result_click', \{\s*surface: entry\.surface,\s*position: index \+ 1,\s*query_length: trimmed\.length,/
   );
   assert.match(dialog, /track\('global_search_no_results', \{ query_length: settled\.length \}\)/);
-  assert.match(dialog, /track\('global_search_query', \{ query_length: settled\.length, result_count: options\.length \}\)/);
+  assert.match(dialog, /track\('global_search_query', \{ query_length: settled\.length, result_count: total \}\)/);
+  assert.match(dialog, /track\('global_search_suggestion_click', position \? \{ kind, position \} : \{ kind \}\)/);
   assert.doesNotMatch(dialog, /track\([^)]*\bquery:/);
+  assert.doesNotMatch(read("src/components/search/GlobalSearchStart.tsx"), /track\(/);
 });
 
 test("search copy exists in every locale", () => {
   for (const [locale, catalog] of Object.entries(messages)) {
     const search = catalog.Nav.search;
-    for (const key of ["label", "dialogLabel", "placeholder", "hint", "blog", "notes", "loading", "error", "empty", "results", "close"]) {
+    for (const key of [
+      "label", "dialogLabel", "placeholder", "hint", "blog", "notes", "loading", "error", "empty", "results", "close",
+      "recent", "clearRecent", "picks", "related", "topics", "surprise", "seeAll", "minutes"
+    ]) {
       assert.equal(typeof search?.[key], "string", `${locale} Nav.search.${key}`);
     }
     assert.match(search.empty, /\{query\}/, locale);
+    assert.match(search.seeAll, /\{count\}/, locale);
+    assert.match(search.seeAll, /\{surface\}/, locale);
+    assert.match(search.minutes, /\{count\}/, locale);
     assert.doesNotMatch(JSON.stringify(search), /—/, `${locale} has no em dash`);
   }
   assert.equal(messages.en.Nav.search.placeholder, "Search posts and notes…");
@@ -209,4 +225,51 @@ test("the no-JS topic fallback renders links, not inert buttons", () => {
     read("src/components/notes/NotesCollectionPage.tsx"),
     /href: `\/\$\{archiveLocale\}\/notes\/topics\/\$\{topic\.id\}`/
   );
+});
+
+// Mobile search pass ------------------------------------------------------------
+
+test("highlights the typed part of each matched word, accents or not", () => {
+  const lit = (text, query) =>
+    highlightParts(text, parseSearchQuery(query, "vi")).map(([run, hit]) => (hit ? `[${run}]` : run)).join("");
+  assert.equal(lit("Lập ngân sách, tiết kiệm", "tiết ki"), "Lập ngân sách, [tiết] [ki]ệm");
+  assert.equal(lit("Đắc Nhân Tâm", "dac nhan"), "[Đắc] [Nhân] Tâm");
+  assert.equal(lit("Nhắn tin, mua nhà", "nhà"), "Nhắn tin, mua [nhà]");
+  assert.equal(lit("Micro-Frontends", "micro"), "[Micro]-Frontends");
+});
+
+test("recent searches stay on the device, newest first, five at most", () => {
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, String(value)),
+    removeItem: (key) => store.delete(key)
+  };
+  try {
+    assert.deepEqual(readRecentSearches(), []);
+    saveRecentSearch("a");
+    assert.deepEqual(readRecentSearches(), [], "one letter is not worth keeping");
+    for (const query of ["mua nhà", "tiết kiệm", "RAG", "c4", "lạm phát", "sharding"]) saveRecentSearch(query);
+    assert.deepEqual(readRecentSearches(), ["sharding", "lạm phát", "c4", "RAG", "tiết kiệm"]);
+    assert.deepEqual(saveRecentSearch("  rag  "), ["rag", "sharding", "lạm phát", "c4", "tiết kiệm"]);
+    store.set("gsearch:recent:v1", "{broken");
+    assert.deepEqual(readRecentSearches(), []);
+    clearRecentSearches();
+    assert.equal(store.size, 0);
+  } finally {
+    delete globalThis.localStorage;
+  }
+});
+
+test("every blog search index URL hashes the same items as the blog.json route", () => {
+  // A revision built from different items makes the explorer reject the index as stale.
+  for (const file of [
+    "src/app/[locale]/(site)/search/blog.json/route.ts",
+    "src/components/blog/BlogCollectionPage.tsx",
+    "src/lib/content/global-search.server.ts",
+  ]) {
+    const source = read(file);
+    assert.match(source, /createSearchIndex\(blogSearchItems\(locale\)\)/, file);
+    assert.doesNotMatch(source, /createSearchIndex\([^)]*toBlogSearchItem/, file);
+  }
 });

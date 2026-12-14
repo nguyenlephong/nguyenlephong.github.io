@@ -106,6 +106,7 @@ export type AnalyticsEvent =
   | 'global_search_query'
   | 'global_search_no_results'
   | 'global_search_result_click'
+  | 'global_search_suggestion_click'
   // Curated static content hubs
   | 'content_hub_view'
   | 'content_hub_click'
