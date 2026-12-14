@@ -260,3 +260,16 @@ test("recent searches stay on the device, newest first, five at most", () => {
     delete globalThis.localStorage;
   }
 });
+
+test("every blog search index URL hashes the same items as the blog.json route", () => {
+  // A revision built from different items makes the explorer reject the index as stale.
+  for (const file of [
+    "src/app/[locale]/(site)/search/blog.json/route.ts",
+    "src/components/blog/BlogCollectionPage.tsx",
+    "src/lib/content/global-search.server.ts",
+  ]) {
+    const source = read(file);
+    assert.match(source, /createSearchIndex\(blogSearchItems\(locale\)\)/, file);
+    assert.doesNotMatch(source, /createSearchIndex\([^)]*toBlogSearchItem/, file);
+  }
+});

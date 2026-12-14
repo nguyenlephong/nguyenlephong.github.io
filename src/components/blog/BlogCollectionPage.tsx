@@ -16,7 +16,7 @@ import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, isPagedArchivePath, paginate } from '@/lib/content/pagination'
-import { toBlogSearchItem } from '@/lib/content/search-index'
+import { blogSearchItems } from '@/lib/content/global-search.server'
 import {
   createSearchIndex,
   versionedSearchIndexUrl,
@@ -132,7 +132,8 @@ export default async function BlogCollectionPage({
   const posts = listPosts(locale)
   const pageData = paginate(posts, page)
   if (!pageData) notFound()
-  const searchRevision = createSearchIndex(posts.map(toBlogSearchItem)).revision
+  // Same items as the blog.json route, start-here ranks included, so the revision matches.
+  const searchRevision = createSearchIndex(blogSearchItems(locale)).revision
 
   const categoryBySlug = new Map(
     categories.map((category) => [category.slug, category]),
