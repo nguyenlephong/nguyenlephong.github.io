@@ -693,3 +693,9 @@ html[data-reading-background='night'] {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* A shared passage link (#:~:text=) lands highlighted in the article's accent, not the browser's default. */
+::target-text {
+  background: color-mix(in oklab, var(--blog-accent, var(--accent)) 34%, transparent);
+  color: inherit;
+}

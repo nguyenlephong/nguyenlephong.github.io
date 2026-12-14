@@ -721,6 +721,12 @@
       "minutesLeft": "{minutes} min left",
       "action": "Continue",
       "dismiss": "Dismiss"
+    },
+    "quote": {
+      "copy": "Copy link to this passage",
+      "copied": "Link copied",
+      "share": "Share this passage",
+      "failed": "Couldn't copy"
     }
   },
   "Author": {
