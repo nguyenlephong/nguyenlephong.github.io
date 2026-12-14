@@ -148,6 +148,8 @@ export type AnalyticsEvent =
   | 'notes_related_click'
   // Article tag row on notes linking into the notes archive filter (MEP-51)
   | 'notes_tag_click'
+  // "One line to start" on the notes index: the reader asks for another quoted line
+  | 'notes_start_line_shuffle'
   | 'content_fallback_language_click'
   // Reader controls
   | 'reader_tool_scroll'

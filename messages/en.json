@@ -465,6 +465,10 @@
         "suffix": "Notes topic",
         "empty": "No published notes yet."
       },
+      "startLine": {
+        "heading": "One line to start",
+        "next": "Another line"
+      },
       "backToNotes": "Back to notes",
       "onThisPage": "On this page",
       "readerTools": {

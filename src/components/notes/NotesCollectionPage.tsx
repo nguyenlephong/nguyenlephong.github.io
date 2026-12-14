@@ -27,8 +27,8 @@ import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
-import GardenBedLazy from '@/components/notes/GardenBedLazy'
-import NotesPlant from '@/components/notes/NotesPlant'
+import NotesStartLine, { type StartLine } from '@/components/notes/NotesStartLine'
+import startLines from '@/content/notes-start-lines.json'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
 
 export const FALLBACK_TOPIC_COLOR = '#b45309'
@@ -149,17 +149,17 @@ export default async function NotesCollectionPage({
   const hubTopicIds = new Set(listNoteHubs(archiveLocale).map((hub) => hub.topic))
   const pageData = paginate(notes, page)
   if (!pageData) notFound()
-  // Real note counts per topic: they set how tall each topic's card plant grows.
-  const topicNoteCounts = new Map<string, number>()
-  for (const note of notes) {
-    if (note.topic) topicNoteCounts.set(note.topic, (topicNoteCounts.get(note.topic) ?? 0) + 1)
-  }
-  const fullestTopic = Math.max(1, ...hubCatalog.map((hub) => topicNoteCounts.get(hub.topic) ?? 0))
-  // The garden bed plants every note, topic by topic in the order of the topic cards; the card plants use the same numbers.
-  const gardenOrder = [...new Set([...listNoteHubs(archiveLocale).map((hub) => hub.topic), ...topics.map((topic) => topic.id)])]
   const searchRevision = createSearchIndex(notes.map(toNoteSearchItem)).revision
 
   const topicBySlug = new Map(topics.map((topic) => [topic.id, topic]))
+  // The page opens on the first (best) line of the curated list; the reader shuffles the rest in the browser.
+  const openingLine = hasCuratedHubs
+    ? startLines[archiveLocale]
+        .map(({ slug, text }) => ({ text, note: notes.find((note) => note.slug === slug) }))
+        .flatMap(({ text, note }): StartLine[] =>
+          note ? [{ slug: note.slug, text, title: note.title, minutes: note.readingMinutes, topic: note.topic ?? null }] : [],
+        )[0]
+    : undefined
   const latestDate = notes[0]?.date
   const path = collectionPagePath('/notes', page)
   const canonical = canonicalFor(archiveLocale, path)
@@ -265,12 +265,16 @@ export default async function NotesCollectionPage({
         </dl>
       </header>
 
-      {page === 1 && (
-        <GardenBedLazy
+      {page === 1 && openingLine && (
+        <NotesStartLine
+          initial={openingLine}
+          archiveLocale={archiveLocale}
           searchIndexUrl={versionedSearchIndexUrl(archiveLocale, 'notes', searchRevision)}
-          topicOrder={gardenOrder}
-          topicLabels={Object.fromEntries(topics.map((topic) => [topic.id, topic.label]))}
-          locale={archiveLocale}
+          labels={{
+            heading: t('startLine.heading'),
+            next: t('startLine.next'),
+            readingTime: t('readingTime', { minutes: '{minutes}' }),
+          }}
         />
       )}
 
@@ -294,11 +298,6 @@ export default async function NotesCollectionPage({
                 data-content-hub-page="1"
                 data-source="notes_index"
               >
-                <NotesPlant
-                  patch={gardenOrder.indexOf(hub.topic)}
-                  count={topicNoteCounts.get(hub.topic) ?? 0}
-                  max={fullestTopic}
-                />
                 <h3 className="content-hub-catalog__title">{hub.title}</h3>
                 <p className="content-hub-catalog__intro">{hub.intro}</p>
               </a>

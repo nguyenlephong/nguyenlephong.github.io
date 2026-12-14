@@ -465,6 +465,10 @@
         "suffix": "Chủ đề ghi chép",
         "empty": "Chủ đề này chưa có ghi chép nào."
       },
+      "startLine": {
+        "heading": "Một câu để bắt đầu",
+        "next": "Câu khác"
+      },
       "backToNotes": "Quay lại Ghi chép",
       "onThisPage": "Trong bài này",
       "readerTools": {
