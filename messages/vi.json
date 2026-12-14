@@ -773,5 +773,12 @@
     "blogDescription": "Bài viết về software architecture, AI và cách team phần mềm làm việc.",
     "notesTitle": "Nguyễn Lê Phong: Ghi chép",
     "notesDescription": "Ghi chép cá nhân về cuộc sống, công việc và những câu hỏi chưa có lời đáp gọn."
+  },
+  "HomeWriting": {
+    "title": "Tôi viết để nghĩ cho tới nơi.",
+    "lede": "{posts} bài viết về kỹ thuật và {notes} ghi chép ngắn về nghề, về đời. Nếu chưa biết đọc gì, bắt đầu từ bốn bài này:",
+    "allPosts": "Tất cả bài viết",
+    "allNotes": "Tất cả ghi chép",
+    "minutes": "{minutes} phút"
   }
 }

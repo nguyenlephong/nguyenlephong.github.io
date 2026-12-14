@@ -742,5 +742,12 @@
     "blogDescription": "Articles sur l’architecture logicielle, l’IA et la façon dont les équipes travaillent.",
     "notesTitle": "Nguyen Le Phong : Notes",
     "notesDescription": "Notes personnelles sur la vie, le travail et les questions sans réponse toute faite."
+  },
+  "HomeWriting": {
+    "title": "J'écris pour aller au bout d'une idée.",
+    "lede": "{posts} articles sur l'ingénierie et {notes} notes plus courtes sur le travail et la vie. Quatre pour commencer :",
+    "allPosts": "Tous les articles",
+    "allNotes": "Toutes les notes",
+    "minutes": "{minutes} min"
   }
 }

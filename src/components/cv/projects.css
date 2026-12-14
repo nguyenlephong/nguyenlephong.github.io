@@ -261,3 +261,35 @@
   .case-figure.is-playing .case-switch,
   .case-figure.is-playing .case-knob { animation: none; }
 }
+
+/* Home "writing" section (Writing.tsx): the project index grammar, with linked names. */
+.writing-lede {
+  margin: 0 0 1.5rem;
+  max-width: 62ch;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.writing-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s ease;
+}
+.writing-link:hover {
+  text-decoration-color: var(--accent);
+}
+.writing-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 2rem 0 0;
+  font-weight: 600;
+}
+.writing-more .writing-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
