@@ -150,6 +150,10 @@ export type AnalyticsEvent =
   | 'notes_tag_click'
   // "One line to start" on the notes index: the reader asks for another quoted line
   | 'notes_start_line_shuffle'
+  // Resume reading (position kept in localStorage only): offered, taken, dismissed
+  | 'reading_resume_offer'
+  | 'reading_resume_click'
+  | 'reading_resume_dismiss'
   | 'content_fallback_language_click'
   // Reader controls
   | 'reader_tool_scroll'

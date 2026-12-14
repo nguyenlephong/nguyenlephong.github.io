@@ -25,6 +25,8 @@ import {
 import { noteOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
+import ContinueReading from '@/components/blog/ContinueReading'
+import { resumeLabels } from '@/components/blog/ArticleReaderTools'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
 import NotesStartLine, { type StartLine } from '@/components/notes/NotesStartLine'
@@ -223,6 +225,7 @@ export default async function NotesCollectionPage({
           section={page === 1 ? 'index' : `index_page_${page}`}
         />
       )}
+      <ContinueReading kind="notes" locale={locale} labels={await resumeLabels(locale, 'continueEyebrow')} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionLd) }}
