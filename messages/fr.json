@@ -92,7 +92,8 @@
       "logiupNote": "SaaS logistique multi-tenant",
       "primedataMeta": "précédent · <date>juil. 2020 – avr. 2024</date>",
       "primedataNote": "produit CDP · lead front-end"
-    }
+    },
+    "fitCta": "Vous recrutez ? Comparez avec votre offre"
   },
   "Sections": {
     "aboutTitle": "Je travaille là où une erreur coûte de l'argent ou la confiance.",
@@ -321,7 +322,12 @@
     "linksLabel": "Liens",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "CV (PDF)"
+    "resumePdf": "CV (PDF)",
+    "teamLabel": "Pour votre équipe",
+    "fitCheck": "Comparer avec une offre d'emploi",
+    "copyBrief": "Copier un résumé à transmettre",
+    "briefCopied": "Résumé copié",
+    "briefFailed": "Votre navigateur a bloqué la copie."
   },
   "About": {
     "title": "J'écris encore les parties difficiles, et j'organise l'équipe pour que les décisions ne m'attendent pas.",

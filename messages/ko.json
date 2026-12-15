@@ -92,7 +92,8 @@
       "logiupNote": "멀티테넌트 물류 SaaS",
       "primedataMeta": "이전 · <date>2020년 7월 – 2024년 4월</date>",
       "primedataNote": "CDP 제품 · 프론트엔드 리드"
-    }
+    },
+    "fitCta": "채용 중이신가요? 공고와 맞춰 보기"
   },
   "Sections": {
     "aboutTitle": "한 번의 실수가 돈이나 신뢰의 손실로 이어지는 시스템을 다룹니다.",
@@ -321,7 +322,12 @@
     "linksLabel": "링크",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "이력서 (PDF)"
+    "resumePdf": "이력서 (PDF)",
+    "teamLabel": "팀에 공유",
+    "fitCheck": "채용 공고와 맞춰 보기",
+    "copyBrief": "전달용 요약 복사",
+    "briefCopied": "요약을 복사했습니다",
+    "briefFailed": "브라우저가 복사를 막았습니다."
   },
   "About": {
     "title": "어려운 부분은 지금도 직접 작성하고, 결정이 저를 기다리지 않도록 팀을 꾸립니다.",

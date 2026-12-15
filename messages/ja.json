@@ -92,7 +92,8 @@
       "logiupNote": "マルチテナント物流SaaS",
       "primedataMeta": "前職 · <date>2020年7月 – 2024年4月</date>",
       "primedataNote": "CDPプロダクト · フロントエンドリード"
-    }
+    },
+    "fitCta": "採用中ですか? 求人票と照合する"
   },
   "Sections": {
     "aboutTitle": "一歩の誤りがお金や信頼の損失につながるシステムを手がけています。",
@@ -321,7 +322,12 @@
     "linksLabel": "リンク",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "履歴書 (PDF)"
+    "resumePdf": "履歴書 (PDF)",
+    "teamLabel": "チームへ",
+    "fitCheck": "求人票と照合する",
+    "copyBrief": "転送用の要約をコピー",
+    "briefCopied": "要約をコピーしました",
+    "briefFailed": "ブラウザがコピーをブロックしました。"
   },
   "About": {
     "title": "難しい部分は今も自分で書き、判断が私を待たずに進むようにチームを整えています。",

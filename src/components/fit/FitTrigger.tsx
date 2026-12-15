@@ -1,0 +1,59 @@
+'use client'
+// Entry points to the fit check and the forwarded brief. Only these few lines ship with the page: the dialog,
+// its words and the brief builder load on the first click.
+import dynamic from 'next/dynamic'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocale } from 'next-intl'
+import { track } from '@/lib/analytics'
+
+const FitDialog = dynamic(() => import('./FitDialog'), { ssr: false })
+
+interface FitButtonProps {
+  source: 'hero' | 'contact'
+  className: string
+  children: ReactNode
+}
+
+export function FitButton({ source, className, children }: FitButtonProps) {
+  const locale = useLocale()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {children}
+      </button>
+      {open && <FitDialog locale={locale} source={source} onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
+interface BriefButtonProps {
+  className: string
+  label: ReactNode
+  copied: ReactNode
+  failed: string
+}
+
+export function BriefButton({ className, label, copied, failed }: BriefButtonProps) {
+  const locale = useLocale()
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const copy = async () => {
+    const [dom, { fitWords }] = await Promise.all([import('./fit-dom'), import('./fit-words')])
+    const brief = dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS)
+    const result = await dom.sendBrief(brief, false)
+    track('cv_brief_copy', { source: 'contact', method: 'copy', result })
+    const next = result === 'copied' ? 'copied' : 'failed'
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setState('idle'), next === 'copied' ? 2000 : 4000)
+    setState(next)
+  }
+
+  return (
+    <button type="button" className={className} onClick={copy}>
+      <span aria-live="polite">{state === 'copied' ? copied : state === 'failed' ? failed : label}</span>
+    </button>
+  )
+}
