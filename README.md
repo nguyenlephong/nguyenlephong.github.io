@@ -17,7 +17,7 @@ I work best where cross-platform product delivery, data safety, platform reliabi
 ```text
 Lead Software Engineer @ Zalo PC   full-time · PC message backup → mobile restore · 18M+ MAU desktop client
 Co-founder @ BonBon Mobility       $500K pre-seed led by Tasco · VETC Mini App (4.3M-user ecosystem)
-Tech Lead @ LogiUP                 Multi-tenant logistics SaaS · 9 repos · team of 4
+Tech Lead @ LogiUP                 Multi-tenant logistics SaaS · own IdP · team of 4
 React / Electron / Node.js / Go / NestJS / Kotlin / Kubernetes
 ```
 
@@ -25,14 +25,14 @@ React / Electron / Node.js / Go / NestJS / Kotlin / Kubernetes
 
 - Co-founded [BonBon Mobility](https://bonbon.com.vn/): MVP to live field pilot in 3 months, Top 3 then winner of Tasco × GenAI Fund's Wash3000, and a $500K pre-seed round led by Tasco (Sep 2026) with GenAI Fund co-investing.
 - Architected BonBon's 12-screen Mini App inside VETC's 4.3M-user app ecosystem, and authored 4,000+ commits across the Go API and the web/Mini App monorepo, backed by about 90 specs and 425 Go test files.
-- Tech Lead and system architect of LogiUP: 4-person team, 9 split repositories, tenant isolation, a self-owned OAuth 2.1/OIDC provider, Electron desktop, and an AI-assisted customs workflow now extending to export declarations.
+- Tech Lead and system architect of LogiUP: 4-person team, tenant isolation, a self-owned OAuth 2.1/OIDC provider that replaced a hosted IdP in production 11 days after the spec, Electron desktop, and an AI-assisted customs workflow with export declarations in production since Nov 2026.
 - Led an 11-person delivery team across development and QC.
 - Engineered a multi-tenant feature-flag platform for 30+ tenants and ~40k users.
 - Built secure Gtel and Napas integrations with RSA-4096, AES-256, mTLS, certificate pinning, idempotent contracts, and retry queues.
 - Returned to Zalo PC as Lead Software Engineer on March 2, 2026.
 - Shipped PC message backup with restore on mobile for device-change, lost-phone, and reinstall recovery paths; the July 2026 launch was [covered by VnExpress](https://vnexpress.net/ba-tinh-nang-moi-cua-zalo-5097444.html).
 - With the Mobile and Server teams, raised Zalo PC sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%.
-- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it: completed runs rose from 21.7% to 93.5%, and an audit of 2,730 deletions found no wrong file.
+- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it: completed runs rose from 21.7% to 93.5%.
 - Since November 2026, lead the Zalo PC Core team: app platform, security, login and shared UI.
 - Built the PrimeData CDxP front end from zero and led its 4-person front-end team: a customer data platform for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine, about 100,000 events a day, first client in production after 3 months.
 
@@ -64,8 +64,8 @@ Core routes:
 
 - Returned to Zalo PC as Lead Software Engineer in March 2026. Own cross-device sync, backup and storage on the desktop client (18M+ MAU); since November 2026 also lead the Core team.
 - With the Mobile and Server teams, raised sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%. Logged the cause and side of every failed sync, then fixed the largest PC-side error first: it fell nearly tenfold.
-- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to 93.5% and a run takes 17 minutes instead of 68. An audit of 2,730 deletions found no wrong file.
-- Designed and built PC message backup with restore on mobile, covered by 358 automated tests. It reached all users six weeks after the internal release (Aug 2026).
+- Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to 93.5% and a run takes 17 minutes instead of 68.
+- Designed and built PC message backup with restore on mobile, rolled out in waves behind remote switches. It reached all users six weeks after the internal release (Aug 2026).
 - zCloud revenue from in-app banners nearly tripled in the month after launch (Oct to Nov 2026, product team figures). Built the server-driven banner channel behind it, shared by zCloud and zBiz.
 - Raised log upload success from 10% to 87%: engineers get 14 times more user logs a day. Set up daily health reports for 9 features, so fixes go first to what affects the most users.
 
@@ -78,9 +78,9 @@ Core routes:
 
 ### LogiUP - Tech Lead and System Architect
 
-- Led a 4-person team across 9 split repositories; authored 737 of 738 commits in the NestJS platform.
-- Designed the multi-tenant SaaS: customer subdomains, tenant-scoped RBAC, wildcard TLS, a self-owned OAuth 2.1/OIDC provider, one Next.js UI for web and Electron, a NestJS control plane, and a FastAPI AI data plane.
-- Shipped the AI-assisted customs workflow (31 typed API endpoints, 6 least-privilege runtime roles), then extended it to export declarations and a rule-based document classification engine.
+- Lead a 4-person team and own the architecture and the spec repository.
+- Designed the multi-tenant SaaS: customer subdomains, tenant-scoped RBAC, wildcard TLS, a self-owned OAuth 2.1/OIDC provider, one Next.js UI for web and Electron, and a NestJS platform.
+- Shipped the AI-assisted customs workflow, where a person confirms every value the AI drafts. An A/B test in Sep 2026 cut AI extraction cost per document by 51.5% with recall unchanged. Export declarations reached production on Nov 5, 2026.
 
 ### NDSVN - Senior Software Engineer Lead
 

@@ -129,7 +129,7 @@
     },
     "htmlTransfer": {
       "routes": {
-        "home": { "html": "en.html", "maxGzipBytes": 34304 },
+        "home": { "html": "en.html", "maxGzipBytes": 35840 },
         "blogArchive": { "html": "en/blog.html", "maxGzipBytes": 21120 },
         "notesArchive": { "html": "en/notes.html", "maxGzipBytes": 18432 },
         "blogArticle": {

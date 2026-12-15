@@ -20,6 +20,8 @@ export function resolveRef(ref: string): HTMLElement | null {
   if (kind === 'case') {
     const file = document.getElementById(`case-${key}`)
     if (part === 'ctx') return file?.querySelector<HTMLElement>('.case-row dd') ?? null
+    // A story quotes its first paragraph: the problem and the call.
+    if (part.startsWith('s')) return nth(file, '.case-story dd > p:first-child', Number(part.slice(1)))
     return nth(file, part.startsWith('d') ? '.case-decisions > li' : '.case-outcome > li', Number(part.slice(1)))
   }
   if (kind === 'stack') return nth(document, '.stack-row', Number(key))
@@ -35,7 +37,7 @@ export function refQuote(ref: string, el: HTMLElement): string {
     return `${clean(el.querySelector('dt')?.textContent)}: ${clean(el.querySelector('dd')?.textContent)}`
   }
   const copy = el.cloneNode(true) as HTMLElement
-  copy.querySelectorAll('.xp-evidence, .xp-proof').forEach((link) => link.remove())
+  copy.querySelectorAll('.xp-evidence').forEach((link) => link.remove())
   return clean(copy.textContent)
 }
 
