@@ -92,7 +92,8 @@
       "logiupNote": "多租户物流 SaaS",
       "primedataMeta": "更早 · <date>2020年7月 – 2024年4月</date>",
       "primedataNote": "CDP 产品 · 前端负责人"
-    }
+    },
+    "fitCta": "在招人?对照你的职位描述看看"
   },
   "Sections": {
     "aboutTitle": "我做的系统，走错一步就会损失金钱或信任。",
@@ -321,7 +322,12 @@
     "linksLabel": "链接",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "简历 (PDF)"
+    "resumePdf": "简历 (PDF)",
+    "teamLabel": "转给团队",
+    "fitCheck": "对照职位描述看匹配度",
+    "copyBrief": "复制可转发的简介",
+    "briefCopied": "简介已复制",
+    "briefFailed": "浏览器阻止了复制。"
   },
   "About": {
     "title": "最难的部分我仍然亲自写，同时把团队搭好，让决策不必等我。",

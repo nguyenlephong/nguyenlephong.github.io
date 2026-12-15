@@ -43,6 +43,11 @@ export type AnalyticsEvent =
   // state: playing | paused, from the capability map's visible toggle (MEP-78)
   | 'cv_capability_autoplay_toggle'
   | 'cv_hero_node_select'
+  // Fit check and forwarded brief: counts and term ids only, never the pasted text
+  | 'cv_fit_open'
+  | 'cv_fit_check'
+  | 'cv_fit_jump'
+  | 'cv_brief_copy'
   // Page lifecycle
   | 'page_view'
   | 'page_scroll_depth'
