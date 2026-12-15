@@ -14,7 +14,7 @@ interface FitButtonProps {
   children: ReactNode
 }
 
-export function FitButton({ source, className, children }: FitButtonProps) {
+export function FitButton({ source, className, children }: Readonly<FitButtonProps>) {
   const locale = useLocale()
   const [open, setOpen] = useState(false)
   return (
@@ -34,7 +34,7 @@ interface BriefButtonProps {
   failed: string
 }
 
-export function BriefButton({ className, label, copied, failed }: BriefButtonProps) {
+export function BriefButton({ className, label, copied, failed }: Readonly<BriefButtonProps>) {
   const locale = useLocale()
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<number | undefined>(undefined)
@@ -51,9 +51,10 @@ export function BriefButton({ className, label, copied, failed }: BriefButtonPro
     setState(next)
   }
 
+  const shown = { idle: label, copied, failed }[state]
   return (
     <button type="button" className={className} onClick={copy}>
-      <span aria-live="polite">{state === 'copied' ? copied : state === 'failed' ? failed : label}</span>
+      <span aria-live="polite">{shown}</span>
     </button>
   )
 }

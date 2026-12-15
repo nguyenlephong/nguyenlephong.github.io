@@ -47,7 +47,7 @@ interface FitDialogProps {
   onClose: () => void
 }
 
-export default function FitDialog({ locale, source, onClose }: FitDialogProps) {
+export default function FitDialog({ locale, source, onClose }: Readonly<FitDialogProps>) {
   const words = fitWords(locale)
   const label = (term: FitTerm) => words.terms[term.id] ?? term.label
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -69,6 +69,9 @@ export default function FitDialog({ locale, source, onClose }: FitDialogProps) {
   const { rows, listed } = useMemo(() => buildRows(result.matched), [result])
   const total = result.matched.length + result.gaps.length
   const asked = preset !== null || deferred.trim().length > 0
+  let hint: string | null = null
+  if (!asked) hint = words.empty
+  else if (total === 0) hint = words.none
 
   // One event per settled result, with counts only.
   useEffect(() => {
@@ -130,7 +133,7 @@ export default function FitDialog({ locale, source, onClose }: FitDialogProps) {
             setPreset(null)
           }}
         />
-        <div className="fit__presets" role="group" aria-label={words.orPick}>
+        <div className="fit__presets">
           <span className="fit__presets-label">{words.orPick}</span>
           {PRESETS.map((key) => (
             <button
@@ -146,11 +149,7 @@ export default function FitDialog({ locale, source, onClose }: FitDialogProps) {
         </div>
 
         <div className="fit__result" aria-live="polite">
-          {!asked ? (
-            <p className="fit__hint">{words.empty}</p>
-          ) : total === 0 ? (
-            <p className="fit__hint">{words.none}</p>
-          ) : (
+          {hint ? <p className="fit__hint">{hint}</p> : (
             <>
               <p className="fit__summary">
                 <span className="fit__meter" aria-hidden="true">
@@ -210,9 +209,7 @@ export default function FitDialog({ locale, source, onClose }: FitDialogProps) {
             <LuShare2 size={14} aria-hidden="true" /> {words.share}
           </button>
         )}
-        <p className="fit__status" role="status">
-          {sent === 'failed' ? words.copyFailed : ''}
-        </p>
+        <output className="fit__status">{sent === 'failed' ? words.copyFailed : ''}</output>
       </div>
     </dialog>
   )

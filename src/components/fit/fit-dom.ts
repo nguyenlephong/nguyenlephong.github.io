@@ -56,10 +56,12 @@ export function reveal(el: HTMLElement): void {
   }
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' })
+  // Removed first and re-added a frame later, so the mark restarts when the same proof is shown twice.
   el.classList.remove('fit-flash')
-  void el.offsetWidth // restart the mark when the same proof is shown twice
-  el.classList.add('fit-flash')
-  window.setTimeout(() => el.classList.remove('fit-flash'), 2600)
+  requestAnimationFrame(() => {
+    el.classList.add('fit-flash')
+    window.setTimeout(() => el.classList.remove('fit-flash'), 2600)
+  })
 }
 
 /** Proof shown first in a brief that follows no fit check: the three largest results on the page. */
