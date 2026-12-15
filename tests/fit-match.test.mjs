@@ -25,7 +25,9 @@ test("an English description matches proof in the order it asks, and lists gaps 
 test("a Vietnamese description matches without diacritics getting in the way", async () => {
   const { matchJob } = await load();
   const result = matchJob("Trưởng nhóm kỹ thuật, có kinh nghiệm tuyển dụng, đồng bộ dữ liệu và bảo mật hệ thống thanh toán.");
-  assert.deepEqual(ids(result.matched), ["leadership", "hiring", "sync", "security", "payments"]);
+  assert.deepEqual(ids(result.matched), ["leadership", "hiring", "sync", "security"]);
+  // The Napas work on disk is e-contract signing, not payments: the page has no payments proof.
+  assert.deepEqual(ids(result.gaps), ["payments"]);
 });
 
 test("short phrases only match whole words", async () => {
