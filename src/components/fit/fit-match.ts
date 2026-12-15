@@ -60,7 +60,7 @@ export const FIT_TERMS: FitTerm[] = [
   // Security and money
   { id: 'security', label: 'Security', phrases: ['security', 'secure', 'owasp', 'pentest', 'penetration test', 'encryption', 'mtls', 'bao mat'], refs: ['xp:ndsvn:2', 'case:bonbon:ctx', 'xp:zaloLead:scope'] },
   { id: 'auth', label: 'Authentication, OAuth and OIDC', phrases: ['authentication', 'authorization', 'oauth', 'oidc', 'openid', 'sso', 'single sign on', 'identity', 'iam', 'rbac', 'jwt', 'login', 'xac thuc', 'dang nhap', 'phan quyen'], refs: ['case:logiup:d1', 'case:logiup:d0', 'case:bonbon:d0'] },
-  { id: 'payments', label: 'Payments and banking', phrases: ['payment', 'payments', 'fintech', 'banking', 'bank', 'napas', 'wallet', 'thanh toan', 'ngan hang', 'vi dien tu'], refs: ['xp:ndsvn:2', 'xp:primedata:2'] },
+  { id: 'payments', label: 'Payments and banking', phrases: ['payment', 'payments', 'fintech', 'banking', 'bank', 'napas', 'wallet', 'thanh toan', 'ngan hang', 'vi dien tu'], refs: [] },
 
   // Front-end, desktop, mobile
   { id: 'frontend', label: 'Front-end', phrases: ['frontend', 'front end', 'front-end', 'web app', 'web application', 'ui engineering', 'giao dien'], refs: ['xp:zaloSenior:1', 'xp:primedata:0', 'stack:0'] },
