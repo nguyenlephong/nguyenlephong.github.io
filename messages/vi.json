@@ -135,7 +135,7 @@
         "tab": "Rollout từng bước",
         "meta": "NDSVN · 2025–2026",
         "figure": "30+ tenant",
-        "figureLabel": "khoảng 40k người dùng trên một nền tảng flag",
+        "figureLabel": "khoảng 40.000 người dùng trên một nền tảng flag",
         "title": "Release từng bước nhỏ, lúc nào cũng rút lại được",
         "body": "Ở NDSVN tôi xây nền tảng feature flag bằng .NET Core, rollout theo tenant, segment hoặc môi trường, có PostHog để xem mỗi đợt rollout tác động ra sao. Thói quen đó đi theo tôi sang việc sau: BonBon release sau kill-switch flag, còn thay đổi rủi ro trên Zalo PC luôn mặc định tắt."
       },
