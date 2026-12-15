@@ -76,7 +76,7 @@
     "role": "Lead Software Engineer",
     "cofounder": "Đồng sáng lập",
     "claim": "Tôi dẫn team và vẫn tự viết những phần code quan trọng. Thay đổi rủi ro thì ship từng bước nhỏ, có sự cố là rollback được.",
-    "bio": "Làm phần mềm từ 2018, qua công ty outsource, công ty sản phẩm CDP, Zalo, rồi tự đồng sáng lập một startup.",
+    "bio": "Làm phần mềm từ 2018, qua công ty outsource, công ty sản phẩm CDP, Zalo, rồi đồng sáng lập một startup.",
     "location": "TP. Hồ Chí Minh, Việt Nam",
     "downloadResume": "Tải CV",
     "getInTouch": "Gửi email",
@@ -94,12 +94,12 @@
       "primedataMeta": "trước đó · <date>07/2020 – 04/2024</date>",
       "primedataNote": "sản phẩm CDP · dẫn team front-end"
     },
-    "fitCta": "Đang tuyển? Check độ khớp với JD của bạn"
+    "fitCta": "Đang tuyển? Xem tôi hợp với vị trí của bạn tới đâu"
   },
   "Sections": {
     "aboutTitle": "Tôi làm những hệ thống mà sai một bước là mất tiền hoặc mất lòng tin.",
     "experienceTitle": "Tôi dẫn team qua một đợt chuyển giao CTO, rồi Zalo nhận tôi quay lại làm Lead.",
-    "projectsTitle": "Hai hệ thống tôi quyết kiến trúc, đúng sai đều do tôi gánh."
+    "projectsTitle": "Những bài toán khó tôi đã giải ở LogiUP và BonBon."
   },
   "Summary": {
     "mapTabsLabel": "Năng lực chính",
@@ -113,7 +113,7 @@
         "figure": "43,7% → 73,1%",
         "figureLabel": "tỷ lệ sync v2 thành công trên PC, tháng 8 đến 12/2026",
         "title": "Giữ tin nhắn khớp nhau giữa máy tính và điện thoại",
-        "body": "Tôi phụ trách mảng dữ liệu đa thiết bị của Zalo PC. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên 73,1% trong tháng 8 đến 12/2026. Sao lưu tin nhắn trên PC, khôi phục trên điện thoại tới toàn bộ người dùng từ tháng 8/2026 và được VnExpress đưa tin."
+        "body": "Tôi phụ trách sync, sao lưu và lưu trữ giữa Zalo PC với điện thoại. Từ tháng 8 đến tháng 12/2026, tôi cùng team Mobile và Server đưa tỷ lệ sync v2 thành công trên PC từ 43,7% lên 73,1%. Tính năng sao lưu tin nhắn trên PC và khôi phục trên điện thoại đã mở cho toàn bộ người dùng từ tháng 8/2026, VnExpress có đưa tin."
       },
       "zeroToPilot": {
         "tab": "Từ 0 tới pilot",
@@ -121,15 +121,15 @@
         "figure": "3 tháng",
         "figureLabel": "từ MVP đến pilot thực địa",
         "title": "Làm sản phẩm từ con số không, chạy ngay trong app của đối tác",
-        "body": "BonBon chạy dưới dạng Mini App 12 màn hình trong hệ sinh thái VETC có 4,3 triệu người dùng. Chủ xe đăng nhập ngầm bằng phiên VETC sẵn có, khỏi nhập thêm một lần OTP. Sau đó team thắng Wash3000 và gọi được vòng pre-seed 500.000 USD do Tasco dẫn dắt."
+        "body": "BonBon là Mini App chạy trong app VETC (4,3 triệu người dùng, số Tasco công bố tháng 4/2026). Chủ xe đăng nhập luôn bằng phiên VETC đang có, không phải nhập OTP lần nữa. Team đi từ MVP tới pilot thực địa trong 3 tháng của chương trình Wash3000, rồi thắng chương trình và gọi được vòng pre-seed 500.000 USD do Tasco dẫn dắt."
       },
       "multiTenant": {
         "tab": "SaaS multi-tenant",
         "meta": "LogiUP · Tech Lead",
-        "figure": "9 repo",
-        "figureLabel": "một kiến trúc multi-tenant, team bốn người",
-        "title": "SaaS logistics mà dữ liệu mỗi khách hàng nằm riêng",
-        "body": "Ở vai trò system architect, tôi kéo tenant isolation từ subdomain của khách hàng xuống tận token, và tự dựng OAuth 2.1/OIDC provider dùng chung cho web lẫn app desktop Electron. Trong luồng tờ khai hải quan, AI gợi ý giá trị, còn 8 phần của tờ khai đều do người xác nhận từng phần."
+        "figure": "11 ngày",
+        "figureLabel": "từ spec tới IdP tự dựng chạy production",
+        "title": "SaaS logistics, dữ liệu khách nào nằm riêng khách nấy",
+        "body": "Tôi lo kiến trúc. Token nào, lần check quyền nào cũng gắn tenant, nên khách này không đọc được dữ liệu khách kia. Team tự dựng OAuth 2.1/OIDC provider cho web và app desktop Electron, từ commit spec đầu tiên tới lúc chạy production mất 11 ngày. Ở luồng tờ khai hải quan, AI điền, người dùng xác nhận từng ô."
       },
       "rollouts": {
         "tab": "Rollout từng bước",
@@ -137,15 +137,15 @@
         "figure": "30+ tenant",
         "figureLabel": "khoảng 40.000 người dùng trên một nền tảng flag",
         "title": "Release từng bước nhỏ, lúc nào cũng rút lại được",
-        "body": "Ở NDSVN tôi xây nền tảng feature flag bằng .NET Core, rollout theo tenant, segment hoặc môi trường, có PostHog để xem mỗi đợt rollout tác động ra sao. Thói quen đó đi theo tôi sang việc sau: BonBon release sau kill-switch flag, còn thay đổi rủi ro trên Zalo PC luôn mặc định tắt."
+        "body": "Ở NDSVN tôi xây nền tảng feature flag bằng .NET Core cho hơn 30 tenant: thay đổi được bật dần theo tenant, segment hoặc môi trường, PostHog cho thấy mỗi bước tác động ra sao. BonBon cũng release kiểu đó, tính năng mới nằm sau kill switch. Trên Zalo PC, thay đổi rủi ro mặc định tắt."
       },
       "leadership": {
         "tab": "Giữ team qua bàn giao",
         "meta": "NDSVN · Team delivery",
-        "figure": "8 + 3",
-        "figureLabel": "developer và QC sau đợt chuyển giao CTO",
-        "title": "Giữ team vững qua một lần bàn giao",
-        "body": "Sau đợt chuyển giao CTO ở NDSVN, tôi nhận phụ trách kỹ thuật cho team delivery. Phần lớn việc là viết ra những thứ trước giờ chỉ nằm trong đầu mọi người, kiểu ai own phần nào, release được tag ra sao, rồi tuyển người qua phỏng vấn có cấu trúc."
+        "figure": "8 dev + 3 QC",
+        "figureLabel": "team delivery sau đợt chuyển giao CTO",
+        "title": "Nhận team delivery giữa đợt chuyển giao CTO",
+        "body": "Sau đợt chuyển giao CTO ở NDSVN, tôi nhận phụ trách kỹ thuật team delivery gồm 8 developer và 3 QC. Việc chính là viết ra những thứ trước giờ chỉ nằm trong đầu từng người: ai own phần nào, release cắt ra sao. Hai tuần sau team chạy lại đúng nhịp sprint."
       },
       "fintech": {
         "tab": "Tích hợp đối tác",
@@ -153,7 +153,7 @@
         "figure": "Gtel · Napas",
         "figureLabel": "tích hợp đối tác qua mTLS",
         "title": "Tích hợp đối tác, retry lại vẫn an toàn",
-        "body": "Kết nối với Gtel và Napas dùng handshake RSA-4096, payload mã hoá AES-256 và certificate pinning. Contract được thiết kế idempotent nên message phát lại từ retry queue không gây hậu quả gì, còn monitoring bám theo ACK."
+        "body": "Ở NDSVN tôi tích hợp Gtel và Napas qua mTLS có certificate pinning. Contract nào cũng idempotent, nên retry queue có phát lại message thì cũng không bị xử lý hai lần. Phần monitoring dựa trên ACK."
       }
     },
     "stack": {
@@ -199,43 +199,43 @@
       "zaloLead": {
         "scope": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, bảy tháng sau khi tôi sang NDSVN. Tôi phụ trách sync đa thiết bị, sao lưu và lưu trữ trên app desktop (hơn 18 triệu MAU), từ tháng 11/2026 dẫn thêm team Core: nền tảng app, bảo mật, đăng nhập và UI dùng chung.",
         "contributions": {
-          "0": "Cùng team Mobile và Server nâng tỷ lệ <b>sync v2</b> thành công trên PC từ 43,7% lên <b>73,1%</b> (tháng 8 đến 12/2026), trên Web từ 67,7% lên 82,0%. Ghi lại lý do và phía gây lỗi của từng lượt sync lỗi, rồi sửa lỗi lớn nhất phía PC trước: lỗi này giảm gần 10 lần.",
-          "1": "Làm lại <b>zCloud offload</b> theo một nguyên tắc: chỉ xoá file trên máy khi chắc chắn tải lại được từ zCloud. Tỷ lệ chạy hoàn tất tăng từ 21,7% lên <b>93,5%</b>, mỗi lượt còn 17 phút thay vì 68 phút. Kiểm lại 2.730 file đã xoá, không có file nào xoá nhầm.",
-          "2": "Thiết kế và xây tính năng <b>sao lưu tin nhắn trên PC</b>, khôi phục trên điện thoại, kèm 358 test case tự động. Sáu tuần sau bản nội bộ, tính năng tới toàn bộ người dùng (tháng 8/2026).",
-          "3": "Doanh thu zCloud từ kênh banner tăng gần <b>gấp 3</b> trong tháng đầu sau khi ra mắt (tháng 10 đến 11/2026, số liệu của PO). Xây banner động dùng chung cho zCloud và zBiz, đổi nội dung từ server, đo đủ lượt xem, bấm và mua.",
-          "4": "Nâng tỷ lệ gửi log thành công từ 10% lên <b>87%</b>, mỗi ngày team nhận được nhiều log của người dùng gấp 14 lần. Dựng báo cáo sức khoẻ hằng ngày cho 9 tính năng để team sửa trước lỗi ảnh hưởng nhiều người dùng nhất."
+          "0": "Cùng team Mobile và Server nâng tỷ lệ <b>sync v2</b> thành công trên PC từ 43,7% lên <b>73,1%</b> (tháng 8 đến 12/2026). Trước hết ghi log mỗi lượt sync hỏng ở phía nào, vì sao. Lỗi lớn nhất phía PC là không tải được danh sách hội thoại, sau khi sửa giảm gần 10 lần.",
+          "1": "Làm lại <b>zCloud offload</b>: file chỉ bị xoá khỏi máy khi zCloud xác nhận trả lại được. Tỷ lệ lượt chạy hoàn tất từ 21,7% lên <b>93,5%</b>, một lượt chạy không lỗi giờ còn 17 phút thay vì 68.",
+          "2": "Thiết kế và làm <b>sao lưu tin nhắn trên PC</b>, khôi phục trên điện thoại. Rollout từng đợt, phần rủi ro nằm sau kill switch, sáu tuần sau bản nội bộ thì tới toàn bộ người dùng (tháng 8/2026).",
+          "3": "Làm kênh banner trong app cho zCloud và zBiz dùng chung: banner đổi từ server, đo từ lượt xem tới lượt mua. Tháng đầu chạy (10 đến 11/2026), doanh thu zCloud từ banner tăng gần <b>gấp 3</b> (số liệu team sản phẩm).",
+          "4": "Nâng tỷ lệ gửi log thành công từ 10% lên <b>87%</b>, phần lớn nhờ sửa nút \"Gửi log\" ở màn hình đăng nhập, hỏng từ tháng 6/2025. Làm thêm report hằng ngày cho từng tính năng, nhìn vào là biết lỗi nào đang dính nhiều người dùng nhất."
         }
       },
       "ndsvn": {
         "scope": "Phụ trách kỹ thuật sau đợt chuyển giao CTO, dẫn team delivery 8 developer và 3 QC.",
         "contributions": {
-          "0": "Viết ra cách team vận hành: ai own phần nào, ma trận năng lực, <b>playbook release</b> (branch, tag, RFC, runbook) và quy trình phỏng vấn có cấu trúc.",
-          "1": "Xây nền tảng feature flag bằng .NET Core cho <b>30+ tenant</b> (khoảng 40.000 người dùng), có rule ưu tiên, rollout theo phần trăm, theo tenant, segment hoặc môi trường.",
-          "2": "Tích hợp <b>Gtel và Napas</b> qua mTLS, có certificate pinning và contract idempotent, nên message phát lại từ retry queue không gây hậu quả.",
+          "0": "Viết ra ai own phần nào và release cắt branch thế nào, gom vào <b>playbook release</b> (branch, tag, RFC, runbook). Làm thêm ma trận năng lực và quy trình phỏng vấn có cấu trúc.",
+          "1": "Xây nền tảng feature flag bằng .NET Core cho <b>30+ tenant</b> (khoảng 40.000 người dùng). Thay đổi được bật dần theo phần trăm, tenant, segment hoặc môi trường.",
+          "2": "Tích hợp <b>Gtel và Napas</b> qua mTLS có certificate pinning. Contract idempotent nên retry queue có phát lại message thì cũng không bị xử lý hai lần.",
           "3": "Tách web app thành micro-frontend (Angular làm host, các module React), mỗi module deploy riêng.",
-          "4": "Tiếp quản hạ tầng cũ (ArgoCD, CI/CD, domain và SSL, cluster AKS, FKE, K3S, EKS), sửa tới mức lỗi truy được nguyên nhân và khôi phục được.",
+          "4": "Tiếp quản hạ tầng cũ (ArgoCD, CI/CD, domain và SSL, cluster AKS, FKE, K3S, EKS), chỉnh lại tới mức có lỗi là lần ra nguyên nhân và khôi phục được.",
           "5": "Gắn PostHog để xem mỗi đợt rollout tác động thế nào tới adoption và lỗi.",
-          "6": "Viết các AI agent nội bộ cho code review, kiểm tra trước khi deploy, kiểm tra service quota, theo dõi API và phân tích release."
+          "6": "Viết AI agent nội bộ để review code và kiểm tra trước mỗi lần deploy, release, gồm cả service quota và tình trạng API."
         }
       },
       "zaloSenior": {
         "scope": "Core engineer của Zalo PC (Web, macOS, Windows; hơn 18 triệu MAU), làm thêm vài tính năng cho Zalo Android (khoảng 80 triệu người dùng).",
         "contributions": {
-          "0": "Dẫn dắt design system trên Storybook, <b>hơn 50 developer</b> dùng chung.",
-          "1": "Ship <b>hơn 10 tính năng</b> cho client: dark mode, đổi theme động, module tải file, Kiki bot.",
-          "2": "Bảo trì 3+ tính năng của Zalo Android, ưu tiên độ ổn định và hiệu năng.",
-          "3": "Làm promotion flow có sẵn tracking và monitoring.",
+          "0": "Dẫn design system trên Storybook, <b>hơn 50 developer</b> dùng chung.",
+          "1": "Ship các tính năng client như dark mode, đổi theme động, module tải file, Kiki bot.",
+          "2": "Bảo trì một số tính năng trên Zalo Android, chủ yếu về độ ổn định và hiệu năng.",
+          "3": "Làm promotion flow kèm tracking và monitoring riêng.",
           "4": "Thêm log và tracking hành vi người dùng cho app desktop."
         }
       },
       "primedata": {
-        "scope": "CDxP là nền tảng dữ liệu khách hàng, gom dữ liệu từ nhiều hệ thống rời rạc về một hồ sơ cho mỗi người, phục vụ hơn 10 doanh nghiệp như Canifa, Điện Máy Chợ Lớn, Carpla, Aristino và 30Shine. Tôi dựng front-end từ con số không và dẫn team front-end 4 người.",
+        "scope": "CDxP gom dữ liệu khách hàng nằm rải rác ở nhiều hệ thống về một hồ sơ cho mỗi người. Hơn 10 doanh nghiệp dùng, trong đó có Canifa, Điện Máy Chợ Lớn, Carpla, Aristino và 30Shine. Tôi dựng front-end từ con số không và dẫn team front-end 4 người.",
         "contributions": {
-          "0": "Đưa CDxP lên production cho khách hàng đầu tiên sau <b>3 tháng</b> kể từ commit đầu tiên: hồ sơ khách hàng 360 độ, phân nhóm khách, analytics và campaign builder, trên một codebase cấu hình riêng cho từng tenant qua phân quyền.",
-          "1": "Viết tracking SDK cho web và mobile, đổ khoảng <b>100.000 event mỗi ngày</b> vào nền tảng. JS SDK dưới 200 KB, tải xong dưới 150 ms, phối hợp giữa các tab bằng web worker và service worker.",
-          "2": "Dựng demo trên Magento, WordPress và một app ngân hàng để khách hàng thấy CDxP chạy trên hệ thống giống của họ. Khoảng <b>80%</b> khách được demo đã ký hợp đồng.",
-          "3": "Dựng bộ test BDD và E2E làm chốt chặn trước mỗi release, <b>100+ kịch bản</b> và hơn 1.000 test case cho các tính năng lõi, kèm feature flag lúc runtime cho A/B test và nhóm segment.",
-          "4": "Được bầu Most Valuable Employee tháng 8/2020, một tháng sau khi vào công ty, và dẫn team front-end từ tháng 3/2022."
+          "0": "Từ commit đầu tiên tới khách hàng đầu tiên chạy production mất <b>3 tháng</b>, gồm hồ sơ khách hàng, phân nhóm, analytics và campaign builder. Một codebase dùng cho mọi tenant, mỗi tenant cấu hình riêng qua phân quyền.",
+          "1": "Viết tracking SDK cho web và mobile, đổ vào nền tảng khoảng <b>100.000 event mỗi ngày</b>.",
+          "2": "Khoảng <b>80%</b> khách được demo đã ký hợp đồng. Tôi dựng demo trên Magento, WordPress và một app ngân hàng để mỗi khách thấy CDxP chạy trên hệ thống giống của họ.",
+          "3": "Dựng bộ test BDD và E2E mà release nào cũng phải qua, kèm feature flag lúc runtime cho A/B test và nhóm segment.",
+          "4": "Được chọn là Most Valuable Employee tháng 8/2020, một tháng sau khi vào công ty. Dẫn team front-end từ tháng 3/2022."
         }
       },
       "splus": {
@@ -251,8 +251,7 @@
       "earlier": "Trước đó",
       "forkNote": "rời · 08/2025",
       "mergeNote": "quay lại · 03/2026",
-      "readCoverage": "Xem bài trên {publisher}",
-      "proof": "Số này đo thế nào"
+      "readCoverage": "Xem bài trên {publisher}"
     }
   },
   "Projects": {
@@ -271,16 +270,31 @@
       "kind": "SaaS logistics multi-tenant",
       "role": "Tech Lead kiêm system architect",
       "period": "03/2026 – nay",
-      "context": "Mỗi khách hàng có subdomain riêng. Dữ liệu của họ không được phép lọt sang tenant khác. Sản phẩm chạy trên web và app desktop Electron. Tôi dẫn team bốn người và quyết kiến trúc.",
-      "decisions": {
-        "0": "Mọi token và mọi lần check RBAC đều gắn tenant, nên chỉ có subdomain thì không đủ quyền truy cập.",
-        "1": "Web và app Electron dùng chung một OAuth 2.1/OIDC provider tự dựng, đăng nhập bằng PKCE.",
-        "2": "AI chỉ gợi ý giá trị, người dùng xác nhận lần lượt cả 8 phần của tờ khai."
-      },
-      "outcome": {
-        "0": "<b>9 repo</b> chung một kiến trúc (số liệu 08/2026): một UI Next.js cho cả web lẫn Electron, control plane NestJS, data plane AI viết bằng FastAPI.",
-        "1": "<b>6</b> runtime role theo least privilege và <b>31</b> API endpoint có type rõ ràng cho luồng hải quan.",
-        "2": "Tờ khai xuất lên UAT tháng 10/2026, kèm bộ phân loại chứng từ chạy theo rule."
+      "context": "LogiUP là SaaS cho đại lý khai báo hải quan: chuyên viên tải bộ chứng từ của lô hàng lên, AI soạn sẵn tờ khai và hồ sơ C/O, chuyên viên kiểm tra rồi truyền qua ECUS, trên web hoặc app desktop Electron. Theo chính các chuyên viên, khai một tờ mất khoảng 15 phút, còn dò lại chứng từ thì mất nửa ngày tới cả ngày. Trong 30 ngày tới 15/12/2026, trên staging có <b>482 lô</b> đã ra tờ khai, trung vị 58 giây từ lúc bắt đầu, chi phí AI khoảng 0,24 USD một lô. Dữ liệu mỗi khách nằm riêng trong tenant của mình, đăng nhập qua OAuth 2.1/OIDC provider tự dựng, lên production 11 ngày sau khi viết spec. Tôi là Tech Lead, phụ trách kiến trúc và team bốn người.",
+      "stories": {
+        "0": {
+          "title": "Mã hàng cho C/O",
+          "body": {
+            "0": "C/O chiếm khoảng ba phần tư khối lượng công việc của đại lý. Muốn làm C/O cho một dòng hàng xuất khẩu thì phải có mã hàng. Nhưng trên production, 96% dòng trong danh mục hàng của khách không có mã, chuyên viên phải dò mã trong phần mô tả rồi gõ tay.",
+            "1": "Tôi thiết kế cách gợi ý mã theo ba bước: tách mã từ mô tả theo rule, dùng lại mã chuyên viên đã chốt ở các lô trước, dòng nào còn trống mới hỏi AI. PO đề xuất khớp mã theo tên hàng, nhưng trong dữ liệu, một tên hàng có thể ứng với khoảng 40 mã khác nhau, nên tôi không chọn cách này. Mỗi khách ghi mã một kiểu, nên rule của từng khách cấu hình ngay trên Backoffice, thêm khách mới không phải chờ release.",
+            "2": "Trên khoảng 94 nghìn dòng hàng thật trong tờ khai cũ của khách, mã gợi ý đúng từ <b>99,8% đến 100%</b> ở năm công ty xuất khẩu. Tính năng lên production ngày 08/12/2026."
+          }
+        },
+        "1": {
+          "title": "Đo độ chính xác của AI bằng tờ khai đã thông quan",
+          "body": {
+            "0": "AI soạn sẵn tờ khai thì câu đầu tiên khách hỏi là AI điền đúng được bao nhiêu. Trước đây team chưa có cách đo: prompt đã qua 24 phiên bản nhưng chưa lần release nào có test tự động chạy trước.",
+            "1": "Tôi dựng QA Replay, công cụ dùng Playwright thao tác trên portal như một chuyên viên: tải bộ chứng từ của một lô hàng thật lên, xuất file ECUS, rồi so từng ô với tờ khai đã thông quan của chính lô đó. Mỗi ô có mức độ quan trọng riêng, sai một ô quan trọng là cả lô không đạt. Tôi cũng kiểm tra chính công cụ đo để điểm số không bị đẹp ảo, ví dụ khi hệ thống vô tình thấy đáp án của lô đang chấm.",
+            "2": "Hiện QA Replay chấm 203 lô của 8 khách. Với khách đầu tiên, 91 trên 128 lô đúng hết mọi ô quan trọng, điểm trung bình <b>93,8%</b>. Khách mới còn thấp hơn, chủ yếu vì chưa nạp lịch sử tờ khai của họ làm dữ liệu nền, và đó là việc team đang làm tiếp. QA Replay còn bắt được một lỗi không nằm ở AI: mọi user dùng chung một rate limit, nên tab hải quan mất 22 giây mới mở. Sửa xong còn khoảng 3 giây."
+          }
+        },
+        "2": {
+          "title": "Giảm một nửa chi phí AI",
+          "body": {
+            "0": "Công ty đặt mục tiêu giảm một nửa chi phí AI, ticket ban đầu yêu cầu dựng OCR chạy local. Trước khi làm, tôi xem lại bill: khoảng ba phần tư chi phí nằm ở output token, còn OCR chỉ tác động tới phần input, vốn chỉ khoảng 12%. Một phần ba chi phí đang trả cho bước audit, sinh ra những trường mà cả backend lẫn màn hình review đều không dùng.",
+            "1": "Tôi tắt bước audit và bỏ phần bắt model chép lại nội dung từng trang. Bước dò thêm các trường ngoài mẫu thì giữ lại, vì thiếu nó, chứng từ có thể không đủ dữ liệu và bị từ chối. Chi phí AI mỗi chứng từ giảm <b>51,5%</b> mà lượng dữ liệu trích xuất không đổi. Bản này đang chạy production."
+          }
+        }
       }
     },
     "bonbon": {
@@ -288,16 +302,32 @@
       "kind": "Đặt lịch chăm sóc xe ngay trong app VETC",
       "role": "Đồng sáng lập",
       "period": "04/2026 – nay",
-      "context": "BonBon kết nối chủ xe với garage và tiệm rửa xe. Tôi đồng sáng lập và trực tiếp làm sản phẩm: một Mini App 12 màn hình chạy trong app VETC, nơi có <b>4,3 triệu người dùng</b> theo số Tasco công bố tháng 4/2026. Mỗi lần release đều phải qua quy trình duyệt thay đổi và quy trình bảo mật của VETC, gồm OWASP review và một đợt pentest độc lập.",
-      "decisions": {
-        "0": "Chủ xe đăng nhập bằng phiên VETC sẵn có, không phải nhập thêm OTP.",
-        "1": "Session chỉ nằm trong memory, vì VETC không cho lưu token xuống trình duyệt.",
-        "2": "Tính năng mới nằm sau kill switch, mặc định tắt, có sự cố thì tắt ngay mà không cần release."
-      },
-      "outcome": {
-        "0": "BonBon thắng Tasco Foundry Wash3000: khoảng <b>100</b> hồ sơ, chọn ra 10 đội, 3 đội vào chung kết, 1 đội thắng (GenAI Fund, 09/2026).",
-        "1": "Vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt, GenAI Fund cùng đầu tư (09/2026).",
-        "2": "<b>3 tháng</b> từ MVP đến pilot thực địa, đúng bằng thời gian chương trình Wash3000."
+      "context": "BonBon kết nối chủ xe với garage và tiệm rửa xe. Tôi đồng sáng lập và làm sản phẩm: Mini App đặt lịch chạy trong app VETC, nơi có <b>4,3 triệu người dùng</b> theo số Tasco công bố tháng 4/2026, cùng app Bonbon Go cho nhân viên garage. Tháng 9/2026, BonBon thắng Tasco Foundry Wash3000 trong khoảng 100 hồ sơ dự thi và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt, GenAI Fund cùng đầu tư.",
+      "stories": {
+        "0": {
+          "title": "Tìm garage còn chỗ đúng giờ chủ xe muốn",
+          "body": {
+            "0": "Bản đầu tiên chỉ lọc garage trong bán kính 5 km và chỉ biết hôm đó garage có nhận khách hay không. Lúc garage còn ít, danh sách hay trả về trống. Lọc theo giờ thì client tự lọc trên từng trang, nên tổng số và phân trang lệch. Có lúc search hiện một garage, bấm đặt lại báo không tìm thấy, vì search và booking hiểu chữ \"nhận đặt\" theo hai rule khác nhau.",
+            "1": "Tôi dẫn phần đặt lịch và làm Mini App phía chủ xe. Chúng tôi đưa việc tính slot xuống SQL: slot gần nhất là mốc sớm nhất trên lưới 15 phút còn nằm trong giờ mở cửa, không trùng ngày nghỉ đột xuất và còn sức chứa sau khi trừ xe vãng lai. Kết quả xếp theo slot gần nhất, garage hết chỗ xuống cuối. Sức chứa tính theo số booking chồng giờ, một đánh đổi có chủ đích: có lúc báo hết chỗ dù còn khoang trống, nhưng không bao giờ nhận quá số xe garage làm kịp. Search và booking dùng chung một điều kiện nên garage đã hiện là đặt được, và booking cho lùi 15 phút để slot vừa thấy không hỏng sau một phút chần chừ.",
+            "2": "Mỗi request đặt lịch mang idempotency key, thông báo đi qua transactional outbox: đẩy qua VETC trước, lỗi thì gửi qua Zalo. Mini App đặt lịch chạy trên production của VETC từ tháng 10/2026."
+          }
+        },
+        "1": {
+          "title": "Một đơn rửa xe, ba phía cùng theo",
+          "body": {
+            "0": "Nhân viên garage quét biển số trên Bonbon Go rồi đẩy đơn qua các bước nhận xe, rửa xong, giao xe. Chủ xe theo dõi cùng đơn đó trên Mini App và thêm dịch vụ trong lúc chờ. Khó ở chỗ nhiều phía cùng sửa một đơn: thanh toán và voucher phải chịu được request gửi lại, còn ưu đãi lần đầu qua mã QR, nếu khớp theo biển số khách tự khai, thì một người nhận được nhiều lần.",
+            "1": "Tôi viết spec và làm phần lõi order, từ usecase phía backend tới app Bonbon Go. Lúc ghi nhận thanh toán, backend khoá dòng order trước, nên request gửi lại bị chặn từ trước khi đụng tới voucher. Thanh toán và voucher nằm chung một transaction, sự kiện SSE chỉ phát sau khi commit. Ưu đãi QR giới hạn một lần cho mỗi cặp tài khoản và garage bằng partial unique index, cột ưu đãi không đi qua hàm update chung, nên một lần lưu dữ liệu cũ không xoá được nó.",
+            "2": "Trong lúc rửa, nhân viên ghi lỗi trên xe kèm ảnh và dịch vụ nên làm. Chủ xe thấy ngay trên trang trạng thái đơn và bấm thêm vào lượt rửa. Phần thêm dịch vụ đi lại luồng sửa đơn có sẵn, không mở thêm đường tạo đơn mới."
+          }
+        },
+        "2": {
+          "title": "Thanh toán trước trong Mini App",
+          "body": {
+            "0": "Bước tiếp theo của BonBon là cho chủ xe trả trước bằng ví VETC, rồi BonBon trả lại cho garage theo kỳ đối soát. Code hiện tại chỉ ghi phương thức thanh toán lúc giao xe, chưa có trạng thái chờ thanh toán, chưa nhận IPN. Bản 1-pager của PO và PRD còn vênh nhau nhiều chỗ, kể cả chuyện ai trả tiền cho garage.",
+            "1": "Trước khi viết dòng code nào động tới tiền, tôi dựng một lab thanh toán: backend giả lập gửi IPN có ký, chạy tám kịch bản như IPN đến muộn, IPN mất rồi được đối soát lại, người dùng bấm back giữa chừng, chạy cả trên máy thật. Kết luận là không chốt đơn theo kết quả phía client: app chờ SDK trả về hoặc chờ người dùng quay lại app, cái nào đến trước thì hỏi server trạng thái thật. Tech spec giữ bảng thanh toán trong monolith, kèm ngưỡng đo được để tách service khi cần: p95 IPN quá 5 giây trong lúc CPU database trên 70% suốt 15 phút. Bút toán ghi lúc giao xe chứ không ghi lúc nhận IPN, vì ledger không sửa được và phải gắn với order.",
+            "2": "Hợp đồng garage bản pilot ký giấy, sau chuyển sang ký điện tử, căn cứ pháp lý đã đối chiếu với Nghị định 23/2025. Lab thanh toán merge ngày 29/10/2026. Hai tech spec thanh toán và hợp đồng điện tử chốt ngày 15/12/2026, mọi tham chiếu tới code trong spec đều được script kiểm lại."
+          }
+        }
       }
     },
     "sat": {
@@ -310,7 +340,7 @@
     }
   },
   "CTA": {
-    "title": "Nếu vai trò phù hợp, bạn cứ gửi email cho tôi.",
+    "title": "Thấy vị trí hợp thì bạn cứ email cho tôi.",
     "openToLabel": "Vị trí mong muốn",
     "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
     "whereLabel": "Nơi làm việc",
@@ -326,7 +356,7 @@
     "github": "GitHub",
     "resumePdf": "CV (PDF)",
     "teamLabel": "Gửi cho team",
-    "fitCheck": "Check độ khớp với JD",
+    "fitCheck": "Xem tôi hợp với vị trí của bạn tới đâu",
     "copyBrief": "Copy tóm tắt để chuyển tiếp",
     "briefCopied": "Đã copy tóm tắt",
     "briefFailed": "Trình duyệt chặn copy."
@@ -689,7 +719,7 @@
         },
         "platform": {
           "title": "Sản phẩm B2B, nhiều khách hàng dùng chung một nền tảng",
-          "proof": "Ở LogiUP, lỗi đắt nhất là để khách này thấy dữ liệu của khách kia, nên tôi đặt việc tách dữ liệu theo từng khách làm nền móng, ở mọi lớp từ token tới từng lần kiểm tra quyền. Nhờ vậy team 4 người cứ thế ship tính năng mà không phải lo chuyện đó. Phần AI điền tờ khai hải quan cũng vậy: AI gợi ý, người dùng xác nhận từng phần, vì sai một ô là khách mất tiền. Luồng tờ khai xuất khẩu đã vào UAT từ 10/2026.",
+          "proof": "Ở LogiUP, lỗi đắt nhất là để khách này thấy dữ liệu của khách kia, nên tôi đặt việc tách dữ liệu theo từng khách làm nền móng, ở mọi lớp từ token tới từng lần kiểm tra quyền. Nhờ vậy team 4 người cứ thế ship tính năng mà không phải lo chuyện đó. Phần AI điền tờ khai hải quan cũng vậy: AI gợi ý, người dùng xác nhận từng giá trị, vì sai một ô là khách mất tiền. Luồng tờ khai xuất khẩu lên production từ 11/2026.",
           "source": "LogiUP, NDSVN · 2025–2026",
           "figure": "8/8",
           "figureLabel": "phần tờ khai hải quan, phần nào cũng có người xác nhận sau khi AI gợi ý"

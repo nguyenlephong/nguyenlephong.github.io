@@ -75,8 +75,8 @@
     "newsCta": "Read the story",
     "role": "Lead Software Engineer",
     "cofounder": "Co-founder",
-    "claim": "Hands-on engineering lead. I write the critical code myself and ship risky changes in small steps that can be rolled back.",
-    "bio": "Shipping since 2018 across an outsourcing agency, a CDP product company, Zalo, and a startup I co-founded.",
+    "claim": "I lead engineering teams and still write the critical code myself. Risky changes go out in small steps that can be rolled back.",
+    "bio": "I've shipped software since 2018, at an outsourcing agency, a CDP product company, Zalo, and a startup I co-founded.",
     "location": "Ho Chi Minh City, Vietnam",
     "downloadResume": "Download résumé",
     "getInTouch": "Email me",
@@ -99,7 +99,7 @@
   "Sections": {
     "aboutTitle": "I work on systems where a wrong step costs money or trust.",
     "experienceTitle": "I led a team through a CTO handover, then Zalo hired me back as Lead.",
-    "projectsTitle": "Two systems where I made the architecture calls and lived with them."
+    "projectsTitle": "Hard problems I solved at LogiUP and BonBon."
   },
   "Summary": {
     "mapTabsLabel": "Capabilities",
@@ -113,7 +113,7 @@
         "figure": "43.7% → 73.1%",
         "figureLabel": "sync v2 success rate on PC, Aug to Dec 2026",
         "title": "Keeping messages in step between desktop and phone",
-        "body": "I own cross-device data on Zalo PC. With the Mobile and Server teams, we raised sync v2 success on PC from 43.7% to 73.1% between August and December 2026. PC message backup with restore on mobile reached all users in August 2026, and VnExpress covered the launch."
+        "body": "I own sync, backup and storage between Zalo PC and the phone. With the Mobile and Server teams we took sync v2 success on PC from 43.7% to 73.1% between August and December 2026. Message backup on PC with restore on the phone reached every user in August 2026, and VnExpress covered it."
       },
       "zeroToPilot": {
         "tab": "Zero to pilot",
@@ -121,15 +121,15 @@
         "figure": "3 months",
         "figureLabel": "from MVP to a live field pilot",
         "title": "Building a product from nothing, inside someone else's app",
-        "body": "BonBon runs as a 12-screen Mini App inside VETC's 4.3M-user app ecosystem, and car owners sign in silently with their VETC session rather than through one more OTP. The team went on to win Wash3000 and close a $500K pre-seed round led by Tasco."
+        "body": "BonBon is a Mini App inside the VETC app (4.3M users in April 2026, per Tasco). Car owners sign in with the VETC session they already have and never enter a second OTP. We went from MVP to a field pilot within the 3-month Wash3000 program, then won it and raised a $500K pre-seed round led by Tasco."
       },
       "multiTenant": {
         "tab": "Multi-tenant SaaS",
         "meta": "LogiUP · Tech Lead",
-        "figure": "9 repos",
-        "figureLabel": "one multi-tenant architecture, a team of four",
+        "figure": "11 days",
+        "figureLabel": "spec to our own IdP in production",
         "title": "A logistics SaaS where each customer's data stays its own",
-        "body": "As system architect, I carried tenant isolation from the customer subdomain down to the token and built our own OAuth 2.1/OIDC provider for web and the Electron desktop app. In the customs workflow, AI suggests the values and a person confirms each of the 8 declaration sections."
+        "body": "I own the architecture. Every token and permission check carries the tenant, so one customer cannot reach another's data. We built our own OAuth 2.1/OIDC provider for web and the Electron desktop app and had it in production 11 days after the first spec commit. In the customs flow, AI fills in the values and a person confirms each one."
       },
       "rollouts": {
         "tab": "Progressive rollouts",
@@ -137,15 +137,15 @@
         "figure": "30+ tenants",
         "figureLabel": "about 40k users on one flag platform",
         "title": "Shipping in small steps you can take back",
-        "body": "At NDSVN I built a .NET Core feature-flag platform that rolls a change out by tenant, segment or environment, with PostHog showing what each rollout did. The habit came with me: BonBon ships behind kill-switch flags, and risky changes on Zalo PC start switched off."
+        "body": "At NDSVN I built a .NET Core feature-flag platform for 30+ tenants: a change goes out by tenant, segment or environment, and PostHog shows what each step did. BonBon ships the same way, behind kill switches, and risky changes on Zalo PC start switched off."
       },
       "leadership": {
         "tab": "Team through a handover",
         "meta": "NDSVN · Delivery team",
-        "figure": "8 + 3",
-        "figureLabel": "developers and QC after a CTO transition",
-        "title": "Holding a team steady through a handover",
-        "body": "After the CTO transition at NDSVN, I took technical ownership of the delivery team. Much of the work was writing down what had only lived in people's heads, like who owns which part and how a release gets tagged, and hiring through structured interviews."
+        "figure": "8 dev + 3 QC",
+        "figureLabel": "delivery team after a CTO transition",
+        "title": "Taking over a delivery team after a CTO handover",
+        "body": "After the CTO transition at NDSVN, I took technical ownership of the delivery team, 8 developers and 3 QC. Most of the work was writing down what lived only in people's heads: who owns which part, how a release gets cut. Two weeks in, the team was back on sprint pace."
       },
       "fintech": {
         "tab": "Partner integrations",
@@ -153,7 +153,7 @@
         "figure": "Gtel · Napas",
         "figureLabel": "partner integrations over mTLS",
         "title": "Partner integrations that are safe to retry",
-        "body": "The Gtel and Napas links use an RSA-4096 handshake, AES-256 payloads and pinned certificates. Contracts are idempotent, so a message replayed from the retry queue does no harm, and ACKs drive the monitoring."
+        "body": "At NDSVN I integrated Gtel and Napas over mTLS with pinned certificates. Every contract was idempotent, so a message the retry queue replayed was never applied twice. Monitoring tracked the ACKs."
       }
     },
     "stack": {
@@ -199,42 +199,42 @@
       "zaloLead": {
         "scope": "Rehired as Lead in March 2026, seven months after leaving for NDSVN. I own cross-device sync, backup and storage on the desktop client (18M+ MAU), and since November 2026 I also lead the Core team: app platform, security, login and shared UI.",
         "contributions": {
-          "0": "With the Mobile and Server teams, raised <b>sync v2</b> success on PC from 43.7% to <b>73.1%</b> (Aug to Dec 2026), and on Web from 67.7% to 82.0%. Logged the cause and side of every failed sync, then fixed the largest PC-side error first: it fell nearly tenfold.",
-          "1": "Rebuilt <b>zCloud offload</b> so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to <b>93.5%</b> and a run takes 17 minutes instead of 68. An audit of 2,730 deletions found no wrong file.",
-          "2": "Designed and built <b>PC message backup</b> with restore on mobile, covered by 358 automated tests. It reached all users six weeks after the internal release (Aug 2026).",
-          "3": "zCloud revenue from in-app banners nearly <b>tripled</b> in the month after launch (Oct to Nov 2026, product team figures). Built the server-driven banner channel behind it, shared by zCloud and zBiz, with view, click and purchase tracking.",
-          "4": "Raised log upload success from 10% to <b>87%</b>: engineers get 14 times more user logs a day. Set up daily health reports for 9 features, so fixes go first to what affects the most users."
+          "0": "Raised <b>sync v2</b> success on PC from 43.7% to <b>73.1%</b> with the Mobile and Server teams (Aug to Dec 2026). We first logged where and why each failed sync broke. The biggest PC-side failure, the conversation list not loading, then dropped almost tenfold.",
+          "1": "Rebuilt <b>zCloud offload</b> so a file is deleted from the PC only after zCloud confirms it can give it back. Finished runs went from 21.7% to <b>93.5%</b>, and a run without errors takes 17 minutes instead of 68.",
+          "2": "Designed and built <b>PC message backup</b> with restore on the phone. It rolled out in waves, with the risky parts behind kill switches, and reached every user six weeks after the internal build (Aug 2026).",
+          "3": "Built an in-app banner channel shared by zCloud and zBiz: banners come from the server and are tracked from view to purchase. In its first month (Oct to Nov 2026), zCloud revenue from banners nearly <b>tripled</b> (product team figures).",
+          "4": "Raised log upload success from 10% to <b>87%</b>, mostly by fixing the \"Send log\" button on the login screen, broken since June 2025. Also set up a daily report per feature that shows which bug hits the most users."
         }
       },
       "ndsvn": {
         "scope": "Took technical ownership after a CTO transition, with a delivery team of 8 developers and 3 QC.",
         "contributions": {
-          "0": "Wrote down how the team works: who owns which part, a competency matrix, a <b>release playbook</b> (branching, tagging, RFCs, runbooks) and structured interviews for hiring.",
-          "1": "Built a .NET Core feature-flag platform for <b>30+ tenants</b> (about 40k users), with priority rules and percentage rollout by tenant, segment or environment.",
-          "2": "Integrated <b>Gtel and Napas</b> over mTLS with pinned certificates and idempotent contracts, so a message replayed from the retry queue does no harm.",
+          "0": "Wrote down who owns which part and how a release is cut, in a <b>release playbook</b> (branching, tagging, RFCs, runbooks). Added a competency matrix and structured interviews.",
+          "1": "Built a .NET Core feature-flag platform for <b>30+ tenants</b> (about 40k users). A change goes out by percentage, tenant, segment or environment.",
+          "2": "Integrated <b>Gtel and Napas</b> over mTLS with pinned certificates and idempotent contracts: a message the retry queue replays is never applied twice.",
           "3": "Split the web app into micro-frontends (an Angular host with React modules), so each module deploys on its own.",
-          "4": "Took over the inherited infrastructure (ArgoCD, CI/CD, domains and SSL, AKS, FKE, K3S and EKS clusters) and made its failures diagnosable and recoverable.",
+          "4": "Took over the inherited infrastructure (ArgoCD, CI/CD, domains and SSL, and clusters on AKS, FKE, K3S and EKS) and reworked it so a failure could be traced to its cause and recovered.",
           "5": "Added PostHog tracking to see what each rollout did to adoption and errors.",
-          "6": "Built internal AI agents for code review, deploy checks, service-quota validation, API health and release analysis."
+          "6": "Built internal AI agents that review code and check each deploy and release, including service quotas and API health."
         }
       },
       "zaloSenior": {
         "scope": "Core engineer on the Zalo PC client (Web, macOS, Windows) with 18M+ MAU, plus features for Zalo Android (~80M users).",
         "contributions": {
           "0": "Led the Storybook design system used by <b>50+ developers</b>.",
-          "1": "Shipped <b>10+ client features</b>, including dark mode, dynamic theming, the download module and the Kiki bot.",
-          "2": "Maintained 3+ features in Zalo Android, with a focus on stability and performance.",
+          "1": "Shipped client features including dark mode, dynamic theming, the download module and the Kiki bot.",
+          "2": "Maintained features in Zalo Android, mostly stability and performance work.",
           "3": "Built a promotion flow with its own tracking and monitoring.",
           "4": "Added log and behavior tracking to the desktop client."
         }
       },
       "primedata": {
-        "scope": "CDxP, a customer data platform that unifies customer data from disconnected systems into one profile per person, used by 10+ businesses including Canifa, Dien May Cho Lon, Carpla, Aristino and 30Shine. I built its front end from zero and led the front-end team of 4.",
+        "scope": "CDxP merges a business's scattered customer data into one profile per person. 10+ businesses used it, among them Canifa, Dien May Cho Lon, Carpla, Aristino and 30Shine. I built its front end from zero and led the front-end team of 4.",
         "contributions": {
-          "0": "Took CDxP from the first commit to its first production client in <b>3 months</b>: 360-degree customer profiles, segments, analytics and a campaign builder, on one codebase that role-based access configures per tenant.",
-          "1": "Wrote the web and mobile tracking SDKs that feed the platform about <b>100,000 events a day</b>. The JS SDK stays under 200 KB, loads in under 150 ms and coordinates browser tabs with web and service workers.",
-          "2": "Built demos on Magento, WordPress and a banking app so prospects could watch CDxP run on a stack like their own. About <b>80%</b> of the clients we demoed signed.",
-          "3": "Set up the BDD and E2E suite the team released against, <b>100+ scenarios</b> and 1,000+ test cases over the core CDP features, plus runtime feature flags for A/B tests and segment groups.",
+          "0": "<b>3 months</b> from first commit to the first client in production, with customer profiles, segments, analytics and a campaign builder. One codebase served every tenant, configured per tenant through role-based access.",
+          "1": "Wrote the web and mobile tracking SDKs that feed the platform about <b>100,000 events a day</b>.",
+          "2": "About <b>80%</b> of the prospects we demoed signed. I built the demos on Magento, WordPress and a banking app, so each one saw CDxP running on a stack like theirs.",
+          "3": "Set up the BDD and E2E suite every release had to pass, plus runtime feature flags for A/B tests and segment groups.",
           "4": "Named Most Valuable Employee in August 2020, a month after joining, and led the front-end team from March 2022."
         }
       },
@@ -251,8 +251,7 @@
       "earlier": "Earlier",
       "forkNote": "left · Aug 2025",
       "mergeNote": "rehired · Mar 2026",
-      "readCoverage": "Read {publisher} coverage",
-      "proof": "How it was measured"
+      "readCoverage": "Read {publisher} coverage"
     }
   },
   "Projects": {
@@ -271,16 +270,31 @@
       "kind": "Multi-tenant logistics SaaS",
       "role": "Tech Lead and system architect",
       "period": "Mar 2026 – now",
-      "context": "Each customer gets its own subdomain, and its data must never reach another tenant. It runs on the web and as an Electron desktop app. I lead a team of four and own the architecture.",
-      "decisions": {
-        "0": "Every token and RBAC check carries the tenant, so a subdomain alone never grants access.",
-        "1": "Web and the Electron app sign in through one in-house OAuth 2.1/OIDC provider, with PKCE.",
-        "2": "AI suggests the values and a person confirms each of the 8 declaration sections."
-      },
-      "outcome": {
-        "0": "<b>9 repos</b> on one architecture as of Aug 2026: one Next.js UI for web and Electron, a NestJS control plane, a FastAPI data plane for AI.",
-        "1": "<b>6</b> least-privilege runtime roles and <b>31</b> typed API endpoints behind the customs workflow.",
-        "2": "Export declarations reached UAT in Oct 2026, with a rule-based document classifier."
+      "context": "LogiUP is a SaaS for customs brokers. A specialist uploads a shipment's documents, AI drafts the customs declaration and the C/O file, and the specialist checks them and transmits through ECUS, on the web or in the Electron desktop app. Brokers told us a declaration takes about 15 minutes to enter and half a day to a full day to cross-check by hand. In the 30 days to Dec 15, 2026, <b>482 shipments</b> got a declaration on LogiUP's staging, a median of 58 seconds from start, at about $0.24 of AI per shipment. Each customer's data stays in its own tenant, and sign-in runs on our own OAuth 2.1/OIDC provider, in production 11 days after the spec. I'm Tech Lead: I own the architecture and lead a team of four.",
+      "stories": {
+        "0": {
+          "title": "Goods codes for C/O",
+          "body": {
+            "0": "C/O work is about three quarters of a broker's workload. A C/O for an export line needs the goods code, yet 96% of lines in customers' goods catalogues on production have none, so specialists hunt for the code in the description and type it in.",
+            "1": "I designed code suggestion in three steps: pull the code out of the description with rules, reuse the code a specialist already confirmed on an earlier shipment, and only then ask AI for the lines still empty. The PO proposed matching on goods names, but in the data one name can map to about 40 different codes, so I didn't take that route. Each customer writes codes their own way, so each customer's rules are configured in Backoffice, and a new customer doesn't wait for a release.",
+            "2": "Across about 94,000 real lines from customers' past declarations, the suggested code was right <b>99.8% to 100%</b> of the time for five exporters. It went to production on Dec 8, 2026."
+          }
+        },
+        "1": {
+          "title": "Measuring AI accuracy against cleared declarations",
+          "body": {
+            "0": "Once AI drafts the declaration, the first thing a customer asks is how many fields it gets right. The team had no way to measure that: the prompt had been through 24 versions without an automated test running before any release.",
+            "1": "I built QA Replay. It uses Playwright to work the portal like a specialist: upload the documents of a real shipment, export the ECUS file, then compare every field with the declaration customs cleared for that shipment. Fields carry different weights, and one wrong critical field fails the whole shipment. I also audit the measurement itself so the score can't look better than it is, for example when the system accidentally sees the answer for the shipment it is grading.",
+            "2": "QA Replay now scores 203 shipments from 8 customers. For the first customer, 91 of 128 shipments get every critical field right, with an average score of <b>93.8%</b>. New customers score lower, mostly because their past declarations aren't loaded as reference data yet, and that is the team's next step. QA Replay also caught a bug outside the AI: all users shared one rate limit, so the customs tab took 22 seconds to open. After the fix it opens in about 3 seconds."
+          }
+        },
+        "2": {
+          "title": "Cutting AI cost in half",
+          "body": {
+            "0": "The company wanted AI cost cut in half, and the ticket asked for local OCR. Before building it, I went through the bill: about three quarters of the cost was output tokens, while OCR only touches the input side, about 12%. A third of the spend went to an audit step that produced fields neither the backend nor the review screen used.",
+            "1": "I turned the audit off and stopped asking the model to copy out each page's text. The step that looks for fields outside the template stayed, since without it a document can come up short and be rejected. AI cost per document fell <b>51.5%</b> with the same amount of extracted data, and that version runs in production."
+          }
+        }
       }
     },
     "bonbon": {
@@ -288,16 +302,32 @@
       "kind": "Car-care booking inside the VETC app",
       "role": "Co-founder",
       "period": "Apr 2026 – now",
-      "context": "BonBon connects car owners with wash and care garages. As co-founder I built the product as a 12-screen Mini App inside the VETC app, which had <b>4.3M users</b> as of April 2026 (Tasco). Every release goes through VETC's change approval and its security process, which includes an OWASP review and an independent pentest.",
-      "decisions": {
-        "0": "Car owners sign in with the VETC session they already have, with no second OTP.",
-        "1": "Sessions live in memory only, as VETC's rules allow no token in browser storage.",
-        "2": "New features sit behind kill switches, off by default, and can be switched off without a release."
-      },
-      "outcome": {
-        "0": "BonBon won Tasco Foundry Wash3000: about <b>100</b> applicants, a top 10, three finalists, one winner (GenAI Fund, Sep 2026).",
-        "1": "<b>$500K</b> pre-seed round led by Tasco, with GenAI Fund co-investing (Sep 2026).",
-        "2": "<b>3 months</b> from MVP to a field pilot, the length of the Wash3000 program."
+      "context": "BonBon connects car owners with wash and care garages. I co-founded it and build the product: a booking Mini App inside the VETC app, which had <b>4.3M users</b> as of April 2026, per Tasco, plus the Bonbon Go app for garage staff. In September 2026, BonBon won Tasco Foundry Wash3000 out of about 100 applicants and raised a <b>$500K</b> pre-seed round led by Tasco, with GenAI Fund co-investing.",
+      "stories": {
+        "0": {
+          "title": "Finding a garage that is free when the owner wants to come",
+          "body": {
+            "0": "The first version only listed garages within a fixed 5 km radius and only knew whether a garage took bookings that day. With few garages on the map, the list often came back empty. Filtering by time ran on the client, page by page, so totals and paging were wrong. Search sometimes showed a garage that then failed with \"not found\" on booking, because search and booking used two different rules for \"bookable\".",
+            "1": "I led booking and built the owner-facing Mini App. We moved slot search into SQL: the next slot is the earliest start on a 15-minute grid that fits the opening hours, misses closure days and still has capacity after walk-ins. Results sort by next slot, full garages last. Capacity counts overlapping bookings, a deliberate trade-off: it can say full while a bay is free, but it never takes more cars than the garage can handle. Search and booking share one rule, so a listed garage can always be booked, and booking allows 15 minutes of grace so a slot does not expire while the owner decides.",
+            "2": "Every booking request carries an idempotency key, and notifications go through a transactional outbox: VETC push first, Zalo as the fallback. Booking has been live in the VETC Mini App since October 2026."
+          }
+        },
+        "1": {
+          "title": "One wash order, edited from several sides",
+          "body": {
+            "0": "Garage staff scan the plate in Bonbon Go and move the order from received to done to delivered. The car owner follows the same order in the Mini App and can add services while waiting. With several sides editing one order, payment and vouchers have to survive a retried request, and a first-visit QR offer matched on self-reported plates could be claimed again and again.",
+            "1": "I wrote the specs and built the order core, from the backend use cases to the Bonbon Go app. Recording a payment locks the order row first, so a retry is rejected before it touches a voucher. Payment and voucher commit in one transaction, and SSE events go out only after commit. The QR offer is limited to once per account and garage by a partial unique index, and its columns stay out of the generic update, so a stale save cannot wipe them.",
+            "2": "During the wash, staff log issues on the car with photos and the service they recommend. The owner sees them on the order status page and adds them to the wash with one tap. Adding a service reuses the existing order-change flow instead of opening a second way to create orders."
+          }
+        },
+        "2": {
+          "title": "Prepaying inside the Mini App",
+          "body": {
+            "0": "BonBon's next step is letting car owners prepay with the VETC wallet, then paying garages out each settlement cycle. Today the code only records the payment method when the car is handed back: there is no pending-payment state and no IPN handling yet. The PO one-pager and the PRD still disagreed in many places, including who pays the garage.",
+            "1": "Before writing any code that moves money, I built a payment lab: a mock backend sending signed IPNs through eight scenarios, such as a late IPN, a lost IPN recovered by reconciliation and the user pressing back mid-payment, run on real devices too. The conclusion: never settle an order on the client's word. The app waits for the SDK or for the user to come back to the app, whichever comes first, then asks the server for the real status. The tech spec keeps payment tables in the monolith, with a measurable trigger for splitting them out: p95 IPN above 5 seconds while database CPU stays over 70% for 15 minutes. Ledger rows are written at hand-back, not on IPN, because the ledger is immutable and tied to the order.",
+            "2": "Garage contracts are signed on paper for the pilot and move to e-signing later, with the legal basis checked against Decree 23/2025. The payment lab merged on October 29, 2026. Both tech specs, payments and the garage e-contract, were finalized on December 15, 2026, with every code reference in them checked by script."
+          }
+        }
       }
     },
     "sat": {
@@ -689,7 +719,7 @@
         },
         "platform": {
           "title": "A B2B product where many customers share one platform",
-          "proof": "At LogiUP the most expensive bug would be one customer seeing another's data, so I made per-customer isolation part of the foundation, at every layer from the token to each permission check. A team of four can keep shipping without worrying about it. The AI-assisted customs flow works the same way: the AI suggests, a person confirms each section, because one wrong field costs the customer money. Export declarations have been in UAT since October 2026.",
+          "proof": "At LogiUP the most expensive bug would be one customer seeing another's data, so I made per-customer isolation part of the foundation, at every layer from the token to each permission check. A team of four can keep shipping without worrying about it. The AI-assisted customs flow works the same way: the AI suggests, a person confirms each value, because one wrong field costs the customer money. Export declarations reached production in November 2026.",
           "source": "LogiUP, NDSVN · 2025–2026",
           "figure": "8 of 8",
           "figureLabel": "customs declaration sections, each confirmed by a person after the AI suggests values"

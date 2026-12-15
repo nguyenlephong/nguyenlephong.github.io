@@ -49,7 +49,6 @@ export type AnalyticsEvent =
   | 'cv_fit_jump'
   | 'cv_brief_copy'
   // A proof card behind an Experience number, by card key
-  | 'cv_proof_open'
   // Page lifecycle
   | 'page_view'
   | 'page_scroll_depth'

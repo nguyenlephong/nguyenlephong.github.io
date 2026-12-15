@@ -32,11 +32,11 @@ export const projects = [
     ],
     "Mar 2026 - Present",
     [
-      `As <b>Tech Lead and system architect</b>, lead a <b>4-person engineering team</b> across 9 repos: one Next.js UI for web and Electron desktop, a NestJS control plane, a FastAPI data plane for AI.`,
+      `As <b>Tech Lead and system architect</b>, lead a <b>4-person engineering team</b>: one Next.js UI for web and Electron desktop on a NestJS platform.`,
       `Scoped every token and RBAC check to the tenant, over trusting the subdomain alone, so one mis-routed request cannot read another customer's data.`,
-      `Built our own OAuth 2.1/OIDC provider (RS256, JWKS, PKCE) so the Electron desktop app signs in the same way as the web, through a logiup:// deep link.`,
-      `Shipped the AI-assisted customs workflow: AI suggests values and a person confirms each of the 8 declaration sections, with <b>6 least-privilege runtime roles</b> and <b>31 typed API endpoints</b>.`,
-      `Took export declarations to UAT in Oct 2026 with a rule-based document classifier.`
+      `Built our own OAuth 2.1/OIDC provider (RS256, JWKS, PKCE) for web and the desktop app, and moved production off a hosted IdP on July 4, 2026, <b>11 days after the spec</b>.`,
+      `Built QA Replay, which scores AI-drafted declarations field by field against cleared ones: for the first customer 91 of 128 shipments get every critical field right (93.8% average, staging). Cut AI cost per document by <b>51.5%</b>.`,
+      `Designed goods-code suggestion for C/O (rules, then confirmed codes, then AI): right <b>99.8% to 100%</b> of the time on about 94,000 real past lines; in production since Dec 8, 2026.`
     ]
   ),
   defineProject(
