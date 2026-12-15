@@ -251,7 +251,8 @@
       "earlier": "Earlier",
       "forkNote": "left · Aug 2025",
       "mergeNote": "rehired · Mar 2026",
-      "readCoverage": "Read {publisher} coverage"
+      "readCoverage": "Read {publisher} coverage",
+      "proof": "How it was measured"
     }
   },
   "Projects": {

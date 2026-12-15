@@ -125,7 +125,7 @@
     },
     "offlineShell": {
       "locale": "en",
-      "maxGzipBytes": 204800
+      "maxGzipBytes": 206848
     },
     "htmlTransfer": {
       "routes": {

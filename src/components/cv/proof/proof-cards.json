@@ -1,0 +1,120 @@
+{
+  "en": {
+    "labels": {
+      "result": "Result",
+      "window": "Window",
+      "measured": "What the number counts",
+      "source": "Source",
+      "choice": "Why this way",
+      "notChosen": "What I did not do",
+      "cost": "Cost I accepted"
+    },
+    "cards": {
+      "syncV2": {
+        "result": "PC 43.7% to 73.1%. Web 67.7% to 82.0%. The largest PC-side error, a failed conversation-list fetch, fell from 540,355 to 55,717 a week.",
+        "window": "The week of 14 to 20 Aug 2026, against 3 Dec 2026. The error: the week of 14 to 20 Sep against 26 Nov to 2 Dec.",
+        "measured": "Successful syncs out of the sync requests the phone accepted, counted per request. Requests the phone never accepted (offline, busy, unsupported) are outside the count.",
+        "source": "Zalo's product analytics, the same chart the product owner tracks. Request counts stay internal.",
+        "decision": {
+          "choice": "Log the cause and the side (PC, phone or server) of every failed sync, then rank fixes by how many syncs each cause breaks.",
+          "notChosen": "Keep fixing from the twelve coarse failure labels, where one \"timeout\" label hid two different problems.",
+          "cost": "Logging work in three releases before the later fixes could start, with the new fields behind a kill switch."
+        }
+      },
+      "offload": {
+        "result": "Completed runs 21.7% to 93.5%. Median clean run: 68 to 17 minutes. 87% of completed runs on the new build had no error.",
+        "window": "25 Nov to 1 Dec 2026, the old build against the new build, which then ran on about 30% of PCs.",
+        "measured": "A run counts as completed when it records an end, including runs that pause on purpose to wait for zCloud and resume later. Duration is the median of runs that finished without error.",
+        "source": "Zalo's product analytics, plus a pre-release self-test that re-checked 2,730 deleted files on one machine and found no wrong delete.",
+        "decision": {
+          "choice": "A file leaves the disk only when zCloud can give it back, checked at the moment of deletion.",
+          "notChosen": "Keep the old cleanup, which trusted a local record that the file was on zCloud and could act on a stale copy of that record.",
+          "cost": "About one run in five pauses to wait for zCloud, and a full pass takes longer."
+        }
+      },
+      "backup": {
+        "result": "Internal release 23 Jun 2026, outside users 17 Jul, all users 4 Aug: six weeks.",
+        "window": "23 Jun to 4 Aug 2026.",
+        "measured": "Days from the internal release to the release for every user.",
+        "source": "Release dates from the rollout plan. VnExpress covered the launch.",
+        "href": "https://vnexpress.net/ba-tinh-nang-moi-cua-zalo-5097444.html",
+        "decision": {
+          "choice": "List the known risks before the first wave, keep risky parts off by default behind remote switches, watch the numbers from day one, and widen one wave at a time.",
+          "notChosen": "Turn it on for everyone and fix problems with a new build.",
+          "cost": "Every switch is extra code to test and a removal to plan, and the rollout took six weeks instead of one release."
+        }
+      },
+      "banner": {
+        "result": "zCloud revenue from in-app banners nearly three times the baseline.",
+        "window": "September 2026, when banners were placed by hand, against 18 Oct to 17 Nov 2026, the first month of the new channel.",
+        "measured": "zCloud revenue attributed to in-app banners.",
+        "source": "Product team figures. The amounts are internal."
+      },
+      "logUpload": {
+        "result": "Upload success 10.4% to 87.5%. Successful uploads 63 to 912 a day.",
+        "window": "13 to 19 Oct 2026 against 25 Nov to 1 Dec 2026.",
+        "measured": "Successful log uploads out of all upload attempts. Most of the gain came from fixing \"Send log\" on the login screen, which had failed since June 2025.",
+        "source": "Zalo's product analytics."
+      }
+    }
+  },
+  "vi": {
+    "labels": {
+      "result": "Kết quả",
+      "window": "Khoảng thời gian",
+      "measured": "Con số này đếm gì",
+      "source": "Nguồn",
+      "choice": "Vì sao làm vậy",
+      "notChosen": "Cách tôi không chọn",
+      "cost": "Cái giá chấp nhận"
+    },
+    "cards": {
+      "syncV2": {
+        "result": "PC từ 43,7% lên 73,1%, Web từ 67,7% lên 82,0%. Lỗi lớn nhất phía PC, lấy danh sách hội thoại thất bại, giảm từ 540.355 xuống 55.717 lượt mỗi tuần.",
+        "window": "Tuần 14 đến 20/8/2026, so với ngày 3/12/2026. Riêng lỗi: tuần 14 đến 20/9 so với tuần 26/11 đến 2/12.",
+        "measured": "Số lượt sync thành công trên số yêu cầu sync mà điện thoại đã nhận, tính theo từng yêu cầu. Yêu cầu điện thoại chưa nhận (mất mạng, đang bận, chưa hỗ trợ) không nằm trong phép tính.",
+        "source": "Hệ thống analytics sản phẩm của Zalo, cùng biểu đồ PO đang theo dõi. Số lượt cụ thể là dữ liệu nội bộ.",
+        "decision": {
+          "choice": "Ghi lý do và phía gây lỗi (PC, điện thoại hay server) cho mọi lượt sync hỏng, rồi xếp việc sửa theo số lượt mà mỗi lý do làm hỏng.",
+          "notChosen": "Tiếp tục sửa theo mười hai nhãn lỗi chung chung, trong đó riêng nhãn \"timeout\" đã gộp hai vấn đề khác nhau.",
+          "cost": "Mất ba bản release làm phần log trước khi sửa được các lỗi sau, các trường log mới nằm sau kill switch."
+        }
+      },
+      "offload": {
+        "result": "Lượt chạy hoàn tất từ 21,7% lên 93,5%. Thời gian trung vị một lượt chạy sạch: từ 68 xuống 17 phút. Ở bản mới, 87% lượt hoàn tất không có lỗi.",
+        "window": "25/11 đến 1/12/2026, bản cũ so với bản mới, lúc đó đã lên khoảng 30% máy PC.",
+        "measured": "Một lượt tính là hoàn tất khi có ghi nhận kết thúc, gồm cả lượt chủ động dừng để chờ zCloud rồi chạy tiếp. Thời gian là trung vị của các lượt chạy xong không lỗi.",
+        "source": "Hệ thống analytics sản phẩm của Zalo, cộng một lần tự kiểm trước khi phát hành: soát lại 2.730 file đã xoá trên một máy, không có file nào bị xoá nhầm.",
+        "decision": {
+          "choice": "File chỉ rời ổ đĩa khi zCloud trả lại được, kiểm ngay lúc xoá.",
+          "notChosen": "Giữ cách dọn cũ, tin vào một bản ghi trên máy nói file đã có trên zCloud, trong khi bản ghi đó có thể đã cũ.",
+          "cost": "Khoảng một phần năm số lượt phải dừng chờ zCloud, và một lượt quét đầy đủ chạy lâu hơn."
+        }
+      },
+      "backup": {
+        "result": "Bản nội bộ ngày 23/6/2026, người dùng bên ngoài ngày 17/7, toàn bộ người dùng ngày 4/8: sáu tuần.",
+        "window": "23/6 đến 4/8/2026.",
+        "measured": "Số ngày từ bản nội bộ tới bản cho mọi người dùng.",
+        "source": "Ngày phát hành lấy từ kế hoạch rollout. VnExpress có đưa tin lúc ra mắt.",
+        "href": "https://vnexpress.net/ba-tinh-nang-moi-cua-zalo-5097444.html",
+        "decision": {
+          "choice": "Ghi sẵn các rủi ro trước đợt đầu, phần rủi ro mặc định tắt sau công tắc điều khiển từ xa, theo dõi số liệu từ ngày đầu, mở rộng từng đợt một.",
+          "notChosen": "Bật cho tất cả mọi người, có lỗi thì ra bản vá.",
+          "cost": "Mỗi công tắc là thêm code phải test và thêm một lần gỡ phải lên kế hoạch, còn rollout mất sáu tuần thay vì một lần release."
+        }
+      },
+      "banner": {
+        "result": "Doanh thu zCloud từ banner trong app gần gấp ba mốc so sánh.",
+        "window": "Tháng 9/2026, lúc banner còn đặt thủ công, so với 18/10 đến 17/11/2026, tháng đầu của kênh mới.",
+        "measured": "Doanh thu zCloud ghi nhận từ banner trong app.",
+        "source": "Số liệu của team sản phẩm. Số tiền cụ thể là dữ liệu nội bộ."
+      },
+      "logUpload": {
+        "result": "Tỷ lệ gửi log thành công từ 10,4% lên 87,5%. Số lượt gửi thành công từ 63 lên 912 mỗi ngày.",
+        "window": "13 đến 19/10/2026 so với 25/11 đến 1/12/2026.",
+        "measured": "Số lượt gửi log thành công trên tổng số lượt gửi. Phần lớn mức tăng đến từ việc sửa nút \"Gửi log\" ở màn hình đăng nhập, vốn lỗi từ tháng 6/2025.",
+        "source": "Hệ thống analytics sản phẩm của Zalo."
+      }
+    }
+  }
+}
