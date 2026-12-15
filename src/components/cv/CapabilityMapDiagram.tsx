@@ -167,7 +167,7 @@ export function MultiTenantDrawing({ figure, live }: DrawingProps) {
       <text className="cm-figure" x={240} y={392} textAnchor="middle">
         {figure}
       </text>
-      {(["A", "B", "C"] as const).map((name, i) => (
+      {(["invoice", "packing list", "contract"] as const).map((name, i) => (
         <g key={name} className={`cm-lane lane-${i}`}>
           <rect
             className="cm-node"
@@ -183,7 +183,7 @@ export function MultiTenantDrawing({ figure, live }: DrawingProps) {
             y={425 + i * 70}
             textAnchor="middle"
           >
-            tenant {name}
+            {name}
           </text>
           <rect
             className="cm-node"
@@ -199,7 +199,7 @@ export function MultiTenantDrawing({ figure, live }: DrawingProps) {
             y={425 + i * 70}
             textAnchor="middle"
           >
-            token
+            ✓
           </text>
         </g>
       ))}
@@ -218,13 +218,13 @@ export function MultiTenantDrawing({ figure, live }: DrawingProps) {
         rx={12}
       />
       <text className="cm-label" x={292} y={485} textAnchor="middle">
-        OIDC
+        OCR
       </text>
       <text className="cm-note" x={292} y={505} textAnchor="middle">
-        OAuth 2.1
+        AI extract
       </text>
       <text className="cm-note" x={292} y={612} textAnchor="middle">
-        web · Electron
+        8 sections · ECUS
       </text>
       {live && (
         <Packets
