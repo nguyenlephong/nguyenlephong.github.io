@@ -93,7 +93,8 @@
       "logiupNote": "multi-tenant logistics SaaS",
       "primedataMeta": "previous · <date>Jul 2020 – Apr 2024</date>",
       "primedataNote": "CDP product · front-end lead"
-    }
+    },
+    "fitCta": "Hiring? Check the fit with your role"
   },
   "Sections": {
     "aboutTitle": "I work on systems where a wrong step costs money or trust.",
@@ -322,7 +323,12 @@
     "linksLabel": "Links",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "Résumé (PDF)"
+    "resumePdf": "Résumé (PDF)",
+    "teamLabel": "For your team",
+    "fitCheck": "Check the fit with your role",
+    "copyBrief": "Copy a brief to forward",
+    "briefCopied": "Brief copied",
+    "briefFailed": "Your browser blocked copying."
   },
   "SEO": {
     "home": {

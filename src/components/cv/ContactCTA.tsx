@@ -5,6 +5,7 @@ import { LuCheck, LuCopy } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
 import { email, social } from '@/content/social'
 import { track } from '@/lib/analytics'
+import { BriefButton, FitButton } from '@/components/fit/FitTrigger'
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
@@ -136,6 +137,20 @@ export default function ContactCTA({ phone }: ContactCTAProps) {
             >
               {t('resumePdf')}
             </a>
+          </dd>
+        </div>
+        <div className="cta-row">
+          <dt>{t('teamLabel')}</dt>
+          <dd className="cta-links">
+            <FitButton source="contact" className="btn btn-ghost btn-sm">
+              {t('fitCheck')}
+            </FitButton>
+            <BriefButton
+              className="btn btn-ghost btn-sm"
+              label={t('copyBrief')}
+              copied={t('briefCopied')}
+              failed={t('briefFailed')}
+            />
           </dd>
         </div>
       </dl>

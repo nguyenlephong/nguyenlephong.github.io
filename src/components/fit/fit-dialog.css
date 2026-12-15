@@ -1,0 +1,300 @@
+/* Fit check dialog (FitDialog.tsx). Lazy: ships with the dialog chunk only, never in the homepage's first CSS.
+   Rows are hairline-separated quotes, not cards, in the profile's design grammar. */
+.fit {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(86dvh, 860px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated, var(--bg));
+  box-shadow: var(--shadow-lg);
+  color: var(--fg);
+  overflow: hidden;
+}
+.fit[open] {
+  display: flex;
+  flex-direction: column;
+}
+.fit::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(2px);
+}
+.fit__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0 1.5rem;
+}
+.fit__title {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-lg, 1.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.fit__close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.fit__close:hover {
+  background: var(--bg-muted);
+  color: var(--fg);
+}
+.fit__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.5rem 1.5rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.fit__intro,
+.fit__hint {
+  margin: 0 0 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+.fit__input {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--fg);
+  resize: vertical;
+}
+.fit__input:focus-visible,
+.fit__chip:focus-visible,
+.fit__show:focus-visible,
+.fit__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fit__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.875rem 0 1.25rem;
+}
+.fit__presets-label {
+  margin-right: 0.25rem;
+  font-size: var(--text-xs, 0.8125rem);
+  color: var(--fg-subtle);
+}
+.fit__chip {
+  min-height: 36px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-xs, 0.8125rem);
+  font-weight: 600;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: border-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease), background var(--d-fast);
+}
+.fit__chip:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+.fit__chip[aria-pressed='true'] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.fit__result {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.fit__summary {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.fit__meter {
+  display: block;
+  height: 4px;
+  margin-bottom: 0.75rem;
+  border-radius: 2px;
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+.fit__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+.fit__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fit__row {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.fit__terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  margin: 0 0 0.4rem;
+}
+.fit__term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-xs, 0.8125rem);
+  font-weight: 600;
+  color: var(--accent-strong, var(--accent));
+}
+.fit__quote {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--border-strong);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--fg);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.fit__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0.25rem 0 0 0.75rem;
+  font-size: var(--text-xs, 0.8125rem);
+  color: var(--fg-subtle);
+}
+.fit__show {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--fg-muted);
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+.fit__show:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+.fit__listed,
+.fit__gaps {
+  margin: 1rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+.fit__listed > span {
+  color: var(--fg-subtle);
+}
+.fit__gaps p {
+  margin: 0;
+}
+.fit__gaps-title {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-xs, 0.8125rem);
+  font-weight: 600;
+  color: var(--fg);
+}
+.fit__gaps-note a {
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+.fit__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+}
+.fit__status {
+  margin: 0;
+  font-size: var(--text-xs, 0.8125rem);
+  color: var(--fg-muted);
+}
+
+/* The proof the reader asked to see, marked once where it sits on the page. */
+.fit-flash {
+  border-radius: 4px;
+  animation: fit-flash 2.4s var(--ease) both;
+}
+@keyframes fit-flash {
+  0%,
+  55% {
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@media (max-width: 560px) {
+  .fit {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .fit__head {
+    padding-left: 1.125rem;
+  }
+  .fit__body,
+  .fit__foot {
+    padding-inline: 1.125rem;
+  }
+  .fit__foot .btn {
+    flex: 1 1 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fit[open] {
+    animation: fit-in 0.22s var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-flash {
+    animation: none;
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
+  }
+}
+@keyframes fit-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
