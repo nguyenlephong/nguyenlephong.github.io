@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 import {
@@ -8,11 +8,13 @@ import {
   isNotesSearchIndex,
   type NotesSearchIndex,
 } from '@/lib/content/search-index'
+import { START_LINE_SEEN_KEY, markSeen, parseSeen, pickVisitLine } from './start-line-rotation'
 
 // "One line to start" on the notes index: one sentence from a note, set like a quote in a book,
 // with the note it came from. The page ships only the first line; the other lines and their titles
 // load on the first "Another line" click (lines file + the notes search index the explorer already uses),
-// so the notes HTML stays inside its budget.
+// so the notes HTML stays inside its budget. A returning reader gets a line they have not seen yet:
+// the same deck loads after mount and the page's line gives way to it (start-line-rotation.ts).
 
 export interface StartLine {
   slug: string
@@ -36,7 +38,29 @@ interface NotesStartLineProps {
 
 const OUT_MS = 170
 
-async function loadDeck(archiveLocale: 'en' | 'vi', searchIndexUrl: string, current: string): Promise<StartLine[]> {
+/** The deck in play order with the line on screen last, so every other line comes up once per round. */
+const playOrder = (deck: StartLine[], shown: string): StartLine[] => [
+  ...deck.filter((line) => line.slug !== shown),
+  ...deck.filter((line) => line.slug === shown),
+]
+
+function readSeen(): Record<string, string[]> {
+  try {
+    return parseSeen(window.localStorage.getItem(START_LINE_SEEN_KEY))
+  } catch {
+    return {}
+  }
+}
+
+function writeSeen(locale: string, seen: string[]): void {
+  try {
+    window.localStorage.setItem(START_LINE_SEEN_KEY, JSON.stringify({ ...readSeen(), [locale]: seen.slice(-40) }))
+  } catch {
+    // Private mode or full storage: the reader just sees the page's line next time.
+  }
+}
+
+async function loadDeck(archiveLocale: 'en' | 'vi', searchIndexUrl: string): Promise<StartLine[]> {
   const [{ default: lines }, index] = await Promise.all([
     import('@/content/notes-start-lines.json'),
     fetchVersionedSearchIndex<NotesSearchIndex>(searchIndexUrl, isNotesSearchIndex),
@@ -46,7 +70,7 @@ async function loadDeck(archiveLocale: 'en' | 'vi', searchIndexUrl: string, curr
   const deck = lines[archiveLocale].flatMap(({ slug, text }) => {
     const note = notes.get(slug)
     // A line whose note was renamed or unpublished is skipped rather than linking to a 404.
-    return note && slug !== current
+    return note
       ? [{ slug, text, title: note.title, minutes: note.readingMinutes, topic: note.topic ?? null }]
       : []
   })
@@ -65,31 +89,68 @@ export default function NotesStartLine({ initial, archiveLocale, searchIndexUrl,
   const deck = useRef<{ lines: StartLine[]; next: number } | null>(null)
   const busy = useRef(false)
 
+  const figureRef = useRef<HTMLElement>(null)
+
+  const swapTo = useCallback(async (next: StartLine, keepHeight: boolean) => {
+    writeSeen(archiveLocale, markSeen(readSeen()[archiveLocale] ?? [], next.slug))
+    // A line swapped in on arrival keeps the box at least as tall as before, so the page below does not jump up.
+    const figure = figureRef.current
+    if (keepHeight && figure) figure.style.minHeight = `${figure.offsetHeight}px`
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLine(next)
+      return
+    }
+    setLeaving(true)
+    await new Promise((resolve) => window.setTimeout(resolve, OUT_MS))
+    setLine(next)
+    setLeaving(false)
+  }, [archiveLocale])
+
+  useEffect(() => {
+    let cancelled = false
+    const seen = readSeen()[archiveLocale] ?? []
+    if (!seen.includes(initial.slug)) {
+      writeSeen(archiveLocale, markSeen(seen, initial.slug))
+      return
+    }
+    busy.current = true
+    loadDeck(archiveLocale, searchIndexUrl)
+      .then(async (lines) => {
+        if (cancelled || lines.length === 0) return
+        const pick = pickVisitLine(lines.map((l) => l.slug), seen, initial.slug)
+        const next = lines.find((l) => l.slug === pick.slug)
+        deck.current = { lines: playOrder(lines, pick.slug), next: 0 }
+        if (!next || next.slug === initial.slug) return
+        writeSeen(archiveLocale, pick.seen)
+        track('notes_start_line_shuffle', { content_surface: 'notes', content_slug: next.slug, source: 'visit' })
+        await swapTo(next, true)
+      })
+      .catch(() => {
+        // The page's own line stays; "Another line" will try again.
+      })
+      .finally(() => {
+        busy.current = false
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [archiveLocale, searchIndexUrl, initial.slug, swapTo])
+
   async function showAnother() {
     if (busy.current) return
     busy.current = true
     setTurns((n) => n + 1)
     try {
-      deck.current ??= { lines: await loadDeck(archiveLocale, searchIndexUrl, initial.slug), next: 0 }
+      deck.current ??= { lines: playOrder(await loadDeck(archiveLocale, searchIndexUrl), initial.slug), next: 0 }
       const { lines } = deck.current
-      if (lines.length === 0) {
+      if (lines.length < 2) {
         setUnavailable(true)
         return
       }
-      // The initial line goes back in at the end of each round, so every line comes up once per round.
-      const round = [...lines, initial]
-      const next = round[deck.current.next % round.length]!
+      const next = lines[deck.current.next % lines.length]!
       deck.current.next += 1
-      track('notes_start_line_shuffle', { content_surface: 'notes', content_slug: next.slug })
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setLine(next)
-        return
-      }
-      setLeaving(true)
-      await new Promise((resolve) => window.setTimeout(resolve, OUT_MS))
-      setLine(next)
-      setLeaving(false)
+      track('notes_start_line_shuffle', { content_surface: 'notes', content_slug: next.slug, source: 'click' })
+      await swapTo(next, false)
     } catch {
       setUnavailable(true)
     } finally {
@@ -102,7 +163,7 @@ export default function NotesStartLine({ initial, archiveLocale, searchIndexUrl,
       <h2 id="notes-line-heading" className="notes-line__heading">
         {labels.heading}
       </h2>
-      <figure id="notes-line-figure" className="notes-line__figure" data-leaving={leaving || undefined} aria-live="polite">
+      <figure ref={figureRef} id="notes-line-figure" className="notes-line__figure" data-leaving={leaving || undefined} aria-live="polite">
         <div key={line.slug} className="notes-line__body">
           <span className="notes-line__mark" aria-hidden="true">
             “
