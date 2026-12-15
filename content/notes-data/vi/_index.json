@@ -390,18 +390,20 @@
     },
     {
       "slug": "half-light-half-shadow",
-      "title": "Sự hiện diện vững vàng: uy lực lặng lẽ của người biết giữ cân bằng",
-      "summary": "Có người không tranh chỗ trong căn phòng, nhưng sự hiện diện của họ làm căn phòng tự điều chỉnh. Bài viết nhìn sự vững vàng lặng lẽ theo hướng thực tế: vì sao chỉ mềm có thể bị lấn, chỉ sắc có thể gây tổn thương, và sự trưởng thành nằm ở việc giữ được cả ấm áp lẫn ranh giới bằng phán đoán rõ.",
-      "cardSummary": "Sự vững vàng thật giữ được cả ấm áp và ranh giới mà không nghiêng về cực đoan.",
+      "title": "Làm sao để cứng rắn ở chỗ làm mà không thành người khó chịu",
+      "summary": "Hiền quá thì bị lấn, gắt quá thì mất người. Nghiên cứu về tính quyết đoán nói gì và cách nói \"không\" một lần, rõ ràng khi họp sprint, review code hay lúc sự cố.",
+      "readingMinutes": 6,
+      "cardSummary": "Hiền quá hay gắt quá đều phải trả giá ở chỗ làm. Nói rõ điều cần làm một lần, kèm lý do, rồi hỏi lại người kia thấy thế nào.",
       "tags": [
         "Suy ngẫm",
-        "Triết lý sống",
-        "Sức mạnh thầm lặng",
-        "Phần bóng tối",
-        "Làm chủ bản thân",
-        "Bình thản"
+        "Công sở",
+        "Giao tiếp",
+        "Ranh giới",
+        "Lãnh đạo",
+        "Tự nhận thức"
       ],
-      "date": "2026-07-28"
+      "date": "2026-07-28",
+      "updated": "2026-12-15"
     },
     {
       "slug": "hanh-phuc-nhan-vien-den-tu-ket-qua",
@@ -445,18 +447,20 @@
     },
     {
       "slug": "how-people-actually-work",
-      "title": "Cách con người thật sự vận hành: mười lăm ghi chú nhỏ về tâm trí",
-      "summary": "Con người hiếm khi phản ứng chỉ bằng dữ kiện. Họ phản ứng bằng cảm xúc, niềm tin và những câu chuyện đã có sẵn trong đầu. Bài viết gom mười lăm quan sát về ký ức, kiểm soát, giận dữ, kỳ vọng, niềm tin và hồi phục, với ví dụ công sở và đời sống để mình rõ hơn với người khác và dịu hơn với chính mình.",
-      "cardSummary": "Con người được dẫn bởi dữ kiện, cảm xúc, niềm tin và câu chuyện cùng một lúc.",
+      "title": "Bốn điều về tâm lý con người giúp làm việc với đồng nghiệp dễ hơn",
+      "summary": "Tin nhắn ngắn đọc ra lạnh hơn ý người viết, estimate hay trễ, người ta giữ thể diện trước khi đổi ý, xả giận làm giận thêm. Nghiên cứu nói gì và cách áp dụng.",
+      "readingMinutes": 6,
+      "cardSummary": "Bốn phát hiện tâm lý học về cách con người phản ứng ở chỗ làm, mỗi điều gắn với một cảnh quen: review, estimate, họp thiết kế, tin nhắn lúc khuya.",
       "tags": [
-        "Suy ngẫm",
         "Tâm lý học",
-        "Hành vi con người",
-        "Trí tuệ cảm xúc",
+        "Công sở",
+        "Giao tiếp",
+        "Làm việc nhóm",
         "Tự nhận thức",
-        "Triết lý sống"
+        "Trí tuệ cảm xúc"
       ],
-      "date": "2026-07-24"
+      "date": "2026-07-24",
+      "updated": "2026-12-15"
     },
     {
       "slug": "human-vs-ai-brain-elasticity",
@@ -830,9 +834,10 @@
     },
     {
       "slug": "roads-to-c-level",
-      "title": "C-Level ở Big Corp học gì trước khi lên ghế: năm con đường thực tế",
-      "summary": "Ở tầng lãnh đạo, tiềm năng chưa đủ; người ta cần bằng chứng. Bạn đã quản lý P&L, chịu trách nhiệm doanh thu, quyết định khi dữ liệu chưa đủ, dẫn dắt liên phòng ban và quản trị rủi ro chưa? Bài viết đi qua năm con đường quen thuộc tới C-level trong tập đoàn lớn — FMCG, Tech, Finance, Consulting và Legal/Risk — cùng vai trò thật của MBA/Master và bước chuyển từ chuyên môn sang tư duy chủ doanh nghiệp.",
-      "cardSummary": "Năng lực lãnh đạo được xây bằng bằng chứng, phạm vi và business judgement, không chỉ chức danh.",
+      "title": "Làm sao để lên C-level như CTO, CEO ở công ty lớn?",
+      "summary": "Lãnh đạo cấp C ở tập đoàn lớn trung bình 57 tuổi và từng làm qua gần ba mảng. Họ đã đi lên bằng đường nào, và dev 25-35 tuổi làm được gì ngay trong năm nay?",
+      "readingMinutes": 7,
+      "cardSummary": "Ghế C-level ở công ty lớn thường đến muộn, với người đã làm qua nhiều mảng và từng cầm một khối kinh doanh. Với dev 25-35 tuổi, năm nay nên bắt đầu từ chuyện hiểu công ty kiếm tiền ra sao.",
       "tags": [
         "Sự nghiệp",
         "Lãnh đạo",
@@ -841,7 +846,8 @@
         "MBA",
         "Phát triển bản thân"
       ],
-      "date": "2026-07-12"
+      "date": "2026-07-12",
+      "updated": "2026-12-15"
     },
     {
       "slug": "salary-is-seed-capital",
@@ -860,18 +866,20 @@
     },
     {
       "slug": "same-facts-different-story",
-      "title": "Cùng một sự thật, khác một cách kể: vị trí và ngôn ngữ đổi trải nghiệm",
-      "summary": "Cùng một sự kiện có thể mang cảm giác khác nhau tùy vào chỗ mình đứng và cách mình gọi tên nó. Bài viết dùng ví dụ công sở, sơ đồ đơn giản và bài học “recalculating route” từ bản đồ để nói về hai núm vặn ta thường vẫn còn chạm được: góc nhìn và ngôn ngữ.",
-      "cardSummary": "Dữ kiện quan trọng, nhưng vị trí và ngôn ngữ định hình trải nghiệm mình sống trong đó.",
+      "title": "Framing effect là gì? Cùng một con số, nói khác đi là quyết định khác",
+      "summary": "Framing effect: cùng một sự thật, kể theo phần được hay phần mất là người nghe chọn khác. Nghiên cứu nói gì, và cách viết status, báo cáo sự cố cho đủ hai mặt.",
+      "readingMinutes": 6,
+      "cardSummary": "Cùng một con số, kể theo phần được hay phần mất là đủ đổi quyết định của cả team. Hai thói quen giúp status và báo cáo sự cố cho người đọc thấy đủ hai mặt.",
       "tags": [
-        "Phát triển bản thân",
         "Góc nhìn",
         "Giao tiếp",
         "Tư duy lại",
-        "Bản lĩnh",
-        "Suy ngẫm"
+        "Ra quyết định",
+        "Tâm lý học",
+        "Công sở"
       ],
-      "date": "2026-07-19"
+      "date": "2026-07-19",
+      "updated": "2026-12-15"
     },
     {
       "slug": "sense",
@@ -931,18 +939,20 @@
     },
     {
       "slug": "solitude-of-great-minds",
-      "title": "Sức mạnh lặng lẽ của người biết đi một mình",
-      "summary": "Ta dễ đọc sai những người thấy ổn khi ở một mình. Đôi khi họ chỉ đã học cách đặt giá trị bên trong, giữ ranh giới và quan sát kỹ trước khi tin. Bài viết nhìn sự một mình mà không lãng mạn hóa nó: vì sao solitude khác loneliness, độc lập có thể trở thành vững vàng ra sao, và vì sao sức mạnh vẫn cần sự mở lòng.",
-      "cardSummary": "Một mình có thể trở thành vững vàng khi đi cùng giá trị bên trong và ranh giới lành mạnh.",
+      "title": "Thích ở một mình có phải là cô đơn không?",
+      "summary": "Thời gian một mình do mình chọn giúp bớt căng thẳng mà không làm mình cô đơn hơn. Nghiên cứu nói gì, và dev, lead giữ giờ tập trung cho mình và team ra sao.",
+      "readingMinutes": 6,
+      "cardSummary": "Ở một mình do mình chọn giúp bớt căng thẳng và có chỗ cho việc khó. Ở một mình vì không còn lựa chọn mới là lúc cô đơn bắt đầu.",
       "tags": [
         "Cô đơn",
-        "Giá trị bản thân",
-        "Sống độc lập",
-        "Nội tâm",
-        "Chữa lành",
-        "Suy ngẫm"
+        "Tập trung",
+        "Năng suất",
+        "Tâm lý học",
+        "Lãnh đạo",
+        "Phát triển bản thân"
       ],
-      "date": "2026-07-10"
+      "date": "2026-07-10",
+      "updated": "2026-12-15"
     },
     {
       "slug": "start-new-behaviors-in-boring-easy-mode",
@@ -1164,18 +1174,20 @@
     },
     {
       "slug": "the-quiet-art-of-letting-go",
-      "title": "Nghệ thuật buông lặng lẽ: bảy chuyển động của một tâm trí trưởng thành",
-      "summary": "Buông không phải là thụ động. Đó là kỹ năng trưởng thành để biết điều gì là phần mình cần mang, điều gì thuộc về người khác, và điều gì cần được đặt xuống để đời sống tiếp tục đi. Bài viết bỏ màu xa vời và nhìn sự trưởng thành bằng ngôn ngữ gần gũi hơn: bớt tranh cãi, bớt sửa người khác, rõ ranh giới và chú ý nhiều hơn tới điều đang thật sự ở đây.",
-      "cardSummary": "Buông là kỹ năng mang phần của mình và đặt xuống phần không còn thuộc về mình.",
+      "title": "Khi nào nên buông một dự án hay mục tiêu đã làm dở?",
+      "summary": "Làm dở bốn tháng rồi có nên làm tiếp? Nghiên cứu về chi phí chìm và cách buông mục tiêu nói gì, cùng một câu hỏi giúp dev, lead quyết dừng hay đi tiếp.",
+      "readingMinutes": 6,
+      "cardSummary": "Dừng một mục tiêu không còn đem lại gì mới là nửa đầu của buông. Nửa sau là chọn mục tiêu tiếp theo, càng sớm càng tốt.",
       "tags": [
         "Phát triển bản thân",
         "Buông bỏ",
-        "Trưởng thành",
-        "Chánh niệm",
-        "Bình an nội tâm",
-        "Suy ngẫm"
+        "Ra quyết định",
+        "Mục tiêu",
+        "Sự nghiệp",
+        "Tâm lý học"
       ],
-      "date": "2026-07-15"
+      "date": "2026-07-15",
+      "updated": "2026-12-15"
     },
     {
       "slug": "the-space-between-feeling-and-doing",
@@ -1236,18 +1248,20 @@
     },
     {
       "slug": "things-no-one-teaches-you",
-      "title": "Những điều trải nghiệm dần dạy mình",
-      "summary": "Có những bài học khó truyền qua lời khuyên. Chúng đến từ các mẫu hình mình nhận ra theo thời gian: đọc hành vi thay vì một khoảnh khắc, giữ ranh giới, giúp đúng lúc, hứa ít hơn và làm nhiều hơn, giữ lại một phần như sự tự trọng chứ không phải lạnh lùng. Đây không phải hoài nghi; đó là cách bình tĩnh hơn để sống với người khác, giới hạn và chính mình.",
-      "cardSummary": "Trải nghiệm dạy chậm: đọc mẫu hình, giữ ranh giới và tử tế mà không tùy tiện.",
+      "title": "Những điều không ai dạy bạn khi đi làm",
+      "summary": "Bốn chuyện phải đi làm vài năm mới thấm: giữ uy tín ở team mới, góp ý thẳng mà không phũ, ngủ đủ trước release và nên làm gì khi đồng nghiệp hỏi vay tiền.",
+      "readingMinutes": 5,
+      "cardSummary": "Uy tín ở team mới, góp ý trong code review, giấc ngủ trước release và chuyện cho đồng nghiệp vay tiền. Bốn điều không có trong tài liệu onboarding.",
       "tags": [
-        "Suy ngẫm",
-        "Triết lý sống",
+        "Sự nghiệp",
         "Bài học cuộc sống",
+        "Làm việc nhóm",
         "Ranh giới",
-        "Trí tuệ",
-        "Làm chủ bản thân"
+        "Tài chính cá nhân",
+        "Giấc ngủ"
       ],
-      "date": "2026-07-30"
+      "date": "2026-07-30",
+      "updated": "2026-12-15"
     },
     {
       "slug": "think-and-grow-rich-napoleon-hill",
@@ -1373,9 +1387,10 @@
     },
     {
       "slug": "wedding-prep-for-grooms",
-      "title": "Cẩm nang chuẩn bị cưới cho chú rể: từng giai đoạn và ngân sách tại Việt Nam",
-      "summary": "Đám cưới không chỉ là một ngày. Đó là một dự án nhiều tháng, có gia đình hai bên, nghi lễ, logistics và ngân sách có thể lên tới hàng trăm triệu đồng. Bài viết đi qua giai đoạn tìm hiểu, ra mắt, dạm ngõ, ăn hỏi, đám cưới, trăng mật, bảng chi phí từng dòng, cách phân bổ, các khoản nhà trai thường chuẩn bị, mẹo tiết kiệm và sự chu đáo quan trọng hơn cả tiền.",
-      "cardSummary": "Một kế hoạch cưới chu đáo cần cân bằng ngân sách, gia đình, logistics và sự quan tâm.",
+      "title": "Chú rể cần chuẩn bị gì cho đám cưới? Các bước, chi phí và đăng ký kết hôn",
+      "summary": "Chú rể cần lo gì khi cưới: các bước từ dạm ngõ tới lễ cưới, cách tính tiền tiệc theo số bàn, nói chuyện sính lễ và đăng ký kết hôn miễn phí ở UBND xã.",
+      "readingMinutes": 9,
+      "cardSummary": "Chốt danh sách khách trước, tính tiền tiệc theo số bàn, nói chuyện sính lễ sớm và đừng quên đăng ký kết hôn.",
       "tags": [
         "Cưới hỏi",
         "Chi phí đám cưới",
@@ -1384,7 +1399,8 @@
         "Hôn nhân",
         "Kế hoạch cuộc sống"
       ],
-      "date": "2026-06-20"
+      "date": "2026-06-20",
+      "updated": "2026-12-15"
     },
     {
       "slug": "what-if-i-found-a-startup",
@@ -1930,11 +1946,12 @@
     },
     {
       "slug": "tam-ly-mua-nha-tranh-bay-nguoi-ban",
-      "title": "Tâm lý khi mua nhà: giữ khoảng lùi trước các áp lực chốt nhanh",
-      "summary": "Khi mua nhà, cảm xúc là điều tự nhiên: thích một căn, sợ lỡ cơ hội, ngại làm người khác thất vọng hoặc bị cuốn theo câu chuyện khan hiếm. Bài này giữ lại các cơ chế tâm lý thường gặp như FOMO, neo giá, khan hiếm giả, áp lực thời gian và cách tạo khoảng lùi bằng checklist, dữ kiện so sánh, thời gian ngủ qua đêm và một người phản biện đáng tin cậy.",
-      "cardSummary": "Cảm xúc khi mua nhà là bình thường; khoảng lùi mới giúp quyết định bền hơn.",
+      "title": "Mua nhà bị hối đặt cọc, làm sao để không chốt vội?",
+      "summary": "Môi giới hối cọc, \"chỉ còn 2 căn\", có khách khác đang hỏi: tâm lý mua nhà nào khiến mình dễ xuôi theo, nghiên cứu nói gì và vài luật nhỏ để không chốt vội.",
+      "cardSummary": "Bị hối cọc thì chỉ vào luật đã viết sẵn. Căn nhà tốt vẫn còn đó sau một đêm, còn quyết định vội thì khó rút lại.",
       "date": "2026-06-06",
-      "readingMinutes": 18,
+      "updated": "2026-12-15",
+      "readingMinutes": 8,
       "tags": [
         "Bất động sản",
         "Tâm lý",
@@ -2006,11 +2023,12 @@
     },
     {
       "slug": "phap-ly-bat-dong-san-nhung-dieu-can-biet",
-      "title": "Pháp lý bất động sản: những gì cần kiểm tra trước khi xuống tiền",
-      "summary": "Pháp lý không phải phần hấp dẫn nhất khi mua nhà, nhưng lại là phần giúp bảo vệ nhiều năm tích lũy. Bài này giữ lại checklist kiểm tra giấy chứng nhận, chủ sở hữu, tình trạng thế chấp, đồng sở hữu, tranh chấp, quy hoạch, đặt cọc, công chứng và các dấu hiệu cần hỏi thêm người có chuyên môn trước khi giao dịch.",
-      "cardSummary": "Đi chậm ở bước pháp lý có thể giúp mình ngủ yên trong nhiều năm sau.",
+      "title": "Kiểm tra pháp lý nhà đất trước khi đặt cọc mua nhà",
+      "summary": "Đọc sổ đỏ, sổ hồng thế nào, tra thế chấp và quy hoạch ở đâu, ai đủ quyền ký bán. Hướng dẫn kiểm tra pháp lý trước khi cọc, theo luật đã đối chiếu 15/12/2026.",
+      "cardSummary": "Ảnh sổ hồng gửi qua Zalo trông sạch chưa chắc căn nhà đã sạch. Đọc đúng bốn dòng trên sổ và hỏi đúng nơi trước khi chuyển tiền.",
       "date": "2026-06-03",
-      "readingMinutes": 12,
+      "updated": "2026-12-15",
+      "readingMinutes": 10,
       "tags": [
         "Pháp lý",
         "Bất động sản",
