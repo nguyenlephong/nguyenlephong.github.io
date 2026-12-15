@@ -117,11 +117,11 @@ export function normalizeText(text: string): string {
     .replace(/[̀-ͯ]/g, '')
     .replace(/đ/gi, 'd')
     .toLowerCase()
-    .replace(/[^a-z0-9+#./\-]+/g, ' ')
+    .replace(/[^a-z0-9+#./-]+/g, ' ')
     .replace(/\s+/g, ' ')
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, String.raw`\$&`)
 
 // A phrase counts only as a whole word: "ts" must not fire inside "results", "js" not inside "node.js".
 const PATTERNS = new Map(
