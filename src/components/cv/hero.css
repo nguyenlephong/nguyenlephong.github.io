@@ -145,6 +145,7 @@
 }
 .social-link {
   display: inline-flex; align-items: center; gap: 0.4rem;
+  border: 0; padding: 0; background: none; font-family: inherit; cursor: pointer;
   min-height: 44px; /* tap target; the row's negative margin keeps the visual rhythm */
   font-size: var(--text-sm);
   color: var(--fg-muted);

@@ -3,13 +3,14 @@ import type { ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { LuDownload, LuArrowRight, LuMail } from 'react-icons/lu'
+import { LuDownload, LuArrowRight, LuMail, LuListChecks } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
 import { displayName } from '@/app/seo.config'
 import { email, social } from '@/content/social'
 import { track } from '@/lib/analytics'
 import HeroTopology from './HeroTopology'
 import { openCaseFile } from './CaseFile'
+import { FitButton } from '@/components/fit/FitTrigger'
 
 // The BonBon story only exists in English and Vietnamese.
 const BONBON_NOTE = '/notes/the-quiet-engineering-behind-bonbons-500k-round'
@@ -97,6 +98,11 @@ export default function Hero() {
             <SocialLink href={social.github} label="GitHub" platform="github">
               <FaGithub size={15} aria-hidden="true" />
             </SocialLink>
+            <li>
+              <FitButton source="hero" className="social-link">
+                <LuListChecks size={15} aria-hidden="true" /> {t('fitCta')}
+              </FitButton>
+            </li>
           </ul>
         </div>
 

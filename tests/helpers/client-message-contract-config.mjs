@@ -44,6 +44,7 @@ const CLIENT_PROVIDER_CONSUMER_ROUTES = {
   "src/components/cv/Hero.tsx": "home",
   "src/components/cv/Projects.tsx": "home",
   "src/components/cv/Summary.tsx": "home",
+  "src/components/fit/FitTrigger.tsx": "home",
   "src/components/font/FontSwitcher.tsx": "site",
   "src/components/gallery/GalleryGrid.tsx": "gallery",
   "src/components/gallery/GalleryLightbox.tsx": "gallery",

@@ -93,7 +93,8 @@
       "logiupNote": "SaaS logistics multi-tenant",
       "primedataMeta": "trước đó · <date>07/2020 – 04/2024</date>",
       "primedataNote": "sản phẩm CDP · dẫn team front-end"
-    }
+    },
+    "fitCta": "Đang tuyển? Check độ khớp với JD của bạn"
   },
   "Sections": {
     "aboutTitle": "Tôi làm những hệ thống mà sai một bước là mất tiền hoặc mất lòng tin.",
@@ -322,7 +323,12 @@
     "linksLabel": "Liên kết",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "resumePdf": "CV (PDF)"
+    "resumePdf": "CV (PDF)",
+    "teamLabel": "Gửi cho team",
+    "fitCheck": "Check độ khớp với JD",
+    "copyBrief": "Copy tóm tắt để chuyển tiếp",
+    "briefCopied": "Đã copy tóm tắt",
+    "briefFailed": "Trình duyệt chặn copy."
   },
   "SEO": {
     "home": {
