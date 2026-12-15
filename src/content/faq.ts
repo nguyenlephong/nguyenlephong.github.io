@@ -11,10 +11,6 @@ export const faq: Record<string, FaqBook> = {
     title: 'I would ask about the three roles and the seven months too.',
     items: [
       {
-        q: 'What role are you looking for, and where?',
-        a: 'Staff or Principal Engineer, Lead Fullstack or Product Engineer, or Engineering Manager. I am based in Ho Chi Minh City and can work there or remotely on UTC+7. I do my best work on a product real users depend on, with a team that wants to keep shipping.',
-      },
-      {
         q: 'How do you hold three roles at once?',
         a: 'Zalo PC is my full-time job: I am Lead there, own sync, backup and storage on the desktop client, and since November 2026 also lead the Core team. LogiUP, where I am Tech Lead for a team of four, and BonBon Mobility, which I co-founded, take the time outside Zalo. Both are set up so work does not wait on me: the architecture and team rules live in written specs, and at BonBon I have two co-founders beside me. If the role you are hiring for needs some of that time back, I will say so in the first call and we can work out what changes.',
       },
@@ -35,10 +31,6 @@ export const faq: Record<string, FaqBook> = {
   vi: {
     title: 'Nếu tôi là người tuyển, tôi cũng sẽ hỏi về ba vai trò cùng lúc và bảy tháng ở NDSVN.',
     items: [
-      {
-        q: 'Đang tìm vị trí nào, làm ở đâu?',
-        a: 'Tôi tìm vị trí Staff/Principal Engineer, Lead Fullstack / Product Engineer hoặc Engineering Manager. Chỗ làm ở TP. Hồ Chí Minh, hoặc remote theo giờ UTC+7. Tôi làm tốt nhất ở những sản phẩm có người dùng trông vào mỗi ngày, cùng một team muốn ship đều tay.',
-      },
       {
         q: 'Làm cùng lúc ba vai trò thì chia thời gian thế nào?',
         a: 'Zalo PC là việc toàn thời gian của tôi: tôi làm Lead, phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core. LogiUP (Tech Lead, team bốn người) và BonBon Mobility (đồng sáng lập) tôi làm trong phần thời gian còn lại. Hai chỗ này đều dựng để việc không phải chờ tôi: kiến trúc và cách team làm việc đều viết thành spec, còn ở BonBon tôi có hai người đồng sáng lập đi cùng. Nếu vị trí bên bạn cần lấy lại một phần thời gian đó, tôi sẽ nói rõ ngay buổi đầu để hai bên cùng tính.',
