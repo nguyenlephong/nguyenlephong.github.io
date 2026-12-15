@@ -17,6 +17,13 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
       for (const field of ['name', 'kind', 'role', 'period', 'context']) {
         assert.ok(c[field]?.trim(), `${locale} ${key}.${field}`);
       }
+      // A case is told either as three stories (problem, call, result) or as decisions and outcomes.
+      if (c.stories) {
+        assert.equal(Object.keys(c.stories).length, 3, `${locale} ${key}.stories`);
+        for (const story of Object.values(c.stories)) assert.ok(story.title?.trim() && Object.keys(story.body).length >= 2, `${locale} ${key} story`);
+        assert.equal(c.decisions, undefined, `${locale} ${key} mixes stories and decisions`);
+        continue;
+      }
       assert.equal(Object.keys(c.decisions).length, 3, `${locale} ${key}.decisions`);
       // Plain sentences, not the "X, over Y, because Z" formula (MEP-23).
       for (const line of Object.values(c.decisions)) {
@@ -39,16 +46,20 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
     assert.match(Projects.vac.proof, /12/, `${locale} vac proof`);
 
     const logiup = JSON.stringify(Projects.logiup);
-    assert.equal(Object.keys(Projects.logiup.outcome).length, 3);
+    if (!Projects.logiup.stories) assert.equal(Object.keys(Projects.logiup.outcome).length, 3);
     // A row whose only content is "no public link" is not evidence (MEP-23).
     assert.equal(Projects.logiup.evidenceNote, undefined, `${locale} logiup evidenceNote`);
-    for (const fact of [/9/, /\b6\b|>6</, /31/, /\b8\b/, /OAuth 2\.1\/OIDC/, /Electron/, /2026/]) {
+    for (const fact of [/11/, /51[.,]5/, /OAuth 2\.1\/OIDC/, /Electron/, /2026/]) {
       assert.match(logiup, fact, `${locale} logiup ${fact}`);
     }
 
     const bonbon = JSON.stringify(Projects.bonbon);
-    assert.equal(Object.keys(Projects.bonbon.outcome).length, 3);
-    for (const fact of [/12/, /100/, /Wash3000/, /Tasco/, /GenAI Fund/, /500|50 ?万|50만/, /4[.,]3|430/, /OWASP/]) {
+    if (!Projects.bonbon.stories) assert.equal(Object.keys(Projects.bonbon.outcome).length, 3);
+    // The release-process line (OWASP) went with the decisions when BonBon moved to stories.
+    const bonbonFacts = [/100/, /Wash3000/, /Tasco/, /GenAI Fund/, /500|50 ?万|50만/, /4[.,]3|430/];
+    if (!Projects.bonbon.stories) bonbonFacts.push(/OWASP/);
+    assert.doesNotMatch(bonbon, /pentest|intrusion|침투|渗透|ペネトレーション/, `${locale} bonbon unverified pentest`);
+    for (const fact of bonbonFacts) {
       assert.match(bonbon, fact, `${locale} bonbon ${fact}`);
     }
     assert.match(bonbon, /pre-seed|プレシード|프리시드/);
@@ -63,17 +74,17 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
   const vi = JSON.parse(await read('messages/vi.json'));
   assert.equal(
     en.Sections.projectsTitle,
-    'Two systems where I made the architecture calls and lived with them.',
+    'Hard problems I solved at LogiUP and BonBon.',
   );
-  assert.equal(vi.Sections.projectsTitle, 'Hai hệ thống tôi quyết kiến trúc, đúng sai đều do tôi gánh.');
-  for (const line of [...Object.values(en.Projects.logiup.decisions), ...Object.values(en.Projects.bonbon.decisions)]) {
+  assert.equal(vi.Sections.projectsTitle, 'Những bài toán khó tôi đã giải ở LogiUP và BonBon.');
+  for (const line of [...Object.values(en.Projects.logiup.decisions ?? {}), ...Object.values(en.Projects.bonbon.decisions ?? {})]) {
     assert.doesNotMatch(line, /\bbecause\b/, line);
     assert.ok(line.length <= 100, `one line at 1440: ${line}`);
   }
-  assert.match(en.Projects.bonbon.outcome[0], /^BonBon won Tasco Foundry Wash3000/);
-  assert.match(en.Projects.bonbon.outcome[1], /\$500K<\/b> pre-seed round led by Tasco/);
+  assert.match(en.Projects.bonbon.context, /BonBon won Tasco Foundry Wash3000/);
+  assert.match(en.Projects.bonbon.context, /\$500K<\/b> pre-seed round led by Tasco/);
   assert.match(en.Projects.bonbon.context, /4\.3M users<\/b> as of April 2026/);
-  assert.match(vi.Projects.bonbon.outcome[1], /500\.000 USD/);
+  assert.match(vi.Projects.bonbon.context, /500\.000 USD/);
   assert.doesNotMatch(JSON.stringify(en.Projects), /revenue|GMV|live pilot/);
 });
 
@@ -163,7 +174,7 @@ test('case files and the smaller entries are wired to the map and tracked on vie
     'Tech Lead and system architect',
     'Electron desktop',
     'OAuth 2.1/OIDC',
-    '31 typed API endpoints',
+    '11 days after the spec',
     'Wash3000',
     '$500K pre-seed round led by Tasco',
     '4.3M users',

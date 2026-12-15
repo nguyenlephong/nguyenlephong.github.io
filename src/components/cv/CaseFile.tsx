@@ -20,6 +20,10 @@ const OPEN_EVENT = 'casefile:open'
 // The BonBon story only exists in English and Vietnamese.
 const BONBON_NOTE = '/notes/the-quiet-engineering-behind-bonbons-500k-round'
 
+// Project detail (context, stories, the smaller entries' proof lines) is on hold until the
+// figures are clearer: the copy stays in messages and shows only under `next dev` for review.
+export const SHOW_PROJECT_DETAIL = process.env.NODE_ENV === 'development'
+
 export const caseFileId = (key: CaseFileKey): string => `case-${key}`
 
 // shortcut: module-level, so a client-side return to the page does not re-send views.
@@ -157,6 +161,13 @@ export default function CaseFile({ id, project }: Props) {
 
   const decisions = lines('decisions').map(t)
   const outcome = lines('outcome')
+  const stories: string[] = []
+  while (projects.has(`${id}.stories.${stories.length}.title`)) stories.push(`stories.${stories.length}`)
+  const paragraphs = (key: string) => {
+    const out: string[] = []
+    while (projects.has(`${id}.${key}.${out.length}`)) out.push(`${key}.${out.length}`)
+    return out
+  }
 
   return (
     <article ref={articleRef} id={caseFileId(id)} className="case-file" aria-labelledby={`${caseFileId(id)}-title`}>
@@ -186,32 +197,54 @@ export default function CaseFile({ id, project }: Props) {
 
       <div className="case-text">
         <dl className="case-spec">
-          <div className="case-row">
-            <dt>{labels('context')}</dt>
-            <dd>{rich('context')}</dd>
-          </div>
-          <div className="case-row">
-            <dt>{labels('decisions')}</dt>
-            <dd>
-              <ul className="case-list case-decisions">
-                {decisions.map((line, i) => (
-                  <li key={line} data-cue={i === CUES[id].index ? '' : undefined}>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-          <div className="case-row">
-            <dt>{labels('outcome')}</dt>
-            <dd>
-              <ul className="case-list case-outcome">
-                {outcome.map((key) => (
-                  <li key={key}>{rich(key)}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
+          {SHOW_PROJECT_DETAIL && (
+            <>
+              <div className="case-row">
+                <dt>{labels('context')}</dt>
+                <dd>{rich('context')}</dd>
+              </div>
+              {stories.length > 0 ? (
+                // A case told as stories: each row is one problem, the call made and what it changed.
+                stories.map((story, i) => {
+                  return (
+                    <div key={story} className="case-row case-story">
+                      <dt data-cue={i === CUES[id].index ? '' : undefined}>{t(`${story}.title`)}</dt>
+                      <dd>
+                        {paragraphs(`${story}.body`).map((p) => (
+                          <p key={p}>{rich(p)}</p>
+                        ))}
+                      </dd>
+                    </div>
+                  )
+                })
+              ) : (
+                <>
+                  <div className="case-row">
+                    <dt>{labels('decisions')}</dt>
+                    <dd>
+                      <ul className="case-list case-decisions">
+                        {decisions.map((line, i) => (
+                          <li key={line} data-cue={i === CUES[id].index ? '' : undefined}>
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div className="case-row">
+                    <dt>{labels('outcome')}</dt>
+                    <dd>
+                      <ul className="case-list case-outcome">
+                        {outcome.map((key) => (
+                          <li key={key}>{rich(key)}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                </>
+              )}
+            </>
+          )}
           {/* Only BonBon has public links; a row that says "no link" is not evidence. */}
           {id === 'bonbon' && (
             <div className="case-row">

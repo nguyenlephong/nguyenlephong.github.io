@@ -424,7 +424,7 @@ def verify_pdf(output: Path) -> None:
         "Tech Lead and system architect",
         "Electron desktop",
         "OAuth 2.1/OIDC",
-        "31 typed API endpoints",
+        "11 days after the spec",
         "Wash3000",
         "$500K pre-seed round led by Tasco",
         "sync v2",

@@ -47,19 +47,19 @@ export const FIT_TERMS: FitTerm[] = [
   { id: 'terraform', label: 'Terraform', phrases: ['terraform', 'infrastructure as code', 'pulumi', 'cloudformation'], refs: [] },
 
   // Architecture
-  { id: 'architecture', label: 'System architecture', phrases: ['architecture', 'architect', 'system design', 'software design', 'technical design', 'kien truc', 'thiet ke he thong'], refs: ['case:logiup:o0', 'xp:ndsvn:3', 'case:logiup:d0'] },
-  { id: 'multiTenant', label: 'Multi-tenant SaaS', phrases: ['multi tenant', 'multi-tenant', 'multitenant', 'multi-tenancy', 'saas', 'tenant'], refs: ['case:logiup:d0', 'xp:ndsvn:1', 'xp:primedata:0'] },
-  { id: 'microservices', label: 'Microservices and micro-frontends', phrases: ['microservice', 'microservices', 'micro service', 'micro-frontend', 'micro frontend', 'microfrontend', 'module federation', 'service oriented'], refs: ['xp:ndsvn:3', 'case:logiup:o0'] },
+  { id: 'architecture', label: 'System architecture', phrases: ['architecture', 'architect', 'system design', 'software design', 'technical design', 'kien truc', 'thiet ke he thong'], refs: ['case:logiup:ctx', 'xp:ndsvn:3', 'case:logiup:s0'] },
+  { id: 'multiTenant', label: 'Multi-tenant SaaS', phrases: ['multi tenant', 'multi-tenant', 'multitenant', 'multi-tenancy', 'saas', 'tenant'], refs: ['case:logiup:ctx', 'xp:ndsvn:1', 'xp:primedata:0'] },
+  { id: 'microservices', label: 'Microservices and micro-frontends', phrases: ['microservice', 'microservices', 'micro service', 'micro-frontend', 'micro frontend', 'microfrontend', 'module federation', 'service oriented'], refs: ['xp:ndsvn:3'] },
   { id: 'distributed', label: 'Distributed systems and queues', phrases: ['distributed system', 'distributed systems', 'message queue', 'event driven', 'event-driven', 'idempotent', 'idempotency', 'retry', 'queue', 'bullmq', 'rabbitmq', 'eventual consistency'], refs: ['xp:ndsvn:2', 'xp:zaloLead:0', 'stack:2'] },
   { id: 'kafka', label: 'Kafka', phrases: ['kafka'], refs: [] },
   { id: 'sync', label: 'Data sync and offline', phrases: ['sync', 'synchronization', 'synchronisation', 'offline first', 'offline-first', 'real time', 'realtime', 'real-time', 'dong bo'], refs: ['xp:zaloLead:0', 'xp:zaloLead:2'] },
   { id: 'storage', label: 'Storage and backup', phrases: ['backup', 'storage', 'file system', 'restore', 'sao luu', 'luu tru'], refs: ['xp:zaloLead:1', 'xp:zaloLead:2'] },
-  { id: 'api', label: 'APIs and integrations', phrases: ['api design', 'rest api', 'restful', 'rest', 'api', 'apis', 'integration', 'integrations', 'third party', 'third-party', 'webhook', 'grpc', 'tich hop'], refs: ['xp:ndsvn:2', 'case:logiup:o1'] },
+  { id: 'api', label: 'APIs and integrations', phrases: ['api design', 'rest api', 'restful', 'rest', 'api', 'apis', 'integration', 'integrations', 'third party', 'third-party', 'webhook', 'grpc', 'tich hop'], refs: ['xp:ndsvn:2'] },
   { id: 'graphql', label: 'GraphQL', phrases: ['graphql'], refs: [] },
 
   // Security and money
   { id: 'security', label: 'Security', phrases: ['security', 'secure', 'owasp', 'pentest', 'penetration test', 'encryption', 'mtls', 'bao mat'], refs: ['xp:ndsvn:2', 'case:bonbon:ctx', 'xp:zaloLead:scope'] },
-  { id: 'auth', label: 'Authentication, OAuth and OIDC', phrases: ['authentication', 'authorization', 'oauth', 'oidc', 'openid', 'sso', 'single sign on', 'identity', 'iam', 'rbac', 'jwt', 'login', 'xac thuc', 'dang nhap', 'phan quyen'], refs: ['case:logiup:d1', 'case:logiup:d0', 'case:bonbon:d0'] },
+  { id: 'auth', label: 'Authentication, OAuth and OIDC', phrases: ['authentication', 'authorization', 'oauth', 'oidc', 'openid', 'sso', 'single sign on', 'identity', 'iam', 'rbac', 'jwt', 'login', 'xac thuc', 'dang nhap', 'phan quyen'], refs: ['case:logiup:ctx', 'case:bonbon:d0'] },
   { id: 'payments', label: 'Payments and banking', phrases: ['payment', 'payments', 'fintech', 'banking', 'bank', 'napas', 'wallet', 'thanh toan', 'ngan hang', 'vi dien tu'], refs: [] },
 
   // Front-end, desktop, mobile
@@ -67,18 +67,18 @@ export const FIT_TERMS: FitTerm[] = [
   { id: 'react', label: 'React', phrases: ['react', 'reactjs', 'react.js', 'redux', 'hooks'], refs: ['xp:ndsvn:3', 'xp:zaloLead:tech', 'pm:Vietnam Australia Center'] },
   { id: 'typescript', label: 'TypeScript', phrases: ['typescript', 'ts'], refs: ['xp:zaloLead:tech', 'stack:0'] },
   { id: 'javascript', label: 'JavaScript', phrases: ['javascript', 'js', 'es6', 'ecmascript'], refs: ['xp:primedata:1', 'xp:propman:scope'] },
-  { id: 'nextjs', label: 'Next.js', phrases: ['next.js', 'nextjs', 'next js', 'ssr', 'server side rendering'], refs: ['case:logiup:o0', 'xp:primedata:tech'] },
+  { id: 'nextjs', label: 'Next.js', phrases: ['next.js', 'nextjs', 'next js', 'ssr', 'server side rendering'], refs: ['xp:primedata:tech'] },
   { id: 'angular', label: 'Angular', phrases: ['angular'], refs: ['xp:ndsvn:3'] },
   { id: 'vue', label: 'Vue', phrases: ['vue', 'vue.js', 'vuejs', 'nuxt'], refs: [] },
   { id: 'designSystem', label: 'Design systems', phrases: ['design system', 'component library', 'storybook', 'ui kit', 'ui library'], refs: ['xp:zaloSenior:0'] },
-  { id: 'desktop', label: 'Desktop apps (Electron)', phrases: ['electron', 'desktop app', 'desktop application', 'desktop client', 'cross platform desktop', 'ung dung desktop'], refs: ['xp:zaloLead:scope', 'case:logiup:d1'] },
+  { id: 'desktop', label: 'Desktop apps (Electron)', phrases: ['electron', 'desktop app', 'desktop application', 'desktop client', 'cross platform desktop', 'ung dung desktop'], refs: ['xp:zaloLead:scope', 'case:logiup:ctx'] },
   { id: 'mobile', label: 'Mobile', phrases: ['mobile', 'react native', 'android', 'ios', 'mini app', 'kotlin', 'di dong'], refs: ['case:bonbon:ctx', 'xp:zaloSenior:2', 'xp:primedata:1'] },
   { id: 'flutter', label: 'Flutter', phrases: ['flutter', 'dart'], refs: [] },
   { id: 'swift', label: 'Swift', phrases: ['swift', 'swiftui', 'objective-c'], refs: [] },
 
   // Back-end languages and data
-  { id: 'node', label: 'Node.js', phrases: ['node.js', 'nodejs', 'node js', 'express', 'nestjs', 'nest.js'], refs: ['case:logiup:o0', 'xp:zaloLead:tech', 'stack:1'] },
-  { id: 'python', label: 'Python', phrases: ['python', 'fastapi', 'django', 'flask'], refs: ['case:logiup:o0', 'stack:1'] },
+  { id: 'node', label: 'Node.js', phrases: ['node.js', 'nodejs', 'node js', 'express', 'nestjs', 'nest.js'], refs: ['xp:zaloLead:tech', 'stack:1'] },
+  { id: 'python', label: 'Python', phrases: ['python', 'fastapi', 'django', 'flask'], refs: ['stack:1'] },
   { id: 'dotnet', label: '.NET and C#', phrases: ['.net', 'dotnet', 'c#', 'asp.net', 'csharp'], refs: ['xp:ndsvn:1', 'xp:ndsvn:tech'] },
   { id: 'java', label: 'Java and Spring', phrases: ['java', 'spring', 'spring boot', 'springboot'], refs: ['xp:splus:scope', 'stack:1'] },
   { id: 'go', label: 'Go', phrases: ['golang', 'go lang', 'go language'], refs: ['stack:1', 'stack:5'] },
@@ -92,7 +92,7 @@ export const FIT_TERMS: FitTerm[] = [
   { id: 'bigData', label: 'Big data (Spark, Hadoop)', phrases: ['spark', 'hadoop', 'big data', 'data lake', 'airflow', 'flink'], refs: [] },
 
   // AI
-  { id: 'ai', label: 'AI and LLM features', phrases: ['llm', 'genai', 'gen ai', 'generative ai', 'artificial intelligence', 'machine learning', 'ai agent', 'ai agents', 'ai-assisted', 'ai assisted', 'openai', 'rag', 'tri tue nhan tao', 'ai/ml', 'ai engineer', 'ai features', 'ai product', 'ai products', 'ai tools', 'ai powered', 'ai-powered', 'ung dung ai'], refs: ['case:logiup:d2', 'xp:ndsvn:6'] },
+  { id: 'ai', label: 'AI and LLM features', phrases: ['llm', 'genai', 'gen ai', 'generative ai', 'artificial intelligence', 'machine learning', 'ai agent', 'ai agents', 'ai-assisted', 'ai assisted', 'openai', 'rag', 'tri tue nhan tao', 'ai/ml', 'ai engineer', 'ai features', 'ai product', 'ai products', 'ai tools', 'ai powered', 'ai-powered', 'ung dung ai'], refs: ['case:logiup:s1', 'case:logiup:s2', 'xp:ndsvn:6'] },
 ]
 
 /** Typical asks per role, for visitors who pick a role instead of pasting a description. */
