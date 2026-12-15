@@ -250,7 +250,8 @@
       "earlier": "更早经历",
       "forkNote": "离开 · 2025年8月",
       "mergeNote": "重新加入 · 2026年3月",
-      "readCoverage": "阅读 {publisher} 报道"
+      "readCoverage": "阅读 {publisher} 报道",
+      "proof": "怎么测的"
     }
   },
   "Projects": {
