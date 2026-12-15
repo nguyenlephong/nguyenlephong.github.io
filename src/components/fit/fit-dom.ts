@@ -35,7 +35,7 @@ export function refQuote(ref: string, el: HTMLElement): string {
     return `${clean(el.querySelector('dt')?.textContent)}: ${clean(el.querySelector('dd')?.textContent)}`
   }
   const copy = el.cloneNode(true) as HTMLElement
-  copy.querySelectorAll('.xp-evidence').forEach((link) => link.remove())
+  copy.querySelectorAll('.xp-evidence, .xp-proof').forEach((link) => link.remove())
   return clean(copy.textContent)
 }
 
