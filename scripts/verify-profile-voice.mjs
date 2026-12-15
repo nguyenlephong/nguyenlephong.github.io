@@ -37,7 +37,6 @@ export const SOURCE_SURFACES = {
   'src/content/projects.ts': ALL_LOCALE_RULES,
   'src/content/profile.ts': ALL_LOCALE_RULES,
   'src/content/faq.ts': ALL_LOCALE_RULES,
-  'src/components/cv/proof/proof-cards.json': ALL_LOCALE_RULES,
   'scripts/export-resume-data.mjs': ALL_LOCALE_RULES,
   'scripts/generate-resume-pdf.py': ALL_LOCALE_RULES,
   'src/app/[locale]/(site)/apps/apps.data.ts': ALL_LOCALE_RULES,

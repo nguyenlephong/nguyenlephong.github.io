@@ -98,7 +98,7 @@
   "Sections": {
     "aboutTitle": "Je travaille là où une erreur coûte de l'argent ou la confiance.",
     "experienceTitle": "J'ai tenu une équipe lors d'un changement de CTO, puis Zalo m'a repris en Lead.",
-    "projectsTitle": "Deux systèmes dont j'ai décidé l'architecture, et assumé les suites."
+    "projectsTitle": "Les problèmes difficiles que j'ai résolus chez LogiUP et BonBon."
   },
   "Summary": {
     "mapTabsLabel": "Compétences",
@@ -125,10 +125,10 @@
       "multiTenant": {
         "tab": "SaaS multi-tenant",
         "meta": "LogiUP · Tech Lead",
-        "figure": "9 dépôts",
-        "figureLabel": "une architecture multi-tenant, une équipe de quatre",
+        "figure": "11 jours",
+        "figureLabel": "de la spec à notre propre IdP en production",
         "title": "Un SaaS logistique où les données de chaque client restent à part",
-        "body": "En tant qu'architecte système, j'ai porté l'isolation des tenants du sous-domaine client jusqu'au token et construit notre propre fournisseur OAuth 2.1/OIDC pour le web et l'application de bureau Electron. Dans le flux douanier, l'IA propose les valeurs et une personne valide chacune des 8 sections de la déclaration."
+        "body": "En tant qu'architecte système, j'ai porté l'isolation des tenants du sous-domaine client jusqu'au token et construit notre propre fournisseur OAuth 2.1/OIDC pour le web et l'application de bureau Electron. Dans le flux douanier, l'IA propose les valeurs et une personne valide chacune d'elles."
       },
       "rollouts": {
         "tab": "Déploiements progressifs",
@@ -199,8 +199,8 @@
         "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core : plateforme, sécurité, connexion et UI partagée.",
         "contributions": {
           "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026), et sur Web de 67,7 % à 82,0 %. Cause et côté de chaque échec enregistrés, puis la plus grosse erreur côté PC corrigée en premier : divisée par près de 10.",
-          "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68, aucune erreur sur 2 730 suppressions vérifiées.",
-          "2": "Conception et réalisation de la <b>sauvegarde des messages PC</b> avec restauration sur mobile, couverte par 358 tests automatisés. Ouverte à tous six semaines après la version interne (août 2026).",
+          "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68.",
+          "2": "Conception et réalisation de la <b>sauvegarde des messages PC</b> avec restauration sur mobile. Ouverte à tous six semaines après la version interne (août 2026).",
           "3": "Le revenu zCloud issu des bannières a presque <b>triplé</b> le mois suivant le lancement (oct. à nov. 2026, chiffres produit). Canal de bannières piloté par le serveur, partagé par zCloud et zBiz, avec suivi des vues, clics et achats.",
           "4": "Taux d'envoi des logs passé de 10 % à <b>87 %</b> : 14 fois plus de logs utilisateurs arrivent chaque jour. Rapports de santé quotidiens pour 9 fonctionnalités, pour corriger d'abord ce qui touche le plus d'utilisateurs."
         }
@@ -250,8 +250,7 @@
       "earlier": "Auparavant",
       "forkNote": "départ · août 2025",
       "mergeNote": "réembauché · mars 2026",
-      "readCoverage": "Lire l'article de {publisher}",
-      "proof": "Comment c'est mesuré"
+      "readCoverage": "Lire l'article de {publisher}"
     }
   },
   "Projects": {
@@ -270,16 +269,16 @@
       "kind": "SaaS logistique multi-tenant",
       "role": "Tech Lead, architecte système",
       "period": "mars 2026 – auj.",
-      "context": "Chaque client a son sous-domaine, et ses données ne doivent jamais fuiter vers un autre tenant. Web et app desktop Electron. Je dirige une équipe de quatre et je porte l'architecture.",
+      "context": "Chaque client a son sous-domaine, et ses données ne doivent jamais fuiter vers un autre tenant. Les déclarants utilisent une même UI Next.js sur le web et dans l'app desktop Electron, adossée à une plateforme NestJS. Je porte l'architecture et je dirige une équipe de quatre.",
       "decisions": {
         "0": "Chaque token et chaque contrôle RBAC portent le tenant : le sous-domaine seul ne suffit pas.",
         "1": "Web et app Electron passent par un même fournisseur OAuth 2.1/OIDC maison, avec PKCE.",
-        "2": "L'IA propose les valeurs, une personne valide chacune des 8 sections de la déclaration."
+        "2": "L'IA prépare le brouillon de déclaration, une personne valide chaque valeur. Aucun brouillon n'est marqué prêt à déposer."
       },
       "outcome": {
-        "0": "<b>9 dépôts</b>, une seule architecture (août 2026) : UI Next.js commune au web et à Electron, control plane NestJS, data plane IA en FastAPI.",
-        "1": "<b>6</b> rôles runtime à privilèges minimaux et <b>31</b> endpoints API typés pour le workflow douanier.",
-        "2": "Déclarations d'export en UAT en octobre 2026, avec un classifieur de documents par règles."
+        "0": "Sortie d'un IdP hébergé dont les pannes avaient bloqué les connexions trois fois. Bascule en production le 4 juillet 2026, <b>11 jours</b> après la spec.",
+        "1": "Un test A/B en septembre 2026 a réduit de <b>51,5 %</b> le coût d'extraction IA par document, rappel inchangé à la marge de bruit près. Cette version tourne en production.",
+        "2": "Les déclarations d'export sont passées en production le <b>5 novembre 2026</b>, trois semaines après le début de l'UAT."
       }
     },
     "bonbon": {
@@ -287,7 +286,7 @@
       "kind": "Réservation d'entretien auto dans l'app VETC",
       "role": "Cofondateur",
       "period": "avr. 2026 – auj.",
-      "context": "BonBon relie les automobilistes aux garages de lavage et d'entretien. Cofondateur, j'ai construit le produit : une Mini App de 12 écrans dans l'app VETC (<b>4,3 M d'utilisateurs</b> en avril 2026, selon Tasco). Chaque release passe par la validation des changements de VETC et son processus de sécurité : revue OWASP et pentest indépendant.",
+      "context": "BonBon relie les automobilistes aux garages de lavage et d'entretien. Cofondateur, j'ai construit le produit : une Mini App de 12 écrans dans l'app VETC (<b>4,3 M d'utilisateurs</b> en avril 2026, selon Tasco). Chaque release passe par la validation des changements de VETC et sa revue de sécurité OWASP.",
       "decisions": {
         "0": "Les automobilistes se connectent avec leur session VETC, sans second OTP.",
         "1": "Sessions en mémoire seulement : les règles de VETC interdisent tout token dans le navigateur.",
@@ -413,7 +412,7 @@
         },
         "platform": {
           "title": "Un produit B2B où de nombreux clients partagent une même plateforme",
-          "proof": "En SaaS B2B, le bug le plus coûteux, c'est un client qui voit les données d'un autre. Chez LogiUP, j'ai mis l'isolation par client dans les fondations, à chaque couche, du token à chaque contrôle de droits, pour qu'une équipe de quatre continue à livrer sans s'en soucier. Le parcours douanier assisté par IA suit la même règle : l'IA propose, une personne valide chaque section, car un seul champ faux coûte de l'argent au client. Les déclarations d'export sont en UAT depuis octobre 2026.",
+          "proof": "En SaaS B2B, le bug le plus coûteux, c'est un client qui voit les données d'un autre. Chez LogiUP, j'ai mis l'isolation par client dans les fondations, à chaque couche, du token à chaque contrôle de droits, pour qu'une équipe de quatre continue à livrer sans s'en soucier. Le parcours douanier assisté par IA suit la même règle : l'IA propose, une personne valide chaque valeur, car un seul champ faux coûte de l'argent au client. Les déclarations d'export sont en production depuis novembre 2026.",
           "source": "LogiUP, NDSVN · 2025–2026",
           "figure": "8 sur 8",
           "figureLabel": "sections de la déclaration douanière, chacune validée par une personne après la suggestion de l’IA"

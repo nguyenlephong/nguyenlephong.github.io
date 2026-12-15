@@ -26,7 +26,7 @@ test("every locale presents the current Zalo PC lead journey", async () => {
     // The return to Zalo reads as a rehire with its date, in every locale.
     assert.match(lead.scope, /NDSVN/);
     assert.match(lead.scope, /2026/);
-    assert.match(JSON.stringify(lead), /mobile|モバイル|移动端|모바일|điện thoại/);
+    assert.match(JSON.stringify(lead), /mobile|phone|モバイル|移动端|모바일|điện thoại/);
     assert.match(messages.Experience.labels.readCoverage, /\{publisher\}/);
     assert.match(messages.Experience.labels.allContributions, /\{count\}/);
   }

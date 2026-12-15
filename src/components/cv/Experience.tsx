@@ -5,8 +5,6 @@ import { LuArrowUpRight } from "react-icons/lu";
 import type { ExperienceRole } from "@/app/app.type";
 import { track } from "@/lib/analytics";
 import CareerGraph, { type NodeKind } from "./CareerGraph";
-import ProofDisclosure from "./proof/ProofDisclosure";
-import { PROOF_BULLETS, PROOF_LOCALES } from "./proof/proof-keys";
 
 type Props = { data: ExperienceRole[] };
 
@@ -117,11 +115,6 @@ export default function Experience({ data }: Props) {
             );
           const top = topCount(role);
           const rest = items.slice(top);
-          const proof = (index: number) => {
-            const cardKey = PROOF_BULLETS[`${role.id}.${index}`];
-            if (!cardKey || !PROOF_LOCALES.includes(locale)) return null;
-            return <ProofDisclosure cardKey={cardKey} locale={locale} label={t("labels.proof")} />;
-          };
           return (
             <li key={role.id} className="xp-row" id={`xp-${role.id}`}>
               <Dates
@@ -149,7 +142,6 @@ export default function Experience({ data }: Props) {
                           })}
                         />
                       )}
-                      {proof(i)}
                     </li>
                   ))}
                 </ul>
@@ -169,7 +161,6 @@ export default function Experience({ data }: Props) {
                         {rest.map((item, i) => (
                           <li key={i}>
                             {item}
-                            {proof(top + i)}
                           </li>
                         ))}
                       </ul>

@@ -41,7 +41,7 @@ test("short phrases only match whole words", async () => {
 
 test("every ref uses the grammar the dialog resolves, and presets name real terms", async () => {
   const { FIT_TERMS, FIT_PRESETS, matchPreset } = await load();
-  const grammar = /^(xp:[a-zA-Z]+:(\d+|scope|tech)|case:(logiup|bonbon):(d\d|o\d|ctx)|stack:\d|pm:.+)$/;
+  const grammar = /^(xp:[a-zA-Z]+:(\d+|scope|tech)|case:(logiup|bonbon):(d\d|o\d|s\d|ctx)|stack:\d|pm:.+)$/;
   for (const term of FIT_TERMS) for (const ref of term.refs) assert.match(ref, grammar, `${term.id}: ${ref}`);
   assert.equal(new Set(FIT_TERMS.map((t) => t.id)).size, FIT_TERMS.length);
   for (const [preset, list] of Object.entries(FIT_PRESETS)) {
