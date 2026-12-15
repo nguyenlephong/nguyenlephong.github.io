@@ -1,5 +1,6 @@
 // Recruiter FAQ on the homepage, English and Vietnamese only. Drafted from the evidence ledger, Phong's
 // posts and the site copy (sources: AI/research/cv-faq-draft-2026-12-15.md), reviewed by Phong 2026-12-15.
+// Hidden from the homepage 2026-12-16 at Phong's request; render <Faq locale={locale} /> in the home page to show it again.
 
 export interface FaqBook {
   title: string
