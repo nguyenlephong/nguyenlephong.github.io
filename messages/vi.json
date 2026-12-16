@@ -124,12 +124,12 @@
         "body": "BonBon là Mini App chạy trong app VETC (4,3 triệu người dùng, số Tasco công bố tháng 4/2026). Chủ xe đăng nhập luôn bằng phiên VETC đang có, không phải nhập OTP lần nữa. Team đi từ MVP tới pilot thực địa trong 3 tháng của chương trình Wash3000, rồi thắng chương trình và gọi được vòng pre-seed 500.000 USD do Tasco dẫn dắt."
       },
       "multiTenant": {
-        "tab": "SaaS multi-tenant",
+        "tab": "Chứng từ ra tờ khai",
         "meta": "LogiUP · Tech Lead",
-        "figure": "11 ngày",
-        "figureLabel": "từ spec tới IdP tự dựng chạy production",
-        "title": "SaaS logistics, dữ liệu khách nào nằm riêng khách nấy",
-        "body": "Tôi lo kiến trúc. Token nào, lần check quyền nào cũng gắn tenant, nên khách này không đọc được dữ liệu khách kia. Team tự dựng OAuth 2.1/OIDC provider cho web và app desktop Electron, từ commit spec đầu tiên tới lúc chạy production mất 11 ngày. Ở luồng tờ khai hải quan, AI điền, người dùng xác nhận từng ô."
+        "figure": "51,5%",
+        "figureLabel": "chi phí AI mỗi chứng từ giảm, dữ liệu trích xuất giữ nguyên",
+        "title": "Đọc bộ chứng từ, soạn sẵn tờ khai xuất cho đại lý hải quan",
+        "body": "Theo chính các chuyên viên hải quan, khai một tờ khai mất khoảng 15 phút, còn dò lại chứng từ mất nửa ngày tới cả ngày. Tôi thiết kế luồng để chuyên viên chỉ cần tải bộ chứng từ lên: bản scan không có lớp chữ đi qua service OCR riêng để nhận đúng loại chứng từ, AI trích từng trường vào 8 phần của tờ khai, chuyên viên xác nhận từng ô rồi mới xuất file ECUS. Tờ khai xuất chạy production từ 05/11/2026. Đo lại bill AI, tôi bỏ một bước audit mà không ai dùng tới kết quả, chi phí mỗi chứng từ giảm 51,5% còn dữ liệu trích xuất không đổi."
       },
       "rollouts": {
         "tab": "Rollout từng bước",

@@ -124,12 +124,12 @@
         "body": "BonBon is a Mini App inside the VETC app (4.3M users in April 2026, per Tasco). Car owners sign in with the VETC session they already have and never enter a second OTP. We went from MVP to a field pilot within the 3-month Wash3000 program, then won it and raised a $500K pre-seed round led by Tasco."
       },
       "multiTenant": {
-        "tab": "Multi-tenant SaaS",
+        "tab": "Documents to declaration",
         "meta": "LogiUP · Tech Lead",
-        "figure": "11 days",
-        "figureLabel": "spec to our own IdP in production",
-        "title": "A logistics SaaS where each customer's data stays its own",
-        "body": "I own the architecture. Every token and permission check carries the tenant, so one customer cannot reach another's data. We built our own OAuth 2.1/OIDC provider for web and the Electron desktop app and had it in production 11 days after the first spec commit. In the customs flow, AI fills in the values and a person confirms each one."
+        "figure": "51.5%",
+        "figureLabel": "less AI cost per document, same extracted data",
+        "title": "Drafting export declarations from a shipment's documents",
+        "body": "Brokers told us one declaration takes about 15 minutes to enter and half a day to a full day to cross-check. I designed the flow so a broker only uploads the shipment's documents: scanned pages with no text layer go through a separate OCR service so each document gets the right type, AI extracts each field into the 8 sections of the declaration, and the broker confirms every value before the ECUS file goes out. Export declarations have run in production since November 5, 2026. When I measured the AI bill, I dropped an audit step whose output nobody used, and cost per document fell 51.5% with the same extracted data."
       },
       "rollouts": {
         "tab": "Progressive rollouts",
