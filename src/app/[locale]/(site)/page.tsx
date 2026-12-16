@@ -14,7 +14,6 @@ import CvMotion from '@/components/cv/CvMotion'
 import Projects from '@/components/cv/Projects'
 import ContactCTA from '@/components/cv/ContactCTA'
 import Writing from '@/components/cv/Writing'
-import Faq from '@/components/cv/Faq'
 import { isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
 import { contact } from '@/content/profile'
 import HomeBackdrop from '@/components/cv/HomeBackdrop'
@@ -111,8 +110,6 @@ export default async function MainPage({ params }: Props) {
           </Section>
 
           {isBlogLocaleHidden(locale) ? null : <Writing locale={locale} />}
-
-          <Faq locale={locale} />
 
           <div id="contact">
             <ContactCTA phone={contact.phone} />
