@@ -189,18 +189,20 @@
     },
     {
       "slug": "choice-or-fate",
-      "title": "Lựa chọn và hoàn cảnh: sống vững trong phần mình không kiểm soát hết",
-      "summary": "Ta có lựa chọn, nhưng cũng bị định hình bởi thời điểm, bối cảnh, con người và những điều kiện mình không tự thiết kế. Bài viết bỏ khung xa vời để nhìn câu hỏi thực tế hơn: điều gì thuộc về mình, điều gì không, và làm sao một phản hồi vững vàng tạo ra tự do bên trong khi toàn bộ bức tranh chưa hiện rõ.",
-      "cardSummary": "Đời sống vừa có lựa chọn vừa có hoàn cảnh; phản hồi là phần mình có thể luyện.",
+      "title": "Gặp chuyện mình không chọn, phần nào mình kiểm soát được?",
+      "summary": "Bị reorg, layoff hay kế hoạch đổ bể vì thị trường: chia ra ba cột kiểm soát, tác động, chấp nhận, rồi soát lại vì cảm giác kiểm soát hay lệch cả hai chiều.",
+      "readingMinutes": 6,
+      "cardSummary": "Chia chuyện mình không chọn ra ba cột: kiểm soát được, tác động được, chấp nhận. Cảm giác kiểm soát của mình hay lệch cả hai chiều, nên soát lại.",
       "tags": [
         "Suy ngẫm",
         "Triết lý sống",
         "Lựa chọn và hoàn cảnh",
-        "Bình thản",
-        "Làm chủ bản thân",
-        "Tự do nội tâm"
+        "Sự nghiệp",
+        "Tâm lý học",
+        "Ra quyết định"
       ],
-      "date": "2026-07-23"
+      "date": "2026-07-23",
+      "updated": "2026-12-16"
     },
     {
       "slug": "code-run-on-people",
@@ -1088,18 +1090,19 @@
     },
     {
       "slug": "the-foundation-comes-first",
-      "title": "Nền móng đến trước: tiến bộ nhìn thấy được thường đã được xây từ lâu",
-      "summary": "Một đồng nghiệp được thăng chức và từ bên ngoài mọi thứ có vẻ rất nhanh. Nhìn kỹ hơn, bước tiến ấy thường là phần cuối của một đường băng đã được xây âm thầm nhiều năm. Bài viết nói về nền móng phía dưới tiến bộ: thời gian, định hướng, sự bền bỉ, năng lực và đóng góp; vì sao con đường dễ có thể hẹp dần còn con đường khó lại mở ra; và vì sao đúng hơn một chút mỗi ngày đáng tin hơn việc chờ một khoảnh khắc rực sáng.",
-      "cardSummary": "Tiến bộ nhìn thấy được thường là phần nổi lên của một quá trình tích lũy âm thầm.",
+      "title": "Thấy mình chậm hơn đồng nghiệp? Vì sao nền móng lâu mới thấy kết quả",
+      "summary": "Đồng nghiệp có tính năng để demo, còn bạn viết test, học nền tảng mà chưa thấy gì. Nghiên cứu DORA nói gì về đoạn trũng này, kèm bài tự kiểm tra mỗi tuần.",
+      "readingMinutes": 6,
+      "cardSummary": "Team ship nhanh nhất cũng là team ít sự cố nhất, và nhiều team từng trông chậm hơn lúc đầu. Một bài tự kiểm tra ngắn để giữ những việc chưa ai thấy.",
       "tags": [
-        "Phát triển bản thân",
         "Sự nghiệp",
-        "Tư duy dài hạn",
-        "Trì hoãn hưởng thụ",
-        "Tích lũy",
-        "Suy ngẫm"
+        "Phát triển bản thân",
+        "Kỹ thuật phần mềm",
+        "Thói quen",
+        "Tư duy dài hạn"
       ],
-      "date": "2026-09-17"
+      "date": "2026-09-17",
+      "updated": "2026-12-16"
     },
     {
       "slug": "the-heuristics-for-what-to-do-now",
@@ -1147,18 +1150,20 @@
     },
     {
       "slug": "the-old-man-who-lost-his-horse",
-      "title": "Tái ông mất ngựa: khoan vội kết luận, giữ lấy hiện tại",
-      "summary": "Câu chuyện cũ về người mất ngựa thường được kể như bài học về may rủi đổi chiều. Bài viết đọc nó theo hướng đời thường hơn: phán đoán đầu tiên của ta về một sự kiện thường chưa đủ dữ kiện. Thực hành không phải là bớt quan tâm, mà là khoan vội kết luận, ở lại với hiện tại và phản hồi rộng hơn cảm xúc đầu tiên.",
-      "cardSummary": "Kết luận đầu tiên thường chưa đủ; giữ nó nhẹ giúp hiện tại có thêm khoảng thở.",
+      "title": "Tái ông mất ngựa nghĩa là gì, và vì sao đừng vội kết luận sau một cú vấp",
+      "summary": "Chuyện gốc tái ông mất ngựa trong Hoài Nam Tử, nghiên cứu cho thấy người ta đoán nỗi buồn kéo dài lâu hơn thực tế, và một quy tắc chờ trước khi kết luận.",
+      "readingMinutes": 7,
+      "cardSummary": "Sau một cú vấp, người ta thường đoán mình sẽ buồn lâu hơn thực tế. Ghi lại kết luận hôm nay, hẹn ngày đọc lại rồi hãy chốt.",
       "tags": [
         "Suy ngẫm",
         "Triết lý sống",
-        "Bình thản",
-        "Biết ơn",
-        "Đạo giáo",
-        "Buông bỏ"
+        "Tâm lý học",
+        "Sự nghiệp",
+        "Ra quyết định",
+        "Đạo giáo"
       ],
-      "date": "2026-07-22"
+      "date": "2026-07-22",
+      "updated": "2026-12-16"
     },
     {
       "slug": "the-physics-laws-of-life",
@@ -1303,9 +1308,9 @@
     },
     {
       "slug": "thinking-fast-and-slow-tu-duy-nhanh-va-cham",
-      "title": "Thinking Fast and Slow: vài lần tự bắt quả tang cái đầu mình chạy nhanh quá",
-      "summary": "Ghi chú đọc Thinking Fast and Slow - Tư duy nhanh và chậm của Daniel Kahneman qua các chương 1-9, 21-23 và 25: System 1/System 2, nỗ lực chú ý, System 2 lười, priming, nhận thức lỏng, framing, halo effect, checklist, trực giác chuyên gia, góc nhìn bên ngoài, Bernoulli, tâm lý sợ mất mát, lý thuyết triển vọng và biến cố hiếm có.",
-      "cardSummary": "Một ghi chú về những lúc cái đầu tự trả lời quá nhanh, rồi mình phải học cách bắt nó chậm lại.",
+      "title": "Tóm tắt Tư duy nhanh và chậm: chương nào còn đúng, chương nào đã lung lay",
+      "summary": "Tóm tắt Tư duy nhanh và chậm của Daniel Kahneman theo từng chương: phần nào còn vững sau khủng hoảng tái lập, phần nào đã lung lay và cách dùng ở chỗ làm.",
+      "cardSummary": "Chính Kahneman từng thừa nhận một chương trong sách dựa vào nghiên cứu có cỡ mẫu quá nhỏ. Bảng tra chương nào còn vững và cách dùng khi ước lượng, review, tuyển người.",
       "tags": [
         "Thinking Fast and Slow",
         "Tư duy nhanh và chậm",
@@ -1314,7 +1319,8 @@
         "Ra quyết định"
       ],
       "date": "2026-10-13",
-      "readingMinutes": 12
+      "updated": "2026-12-16",
+      "readingMinutes": 9
     },
     {
       "slug": "ton-ngo-khong-nhan-tai-10x-va-vong-kim-co",
@@ -1404,15 +1410,17 @@
     },
     {
       "slug": "what-if-i-found-a-startup",
-      "title": "Nếu mình khởi nghiệp thì sao",
-      "summary": "Nếu ngày mai mình lập một công ty phần mềm, đây là những nguyên tắc mình sẽ mã hóa vào DNA của nó trước khi viết một dòng code: mặc định cởi mở, quan điểm mạnh nhưng giữ lỏng, không có 'thiên tài khó ở', tuyển dụng builder-first qua contract-to-hire, các pod nhỏ thay cho quản lý cấp trung, một 'glory list' thay cho OKR, và một giao thức giao tiếp coi mention như hộp thư.",
-      "cardSummary": "Một công ty giả định, nhưng các nguyên tắc thì đủ thật để tự soi lại cách làm việc.",
+      "title": "Nếu khởi nghiệp, mình sẽ xây văn hoá công ty thế nào",
+      "summary": "Nguyên tắc mình sẽ đặt trước khi tuyển người đầu tiên: cởi mở mặc định, không nhận thiên tài khó ở, contract-to-hire, pod nhỏ, glory list, mention như hộp thư.",
+      "readingMinutes": 6,
+      "cardSummary": "Luật cho một công ty chưa thành lập. Phần lớn áp dụng được ngay trong team bạn đang dẫn.",
       "tags": [
         "Khởi nghiệp",
         "Văn hóa",
         "Tuyển dụng"
       ],
-      "date": "2026-08-11"
+      "date": "2026-08-11",
+      "updated": "2026-12-16"
     },
     {
       "slug": "why-taking-notes",
@@ -1696,16 +1704,16 @@
     },
     {
       "slug": "lam-chu-su-nghiep-bien-cong-viec-thanh-be-phong",
-      "title": "Làm chủ sự nghiệp — biến công việc thành nền tảng phát triển dài hạn",
-      "summary": "Làm tốt công việc là điều cần thiết, nhưng sự nghiệp không tự lớn lên chỉ nhờ chăm chỉ và chờ được ghi nhận. Người đi làm cần học cách nhìn mình như một người đang quản trị tài sản nghề nghiệp: hiểu market value, xây kỹ năng T-shaped, nâng giá trị tạo ra, biết đàm phán bằng dữ kiện, để thành quả được nhìn thấy, xây quan hệ chân thành và định kỳ đánh giá nên ở lại hay chuyển hướng. Bài này giữ lại đầy đủ các điểm quan trọng đó, nhưng đặt chúng trong một giọng văn bình tĩnh hơn: không thúc ép, không dạy đời, chỉ giúp bạn có thêm một bản đồ để đi đường dài.",
-      "cardSummary": "Sự nghiệp bền vững đến từ việc chủ động quản trị giá trị, kỹ năng, quan hệ và lựa chọn dài hạn.",
+      "title": "Chán công việc hiện tại, có nên nghỉ để đi tìm đam mê?",
+      "summary": "Chán việc sau vài năm chưa chắc là do sai nghề. Trước khi nghỉ đi tìm đam mê, thử job crafting một sprint: nhận thêm việc, làm cùng người mới, nhìn lại ý nghĩa.",
+      "cardSummary": "Trước khi nghỉ việc đi tìm đam mê, thử sửa lại chính công việc đang làm trong một sprint. Đam mê thường đến sau tay nghề.",
       "date": "2026-07-06",
-      "readingMinutes": 18,
+      "updated": "2026-12-16",
+      "readingMinutes": 7,
       "tags": [
         "Sự nghiệp",
         "Phát triển bản thân",
         "Kỹ năng",
-        "Thu nhập",
         "Tư duy"
       ],
       "topic": "su-nghiep"
@@ -1744,32 +1752,35 @@
     },
     {
       "slug": "mua-xe-lan-dau-chi-phi-va-quyet-dinh",
-      "title": "Mua xe lần đầu — nhìn đủ chi phí trước khi xuống tiền",
-      "summary": "Một chiếc xe có thể giúp cuộc sống chủ động hơn: đi làm thuận tiện, đưa gia đình đi xa, xử lý việc cá nhân linh hoạt hơn. Nhưng xe cũng là một quyết định tài chính lớn, vì chi phí thật không nằm riêng ở giá niêm yết mà còn ở thuế phí lăn bánh, bảo hiểm, gửi xe, bảo dưỡng, nhiên liệu, sửa chữa và khấu hao. Bài này giữ lại toàn bộ bản đồ cho người mua xe lần đầu: câu hỏi có thật sự cần sở hữu xe không, cách tính total cost of ownership, đặt ngân sách để xe không làm hẹp kế hoạch tài chính, mua mới hay cũ, trả thẳng hay trả góp, chọn xe theo nhu cầu thật và cách giữ bình tĩnh trước các gói bán kèm ở showroom.",
-      "cardSummary": "Mua xe nên bắt đầu từ tổng chi phí sở hữu, không chỉ từ cảm xúc khi nhìn bảng giá.",
+      "title": "Chi phí lăn bánh và tiền nuôi ô tô mỗi tháng khi mua xe lần đầu",
+      "summary": "Sedan 600 triệu ở Hà Nội tốn thêm khoảng 88 triệu lăn bánh và hơn 12 triệu mỗi tháng để nuôi. Khoản nặng nhất là khấu hao và gửi xe, xăng chưa tới 1/10.",
+      "cardSummary": "Giá niêm yết là khoản ít bất ngờ nhất. Tính đủ tiền lăn bánh, khấu hao và gửi xe, rồi so với tiền gọi xe cho đúng những chuyến bạn đi.",
       "date": "2026-07-07",
-      "readingMinutes": 17,
+      "updated": "2026-12-16",
+      "readingMinutes": 7,
       "tags": [
+        "Ô tô",
         "Tài chính cá nhân",
         "Quyết định mua sắm",
-        "Chi phí",
-        "Kinh nghiệm"
+        "Chi phí"
       ],
       "topic": "mua-xe"
     },
     {
       "slug": "quy-khan-cap-tu-a-den-z",
-      "title": "Quỹ khẩn cấp từ A đến Z — tấm đệm giúp bạn đi qua biến cố",
-      "summary": "Một khoản dự phòng không làm tài sản tăng lên ngay, nhưng giúp bạn bình tĩnh hơn khi cuộc sống có biến cố: giảm thu nhập, chi phí y tế, xe hỏng, nhà cần sửa hoặc một việc gia đình cần tiền gấp. Bài này giữ lại đầy đủ cách tính quỹ khẩn cấp theo 3–6 tháng chi phí thiết yếu, khi nào cần 9–12 tháng, nên để tiền ở đâu, khi nào được dùng, khi nào nên có sinking fund riêng và cách tái lập quỹ sau khi đã dùng.",
-      "cardSummary": "Quỹ khẩn cấp là tấm đệm giúp một biến cố không làm lệch toàn bộ kế hoạch tài chính.",
+      "title": "Quỹ khẩn cấp bao nhiêu là đủ và nên để ở đâu?",
+      "summary": "Quỹ khẩn cấp bao nhiêu là đủ khi bạn đã đóng bảo hiểm thất nghiệp? Bảng tính theo luật 2026, mức trần trợ cấp và chỗ để tiền không mất lãi khi rút gấp.",
+      "cardSummary": "Con số 3–6 tháng chi tiêu chưa tính bảo hiểm thất nghiệp. Tính đúng phần BHTN đỡ được, quỹ của bạn có thể nhỏ hơn, hoặc lớn hơn bạn tưởng.",
       "date": "2026-07-04",
-      "readingMinutes": 13,
+      "updated": "2026-12-16",
+      "readingMinutes": 7,
       "tags": [
         "Tài chính cá nhân",
         "Quỹ khẩn cấp",
         "An toàn tài chính",
         "Tiết kiệm",
-        "Kế hoạch"
+        "Kế hoạch",
+        "Bảo hiểm thất nghiệp"
       ],
       "topic": "tiet-kiem"
     },
@@ -1791,17 +1802,18 @@
     },
     {
       "slug": "thinh-vuong-tai-chinh-de-tien-lam-viec-cho-ban",
-      "title": "Thịnh vượng tài chính — lộ trình để tiền dần làm việc cho bạn",
-      "summary": "Thịnh vượng tài chính không nhất thiết là thu nhập thật cao hay một hình ảnh thành công bên ngoài. Nó gần hơn với câu hỏi: nếu thu nhập chính tạm dừng, bạn có bao nhiêu khoảng thở và tài sản của bạn đang hỗ trợ cuộc sống đến mức nào? Bài này giữ lại lộ trình từ ổn định dòng tiền đến tự do tài chính: phân biệt asset và liability, bốn nấc thang tài chính, ba đòn bẩy tạo tài sản, nhiều nguồn thu nhập, lãi kép, đầu tư đều đặn và những rủi ro bóng bẩy cần tránh.",
-      "cardSummary": "Thịnh vượng là khi tiền được đặt vào hệ thống để dần hỗ trợ cuộc sống, không chỉ nằm ở mức lương.",
+      "title": "Tự do tài chính cần bao nhiêu tiền? Tính lại quy tắc 4% cho người Việt",
+      "summary": "Quy tắc 4% (25 lần chi tiêu năm) lấy từ dữ liệu Mỹ. Cách tính lại số tiền cần để tự do tài chính ở Việt Nam, và vì sao tỷ lệ tiết kiệm quyết định số năm.",
+      "cardSummary": "25 lần chi tiêu năm là con số tính từ dữ liệu Mỹ cho 30 năm nghỉ hưu. Muốn nghỉ sớm ở Việt Nam, bạn cần tính lại bằng lãi thực và số năm của chính mình.",
       "date": "2026-06-24",
-      "readingMinutes": 19,
+      "updated": "2026-12-16",
+      "readingMinutes": 9,
       "tags": [
         "Tài chính cá nhân",
         "Tự do tài chính",
         "Đầu tư",
         "Lãi kép",
-        "Tư duy"
+        "Nghỉ hưu sớm"
       ],
       "topic": "tiet-kiem"
     },
@@ -1811,7 +1823,7 @@
       "summary": "Nợ nhiều khoản thì trả khoản nào trước? Trả tối thiểu tốn bao lâu, avalanche hay snowball theo nghiên cứu, mức lãi luật cho phép và cách giữ nhịp trả nợ.",
       "cardSummary": "Trả đủ tối thiểu mọi khoản, dồn phần dư vào một khoản, và giữ số tiền trả mỗi tháng cố định thay vì để nó tụt theo dòng tối thiểu.",
       "date": "2026-07-01",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "readingMinutes": 6,
       "tags": [
         "Tài chính cá nhân",
@@ -1963,11 +1975,12 @@
     },
     {
       "slug": "vay-ngan-hang-mua-nha-don-bay-thong-minh",
-      "title": "Vay ngân hàng mua nhà: dùng đòn bẩy một cách tỉnh táo",
-      "summary": "Hầu hết chúng ta mua nhà bằng tiền của ngân hàng, không chỉ bằng tiền của mình. Khoản vay có thể giúp ta sở hữu căn nhà sớm hơn nhiều năm, nhưng cũng là một cam kết dài hạn với dòng tiền, lãi suất, quỹ dự phòng và sức chịu đựng của gia đình. Bài này giữ lại các con số cần biết, cách đọc lãi suất cố định và thả nổi, cách so sánh gói vay, câu chuyện tất toán sớm và phép thử quan trọng nhất: nếu lãi tăng, mình còn sống ổn không.",
-      "cardSummary": "Khoản vay mua nhà chỉ hữu ích khi mình hiểu rõ dòng tiền, lãi suất và biên an toàn.",
+      "title": "Vay mua nhà hết lãi suất ưu đãi thì mỗi tháng trả bao nhiêu?",
+      "summary": "Vay 2 tỷ trong 20 năm, hết 24 tháng ưu đãi thì khoản trả mỗi tháng tăng gần 50%. Cách đọc biên độ, phí trả nợ trước hạn và những câu nên hỏi trước khi ký.",
+      "cardSummary": "Con số trên banner chỉ đúng trong kỳ cố định. Thứ theo bạn lâu hơn nhiều là biên độ và phí trả nợ trước hạn ghi trong hợp đồng.",
       "date": "2026-06-15",
-      "readingMinutes": 15,
+      "updated": "2026-12-16",
+      "readingMinutes": 9,
       "tags": [
         "Bất động sản",
         "Vay vốn",
