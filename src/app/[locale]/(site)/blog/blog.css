@@ -1713,7 +1713,7 @@
 .blog-content .blog-takeaways h3 {
   margin-top: 0;
 }
-.blog-content .blog-takeaways ul {
+.blog-content .blog-takeaways > :last-child {
   margin-bottom: 0;
 }
 
