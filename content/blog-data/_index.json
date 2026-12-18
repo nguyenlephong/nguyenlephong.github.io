@@ -332,11 +332,11 @@
     {
       "slug": "the-quiet-discipline-of-finishing-properly",
       "category": "perspectives",
-      "title": "Done Means Someone Else Can Pick It Up",
-      "summary": "\"Basically done\" is a risky place to stop. What finishing properly includes, why loose ends come back to bite, and five questions to answer before you close a ticket.",
+      "title": "The Flag You Left On Is Someone Else's Afternoon",
+      "summary": "You closed the ticket on Friday feeling done. Six weeks later a teammate lost an afternoon to the flag you left on. Here's the short PR note that would have saved it.",
       "date": "2026-11-08",
-      "updated": "2026-11-18",
-      "readingMinutes": 4,
+      "updated": "2026-12-18",
+      "readingMinutes": 6,
       "tags": [
         "Reflection",
         "Craft",
@@ -486,11 +486,11 @@
     {
       "slug": "making-space-for-the-quiet-reviewer",
       "category": "culture",
-      "title": "Making Room for the Reviewer Who Doesn't Speak First",
-      "summary": "Live reviews reward whoever talks first. Written context, a few minutes of reading, specific prompts and clear deadlines let careful reviewers shape the decision too.",
+      "title": "The Best Question in Your Design Review Might Come Too Late",
+      "summary": "Some of the best design review questions come from the person still reading when the room decides. A written round before the meeting gives them time, and credit.",
       "date": "2026-11-04",
-      "updated": "2026-11-17",
-      "readingMinutes": 4,
+      "updated": "2026-12-18",
+      "readingMinutes": 5,
       "tags": [
         "Engineering Culture",
         "Code Review",
@@ -1696,10 +1696,10 @@
     {
       "slug": "fostering-innovation-in-teams",
       "category": "culture",
-      "title": "Innovation in Teams Starts With Noticing Friction",
-      "summary": "Most team innovation starts with someone noticing friction. How safety, slack time, user context, small experiments and clear constraints help good ideas ship.",
+      "title": "From a Sigh at the Coffee Machine to a Shipped Fix in Two Weeks",
+      "summary": "A support teammate sighs at the coffee machine: the same question, eleven times this week. Follow that sigh to a one-week test and a small fix that shipped.",
       "date": "2026-09-21",
-      "updated": "2026-11-17",
+      "updated": "2026-12-18",
       "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
@@ -2730,11 +2730,11 @@
     {
       "slug": "requirements-quality-traceability-solution-evaluation",
       "category": "ways-of-working",
-      "title": "Requirements after sign-off: quality, traceability and checking that it worked",
-      "summary": "Sign-off is a checkpoint. How to write requirements people can test, prioritize honestly, trace them through change, and check that the shipped solution worked.",
+      "title": "The requirement everyone signed and nobody read the same way",
+      "summary": "Four people signed \"export customer data\" and pictured four different files. Follow that one line through a review, a trace row, UAT and the weeks after release.",
       "date": "2026-07-01",
-      "updated": "2026-11-18",
-      "readingMinutes": 7,
+      "updated": "2026-12-18",
+      "readingMinutes": 9,
       "tags": [
         "Business Analysis",
         "Requirements Quality",
@@ -2805,10 +2805,10 @@
     {
       "slug": "data-mastery-everyone-has-a-number",
       "category": "ways-of-working",
-      "title": "Data: Everyone Has a Number, So Nobody Has to Guess",
-      "summary": "Everyone Has a Number from EOS: one well-chosen number tells each person what doing well looks like, lets managers stop hovering and shows where to coach when it slips.",
+      "title": "Data: Everyone Has a Number, Even the Code Reviewer",
+      "summary": "EOS says everyone has a number. One for a code reviewer's seat: hours to first review, paired with the team's escaped defects so gaming the target doesn't pay.",
       "date": "2026-06-23",
-      "updated": "2026-11-18",
+      "updated": "2026-12-18",
       "readingMinutes": 7,
       "tags": [
         "Business Data",
@@ -3768,11 +3768,11 @@
     {
       "slug": "quiet-accumulation-on-the-trail",
       "category": "perspectives",
-      "title": "Hoang Nguu Son: Reach the Summit, Come Down, Keep Going",
-      "summary": "A day on Hoang Nguu Son (972 m) with 150+ Zalo teammates, and what I took back to work: adjust the pace when it's hard, then come down properly before the next climb.",
+      "title": "Hoang Nguu Son, and the People Who Set Up the Checkpoints at Midnight",
+      "summary": "On a 15 km climb to 972 m with 150+ people from Zalo, I drank from every checkpoint without a thought. At home I learned who had carried it up at midnight.",
       "date": "2026-06-21",
-      "updated": "2026-11-18",
-      "readingMinutes": 8,
+      "updated": "2026-12-18",
+      "readingMinutes": 4,
       "tags": [
         "Personal Growth",
         "Career Growth",
@@ -3886,10 +3886,10 @@
     {
       "slug": "pull-dont-push",
       "category": "culture",
-      "title": "Pull, Don't Push: Hand Over the Why With the Work",
-      "summary": "Deadlines get work done. A real reason gets people to care about it. What motivation research says about push and pull, and how to hand off work with its why.",
+      "title": "The Same Ticket, Handed Over Two Ways",
+      "summary": "Add three lines to a ticket (why, who is waiting, why you) and your teammate may catch the bug the AC missed. A call center study and Ryan and Deci explain why.",
       "date": "2026-07-06",
-      "updated": "2026-11-17",
+      "updated": "2026-12-18",
       "readingMinutes": 6,
       "tags": [
         "Leadership",
@@ -4039,11 +4039,11 @@
     {
       "slug": "prompt-engineering-is-just-communication",
       "category": "ai",
-      "title": "Prompt Engineering Is Mostly Clear Communication",
-      "summary": "A good prompt reads like a brief for a sharp new teammate: situation, task, the why, an example and feedback. What vendor guides say, with before-and-after prompts.",
+      "title": "\"Review This\" Missed the Double Charge. Here's the Prompt That Didn't",
+      "summary": "You paste a diff, type \"Review this\" and get naming nits while a double-charge bug slips by. One prompt, rewritten block by block, and why each block helps.",
       "date": "2026-07-13",
-      "updated": "2026-11-18",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 8,
       "tags": [
         "AI",
         "Prompt Engineering",
@@ -4143,11 +4143,11 @@
     {
       "slug": "celebrating-failure",
       "category": "culture",
-      "title": "What to Celebrate When Something Breaks",
-      "summary": "Nobody should cheer an outage. What Google, Eli Lilly and Amy Edmondson's research suggest teams reward after something breaks, and how to make the lessons stick.",
+      "title": "Three Things Broke This Sprint. Which One Do You Celebrate?",
+      "summary": "Three things broke this sprint and someone wants a failure party. Amy Edmondson's three kinds of failure show which note deserves cake and how to handle the other two.",
       "date": "2026-09-09",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
         "Failure",
@@ -4534,11 +4534,11 @@
     {
       "slug": "the-tech-transition",
       "category": "perspectives",
-      "title": "Switching Into Tech Without Starting From Zero",
-      "summary": "Moving into tech, or to a new role inside it, comes with an awkward middle. What research says about feeling like a fraud, and why trying comes before deciding.",
+      "title": "What Comes With You When You Switch Into Tech or Step Up to Lead",
+      "summary": "New role, new jargon, and that sinking \"am I a beginner again?\" feeling. Sort what carries over from what's new, then try the new part small, before the title.",
       "date": "2026-08-25",
-      "updated": "2026-11-18",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 6,
       "tags": [
         "Career Growth",
         "Software Engineering",
