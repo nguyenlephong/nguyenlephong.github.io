@@ -292,11 +292,11 @@
     {
       "slug": "the-quiet-discipline-of-finishing-properly",
       "category": "perspectives",
-      "title": "Xong thật là khi người khác làm tiếp được",
-      "summary": "\"Cơ bản là xong\" là chỗ dừng khá rủi ro. Xong tử tế gồm những gì, vì sao việc dở dang quay lại làm phiền và năm câu hỏi cần trả lời trước khi đóng ticket.",
+      "title": "Flag bạn quên gỡ, người khác mất nguyên buổi chiều",
+      "summary": "Chiều thứ Sáu bạn đóng ticket, thấy xong xuôi cả. Sáu tuần sau đồng đội mất nguyên buổi chiều vì cái flag bạn để lại. Vài dòng ghi chú lẽ ra đã cứu chiều đó.",
       "date": "2026-11-08",
-      "updated": "2026-11-18",
-      "readingMinutes": 4,
+      "updated": "2026-12-18",
+      "readingMinutes": 7,
       "tags": [
         "Reflection",
         "Craft",
@@ -418,11 +418,11 @@
     {
       "slug": "making-space-for-the-quiet-reviewer",
       "category": "culture",
-      "title": "Chừa chỗ cho người review ít lên tiếng",
-      "summary": "Review trực tiếp hay ưu ái người nói trước. Gửi bối cảnh sớm, dành vài phút đọc, hỏi cụ thể, đặt hạn chót rõ ràng để người review kỹ cũng đổi được quyết định.",
+      "title": "Câu hỏi hay nhất trong buổi design review có khi tới quá muộn",
+      "summary": "Câu hỏi đáng giá nhất trong design review nhiều khi đến từ người vẫn đang đọc lúc cả phòng chốt. Thêm một vòng góp ý bằng chữ trước khi họp để họ kịp hỏi.",
       "date": "2026-11-04",
-      "updated": "2026-11-17",
-      "readingMinutes": 4,
+      "updated": "2026-12-18",
+      "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
         "Code Review",
@@ -1408,11 +1408,11 @@
     {
       "slug": "fostering-innovation-in-teams",
       "category": "culture",
-      "title": "Đổi mới trong team bắt đầu từ những chỗ vướng nhỏ",
-      "summary": "Đổi mới trong team hay bắt đầu từ chỗ vướng nhỏ ai đó dám nói ra. Cảm giác an toàn, chút thời gian, gần người dùng, thử nhỏ và ràng buộc rõ giúp ý tưởng đi xa.",
+      "title": "Từ tiếng thở dài bên máy cà phê tới bản sửa lên production",
+      "summary": "Một bạn support thở dài bên máy cà phê: cùng một câu hỏi, mười một lần trong tuần. Từ tiếng thở dài đó tới một tuần thử nghiệm và bản sửa nhỏ lên production.",
       "date": "2026-09-21",
-      "updated": "2026-11-17",
-      "readingMinutes": 6,
+      "updated": "2026-12-18",
+      "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
         "Innovation",
@@ -2259,11 +2259,11 @@
     {
       "slug": "requirements-quality-traceability-solution-evaluation",
       "category": "ways-of-working",
-      "title": "Sau sign-off: requirement có chất lượng, truy được nguồn và chạy đúng ngoài đời",
-      "summary": "Sign-off chỉ là một trạm dừng. Viết requirement sao cho test được, ưu tiên thật lòng, truy vết khi có thay đổi và kiểm tra giải pháp đã giao có chạy thật không.",
+      "title": "Requirement ai cũng ký mà mỗi người lại đọc một kiểu",
+      "summary": "Bốn người cùng ký câu \"export dữ liệu khách hàng\" mà mỗi người nghĩ một file. Theo dòng đó qua buổi đọc lại, dòng truy vết, UAT và mấy tuần sau release.",
       "date": "2026-07-01",
-      "updated": "2026-11-18",
-      "readingMinutes": 7,
+      "updated": "2026-12-18",
+      "readingMinutes": 10,
       "tags": [
         "Business Analysis",
         "Requirements Quality",
@@ -2322,11 +2322,11 @@
     {
       "slug": "data-mastery-everyone-has-a-number",
       "category": "ways-of-working",
-      "title": "Data: mỗi người một con số, để khỏi phải đoán ý nhau",
-      "summary": "Everyone Has a Number trong EOS: một con số chọn đúng cho mỗi người biết thế nào là làm tốt, giúp manager bớt soi từng bước và coach đúng chỗ khi số lệch.",
+      "title": "Data: ai cũng có một con số, kể cả người review code",
+      "summary": "EOS nói ai cũng có một con số. Thử áp cho người review code: số giờ tới lần phản hồi đầu, ghép với số lỗi lọt ra production của team để khỏi bị làm đẹp số.",
       "date": "2026-06-23",
-      "updated": "2026-11-18",
-      "readingMinutes": 7,
+      "updated": "2026-12-18",
+      "readingMinutes": 8,
       "tags": [
         "Business Data",
         "EOS",
@@ -3069,11 +3069,11 @@
     {
       "slug": "quiet-accumulation-on-the-trail",
       "category": "perspectives",
-      "title": "Hoàng Ngưu Sơn: lên đỉnh, xuống núi và mang năng lượng về công việc",
-      "summary": "Một ngày trekking Hoàng Ngưu Sơn 972 m cùng hơn 150 đồng đội Zalo, và điều mình mang về công việc: gặp khó thì chỉnh nhịp, lên đỉnh xong thì xuống núi nhìn lại.",
+      "title": "Leo Hoàng Ngưu Sơn, mình mới để ý tới những người chuẩn bị từ nửa đêm",
+      "summary": "Leo 15 km lên đỉnh 972 m cùng hơn 150 người Zalo, mình uống nước ở trạm mà chẳng nghĩ gì. Về nhà mới biết ai vác nó lên từ nửa đêm, rồi nghĩ sang rollout.",
       "date": "2026-06-21",
-      "updated": "2026-11-18",
-      "readingMinutes": 8,
+      "updated": "2026-12-18",
+      "readingMinutes": 4,
       "tags": [
         "Personal Growth",
         "Career Growth",
@@ -3142,8 +3142,8 @@
     },
     {
       "slug": "pull-dont-push",
-      "title": "Đẩy hay kéo: giao việc thì giao kèm cả lý do",
-      "summary": "Deadline giúp việc xong, còn một lý do thật mới khiến người ta để tâm. Nghiên cứu về động lực nói gì về đẩy và kéo, cùng cách giao việc kèm theo chữ \"vì sao\".",
+      "title": "Cùng một ticket, giao theo hai cách",
+      "summary": "Thêm ba dòng vào ticket (vì sao, ai đang chờ, vì sao là bạn) là người nhận có khi tự bắt được bug mà AC bỏ sót. Grant, Ryan và Deci đều có nghiên cứu lý giải.",
       "tags": [
         "Leadership",
         "Management",
@@ -3152,7 +3152,7 @@
         "Engineering Culture"
       ],
       "date": "2026-07-06",
-      "updated": "2026-11-17"
+      "updated": "2026-12-18"
     },
     {
       "slug": "why-culture-fit-is-often-a-trap",
@@ -3258,11 +3258,11 @@
     {
       "slug": "prompt-engineering-is-just-communication",
       "category": "ai",
-      "title": "Viết prompt phần lớn là chuyện giao tiếp cho rõ",
-      "summary": "Prompt tốt giống bản brief cho một đồng nghiệp mới mà giỏi: bối cảnh, việc cần làm, lý do, ví dụ và feedback. Các hãng AI khuyên gì, kèm prompt trước và sau.",
+      "title": "Prompt \"review giúp mình\" sót bug trừ tiền hai lần, viết lại thế nào?",
+      "summary": "Dán diff, gõ \"review PR này giúp mình\", nhận về góp ý tên biến còn bug trừ tiền hai lần thì lọt. Viết lại prompt từng khối một, kèm lý do mỗi khối giúp được gì.",
       "date": "2026-07-13",
-      "updated": "2026-11-18",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 9,
       "tags": [
         "AI",
         "Prompt Engineering",
@@ -3334,11 +3334,11 @@
     {
       "slug": "celebrating-failure",
       "category": "culture",
-      "title": "Hỏng việc rồi thì nên ăn mừng điều gì?",
-      "summary": "Chẳng ai nên vỗ tay cho một vụ sập hệ thống. Google, Eli Lilly và nghiên cứu của Amy Edmondson gợi ý nên thưởng điều gì sau sự cố và làm sao để bài học ở lại.",
+      "title": "Sprint này hỏng ba chỗ, chỗ nào đáng ăn mừng?",
+      "summary": "Sprint này hỏng ba chỗ, có bạn rủ làm tiệc ăn mừng thất bại. Cách Amy Edmondson chia ba loại thất bại cho biết tờ note nào đáng vỗ tay, hai tờ kia xử ra sao.",
       "date": "2026-09-09",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 9,
       "tags": [
         "Văn hoá kỹ thuật",
         "Failure",
@@ -3657,11 +3657,11 @@
     {
       "slug": "the-tech-transition",
       "category": "perspectives",
-      "title": "Chuyển sang ngành tech mà không phải làm lại từ số 0",
-      "summary": "Đổi nghề sang tech hay đổi vai trong ngành, khúc giữa luôn khó chịu nhất. Cảm giác mình là đồ giả gặp ở rất nhiều người. Cứ làm thử trước rồi hẵng quyết.",
+      "title": "Chuyển sang tech hay lên vai mới, thứ gì mang theo được?",
+      "summary": "Vai mới, từ ngữ mới, cảm giác như lại thành người mới. Thử tách thứ mang theo được khỏi thứ phải học, rồi thử phần mới thật nhỏ trước khi có chức danh nhé.",
       "date": "2026-08-25",
-      "updated": "2026-11-18",
-      "readingMinutes": 5,
+      "updated": "2026-12-18",
+      "readingMinutes": 6,
       "tags": [
         "Career Growth",
         "Software Engineering",
