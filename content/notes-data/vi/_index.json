@@ -290,9 +290,10 @@
     },
     {
       "slug": "dreamers-doers-and-grit",
-      "title": "Từ ý tưởng đến làm đến cùng: thực hành lặng lẽ của sự bền bỉ",
-      "summary": "Một ý tưởng hay chỉ là điểm bắt đầu. Điều thường tách một giấc mơ dang dở khỏi tiến bộ nhìn thấy được không phải lời hứa lớn hơn, mà là follow-through: bắt đầu chưa hoàn hảo, đi qua nản chí, tạo thói quen thực tế và biến khoảng cách thành bước kế tiếp. Bài viết giữ năng lượng ban đầu, nhưng đặt nó vào sự luyện tập đều đặn thay vì khẩu hiệu.",
-      "cardSummary": "Follow-through biến ý tưởng từ điều được tưởng tượng thành điều dần được xây.",
+      "title": "Làm sao để làm đến cùng một ý tưởng đang bị bỏ dở",
+      "summary": "Ý tưởng thì rẻ, khúc giữa mới đắt. Vì sao chữ lì hay được khen quá tay, cách phân biệt thung lũng với ngõ cụt và kế hoạch năm dòng cho việc đang bỏ dở.",
+      "readingMinutes": 12,
+      "cardSummary": "Người chỉ mơ và người làm được thường xuất phát cùng một chỗ. Họ khác nhau ở cái commit nằm sau chữ \"wip\".",
       "tags": [
         "Động lực",
         "Kiên trì",
@@ -301,7 +302,8 @@
         "Mục tiêu",
         "Suy ngẫm"
       ],
-      "date": "2026-07-16"
+      "date": "2026-07-16",
+      "updated": "2026-12-18"
     },
     {
       "slug": "dung-bao-gio-di-an-mot-minh-keith-ferrazzi",
@@ -336,29 +338,32 @@
     {
       "slug": "feel-the-sensation",
       "title": "Điều mình thật sự tìm kiếm thường là một cảm giác",
-      "summary": "Đằng sau nhiều mục tiêu nghe rất lớn đôi khi là một cảm giác rất người: được tiến về phía trước, được yên ổn, được chạm vào khoảnh khắc “đúng rồi, là nó”. Ghi chú này rủ mình bóc bớt lớp câu chuyện quanh tham vọng để nhận ra cảm giác nào thật sự đang kéo mình đi, rồi chọn đường rõ hơn thay vì trôi theo mục tiêu mượn từ người khác.",
-      "cardSummary": "Khi gọi tên được cảm giác mình thật sự tìm kiếm, mục tiêu trở nên thật và gần hơn.",
+      "summary": "Hỏi “rồi sao nữa” vài lần, phần lớn mục tiêu lộ ra một cảm giác. Ba cảm giác làm la bàn của mình, cuốn sổ nợ kỳ vọng và cách gọi tên lúc đang căng.",
+      "readingMinutes": 5,
+      "cardSummary": "Mục tiêu là con đường, cảm giác mới là nơi ta muốn tới. Biết mình đang đuổi theo cảm giác nào thì bớt đi nhầm đường của người khác.",
       "tags": [
         "Tự nhận thức",
         "Động lực",
         "La bàn nội tâm"
       ],
-      "date": "2026-09-04"
+      "date": "2026-09-04",
+      "updated": "2026-12-18"
     },
     {
       "slug": "forgiveness-is-for-you",
-      "title": "Tha thứ là để cho chính mình: đặt xuống gánh nặng không cần mang tiếp",
-      "summary": "Tha thứ thường bị hiểu nhầm là chấp nhận hoặc làm hòa. Bài viết nhìn nó theo hướng khác: một cách để không cho vết thương cũ tiếp tục chiếm chỗ trong hiện tại. Tha thứ không xóa ranh giới; nó giúp mình buông đầu dây đang làm chính mình mỏi.",
-      "cardSummary": "Tha thứ không xóa ranh giới; nó giúp mình đặt xuống phần nặng không cần giữ tiếp.",
+      "title": "Tha thứ là cho chính mình và không bắt bạn phải làm hoà",
+      "summary": "Tha thứ là đặt hòn đá của mình xuống. Bạn vẫn có quyền không quên, không làm hoà, không tin lại. Cách buông một mối giận mà vẫn giữ ranh giới và an toàn.",
+      "readingMinutes": 13,
+      "cardSummary": "Cách buông một mối giận mà không bào chữa cho ai, không phải làm hoà và cũng không phải tin lại.",
       "tags": [
-        "Suy ngẫm",
         "Tha thứ",
-        "Buông bỏ",
-        "Chữa lành cảm xúc",
-        "Làm chủ bản thân",
-        "Triết lý sống"
+        "Chỗ làm",
+        "Gia đình",
+        "Ranh giới",
+        "Suy ngẫm"
       ],
-      "date": "2026-07-31"
+      "date": "2026-07-31",
+      "updated": "2026-12-18"
     },
     {
       "slug": "giai-ma-tam-tri-kiem-soat-cam-xuc-david-eagleman",
@@ -425,15 +430,17 @@
     },
     {
       "slug": "healthy-disagreement",
-      "title": "Bất đồng lành mạnh",
-      "summary": "Khi cả phòng đồng ý với bạn tuyệt đối, hãy khựng lại trước khi coi đó là sự tán thành — sự nhất trí không sứt mẻ thường báo hiệu sự vắng mặt của những cái đầu độc lập hơn là sự hiện diện của một ý tưởng tốt. Chẳng cực nào là đích: một chút bất đồng là chất liệu của những con người đang thật sự suy nghĩ, thứ nên chào đón thay vì vuốt phẳng.",
-      "cardSummary": "Bất đồng lành mạnh giúp ý tưởng đứng vững hơn trước khi bước ra khỏi căn phòng.",
+      "title": "Cả phòng đồng ý với bạn chưa chắc là tin vui",
+      "summary": "Đồng thuận một trăm phần trăm có khi nghĩa là không ai dám lên tiếng. Bất đồng lành mạnh trông ra sao và vài câu để cãi về việc mà không thành cãi nhau.",
+      "readingMinutes": 4,
+      "cardSummary": "Cả phòng gật đầu trong năm phút thì nên hỏi lại. Vài câu mẫu để mời người khác phản biện và giữ cuộc cãi ở lại với công việc.",
       "tags": [
         "Làm việc nhóm",
         "Giao tiếp",
         "Ra quyết định"
       ],
-      "date": "2026-09-04"
+      "date": "2026-09-04",
+      "updated": "2026-12-18"
     },
     {
       "slug": "how-i-write-notes",
@@ -551,15 +558,17 @@
     },
     {
       "slug": "life-running-digital-engine",
-      "title": "Thiết kế đời sống như một hệ thống nhỏ",
-      "summary": "Một vài quyết định lặp lại trong đời sống không cần được tranh luận lại mỗi ngày. Ghi chú này nhìn calendar, todo, trách nhiệm và nhịp reflection như các hệ con của một cỗ máy nhỏ: thứ giúp mình bớt tiêu hao vào những lựa chọn quen thuộc, để còn năng lượng cho phần cần phán đoán thật.",
-      "cardSummary": "Việc lặp lại nên có rule đủ rõ, để mình không phải quyết lại từ đầu mỗi ngày.",
+      "title": "Thiết kế đời sống như một cỗ máy nhỏ, và làm gì khi mất điện thoại",
+      "summary": "Chuyện gì lặp lại thì quyết một lần rồi để nó chạy: ba danh sách mình dùng để vận hành ngày thường, và thứ tự cần khoá khi cỗ máy ấy rơi mất trên taxi.",
+      "readingMinutes": 6,
+      "cardSummary": "Quyết một lần rồi để luật chạy: danh sách của người lái, danh sách của trách nhiệm, nhịp nhìn lại. Kèm đường lui cho ngày mất điện thoại.",
       "tags": [
         "Năng suất",
         "Hệ thống",
         "Thói quen"
       ],
-      "date": "2026-08-27"
+      "date": "2026-08-27",
+      "updated": "2026-12-18"
     },
     {
       "slug": "luu-bi-nhan-tri-noi-cong-so",
@@ -579,18 +588,19 @@
     },
     {
       "slug": "meaning-is-in-the-living",
-      "title": "Ý nghĩa của đời người nằm ở cách ta sống: một lời nhắc dịu về “sau này”",
-      "summary": "Rất dễ hoãn đời sống lại sau task kế tiếp, deadline kế tiếp hoặc cột mốc kế tiếp. Bài viết không phải bài giảng về mất mát, mà là một lời nhắc grounded hơn: hãy để ý những ngày bình thường khi chúng đang diễn ra, nói điều quan trọng, đi chuyến đi nhỏ, nhìn buổi sáng, và hiểu rằng ý nghĩa không chỉ nằm ở điểm kết.",
-      "cardSummary": "Ý nghĩa không chỉ nằm ở đích đến; nó được xây trong những ngày bình thường.",
+      "title": "Ý nghĩa của đời người nằm ở cách ta sống, đừng đợi “sau này”",
+      "summary": "“Bao giờ ____ mình mới thật sự sống” là câu nói đắt nhất đời người. Vì sao cái “sau này” cứ lùi mãi và vài điều nhỏ, miễn phí bạn làm được ngay hôm nay.",
+      "readingMinutes": 15,
+      "cardSummary": "“Bao giờ ____ mình mới thật sự sống.” Về cái hàng chờ ấy, và cách bước ra vào một ngày thứ Ba bình thường.",
       "tags": [
         "Cuộc sống",
         "Sống trọn",
         "Suy ngẫm",
         "Ý nghĩa cuộc sống",
-        "Hiện diện",
-        "Chánh niệm"
+        "Gia đình"
       ],
-      "date": "2026-07-07"
+      "date": "2026-07-07",
+      "updated": "2026-12-18"
     },
     {
       "slug": "modal-thinking",
@@ -692,15 +702,17 @@
     },
     {
       "slug": "perfect-tools-syndrome",
-      "title": "Hội chứng công cụ hoàn hảo",
-      "summary": "Có một nỗi mệt chẳng liên quan gì tới công việc: cuộc truy tìm bất tận chiếc app đúng, những buổi tối mất vào một bộ setup có thể bị bỏ trong vòng một tháng. Mẫu hình này cho cảm giác năng suất vì chọn công cụ cụ thể hơn nhiều so với đối diện vấn đề thật. Một câu để đổi hướng: ngừng cố chọn công cụ tốt nhất, bắt đầu dùng công cụ đang có tốt hơn.",
-      "cardSummary": "Ngừng cố chọn công cụ tốt nhất; bắt đầu dùng công cụ đang có tốt hơn.",
+      "title": "Hội chứng công cụ hoàn hảo, hay là đang né việc?",
+      "summary": "Mười bốn tab so app ghi chú, còn cái doc vẫn trắng. Vì sao săn công cụ cho cảm giác năng suất, khi nào nên đổi thật và cách tận dụng hết cái đang có.",
+      "readingMinutes": 4,
+      "cardSummary": "Thôi cố chọn công cụ tốt nhất, bắt đầu tận dụng hết cái đang có. Kèm ba câu hỏi cho những lần nên đổi thật.",
       "tags": [
         "Công cụ",
         "Năng suất",
         "Tập trung"
       ],
-      "date": "2026-08-06"
+      "date": "2026-08-06",
+      "updated": "2026-12-18"
     },
     {
       "slug": "play-the-game",
@@ -716,15 +728,17 @@
     },
     {
       "slug": "programmable-self",
-      "title": "Mình có thể thiết kế lại cách mình vận hành",
-      "summary": "Nếu xem tâm trí như một hệ điều hành nhỏ, calendar, todo và mental model không còn là công cụ rời rạc mà là cách mình lập lịch, xếp hàng đợi và chạy các framework sống. Ghi chú này nói về phần có thể “lập trình” trong chính mình: thiết kế hệ thống tốt hơn, reflection đều hơn và kỷ luật đủ tin cậy để bản vẽ thành đời sống.",
-      "cardSummary": "Calendar, todo và mental model có thể trở thành một hệ vận hành nhỏ cho đời sống.",
+      "title": "Đầu óc như một hệ điều hành: đúng ở đâu, hỏng ở đâu",
+      "summary": "Calendar là scheduler, todo là hàng đợi, nhìn lại là chương trình sửa chương trình. Cách nhìn này khớp ở đâu, hỏng ở đâu và thứ quyết định nó có chạy không.",
+      "readingMinutes": 5,
+      "cardSummary": "Vẽ kiến trúc cho cái đầu của mình: scheduler, hàng đợi, framework. Vui ở chỗ khớp, và dạy được nhiều hơn ở chỗ hỏng.",
       "tags": [
         "Hệ thống",
         "Năng suất",
         "Mô hình tư duy"
       ],
-      "date": "2026-08-25"
+      "date": "2026-08-25",
+      "updated": "2026-12-18"
     },
     {
       "slug": "programming-abstractions",
@@ -781,9 +795,10 @@
     },
     {
       "slug": "quiet-rules-for-moving-through-the-world",
-      "title": "Mười lăm quy tắc thầm lặng để đi qua công việc và đời sống",
-      "summary": "Mỗi môi trường đều có vài quy tắc thực tế mà người ta thường học qua trải nghiệm: tiền bạc, nhờ vả, đi lại, riêng tư, niềm tin và sự thân gần. Nếu đọc vội, chúng có thể nghe như nghi ngờ. Nếu đọc kỹ, chúng là cách giữ gìn lòng tin, năng lượng và sự ấm áp hữu hạn của mình để còn dành cho đúng người, đúng việc.",
-      "cardSummary": "Ranh giới rõ giúp mình giữ lòng ấm mà không tiêu hao năng lượng tùy tiện.",
+      "title": "Mười lăm quy tắc ứng xử ở công sở và ngoài đời, kèm câu nói sẵn",
+      "summary": "Lòng tốt cũng có tiền lẻ và tiền chẵn. Mười lăm lời dặn về tiền bạc, nhờ vả, khoe khoang, đồng nghiệp, cưới hỏi và từ chối, kèm câu nói dùng được ngay.",
+      "readingMinutes": 12,
+      "cardSummary": "Phần lẻ của lòng tốt thì phát rộng tay. Phần chẵn có hạn. Mười lăm lời dặn để giữ phần chẵn cho đúng người.",
       "tags": [
         "Suy ngẫm",
         "Khôn khéo đời thường",
@@ -792,7 +807,8 @@
         "Kín đáo",
         "Triết lý sống"
       ],
-      "date": "2026-08-03"
+      "date": "2026-08-03",
+      "updated": "2026-12-18"
     },
     {
       "slug": "quy-nhan-thay-gi-o-ban",
@@ -854,8 +870,9 @@
     {
       "slug": "salary-is-seed-capital",
       "title": "Tiền lương là vốn mồi, không phải đích đến",
-      "summary": "Tiền lương có thể chỉ là vòng lặp nhận, chi và chờ kỳ sau. Nó cũng có thể trở thành vốn mồi: nhiên liệu đầu tiên cho tài sản, dòng tiền và những lựa chọn tương lai. Bài viết nói về cách biến lương thành tài sản, tài sản thành dòng tiền, nâng cấp lối sống đúng thời điểm, thử một việc kinh doanh nhỏ bằng kỷ luật, và tự do tài chính thật sự mua được gì: không phải lười biếng, mà là nhiều quyền lựa chọn hơn.",
-      "cardSummary": "Tiền lương mạnh hơn khi được dùng như vốn mồi cho những lựa chọn tương lai.",
+      "summary": "Lương tháng nào cũng hết thì nó là cái phao. Để ra được một phần, nó là vốn mồi. Bài tính thử 5 năm để dành ra bao nhiêu và nên mua tài sản nào trước.",
+      "readingMinutes": 11,
+      "cardSummary": "Lương như ca nước mồi của cái bơm tay: uống cạn mỗi tháng thì tháng sau lại phải xin ca khác. Chừa lại một phần, nó kéo được nhiều thứ lên.",
       "tags": [
         "Suy ngẫm",
         "Tài chính cá nhân",
@@ -864,7 +881,8 @@
         "Khởi nghiệp",
         "Triết lý sống"
       ],
-      "date": "2026-07-31"
+      "date": "2026-07-31",
+      "updated": "2026-12-18"
     },
     {
       "slug": "same-facts-different-story",
@@ -897,9 +915,10 @@
     },
     {
       "slug": "seven-laws-of-doing-great-things",
-      "title": "Bảy nguyên tắc thầm lặng để làm những việc có ý nghĩa",
-      "summary": "Người xây được điều có ý nghĩa thường không ồn ào trong lúc làm. Họ nói ít hơn chuẩn bị, giữ kế hoạch quan trọng đủ kín, đầu tư vào con người, dốc sức khi cần và bồi đắp năng lực trước khi cơ hội đến. Bài viết giữ lại bảy ý chính, nhưng đặt trong giọng bình tĩnh hơn: thực lực, kiên nhẫn, con người, tiền như nhiên liệu, cam kết đúng lúc, chuẩn bị và sống có chủ đích.",
-      "cardSummary": "Việc có ý nghĩa thường được xây bằng sự vững vàng, không phải tiếng ồn.",
+      "title": "Bảy nguyên tắc làm nên việc lớn khi đi làm",
+      "summary": "Suối nông thì ồn, sông sâu mới chở được thuyền. Bảy nguyên tắc làm việc lớn, thử trên một dự án kéo dài một quý, kèm chỗ nào nghiên cứu ủng hộ, chỗ nào không.",
+      "readingMinutes": 11,
+      "cardSummary": "Suối nông thì ồn, sông sâu mới chở được thuyền. Bảy nguyên tắc để đào lòng sông trước khi con thuyền tới.",
       "tags": [
         "Suy ngẫm",
         "Chí lớn",
@@ -908,7 +927,8 @@
         "Lòng người",
         "Triết lý sống"
       ],
-      "date": "2026-08-02"
+      "date": "2026-08-02",
+      "updated": "2026-12-18"
     },
     {
       "slug": "software-engineer-career-path",
@@ -930,14 +950,16 @@
     {
       "slug": "software-engineering-fatigue",
       "title": "Vì sao nghề software đôi khi làm mình mệt",
-      "summary": "Làm phần mềm có thể giống xếp Lego qua nhiều tầng abstraction: học viên gạch nền, rồi khối ghép sẵn, rồi những khối được xây từ khối khác. Đến một lúc, mình biết dùng rất nhiều thứ nhưng không còn thấy rõ bên dưới thật sự vận hành ra sao. Ghi chú này gọi tên kiểu mệt đó: mệt vì học quá nhiều lớp nhân tạo mà không còn chạm được nền.",
-      "cardSummary": "Mệt mỏi kỹ thuật thường đến từ việc đi qua quá nhiều abstraction mà không còn thấy nền bên dưới.",
+      "summary": "Làm phần mềm như xếp Lego: học gạch, rồi học khối, rồi khối xây từ khối, tới lúc không còn biết bên dưới là gì. Vì sao vậy lại mệt và làm sao chạm lại gạch.",
+      "readingMinutes": 4,
+      "cardSummary": "Học mãi cách dùng những khối người khác xây mà không còn chạm được viên gạch bên dưới cũng là một kiểu mệt. Và có những viên gạch theo mình rất lâu.",
       "tags": [
         "Kỹ thuật phần mềm",
         "Nghề nghiệp",
         "Học tập"
       ],
-      "date": "2026-08-20"
+      "date": "2026-08-20",
+      "updated": "2026-12-18"
     },
     {
       "slug": "solitude-of-great-minds",
@@ -1135,9 +1157,10 @@
     },
     {
       "slug": "the-monkey-eight-hours-and-unquestioned-rules",
-      "title": "Con khỉ, nải chuối và câu hỏi tám tiếng",
-      "summary": "Một thí nghiệm quen thuộc về đàn khỉ, Sơn Tùng M-TP, ngày làm việc tám tiếng và những quy tắc ta vẫn làm theo dù đã quên lý do ban đầu. Bài viết hỏi AI và automation nên trả lại điều gì: không chỉ nhiều output hơn, mà nhiều quyền chủ động hơn với thời gian, sự chú ý và hình dạng của đời sống làm việc.",
-      "cardSummary": "Công cụ tốt hơn nên trả lại nhiều quyền chủ động hơn, không chỉ nhiều output hơn.",
+      "title": "Thí nghiệm năm con khỉ có thật không, và tám giờ làm việc từ đâu ra",
+      "summary": "Thí nghiệm năm con khỉ không có thật, tám giờ làm việc thì có lịch sử rõ: nó sinh ra làm cái trần, giờ bị dùng như cái sàn. Kèm bốn câu hỏi quy tắc.",
+      "readingMinutes": 13,
+      "cardSummary": "Trước khi kéo ai xuống khỏi cái thang, hỏi một câu: vòi nước còn mở không? Chuyện năm con khỉ, tám giờ làm việc và thời gian AI để dư ra.",
       "tags": [
         "Công việc",
         "Xã hội",
@@ -1146,7 +1169,8 @@
         "Góc nhìn cá nhân",
         "Tương lai lao động"
       ],
-      "date": "2026-05-31"
+      "date": "2026-05-31",
+      "updated": "2026-12-18"
     },
     {
       "slug": "the-old-man-who-lost-his-horse",
@@ -1357,14 +1381,16 @@
     {
       "slug": "trust",
       "title": "Mặc định tin, nhưng vẫn giữ ranh giới",
-      "summary": "Mặc định nghi ngờ mọi thứ làm tâm trí rất mệt, nhưng tin mà không có ranh giới cũng dễ khiến mình tự đánh mất dữ kiện. Ghi chú này nhìn niềm tin như một heuristic để đời sống nhẹ hơn: bắt đầu bằng thiện chí, quan sát bằng sự tỉnh táo và để ranh giới giữ cho niềm tin không thành ngây thơ.",
-      "cardSummary": "Mặc định tin giúp tâm trí nhẹ hơn; ranh giới giúp niềm tin vẫn có dữ kiện.",
+      "summary": "Nghi ngờ mọi thứ thì không cái đầu nào gánh nổi, nên mình mặc định tin người. Còn thông tin sắp dẫn tới một quyết định thì hỏi ba câu trước khi tin.",
+      "readingMinutes": 4,
+      "cardSummary": "Mặc định tin cho đầu óc nhẹ tải và giữ một ranh giới cho những điều sắp dẫn tới quyết định. Niềm tin nào cũng có ngoại lệ nằm sẵn bên trong.",
       "tags": [
         "Niềm tin",
         "Lối tắt tư duy",
         "Triết lý sống"
       ],
-      "date": "2026-08-15"
+      "date": "2026-08-15",
+      "updated": "2026-12-18"
     },
     {
       "slug": "tu-duy-he-thong-trong-cong-viec-steven-schuster",
@@ -1672,27 +1698,29 @@
     },
     {
       "slug": "bao-hiem-dung-va-du",
-      "title": "Bảo hiểm đúng & đủ — mua sự bảo vệ, không mua nỗi lo",
-      "summary": "Bảo hiểm dễ gây bối rối vì vừa là sản phẩm tài chính, vừa gắn với những rủi ro không ai muốn nghĩ tới. Cách tiếp cận bình tĩnh hơn là xem bảo hiểm như công cụ chuyển giao rủi ro: mình trả một khoản phí để những biến cố lớn không làm lệch toàn bộ kế hoạch tài chính. Bài này giữ lại bản chất của bảo hiểm, cách tách bảo vệ khỏi đầu tư, các loại thường cần với người đi làm, cách xác định mức bảo vệ vừa đủ và những điều cần đọc kỹ trong hợp đồng.",
-      "cardSummary": "Bảo hiểm tốt là công cụ bảo vệ đúng rủi ro, đúng mức, đúng ngân sách.",
+      "title": "Người đi làm nên mua bảo hiểm gì trước?",
+      "summary": "Bảo hiểm là cái khiên: chỉ che những cú bạn không tự đỡ nổi. BHYT đang thủng chỗ nào, nên lấp chỗ nào trước, mua bao nhiêu thì đủ và sáu câu hỏi trước khi ký.",
+      "cardSummary": "Mức hưởng BHYT của bạn là 80%, nhưng có đợt nằm viện chỉ được trả 32%. Soi xem cái khiên mình đang cầm thủng chỗ nào rồi hãy mua thêm.",
       "date": "2026-06-29",
+      "updated": "2026-12-18",
       "readingMinutes": 14,
       "tags": [
         "Tài chính cá nhân",
         "Bảo hiểm",
+        "Bảo hiểm y tế",
         "Quản lý rủi ro",
-        "Bảo vệ tài sản",
         "Kế hoạch"
       ],
       "topic": "tiet-kiem"
     },
     {
       "slug": "dau-tu-cho-nguoi-moi-bat-dau",
-      "title": "Đầu tư cho người mới bắt đầu — bắt đầu từ nền móng vững",
-      "summary": "Đầu tư không cần bắt đầu bằng một số tiền lớn hay những bảng giá phức tạp. Điều quan trọng hơn là hiểu vì sao tiền cần được bảo vệ trước lạm phát, hoàn thành các nền móng trước khi xuống tiền, và chọn kênh phù hợp với mục tiêu, thời hạn và khẩu vị rủi ro của mình. Bài này giữ lại bản đồ các kênh phổ biến ở Việt Nam, vì sao chứng chỉ quỹ và index fund thường dễ tiếp cận với người mới, cùng những nguyên tắc giúp tránh sai lầm trong những năm đầu.",
-      "cardSummary": "Người mới nên bắt đầu đầu tư từ nền móng, mục tiêu và kỷ luật đều đặn.",
+      "title": "Đầu tư cho người mới bắt đầu: cần gì trước đồng tiền đầu tiên?",
+      "summary": "Nợ, quỹ khẩn cấp, thời hạn: ba thứ kiểm tra trước khi đầu tư lần đầu. Kèm bản đồ các kênh, bảng tính phí và sáu tháng góp đều đúng lúc thị trường giảm mạnh.",
+      "cardSummary": "Quỹ khẩn cấp, nợ lãi cao, ngày cần tiền: ba thứ cần xong trước khi bỏ đồng đầu tiên. Bài không khuyên mua sản phẩm nào.",
       "date": "2026-06-30",
-      "readingMinutes": 17,
+      "updated": "2026-12-18",
+      "readingMinutes": 13,
       "tags": [
         "Tài chính cá nhân",
         "Đầu tư",
@@ -1720,11 +1748,12 @@
     },
     {
       "slug": "lam-phat-va-suc-mua",
-      "title": "Lạm phát & sức mua — vì sao tiền cần được bảo vệ theo thời gian",
-      "summary": "Lạm phát không làm con số trong tài khoản nhỏ đi, nhưng khiến cùng một số tiền mua được ít hơn theo thời gian. Hiểu điều này giúp ta nhìn khác đi về tiền mặt, gửi tiết kiệm, đầu tư và các mục tiêu dài hạn như nhà ở, học phí hay hưu trí. Bài này giải thích lạm phát bằng hình ảnh đời thường, dùng quy tắc 72 để thấy tác động dài hạn, chỉ ra nhóm dễ bị ảnh hưởng nhất và cách bảo vệ sức mua bằng đầu tư, quỹ tiền mặt hợp lý và năng lực kiếm tiền.",
-      "cardSummary": "Lạm phát là lực âm thầm làm sức mua giảm; hiểu nó giúp mình đặt tiền đúng vai trò.",
+      "title": "Lạm phát và sức mua: lương tăng bao nhiêu thì mới theo kịp?",
+      "summary": "Lương tăng 5% khi CPI tăng 4,44% thì chỉ khá hơn 0,5%. Đo lạm phát bằng bát phở: mức tăng lương thật, tiền gửi sau 5 năm, tiền bố mẹ cất trong tủ và cách giữ.",
+      "cardSummary": "100 triệu hôm nay mua được 2.000 bát phở. Để yên trong tài khoản 5 năm thì mất 278 bát, dù số dư vẫn báo tăng. Cách đo và cách giữ.",
       "date": "2026-06-30",
-      "readingMinutes": 12,
+      "updated": "2026-12-18",
+      "readingMinutes": 10,
       "tags": [
         "Tài chính cá nhân",
         "Lạm phát",
@@ -1736,11 +1765,12 @@
     },
     {
       "slug": "lap-ngan-sach-lam-chu-dong-tien",
-      "title": "Lập ngân sách & làm chủ dòng tiền — bản đồ nhẹ nhàng cho từng đồng bạn kiếm được",
-      "summary": "Lập ngân sách không phải là tự cấm mình tận hưởng cuộc sống. Đúng hơn, đó là cách nhìn rõ tiền đang đi đâu, khoản nào dành cho nhu cầu, khoản nào dành cho niềm vui, và khoản nào cần được giữ lại cho tương lai. Bài này giữ lại ba phương pháp dễ áp dụng cho người đi làm: quy tắc 50/30/20, phương pháp hũ tiền và zero-based budgeting; kèm cách chọn phương pháp hợp với mình, tự động hóa ngày nhận lương và điều chỉnh ngân sách mỗi tháng mà không tự trách.",
-      "cardSummary": "Ngân sách không phải khuôn ép; nó là bản đồ giúp từng đồng có một nhiệm vụ rõ ràng.",
+      "title": "Lập ngân sách tháng cho người đi làm, tính cả Tết và các khoản mỗi năm một lần",
+      "summary": "Lương 25 triệu tưởng dư 11 triệu mà tháng 2 vẫn cạn? Cách lập ngân sách có tính Tết, hiếu hỉ, so 50/30/20 với hũ tiền và zero-based, kèm ba tháng chạy thử.",
+      "cardSummary": "Ngân sách là tấm bản đồ, và đa số bản đồ vẽ thiếu Tết, đám cưới, học phí. Cách vẽ lại với lương 25 triệu, và sửa thế nào khi tháng đầu đã lạc.",
       "date": "2026-07-06",
-      "readingMinutes": 15,
+      "updated": "2026-12-18",
+      "readingMinutes": 13,
       "tags": [
         "Tài chính cá nhân",
         "Ngân sách",
@@ -1786,17 +1816,18 @@
     },
     {
       "slug": "tai-chinh-theo-do-tuoi",
-      "title": "Tài chính theo độ tuổi — việc nên ưu tiên ở tuổi 20, 30 và 40",
-      "summary": "Cùng một lời khuyên tài chính không thể đúng với mọi giai đoạn cuộc đời. Tuổi 20 có nhiều thời gian để học, hình thành thói quen và để lãi kép bắt đầu. Tuổi 30 thường có thêm thu nhập nhưng cũng thêm trách nhiệm về gia đình, nhà cửa và con cái. Tuổi 40 là lúc cần củng cố tài sản, nhìn lại hưu trí và cân bằng giữa hỗ trợ con cái với bảo vệ tương lai của chính mình. Bài này là bản đồ ưu tiên theo từng thập niên, không phải một khuôn mẫu cứng.",
-      "cardSummary": "Mỗi độ tuổi có một bài toán tài chính riêng; ưu tiên đúng giúp mình đi nhẹ hơn.",
+      "title": "Tài chính cá nhân ở tuổi 20, 30, 40: mỗi thập niên nên ưu tiên gì?",
+      "summary": "Tuổi 20 dư thời gian, tuổi 40 dư tiền hơn. Mỗi chặng nên lo việc gì trước, lương hưu thật ra trả bao nhiêu và chỗ thiếu thì mỗi tháng cần để dành mấy triệu.",
+      "cardSummary": "Tuổi 20 lo nền, tuổi 30 gánh cùng lúc nhiều việc, tuổi 40 nhìn về lương hưu. Mỗi thập niên một ưu tiên và một thứ cần kiểm tra.",
       "date": "2026-06-27",
-      "readingMinutes": 16,
+      "updated": "2026-12-18",
+      "readingMinutes": 13,
       "tags": [
         "Tài chính cá nhân",
         "Kế hoạch tài chính",
         "Mục tiêu",
         "Hưu trí",
-        "Cột mốc cuộc đời"
+        "Các mốc cuộc đời"
       ],
       "topic": "tiet-kiem"
     },
@@ -1836,11 +1867,12 @@
     },
     {
       "slug": "tien-bac-trong-gia-dinh",
-      "title": "Tiền bạc trong gia đình — nói chuyện tiền một cách bình tĩnh",
-      "summary": "Nhiều cuộc căng thẳng trong gia đình tưởng là vì tiền, nhưng sâu hơn thường là vì cảm giác an toàn, quyền tự chủ, thói quen lớn lên và kỳ vọng chưa được nói rõ. Bài này giữ lại cách bắt đầu một cuộc nói chuyện tiền khi mọi thứ đang bình yên, ba mô hình quản lý tài chính gia đình, cách đóng góp công bằng khi thu nhập khác nhau, vai trò của mục tiêu chung và cách dạy con nhìn tiền như một kỹ năng sống lành mạnh.",
-      "cardSummary": "Nói chuyện tiền tốt hơn khi hai người cùng giải một bài toán chung, không phải tranh phần đúng sai.",
+      "title": "Vợ chồng nói chuyện tiền bạc: tài khoản chung hay riêng, gửi tiền cho bố mẹ, mua đồ lớn",
+      "summary": "Cãi nhau vì tiền thường là hai người đang nói hai ngôn ngữ tiền. Buổi nói chuyện 30 phút, nên gộp hay tách tài khoản, gửi tiền bố mẹ hai bên và dạy con.",
+      "cardSummary": "Một người nói \"để dành đi\", người kia nghe thành \"không được tiêu\". Cách hai người học ngôn ngữ tiền của nhau, bắt đầu bằng 30 phút.",
       "date": "2026-06-25",
-      "readingMinutes": 14,
+      "updated": "2026-12-18",
+      "readingMinutes": 15,
       "tags": [
         "Tài chính cá nhân",
         "Gia đình",
@@ -1852,15 +1884,16 @@
     },
     {
       "slug": "tranh-bay-lua-dao-dau-tu",
-      "title": "Tránh rủi ro lừa đảo đầu tư — nhận diện trước khi xuống tiền",
-      "summary": "Các mô hình lừa đảo đầu tư thường không bắt đầu bằng một lời mời đáng ngờ, mà bằng một câu chuyện nghe có vẻ hợp lý, có người quen giới thiệu và vài lần rút tiền nhỏ để tạo niềm tin. Bài này giữ lại các dấu hiệu cần cảnh giác: cam kết lợi nhuận cao, áp lực xuống tiền nhanh, mô hình không giải thích được nguồn lời, trả thưởng khi mời thêm người, khó rút tiền; đồng thời đi qua Ponzi, đa cấp tài chính, app đầu tư ảo, mạo danh chuyên gia và các bước cần làm nếu đã lỡ tham gia.",
-      "cardSummary": "Một cơ hội đầu tư đáng tin phải giải thích được tiền lời đến từ đâu và cho bạn thời gian kiểm chứng.",
+      "title": "Nhận biết lừa đảo đầu tư trước khi chuyển tiền, và việc cần làm nếu đã lỡ",
+      "summary": "Vừa lỡ chuyển tiền thì làm bốn việc ở đầu bài. Chưa chuyển thì dành năm phút hỏi sáu câu: tiền lời từ đâu ra, ai cấp phép, hôm nay rút hết được không.",
+      "cardSummary": "Cái lờ bắt cá vào thì dễ, ra mới vướng. Lừa đảo đầu tư cũng đan như vậy, nên hãy nhìn lối ra trước khi bước vào.",
       "date": "2026-06-28",
-      "readingMinutes": 15,
+      "updated": "2026-12-18",
+      "readingMinutes": 13,
       "tags": [
         "Tài chính cá nhân",
         "Lừa đảo",
-        "Cảnh báo",
+        "Dấu hiệu cảnh báo",
         "Bảo vệ tài sản",
         "Đầu tư"
       ],
@@ -1868,10 +1901,11 @@
     },
     {
       "slug": "chon-vi-tri-va-quy-hoach-khi-mua-nha",
-      "title": "Vị trí và quy hoạch khi mua nhà: thứ khó sửa nhất sau khi xuống tiền",
-      "summary": "Bạn có thể sửa nội thất, thay thiết bị, thậm chí cải tạo lại không gian sống, nhưng không thể dời căn nhà ra khỏi vị trí của nó. Bài này giữ lại cách kiểm tra quy hoạch, đọc hạ tầng tương lai, khảo sát thực địa nhiều thời điểm, đánh giá thanh khoản và nhìn vị trí bằng nhịp sống thật: đi làm, trường học, bệnh viện, tiếng ồn, ngập nước và khả năng bán lại khi cuộc sống đổi hướng.",
-      "cardSummary": "Vị trí tốt là nơi nhịp sống hằng ngày của mình có thể vận hành nhẹ hơn.",
+      "title": "Kiểm tra quy hoạch và vị trí trước khi mua nhà: hỏi ở đâu, đi xem lúc nào",
+      "summary": "Nhà sửa được, khu phố thì không. Cách xin thông tin quy hoạch miễn phí trong 3 ngày làm việc, dò ngập, bấm giờ đường đi làm và nghĩ trước chuyện bán lại.",
+      "cardSummary": "Bạn mua căn nhà vào trưa Chủ nhật nhưng sống trong nó vào sáng thứ Hai. Cách hỏi quy hoạch, đi xem bốn lần và tính giá của đường đi làm.",
       "date": "2026-06-12",
+      "updated": "2026-12-18",
       "readingMinutes": 12,
       "tags": [
         "Bất động sản",
@@ -1883,10 +1917,11 @@
     },
     {
       "slug": "chung-cu-vs-nha-dat-va-mua-nha-du-an",
-      "title": "Chung cư, nhà đất hay nhà dự án: chọn theo cách mình sống",
-      "summary": "Trước khi chọn một căn cụ thể, ta cần hiểu mình đang chọn loại hình nào: chung cư, nhà đất, nhà có sẵn hay nhà hình thành trong tương lai. Mỗi lựa chọn có tiện ích, chi phí, pháp lý, quyền kiểm soát và rủi ro khác nhau. Bài này giữ lại phần so sánh chung cư và nhà đất, các điểm cần kiểm tra khi mua nhà dự án, tiến độ thanh toán, bảo lãnh ngân hàng và cách chọn theo giai đoạn cuộc đời.",
-      "cardSummary": "Loại hình nhà ở nên phù hợp với cách sống, không phải với một chuẩn chung.",
+      "title": "Mua chung cư, nhà đất hay nhà dự án chưa xây xong: chọn theo cách mình sống",
+      "summary": "Chung cư có người lo hộ, nhà đất tự lo, nhà dự án là một lời hứa. So ba loại: sở hữu gì, phí gì, luật giữ tiền bạn ra sao với các mốc 5, 30, 70, 95% giá.",
+      "cardSummary": "Chung cư như dịch vụ có người vận hành, nhà đất như tự dựng server, nhà dự án như tính năng còn trên roadmap. Chọn loại trước rồi hẵng chọn căn.",
       "date": "2026-06-08",
+      "updated": "2026-12-18",
       "readingMinutes": 13,
       "tags": [
         "Bất động sản",
@@ -1898,11 +1933,12 @@
     },
     {
       "slug": "dinh-gia-va-thuong-luong-gia-mua-nha",
-      "title": "Định giá và thương lượng khi mua nhà: trả theo dữ kiện, không theo cảm xúc",
-      "summary": "Giá người bán đưa ra là điểm bắt đầu của một cuộc đối thoại, không phải kết luận cuối cùng. Người mua có dữ kiện sẽ bình tĩnh hơn khi so sánh comparable, nhận diện giá ảo, đọc định giá ngân hàng, tính chi phí sửa chữa và biết khi nào nên dừng lại. Bài này giữ lại các phương pháp định giá và kịch bản thương lượng thực tế, nhưng đặt chúng trong tinh thần tôn trọng và bảo vệ biên an toàn.",
-      "cardSummary": "Thương lượng tốt không phải thắng người bán, mà là bảo vệ quyết định của mình.",
+      "title": "Cách định giá nhà và thương lượng giá mua bằng dữ kiện",
+      "summary": "Giá rao là số người bán mong. Cách tự định giá bằng ba căn đã chốt, soi lại bằng tiền thuê, nhận ra giá ảo và câu nói khi trả giá, kèm mức trần để dừng.",
+      "cardSummary": "Tự tính ra một con số trước khi nghe giá người bán, rồi trả giá tử tế bằng dữ kiện. Có bảng so sánh và câu nói mẫu.",
       "date": "2026-06-13",
-      "readingMinutes": 13,
+      "updated": "2026-12-18",
+      "readingMinutes": 12,
       "tags": [
         "Bất động sản",
         "Thương lượng",
@@ -1913,10 +1949,11 @@
     },
     {
       "slug": "doc-ban-ve-thiet-ke-nha-danh-gia-chat-luong",
-      "title": "Đọc bản vẽ thiết kế và đánh giá chất lượng nhà: nhìn phần không xuất hiện trên ảnh",
-      "summary": "Một căn nhà đẹp trên ảnh chưa chắc là một căn nhà tốt để sống lâu dài. Phần quan trọng thường nằm ở layout, ánh sáng, thông gió, kết cấu, điện nước âm tường, chống thấm, thoát nước mùa mưa, vật liệu và chất lượng thi công. Bài này giữ lại các cách đọc bản vẽ, checklist xem nhà và dấu hiệu cần hỏi thêm người có chuyên môn.",
-      "cardSummary": "Ảnh đẹp cho mình cảm xúc; bản vẽ và chất lượng thi công cho mình sự thật để sống lâu dài.",
+      "title": "Đọc bản vẽ và kiểm tra chất lượng nhà: nhìn phần không có trong ảnh",
+      "summary": "Sơn đẹp thì sửa được, ống nước âm tường thì phải đập ra. Cách đọc bản vẽ, soi vết nứt, chỗ thấm, điện nước và ghi lỗi vào biên bản lúc nhận bàn giao nhà.",
+      "cardSummary": "Ảnh rao bán chỉ cho bạn thấy lớp sơn. Bài này đi tìm phần nằm sau nó: mét vuông thật, vết nứt, chỗ thấm, điện nước và giấy tờ lúc nhận nhà.",
       "date": "2026-06-06",
+      "updated": "2026-12-18",
       "readingMinutes": 20,
       "tags": [
         "Bất động sản",
@@ -1928,11 +1965,12 @@
     },
     {
       "slug": "giu-tien-trong-tui-cach-de-giau",
-      "title": "Giữ được tiền trong túi — kỹ năng giữ lại giá trị mình tạo ra",
-      "summary": "Tăng thu nhập là quan trọng, nhưng nếu tiền liên tục rò qua những khoản nhỏ, gói subscription không dùng, phí tiện lợi, mua sắm theo cảm xúc hoặc lifestyle inflation, thì dòng tiền vẫn khó vững. Bài này giữ lại các cách rất đời thường để nhìn rõ sao kê 30 ngày, phân loại Cần / Muốn / Rò rỉ, kiểm soát latte factor, dùng pay yourself first, quy tắc 24 giờ, sinking fund, no-spend day và biến phần giữ được thành quỹ khẩn cấp rồi đầu tư đều đặn.",
-      "cardSummary": "Giữ tiền là kỹ năng nhìn rõ dòng tiền, bịt lỗ rò và giữ lại nhiều hơn từ giá trị mình tạo ra.",
+      "title": "Giữ được tiền trong túi: nên để dành bao nhiêu phần trăm lương?",
+      "summary": "Lương tăng mà cuối tháng vẫn cạn thì xô đang có lỗ. Cách soát sao kê, vá chỗ tiền rò, chọn tỷ lệ tiết kiệm giữ được lâu, kèm bảng số dư sau 5 và 20 năm.",
+      "cardSummary": "Vài năm đầu, để dành thêm 10% lương hơn hẳn tìm thêm vài phần trăm lãi. Cách tìm chỗ tiền rò và chọn mức giữ nổi.",
       "date": "2026-06-16",
-      "readingMinutes": 16,
+      "updated": "2026-12-18",
+      "readingMinutes": 14,
       "tags": [
         "Tài chính cá nhân",
         "Tiết kiệm",
@@ -1944,10 +1982,11 @@
     },
     {
       "slug": "quy-trinh-mua-nha-tu-a-den-z",
-      "title": "Quy trình mua nhà từ A đến Z: bản đồ đi chậm cho người lần đầu",
-      "summary": "Mua nhà không phải một hành động đơn lẻ, mà là một chuỗi bước nối nhau: chuẩn bị tài chính, chọn tiêu chí, xem nhà, kiểm tra pháp lý, đặt cọc, công chứng, thanh toán, sang tên và nhận bàn giao. Bài này giữ lại bản đồ quy trình, giấy tờ cần có và các điểm cần chú ý ở từng chặng, để người mua lần đầu bớt bị cuốn theo cảm xúc hoặc thời hạn.",
-      "cardSummary": "Quy trình rõ giúp người mua lần đầu bớt bị cuốn theo cảm xúc và thời hạn.",
+      "title": "Quy trình mua nhà từng bước: cầm giấy gì, trả bao nhiêu, còn rút được không",
+      "summary": "Sáu chặng mua nhà cũ và nhà dự án. Mỗi chặng bạn cầm giấy gì, tiền đã đi bao nhiêu, dừng lại thì mất gì. Có mẫu câu cho giấy cọc và hạn sang tên 30 ngày.",
+      "cardSummary": "Tiền rời tài khoản luôn nhanh hơn giấy tờ về tay. Bài này đi qua sáu chặng, chỉ ra chặng nào còn quay đầu được và chặng nào thì không.",
       "date": "2026-06-09",
+      "updated": "2026-12-18",
       "readingMinutes": 13,
       "tags": [
         "Bất động sản",
@@ -2008,11 +2047,12 @@
     },
     {
       "slug": "chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet",
-      "title": "Toàn bộ chi phí khi mua nhà: nhìn đủ bức tranh trước khi xuống tiền",
-      "summary": "Giá nhà chỉ là dòng đầu tiên. Xung quanh nó là thuế trước bạ, phí công chứng, sang tên, phí ngân hàng, quỹ bảo trì, nội thất, sửa chữa, chuyển nhà, vận hành hàng tháng và quỹ dự phòng. Bài này giữ lại danh sách các khoản cần chuẩn bị để người mua lần đầu lập ngân sách đầy đủ hơn và bớt bất ngờ sau khi ký.",
-      "cardSummary": "Giá nhà chỉ là dòng đầu tiên; quyết định thật nằm ở toàn bộ chi phí đi kèm.",
+      "title": "Mua nhà ngoài giá niêm yết còn phải trả những khoản nào?",
+      "summary": "Căn 3 tỷ cần thêm khoảng 234 triệu. Khoản nào luật tính, khoản nào thương lượng được, khoản nào mình tự gọi thêm. Bảng cộng từng dòng và chi phí mỗi tháng.",
+      "cardSummary": "Căn 3 tỷ thì cần chuẩn bị bao nhiêu? Cộng đủ từng dòng thuế, phí, nội thất, ghi rõ ai là người quyết mỗi khoản.",
       "date": "2026-06-05",
-      "readingMinutes": 11,
+      "updated": "2026-12-18",
+      "readingMinutes": 13,
       "tags": [
         "Bất động sản",
         "Tài chính",
@@ -2023,11 +2063,12 @@
     },
     {
       "slug": "mua-nha-nhung-dieu-can-biet",
-      "title": "Làm gì và nghĩ gì khi bắt đầu có ý định mua nhà",
-      "summary": "Trước khi mở app bất động sản hay đặt lịch xem căn đầu tiên, điều quan trọng hơn là hiểu mình đang mua nhà để giải quyết bài toán nào trong cuộc sống. Bài này giữ lại các câu hỏi nền tảng: mua để ở hay đầu tư, cần đánh giá vị trí, tầng lầu, hạ tầng, tiện ích, mặt bằng, thời điểm xem nhà và cách lọc thông tin để tiết kiệm thời gian.",
-      "cardSummary": "Trước khi đi xem nhà, hãy hiểu mình đang mua để giải quyết bài toán sống nào.",
+      "title": "Nên mua nhà bây giờ hay thuê tiếp? Những điều cần nghĩ trước khi đi xem căn đầu tiên",
+      "summary": "Mua nhà để làm gì, thuê tiếp có thiệt không, hết ưu đãi trả nổi bao nhiêu. Phép tính thuê hay mua cho căn 3 tỷ, sáu dòng tự kiểm tra và cách đi xem nhà.",
+      "cardSummary": "Mua để ở hay mua để kiếm tiền? Trả lời xong câu đó, tính thuê hay mua, rồi hẵng hẹn môi giới.",
       "date": "2026-06-01",
-      "readingMinutes": 7,
+      "updated": "2026-12-18",
+      "readingMinutes": 15,
       "tags": [
         "Bất động sản",
         "Kinh nghiệm",
@@ -2053,11 +2094,12 @@
     },
     {
       "slug": "phong-thuy-mua-nha-tieu-chi-can-biet",
-      "title": "Phong thủy khi mua nhà: đọc bằng ánh sáng, gió và thói quen sống",
-      "summary": "Bài viết tiếp cận phong thủy theo góc nhìn thực tế, không dựa vào những điều khó kiểm chứng. Nhiều tiêu chí người mua quan tâm có thể được hiểu qua ánh sáng, hướng nắng, thông gió, sự riêng tư, tiếng ồn, luồng di chuyển, bố cục công năng và cảm giác dễ sống trong căn nhà mỗi ngày.",
-      "cardSummary": "Đọc phong thủy bằng thực tế: ánh sáng, gió, riêng tư và cách mình sống mỗi ngày.",
+      "title": "Phong thủy khi mua nhà: phần nào đo được, phần nào là niềm tin",
+      "summary": "Bố mẹ hỏi căn hướng nào, bạn nên trả lời bằng giờ nắng. Cách kiểm tra nắng, gió, tiếng ồn, riêng tư và độ ẩm, rồi nói chuyện với cả nhà khi mua căn hộ.",
+      "cardSummary": "Bố mẹ cầm la bàn, bạn cầm đồng hồ. Nắng, gió, tiếng ồn, riêng tư kiểm tra được theo giờ, phần còn lại là niềm tin của mỗi nhà.",
       "date": "2026-06-03",
-      "readingMinutes": 9,
+      "updated": "2026-12-18",
+      "readingMinutes": 15,
       "tags": [
         "Phong thủy",
         "Bất động sản",
