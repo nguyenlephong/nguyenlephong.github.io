@@ -132,9 +132,10 @@
     },
     {
       "slug": "atomic-habits-james-clear",
-      "title": "Atomic Habits: thay đổi lớn thường bắt đầu từ một hệ thống rất nhỏ",
-      "summary": "Một ghi chú đọc Atomic Habits của James Clear về cách thói quen được xây bằng tín hiệu, ham muốn, phản hồi, phần thưởng, môi trường, identity và các cải thiện nhỏ lặp lại đủ lâu. Bài viết nhìn thói quen như một hệ thống gần gũi cho học tập, công việc và đời sống.",
-      "cardSummary": "Một thói quen nhỏ có thể không đổi đời trong một ngày, nhưng nó đổi hướng hệ thống mỗi ngày một chút.",
+      "title": "Atomic Habits của James Clear: lỡ một ngày có mất thói quen không?",
+      "summary": "Đọc Atomic Habits của James Clear cho người cứ bỏ dở một thói quen: lỡ một ngày có sao không, 21 hay 66 ngày, 1% mỗi ngày đúng tới đâu, kèm bảng sáu ô.",
+      "readingMinutes": 11,
+      "cardSummary": "Lỡ một ngày gần như không làm mất thói quen. Cách sửa một thói quen cứ hỏng hoài.",
       "tags": [
         "Atomic Habits",
         "James Clear",
@@ -142,7 +143,8 @@
         "Học tập",
         "Phát triển bản thân"
       ],
-      "date": "2026-10-28"
+      "date": "2026-10-28",
+      "updated": "2026-12-19"
     },
     {
       "slug": "bat-gioi-sa-tang-bach-long-ma-nhung-vai-tham-lang-trong-team",
@@ -162,9 +164,9 @@
     },
     {
       "slug": "bay-thoi-quen-hieu-qua-stephen-covey",
-      "title": "7 Habits: làm việc hiệu quả bắt đầu từ lời hứa mình tự giữ",
-      "summary": "Một ghi chú đọc The 7 Habits of Highly Effective People của Stephen R. Covey, nhìn bảy thói quen như cách chọn điều đáng làm, giữ lời với chính mình, hợp tác cho đàng hoàng và biết nghỉ để đi đường dài — chứ không phải bảy mẹo nhồi thêm việc vào lịch.",
-      "cardSummary": "Hiệu quả không nằm ở một ngày làm được bao nhiêu việc, mà ở việc mình còn tôn trọng cách mình đã sống và làm việc sau ngày đó.",
+      "title": "7 thói quen hiệu quả của Stephen Covey: bận cả tuần mà việc quan trọng vẫn đứng yên",
+      "summary": "Đọc 7 thói quen hiệu quả (7 Habits) của Stephen Covey khi tuần nào cũng kín việc: ma trận Eisenhower từ đâu ra, vì sao ta chọn việc gấp và cách xếp lịch tuần.",
+      "cardSummary": "Cho người bận cả tuần mà việc chính vẫn chưa nhích.",
       "tags": [
         "7 Habits",
         "Stephen Covey",
@@ -173,7 +175,8 @@
         "Kỷ luật"
       ],
       "date": "2026-10-28",
-      "readingMinutes": 6
+      "updated": "2026-12-19",
+      "readingMinutes": 10
     },
     {
       "slug": "be-mindful-of-what-you-put-into-your-bucket",
@@ -247,9 +250,10 @@
     },
     {
       "slug": "dac-nhan-tam-dale-carnegie",
-      "title": "Đắc Nhân Tâm: giao tiếp tốt bắt đầu từ việc bớt xem mình là trung tâm",
-      "summary": "Một ghi chú đọc How to Win Friends and Influence People của Dale Carnegie qua lăng kính công sở và đời sống: lắng nghe thật, nhớ tên người khác, khen chân thành, tránh tranh thắng thua, nói về điều người kia quan tâm, và giữ sự tử tế khỏi biến thành kỹ thuật thao túng.",
-      "cardSummary": "Đắc Nhân Tâm đáng đọc nhất khi nó giúp mình quan tâm thật hơn, không phải khéo điều khiển người khác hơn.",
+      "title": "Đắc Nhân Tâm: áp dụng sao cho khỏi giả tạo, từ bắt chuyện tới góp ý",
+      "summary": "Đắc Nhân Tâm đọc theo kiểu người ngại xã giao: vì sao lời khen ít sến hơn bạn tưởng, sách có cấm phê bình không và một ca góp ý ở chỗ làm, nói từng câu.",
+      "readingMinutes": 10,
+      "cardSummary": "Cách khen, bắt chuyện và góp ý thẳng mà không thấy mình giả.",
       "tags": [
         "Đắc Nhân Tâm",
         "Dale Carnegie",
@@ -257,7 +261,8 @@
         "Mối quan hệ",
         "Công sở"
       ],
-      "date": "2026-10-25"
+      "date": "2026-10-25",
+      "updated": "2026-12-19"
     },
     {
       "slug": "dealing-with-people-you-dislike",
@@ -367,9 +372,10 @@
     },
     {
       "slug": "giai-ma-tam-tri-kiem-soat-cam-xuc-david-eagleman",
-      "title": "Giải mã tâm trí kiểm soát cảm xúc: não luôn tự viết lại chính mình",
-      "summary": "Đọc Giải mã tâm trí kiểm soát cảm xúc của David Eagleman làm mình nghĩ về não bộ như một hệ thống sống luôn học tín hiệu mới: bản đồ cơ thể trên vỏ não có thể thay đổi, vùng ít dùng có thể bị vùng lân cận lấn vào, giấc mơ REM giữ vùng thị giác hoạt động trong lúc ngủ, giác quan có thể được thay thế qua thiết bị, công cụ có thể trở thành phần mở rộng của cơ thể, và trí nhớ không giống một ổ cứng hữu hạn. Bài ghi chú này nối các ý đó với học tập, AI, interface, và cách ta rèn một phản ứng cảm xúc bình tĩnh hơn bằng những vòng feedback nhỏ mỗi ngày.",
-      "cardSummary": "Não không phải kho dữ liệu cố định; nó là giao diện thích nghi được huấn luyện bằng tín hiệu lặp lại.",
+      "title": "Giải mã hành vi, kiểm soát cảm xúc (Livewired): qua 25 tuổi não còn học được không?",
+      "summary": "Cuốn sách của David Eagleman nói về não đổi dây hơn là kiểm soát cảm xúc. Học việc khó sau 25 tuổi được không, phần nào còn tranh cãi và cách thử bốn tuần.",
+      "readingMinutes": 15,
+      "cardSummary": "Qua 25 tuổi não vẫn học được. Kèm kế hoạch bốn tuần để tự thử.",
       "tags": [
         "Khoa học não bộ",
         "David Eagleman",
@@ -377,7 +383,8 @@
         "AI",
         "Phát triển bản thân"
       ],
-      "date": "2026-09-28"
+      "date": "2026-09-28",
+      "updated": "2026-12-19"
     },
     {
       "slug": "giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi",
@@ -616,9 +623,10 @@
     },
     {
       "slug": "nha-gia-kim-paulo-coelho",
-      "title": "Nhà Giả Kim: có những kho báu chỉ nhìn thấy sau một hành trình đủ dài",
-      "summary": "Đọc Nhà Giả Kim của Paulo Coelho như một câu chuyện rất đời về ước mơ, mất mát, lao động, tình yêu, nỗi sợ và hành trình quay lại chính mình. Bài viết giữ các điểm chính từ ghi chú: cậu bé chăn cừu, giấc mơ Ai Cập, hai viên đá quyết định, cú mất tiền đầu đời, cửa hàng pha lê, Fatima, sa mạc, nhà giả kim và kho báu nằm gần nơi bắt đầu.",
-      "cardSummary": "Một cách đọc grounded về ước mơ, dấu hiệu, lao động, tình yêu và kho báu quay về nơi bắt đầu.",
+      "title": "Nhà Giả Kim: cốt truyện từ đâu ra và có nên nghỉ việc theo đam mê",
+      "summary": "Nhà Giả Kim của Paulo Coelho dựa trên một truyện cổ mấy trăm năm. Đọc lại cùng câu hỏi có nên nghỉ việc theo đam mê, kèm kế hoạch thử nhỏ điền sẵn số.",
+      "readingMinutes": 12,
+      "cardSummary": "Trước khi nghỉ việc theo một giấc mơ, thử điền sáu dòng này đã.",
       "tags": [
         "Paulo Coelho",
         "Nhà Giả Kim",
@@ -626,7 +634,8 @@
         "Học tập",
         "Sự nghiệp"
       ],
-      "date": "2026-10-04"
+      "date": "2026-10-04",
+      "updated": "2026-12-19"
     },
     {
       "slug": "nha-lanh-dao-360-lanh-dao-khong-doi-chuc-danh",
@@ -992,9 +1001,10 @@
     },
     {
       "slug": "tam-ly-hoc-hanh-vi-katy-milkman",
-      "title": "Tâm lý học hành vi: thay đổi bền thường bắt đầu từ những điều rất nhỏ",
-      "summary": "Đọc Tâm lý học hành vi của Katy Milkman làm mình nghĩ lại về thay đổi: không phải lời hứa thật lớn, mà là cách thiết kế những khoảnh khắc rất nhỏ quanh mình. Từ fresh start effect, temptation bundling, commitment device, implementation intention, friction, sự tự tin đến social proof, bài ghi chú này giữ lại những điều có thể áp dụng trong công việc, học tập và đời sống: bình tĩnh, thực tế, và đủ gần để bắt đầu bằng một tín hiệu nhỏ hôm nay.",
-      "cardSummary": "Thay đổi bền thường bắt đầu từ một khoảnh khắc được thiết kế tốt hơn, không phải một lời hứa lớn hơn.",
+      "title": "Tâm lý học thay đổi hành vi của Katy Milkman: bạn vướng trở ngại nào?",
+      "summary": "Đọc Tâm lý học thay đổi hành vi (How to Change) của Katy Milkman: bảng bảy trở ngại để biết mình vướng ở đâu, cách nào hợp từng chỗ, bằng chứng mạnh tới đâu.",
+      "readingMinutes": 15,
+      "cardSummary": "Bảng tra bảy trở ngại để chọn đúng cách thay đổi cho mình.",
       "tags": [
         "Tâm lý học hành vi",
         "Katy Milkman",
@@ -1002,13 +1012,15 @@
         "Phát triển bản thân",
         "Công sở"
       ],
-      "date": "2026-09-26"
+      "date": "2026-09-26",
+      "updated": "2026-12-19"
     },
     {
       "slug": "tam-ly-hoc-toi-pham-phac-thao-chan-dung-ke-pham-toi-diep-hong-vu",
-      "title": "Tâm Lý Học Tội Phạm: học cách đọc chi tiết nhỏ mà không vội phán xét",
-      "summary": "Một bài ghi chú cẩn trọng về Tâm Lý Học Tội Phạm: Phác Thảo Chân Dung Kẻ Phạm Tội của Diệp Hồng Vũ. Bài viết không giật gân hóa các vụ án, mà tập trung vào profiling, cách hiện trường và hành vi để lại manh mối, việc thu hẹp scope điều tra, ảnh hưởng của môi trường tuổi thơ, và bài học quan sát chi tiết trong công việc lẫn đời sống.",
-      "cardSummary": "Một cách đọc tỉnh táo về profiling, manh mối nhỏ, môi trường tuổi thơ và kỷ luật quan sát.",
+      "title": "Tâm lý học tội phạm - Phác hoạ chân dung kẻ phạm tội: profiling đúng tới đâu?",
+      "summary": "Đọc Tâm lý học tội phạm của Diệp Hồng Vũ: phác hoạ chân dung kẻ phạm tội giúp được gì, sai ở đâu và cách đọc chi tiết nhỏ ở chỗ làm mà không vội kết tội ai.",
+      "readingMinutes": 11,
+      "cardSummary": "Profiling giúp được gì, sai ở đâu và bảng hai cột để khỏi đổ lỗi oan.",
       "tags": [
         "Tâm lý học tội phạm",
         "Profiling",
@@ -1016,7 +1028,8 @@
         "Rủi ro",
         "Gia đình"
       ],
-      "date": "2026-10-03"
+      "date": "2026-10-03",
+      "updated": "2026-12-19"
     },
     {
       "slug": "tao-thao-phap-tri-trong-van-phong",
@@ -1069,9 +1082,10 @@
     },
     {
       "slug": "the-48-laws-of-power-robert-greene",
-      "title": "The 48 Laws of Power: đọc quyền lực để tỉnh táo hơn, không lạnh lùng hơn",
-      "summary": "Đọc The 48 Laws of Power của Robert Greene như một bản đồ phòng vệ hơn là cẩm nang thao túng: quyền lực hiện ra qua authority, reputation, attention, timing, dependence, options, tiền, kế hoạch, chiến thắng biết dừng, đổi mới có nhịp chuyển, và khả năng linh hoạt mà vẫn giữ ranh giới đạo đức.",
-      "cardSummary": "Một cách đọc quyền lực qua tín hiệu, timing, options và đạo đức thay vì thao túng.",
+      "title": "48 nguyên tắc chủ chốt của quyền lực (The 48 Laws of Power): đọc để tự vệ khi bị cướp công",
+      "summary": "Bị cướp công ở chỗ làm thì nói gì? Đọc The 48 Laws of Power của Robert Greene để tự vệ: từng câu nên nói, bảng chiêu hay gặp và chỗ Greene kể khác sử.",
+      "readingMinutes": 15,
+      "cardSummary": "Nói gì, từng câu một, khi đồng nghiệp nhận công của bạn.",
       "tags": [
         "Robert Greene",
         "Quyền lực",
@@ -1079,7 +1093,8 @@
         "Lãnh đạo",
         "Đạo đức"
       ],
-      "date": "2026-09-29"
+      "date": "2026-09-29",
+      "updated": "2026-12-19"
     },
     {
       "slug": "the-approval-race",
@@ -1220,9 +1235,10 @@
     },
     {
       "slug": "the-space-between-feeling-and-doing",
-      "title": "Khoảng dừng giữa cảm xúc và phản hồi: nơi lựa chọn tốt hơn bắt đầu",
-      "summary": "Một tin nhắn hiện lên, ngực thắt lại, tay đã muốn gõ câu trả lời. Thứ tưởng như một động tác thật ra thường là hai: cảm xúc, rồi phản hồi, với một khoảng dừng nhỏ ở giữa. Bài viết nhìn khoảng dừng ấy trong những tình huống công sở quen thuộc: vì sao căng thẳng thường bắt đầu từ một xung động nhỏ, vì sao cảm xúc là thông tin chứ không phải mệnh lệnh, và vì sao sự điềm tĩnh thường được xây từ rất nhiều lần dừng lại nhỏ.",
-      "cardSummary": "Cảm xúc là thông tin, không phải mệnh lệnh; khoảng dừng là nơi mình còn có lựa chọn.",
+      "title": "Đang giận thì khoan trả lời tin nhắn: khoảng dừng giữa cảm xúc và phản hồi",
+      "summary": "Sắp gửi một câu gắt trong group chat công ty? Cách để ý, gọi tên cơn bực và chờ mười phút, kèm chuyện câu nói hay bị gán cho Viktor Frankl thật ra từ đâu.",
+      "readingMinutes": 13,
+      "cardSummary": "Để ý, gọi tên, chờ: ba việc trước khi gửi một câu trả lời lúc đang giận.",
       "tags": [
         "Điều tiết cảm xúc",
         "Tự nhận thức",
@@ -1231,7 +1247,8 @@
         "Công sở",
         "Suy ngẫm"
       ],
-      "date": "2026-09-20"
+      "date": "2026-09-20",
+      "updated": "2026-12-19"
     },
     {
       "slug": "the-trap-of-information-consumption",
@@ -1294,9 +1311,10 @@
     },
     {
       "slug": "think-and-grow-rich-napoleon-hill",
-      "title": "Think and Grow Rich: khát vọng chỉ có ích khi biến thành một kế hoạch được viết ra",
-      "summary": "Một cách đọc bình tĩnh về Think and Grow Rich của Napoleon Hill: khát vọng, niềm tin, tự kỷ ám thị, kiến thức chuyên môn, óc tưởng tượng, kế hoạch rõ ràng và bộ câu hỏi tự kiểm điểm giúp tham vọng bớt là cảm xúc nhất thời, trở thành một hệ thống có thể soi lại mỗi ngày.",
-      "cardSummary": "Một ghi chú grounded về khát vọng, niềm tin, kế hoạch, kiến thức chuyên môn và self-audit.",
+      "title": "Nghĩ giàu làm giàu (Think and Grow Rich): trong 6 bước của Hill, giữ bước nào, sửa bước nào",
+      "summary": "Nghĩ giàu làm giàu của Napoleon Hill có gì đáng dùng? Chuyện Carnegie chưa ai kiểm chứng được, bước hình dung cần sửa và một tờ kế hoạch điền sẵn để làm theo.",
+      "readingMinutes": 13,
+      "cardSummary": "Nên bắt đầu công thức của Hill từ bước hai: bạn sẽ đưa lại cái gì?",
       "tags": [
         "Napoleon Hill",
         "Think and Grow Rich",
@@ -1304,7 +1322,8 @@
         "Kế hoạch",
         "Phát triển bản thân"
       ],
-      "date": "2026-09-30"
+      "date": "2026-09-30",
+      "updated": "2026-12-19"
     },
     {
       "slug": "thinking-and-doing-rhythm",
