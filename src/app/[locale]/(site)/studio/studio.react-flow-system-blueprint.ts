@@ -1,11 +1,69 @@
-import type {
-  StudioFlowArchitectureDemo,
-  StudioFlowArchitectureEdgeSpec,
-  StudioFlowArchitectureNodeKind,
-  StudioFlowArchitectureNodeSpec,
-  StudioFlowArchitectureTone,
-  StudioFlowArchitectureViewSpec
-} from "./studio.data";
+export type StudioFlowArchitectureNodeKind =
+  | "input"
+  | "default"
+  | "output"
+  | "group"
+  | "service"
+  | "gateway"
+  | "database"
+  | "queue"
+  | "topic"
+  | "cache"
+  | "worker"
+  | "external"
+  | "decision"
+  | "risk"
+  | "note"
+  | "system";
+
+export type StudioFlowArchitectureTone =
+  | "source"
+  | "process"
+  | "agent"
+  | "review"
+  | "output"
+  | "storage"
+  | "event"
+  | "external"
+  | "risk";
+
+export type StudioFlowArchitectureNodeSpec = {
+  id: string;
+  kind: StudioFlowArchitectureNodeKind;
+  tone: StudioFlowArchitectureTone;
+  title: string;
+  detail: string;
+  badge: string;
+  position: { x: number; y: number };
+  size?: { width: number; height: number };
+  compact?: boolean;
+};
+
+export type StudioFlowArchitectureEdgeSpec = {
+  id: string;
+  source: string;
+  target: string;
+  type: "default" | "straight" | "step" | "smoothstep" | "simplebezier";
+  label: string;
+  tone: StudioFlowArchitectureTone;
+  marker?: "arrow" | "arrowClosed";
+  animated?: boolean;
+};
+
+export type StudioFlowArchitectureViewSpec = {
+  id: string;
+  title: string;
+  description: string;
+  notes: string[];
+  nodes: StudioFlowArchitectureNodeSpec[];
+};
+
+export type StudioFlowArchitectureDemo = {
+  defaultViewId: string;
+  nodes: StudioFlowArchitectureNodeSpec[];
+  edges: StudioFlowArchitectureEdgeSpec[];
+  views: StudioFlowArchitectureViewSpec[];
+};
 
 type BlueprintNodeInput = {
   id: string;
@@ -199,17 +257,14 @@ function view(
   title: string,
   description: string,
   notes: string[],
-  nodes: StudioFlowArchitectureNodeSpec[],
-  edges: StudioFlowArchitectureEdgeSpec[]
+  nodes: StudioFlowArchitectureNodeSpec[]
 ): StudioFlowArchitectureViewSpec {
   return {
     id,
-    family: "architecture",
     title,
     description,
     notes,
-    nodes,
-    edges
+    nodes
   };
 }
 
@@ -222,80 +277,45 @@ function nodesById(ids: Set<string>) {
   return fullNodes.filter((candidate) => ids.has(candidate.id));
 }
 
-function edgesWithin(ids: Set<string>) {
-  return fullEdges.filter((candidate) => ids.has(candidate.source) && ids.has(candidate.target));
-}
-
 const blueprintViews: StudioFlowArchitectureViewSpec[] = [
   view(
     "blueprint-full",
     "Full system blueprint",
     "A dense production-style map with DNS, edge policy, load balancing, backend services, cache, database, media processing, queues, and fan-out services on one React Flow canvas.",
     ["Large multi-zone canvas", "Mixed node shapes and grouped boundaries", "Animated async edges, labels, markers, minimap, controls, and fullscreen inspection"],
-    fullNodes,
-    fullEdges
+    fullNodes
   ),
   view(
     "blueprint-dns-request",
     "DNS to request path",
     "Zoom in on how a domain lookup turns into an edge request with policy checks, request metadata, and response metadata.",
     ["DNS resolver walk", "CDN and gateway boundary", "Security and observability notes near the request path"],
-    nodesById(dnsIds),
-    edgesWithin(dnsIds)
+    nodesById(dnsIds)
   ),
   view(
     "blueprint-runtime",
     "Runtime and load balancing",
     "Focus on API gateway handoff, load balancing, frontend servers, CDN edge, backend cluster, dispatcher, and connection state.",
     ["Balancing strategy as first-class diagram context", "Frontend and backend ownership visible", "Connection table and dispatcher path separated from request ingress"],
-    nodesById(runtimeIds),
-    edgesWithin(runtimeIds)
+    nodesById(runtimeIds)
   ),
   view(
     "blueprint-storage",
     "Storage, cache, and coordination",
     "Inspect backend write stability, distributed IDs, locks, metadata, primary data, shards, replicas, cold storage, and cache policy.",
     ["Coordination primitives sit beside data storage", "Cache choices are not hidden behind the database", "Metadata table is visible as a routing artifact"],
-    nodesById(storageIds),
-    edgesWithin(storageIds)
+    nodesById(storageIds)
   ),
   view(
     "blueprint-media-fanout",
     "Media upload and fan-out",
     "Trace raw object chunks through queue validation, workers, encoded storage, and fan-out services such as notification, search, analytics, and payment charge.",
     ["Queue-backed media processing", "Worker cost and retry signals", "Common downstream services shown as fan-out consumers"],
-    nodesById(mediaIds),
-    edgesWithin(mediaIds)
+    nodesById(mediaIds)
   )
 ];
 
 export const reactFlowSystemBlueprintDemo: StudioFlowArchitectureDemo = {
-  sections: [
-    {
-      title: "Blueprint-scale canvas",
-      items: [
-        "multi-zone system design map inspired by production architecture posters",
-        "DNS, request metadata, load balancing, storage, media processing, queues, and fan-out services",
-        "large graph remains inspectable through MiniMap, Controls, fitView, pan, zoom, and fullscreen"
-      ]
-    },
-    {
-      title: "React Flow power features",
-      items: [
-        "custom nodes for gateway, service, database, cache, queue, worker, risk, note, and external systems",
-        "group nodes for visual zones without flattening the architecture",
-        "edge labels, marker arrows, animated async paths, and multiple edge shapes"
-      ]
-    },
-    {
-      title: "Interview and review usage",
-      items: [
-        "use the full map to discuss architecture depth",
-        "switch to focused views when the reviewer wants DNS, runtime, storage, or media details",
-        "keep node copy concise so the graph stays usable instead of becoming a static poster"
-      ]
-    }
-  ],
   defaultViewId: "blueprint-full",
   nodes: fullNodes,
   edges: fullEdges,
