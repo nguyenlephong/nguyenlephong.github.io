@@ -419,7 +419,8 @@ The flow:
 1. `scripts/build-og.mjs` sets OG-related environment flags.
 2. `next build --turbopack` performs a static export.
 3. OpenGraph routes generate images with `ImageResponse`.
-4. `src/lib/og/cache.ts` stores generated PNGs in `public/og-cache`.
+4. `src/lib/og/cache.ts` stores generated PNGs in `public/og-cache`,
+   keyed on the card copy and the shell source (`src/app/_og/cached-card.tsx`).
 5. `scripts/postbuild-og.mjs` reads concrete social-image ownership from
    `.next/prerender-manifest.json`, requires exactly one regular emitted form
    for each declared route, and leaves filename lookalikes outside that
@@ -1011,7 +1012,7 @@ An emergency rollback is an explicit control-plane operation:
 
 | Workflow                            | Trigger                           | Responsibility                                                      |
 |-------------------------------------|-----------------------------------|---------------------------------------------------------------------|
-| `.github/workflows/ci-frontend.yml` | Pull requests and pushes to `dev` | Type-check, lint, tests, public live released-plus-scheduled OG readiness, one full production build, artifact/SEO verification, and offline browser verification. |
+| `.github/workflows/ci-frontend.yml` | Pull requests                     | Type-check, lint, tests, public live released-plus-scheduled OG readiness, one full production build, artifact/SEO verification, and offline browser verification. |
 | `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, public live released-plus-scheduled OG readiness, one full build, released-only live OG and artifact/SEO/offline verification, official Pages artifact upload and deployment. |
 
 ## 13. Deployment View

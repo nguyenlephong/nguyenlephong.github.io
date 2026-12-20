@@ -1,38 +1,18 @@
-import { ImageResponse } from 'next/og'
-import { routing } from '@/i18n/routing'
-import { OgShell, OG_SIZE, OG_CONTENT_TYPE } from '@/app/_og/og-shell'
+import { cachedOgCard } from '@/app/_og/cached-card'
 import { PAGE_SEO } from '@/app/seo.config'
-import { getCachedOg, saveOgCache, cachedOgResponse } from '@/lib/og/cache'
 
 export const alt = PAGE_SEO.about.ogAlt
-export const size = OG_SIZE
-export const contentType = OG_CONTENT_TYPE
-
-export function generateStaticParams() {
-  if (process.env.NODE_ENV === 'development') return []
-  return routing.locales.map((locale) => ({ locale }))
-}
+export { contentType, generateStaticParams, size } from '@/app/_og/cached-card'
 export const dynamic = 'force-static'
 
-export default async function OgImage() {
-  const cacheKey = 'static-about-v3'
-  const cached = getCachedOg(cacheKey)
-  if (cached) return cachedOgResponse(cached)
-
-  const response = new ImageResponse(
-    (
-      <OgShell
-        theme="ocean"
-        eyebrow="About"
-        title="How I got here, and how I work."
-        subtitle="From an outsourcing agency to Lead at Zalo PC, a CTO handover in between, and co-founding BonBon Mobility."
-        chips={['Zalo PC', 'BonBon Mobility', 'LogiUP', 'Feature flags']}
-        badge={{ label: 'Shipping since', value: '2018' }}
-      />
-    ),
-    { ...size }
-  )
-
-  await saveOgCache(cacheKey, response.clone())
-  return response
+export default function OgImage() {
+  return cachedOgCard('about', {
+    theme: 'ocean',
+    eyebrow: 'About',
+    title: 'How I got here, and how I work.',
+    subtitle:
+      'From an outsourcing agency to Lead at Zalo PC, a CTO handover in between, and co-founding BonBon Mobility.',
+    chips: ['Zalo PC', 'BonBon Mobility', 'LogiUP', 'Feature flags'],
+    badge: { label: 'Shipping since', value: '2018' },
+  })
 }

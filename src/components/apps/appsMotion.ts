@@ -4,8 +4,6 @@ type Gsap = typeof import("gsap").gsap;
 type DraggableType = typeof import("gsap/Draggable").Draggable;
 type ScrollTriggerType = typeof import("gsap/ScrollTrigger").ScrollTrigger;
 
-export const HOVER_OK = "(hover: hover) and (pointer: fine)";
-
 const px = (n: number): string => `${Math.round(n * 10) / 10}px`;
 const inset = (
   t: number,

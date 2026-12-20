@@ -1,6 +1,5 @@
 // The /gallery lightbox flight: a photo flies from its grid cell to the centred view and back with GSAP Flip.
 // The dialog is already in its finished state; these functions only add the flight, under MOTION_OK.
-import { loadGsap } from '@/components/motion/loadGsap'
 
 type Gsap = typeof import('gsap').gsap
 type FlipPlugin = typeof import('gsap/Flip').Flip
@@ -20,9 +19,8 @@ export interface LightboxMotion {
 
 const FLIGHT = { duration: 0.6, ease: 'power3.inOut' }
 
-/** Flip rides on the same lazy GSAP bundle as the CV page. */
 export async function loadFlip(): Promise<{ gsap: Gsap; Flip: FlipPlugin }> {
-  const [{ gsap }, { Flip }] = await Promise.all([loadGsap(), import('gsap/Flip')])
+  const [{ gsap }, { Flip }] = await Promise.all([import('gsap'), import('gsap/Flip')])
   gsap.registerPlugin(Flip)
   return { gsap, Flip }
 }

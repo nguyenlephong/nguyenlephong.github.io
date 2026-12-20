@@ -1,20 +1,17 @@
-// One lazy GSAP bundle for the CV page: core, ScrollTrigger and SplitText, registered once.
+// Lazy GSAP core plus ScrollTrigger, registered once. Other plugins are loaded by the one component that needs them.
 // Callers await it from an effect, so nothing here runs during SSR or ships in the initial JS.
 type GsapBundle = {
   gsap: typeof import('gsap').gsap
   ScrollTrigger: typeof import('gsap/ScrollTrigger').ScrollTrigger
-  SplitText: typeof import('gsap/SplitText').SplitText
 }
 
 let bundle: Promise<GsapBundle> | null = null
 
 export function loadGsap(): Promise<GsapBundle> {
-  bundle ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('gsap/SplitText')]).then(
-    ([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
-      gsap.registerPlugin(ScrollTrigger, SplitText)
-      return { gsap, ScrollTrigger, SplitText }
-    },
-  )
+  bundle ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+    gsap.registerPlugin(ScrollTrigger)
+    return { gsap, ScrollTrigger }
+  })
   return bundle
 }
 
@@ -33,3 +30,4 @@ export function whenIdle(cb: () => void, timeout = 1500): () => void {
 }
 
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)'
+export const HOVER_OK = '(hover: hover) and (pointer: fine)'
