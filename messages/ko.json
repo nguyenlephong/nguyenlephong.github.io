@@ -196,7 +196,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "2026년 3월, NDSVN으로 옮긴 지 7개월 만에 Lead로 재입사. 데스크톱 클라이언트(18M+ MAU)의 기기 간 동기화, 백업, 스토리지를 맡고 있으며, 2026년 11월부터 Core 팀(앱 플랫폼, 보안, 로그인, 공통 UI)도 이끕니다.",
+        "scope": "2026년 3월, NDSVN으로 옮긴 지 7개월 만에 Lead로 재입사. 데스크톱 클라이언트(18M+ MAU)의 기기 간 동기화, 백업, 스토리지를 맡고 있으며, 2026년 11월부터 2명으로 구성된 Core 팀(앱 플랫폼, 보안, 로그인, 공통 UI)도 이끕니다.",
         "contributions": {
           "0": "Mobile·Server 팀과 함께 PC의 <b>sync v2</b> 성공률을 43.7%에서 <b>73.1%</b>로(2026년 8~12월), Web은 67.7%에서 82.0%로 개선. 실패한 sync마다 원인과 발생 쪽을 기록하고 PC 쪽 최대 오류부터 고쳐 그 오류를 약 10분의 1로 줄임.",
           "1": "<b>zCloud offload</b>를 \"zCloud에서 되찾을 수 있는 파일만 디스크에서 지운다\"는 원칙으로 재구축. 완료율 21.7%에서 <b>93.5%</b>로, 1회 실행 68분에서 17분으로 단축.",
@@ -310,7 +310,7 @@
   "CTA": {
     "title": "역할이 맞는다면 이메일 주세요.",
     "openToLabel": "희망 직무",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "근무지",
     "where": "호치민시 또는 원격 근무 (UTC+7)",
     "emailLabel": "이메일",

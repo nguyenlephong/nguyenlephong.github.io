@@ -20,6 +20,7 @@ const date = (chunks: ReactNode) => <span className="ht-date">{chunks}</span>
 
 export default function Hero() {
   const t = useTranslations('Hero')
+  const cta = useTranslations('CTA')
   const locale = useLocale()
 
   return (
@@ -71,6 +72,10 @@ export default function Hero() {
             </li>
           </ul>
           <p className="hero-bio">{t('bio')}</p>
+          {/* Same strings as the contact section, so the target roles read the same in both places. */}
+          <p className="hero-seek">
+            <span>{cta('openToLabel')}</span> {cta('openTo')} · {cta('where')}
+          </p>
 
           <div className="hero-cta">
             <a

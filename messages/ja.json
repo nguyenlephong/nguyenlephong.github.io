@@ -196,7 +196,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "2026年3月、NDSVNへ移ってから7か月後にLeadとして再雇用。デスクトップクライアント（18M+ MAU）のデバイス間同期、バックアップ、ストレージを担当し、2026年11月からはCoreチーム（アプリ基盤、セキュリティ、ログイン、共通UI）もリードしています。",
+        "scope": "2026年3月、NDSVNへ移ってから7か月後にLeadとして再雇用。デスクトップクライアント（18M+ MAU）のデバイス間同期、バックアップ、ストレージを担当し、2026年11月からは2人のCoreチーム（アプリ基盤、セキュリティ、ログイン、共通UI）もリードしています。",
         "contributions": {
           "0": "Mobile・Serverチームと協力し、PCの<b>sync v2</b>成功率を43.7%から<b>73.1%</b>へ（2026年8月〜12月）、Webでは67.7%から82.0%へ改善。失敗したsyncごとに原因と発生側を記録し、PC側で最大のエラーから直した結果、そのエラーはほぼ10分の1に。",
           "1": "<b>zCloud offload</b>を「zCloudから取り戻せるファイルだけをディスクから消す」という原則で作り直し。完了率は21.7%から<b>93.5%</b>へ、1回の実行は68分から17分に。",
@@ -310,7 +310,7 @@
   "CTA": {
     "title": "ポジションが合えば、メールでご連絡ください。",
     "openToLabel": "希望ポジション",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "勤務地",
     "where": "ホーチミン市またはリモート (UTC+7)",
     "emailLabel": "メール",
