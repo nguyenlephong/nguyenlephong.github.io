@@ -24,7 +24,7 @@ import {
   BLOG_SERIES_IDS,
   CONTENT_HUB_LOCALES,
 } from '@/lib/content/route-contract'
-import { getContentVersionTracker } from '@/lib/content/freshness'
+import { createCatalogCache } from '@/lib/content/catalog-cache'
 import { isContentPublished } from '@/lib/content/publication'
 import { rewriteContentAssetValues } from '@/lib/assets/icdn'
 import {
@@ -45,10 +45,6 @@ import { LEGACY_BLOG_LOCALE_FALLBACKS } from './legacy-locale-fallbacks'
 import { HIDDEN_BLOG_LOCALES, isBlogLocaleHidden, visibleBlogLocales } from './locale-visibility'
 
 const DATA_DIR = path.join(process.cwd(), 'content', 'blog-data')
-const contentVersionTracker =
-  process.env.NODE_ENV === 'production'
-    ? null
-    : getContentVersionTracker(DATA_DIR)
 const BLOG_METADATA_FIELDS = [
   'slug',
   'category',
@@ -85,53 +81,15 @@ interface BlogCatalog {
   postsBySlug: Map<string, BlogPostMeta>
 }
 
-interface BlogCatalogSnapshot {
-  version: number
-  catalog: BlogCatalog
-}
+const catalogCache = createCatalogCache<BlogIndexFile, BlogCatalog>({
+  label: 'Blog',
+  dir: DATA_DIR,
+  build: buildBaseCatalog,
+  localize: buildLocalizedIndex,
+})
 
-const MAX_STABLE_SNAPSHOT_ATTEMPTS = 3
-let baseCatalogCache: BlogCatalogSnapshot | null = null
-const localizedIndexCache = new Map<
-  string,
-  { version: number; index: BlogIndexFile }
->()
-
-function contentVersion(): number {
-  return contentVersionTracker?.currentVersion() ?? 0
-}
-
-/**
- * Catalog validation scans every authored body, so keep it once per module
- * instance in every environment. A Next.js HMR reload naturally replaces this
- * module state; tests and content tooling can invalidate it explicitly.
- */
-export function invalidateBlogContentCatalog(): void {
-  baseCatalogCache = null
-  localizedIndexCache.clear()
-}
-
-/**
- * Returns a base catalog proven to belong to one stable content version.
- * A concurrent edit invalidates the attempted build instead of letting callers
- * associate an old catalog with a newer version.
- */
-function baseCatalogSnapshot(): BlogCatalogSnapshot {
-  for (let attempt = 1; attempt <= MAX_STABLE_SNAPSHOT_ATTEMPTS; attempt += 1) {
-    const version = contentVersion()
-    if (baseCatalogCache?.version === version) return baseCatalogCache
-
-    const catalog = buildBaseCatalog()
-    if (contentVersion() !== version) continue
-
-    const snapshot = { version, catalog }
-    baseCatalogCache = snapshot
-    localizedIndexCache.clear()
-    return snapshot
-  }
-
-  throw new Error('Blog content changed repeatedly while building a stable catalog snapshot')
-}
+/** Tests and content tooling can drop the cached catalogs; an HMR reload does so by itself. */
+export const invalidateBlogContentCatalog = catalogCache.invalidate
 
 /** Canonical index (English) — used for static-param generation. */
 function buildBaseCatalog(): BlogCatalog {
@@ -180,7 +138,7 @@ function buildBaseCatalog(): BlogCatalog {
 }
 
 function baseCatalog(): BlogCatalog {
-  return baseCatalogSnapshot().catalog
+  return catalogCache.catalog()
 }
 
 function baseIndex(): BlogIndexFile {
@@ -196,122 +154,108 @@ function baseIndex(): BlogIndexFile {
 export function loadIndex(locale?: string): BlogIndexFile {
   if (isDefaultLocale(locale)) return baseIndex()
 
-  for (let attempt = 1; attempt <= MAX_STABLE_SNAPSHOT_ATTEMPTS; attempt += 1) {
-    const baseSnapshot = baseCatalogSnapshot()
-    const { version, catalog } = baseSnapshot
-    if (contentVersion() !== version) continue
+  return catalogCache.localizedIndex(locale as string)
+}
 
-    const cached = localizedIndexCache.get(locale as string)
-    if (cached?.version === version) return cached.index
+function buildLocalizedIndex(catalog: BlogCatalog, locale: string): BlogIndexFile {
+  const overridePath = path.join(DATA_DIR, locale, '_index.json')
+  const override = readJsonValidated(
+    overridePath,
+    blogIndexOverrideSchema,
+  )
+  if (!override) return catalog.index
 
-    const overridePath = path.join(DATA_DIR, locale as string, '_index.json')
-    const override = readJsonValidated(
-      overridePath,
-      blogIndexOverrideSchema,
-    )
-    if (!override) {
-      if (contentVersion() === version) return catalog.index
-      continue
-    }
-
-    assertKnownKeys(
-      `Localized blog series (${locale})`,
+  assertKnownKeys(
+    `Localized blog series (${locale})`,
+    catalog.index.series.map((entry) => entry.id),
+    override.series?.map((entry) => entry.id) ?? [],
+  )
+  if (locale === 'vi' && catalog.index.series.length > 0) {
+    assertExactIdentifierSet(
+      'Vietnamese Blog series catalog',
       catalog.index.series.map((entry) => entry.id),
       override.series?.map((entry) => entry.id) ?? [],
     )
-    if (locale === 'vi' && catalog.index.series.length > 0) {
-      assertExactIdentifierSet(
-        'Vietnamese Blog series catalog',
-        catalog.index.series.map((entry) => entry.id),
-        override.series?.map((entry) => entry.id) ?? [],
-      )
-    }
-    for (const localizedSeries of override.series ?? []) {
-      const canonicalSeries = catalog.index.series.find(
-        (entry) => entry.id === localizedSeries.id,
-      )
-      if (!canonicalSeries) continue
-      assertProvidedMetadataParity(
-        `Localized Blog series (${locale})`,
-        canonicalSeries as unknown as Record<string, unknown>,
-        localizedSeries as unknown as Record<string, unknown>,
-        overridePath,
-        ['id', 'order'],
-      )
-    }
-    assertKnownKeys(
-      `Localized blog categories (${locale})`,
-      catalog.index.categories.map((category) => category.slug),
-      override.categories?.map((category) => category.slug) ?? [],
+  }
+  for (const localizedSeries of override.series ?? []) {
+    const canonicalSeries = catalog.index.series.find(
+      (entry) => entry.id === localizedSeries.id,
     )
-    assertKnownKeys(
-      `Localized blog posts (${locale})`,
-      catalog.index.posts.map((post) => post.slug),
-      override.posts?.map((post) => post.slug) ?? [],
+    if (!canonicalSeries) continue
+    assertProvidedMetadataParity(
+      `Localized Blog series (${locale})`,
+      canonicalSeries as unknown as Record<string, unknown>,
+      localizedSeries as unknown as Record<string, unknown>,
+      overridePath,
+      ['id', 'order'],
     )
-    for (const localizedPost of override.posts ?? []) {
-      const canonicalPost = catalog.postsBySlug.get(localizedPost.slug)
-      if (!canonicalPost) continue
-      assertProvidedMetadataParity(
-        `Localized blog index (${locale})`,
-        canonicalPost as unknown as Record<string, unknown>,
-        localizedPost as unknown as Record<string, unknown>,
-        overridePath,
-        BLOG_CANONICAL_OVERRIDE_FIELDS,
-      )
-    }
-
-    const index = blogIndexSchema.parse(rewriteContentAssetValues({
-      series: overlayByKey(
-        catalog.index.series,
-        override.series,
-        (entry) => entry.id,
-      ),
-      categories: overlayByKey(
-        catalog.index.categories,
-        override.categories,
-        (c) => c.slug,
-      ),
-      posts: overlayByKey(catalog.index.posts, override.posts, (p) => p.slug),
-      // Reasons are authored per locale, so a locale without its own list shows none.
-      startHere: override.startHere ?? [],
-    }))
-
-    const expectedSlugs = catalog.index.posts
-      .filter((post) => post.locales.includes(locale as Locale))
-      .map((post) => post.slug)
-    const bodyDirectory = path.join(DATA_DIR, locale as string, 'posts')
-    assertExactSlugSet(
-      `Localized blog (${locale})`,
-      expectedSlugs,
-      listJsonSlugs(bodyDirectory),
+  }
+  assertKnownKeys(
+    `Localized blog categories (${locale})`,
+    catalog.index.categories.map((category) => category.slug),
+    override.categories?.map((category) => category.slug) ?? [],
+  )
+  assertKnownKeys(
+    `Localized blog posts (${locale})`,
+    catalog.index.posts.map((post) => post.slug),
+    override.posts?.map((post) => post.slug) ?? [],
+  )
+  for (const localizedPost of override.posts ?? []) {
+    const canonicalPost = catalog.postsBySlug.get(localizedPost.slug)
+    if (!canonicalPost) continue
+    assertProvidedMetadataParity(
+      `Localized blog index (${locale})`,
+      canonicalPost as unknown as Record<string, unknown>,
+      localizedPost as unknown as Record<string, unknown>,
+      overridePath,
+      BLOG_CANONICAL_OVERRIDE_FIELDS,
     )
-    const indexBySlug = new Map(index.posts.map((post) => [post.slug, post]))
-    for (const slug of expectedSlugs) {
-      const bodyPath = path.join(bodyDirectory, `${slug}.json`)
-      const baseEntry = catalog.postsBySlug.get(slug)
-      const body = baseEntry ? loadPostBody(slug, baseEntry, locale) : null
-      const indexedPost = indexBySlug.get(slug)
-      if (!body || !indexedPost) {
-        throw new Error(`Localized blog (${locale}) could not resolve "${slug}"`)
-      }
-      assertIndexBodyMetadataParity(
-        `Localized blog (${locale})`,
-        indexedPost as unknown as Record<string, unknown>,
-        body as unknown as Record<string, unknown>,
-        bodyPath,
-        BLOG_METADATA_FIELDS,
-      )
-    }
-
-    if (contentVersion() !== version) continue
-    localizedIndexCache.set(locale as string, { version, index })
-    return index
   }
 
-  throw new Error(
-    `Blog content (${locale}) changed repeatedly while building a stable localized catalog`,
+  const index = blogIndexSchema.parse(rewriteContentAssetValues({
+    series: overlayByKey(
+      catalog.index.series,
+      override.series,
+      (entry) => entry.id,
+    ),
+    categories: overlayByKey(
+      catalog.index.categories,
+      override.categories,
+      (c) => c.slug,
+    ),
+    posts: overlayByKey(catalog.index.posts, override.posts, (p) => p.slug),
+    // Reasons are authored per locale, so a locale without its own list shows none.
+    startHere: override.startHere ?? [],
+  }))
+
+  const expectedSlugs = catalog.index.posts
+    .filter((post) => post.locales.includes(locale as Locale))
+    .map((post) => post.slug)
+  const bodyDirectory = path.join(DATA_DIR, locale, 'posts')
+  assertExactSlugSet(
+    `Localized blog (${locale})`,
+    expectedSlugs,
+    listJsonSlugs(bodyDirectory),
   )
+  const indexBySlug = new Map(index.posts.map((post) => [post.slug, post]))
+  for (const slug of expectedSlugs) {
+    const bodyPath = path.join(bodyDirectory, `${slug}.json`)
+    const baseEntry = catalog.postsBySlug.get(slug)
+    const body = baseEntry ? loadPostBody(slug, baseEntry, locale) : null
+    const indexedPost = indexBySlug.get(slug)
+    if (!body || !indexedPost) {
+      throw new Error(`Localized blog (${locale}) could not resolve "${slug}"`)
+    }
+    assertIndexBodyMetadataParity(
+      `Localized blog (${locale})`,
+      indexedPost as unknown as Record<string, unknown>,
+      body as unknown as Record<string, unknown>,
+      bodyPath,
+      BLOG_METADATA_FIELDS,
+    )
+  }
+
+  return index
 }
 
 export function listCategories(locale?: string): BlogCategoryMeta[] {
@@ -406,16 +350,7 @@ export function getPostsByCategory(
   category: string,
   locale?: string,
 ): BlogPostMeta[] {
-  const contentLocale = locale ?? routing.defaultLocale
-  if (isBlogLocaleHidden(contentLocale)) return []
-  return loadIndex(locale)
-    .posts.filter(
-      (post) =>
-        post.category === category &&
-        isContentPublished(post) &&
-        post.locales.includes(contentLocale as Locale),
-    )
-    .sort(byDateDesc)
+  return listPosts(locale).filter((post) => post.category === category)
 }
 
 export interface SeriesContext {

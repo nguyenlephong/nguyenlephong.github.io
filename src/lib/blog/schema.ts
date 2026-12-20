@@ -230,43 +230,14 @@ export const blogPostSchema = postMeta.extend({
 }).strict()
 
 const categoryOverride = category
-  .pick({
-    slug: true,
-    title: true,
-    tagline: true,
-    description: true,
-    accent: true,
-    order: true,
-  })
   .partial()
   .extend({ slug: contentSlugSchema })
   .strict()
 const seriesOverride = series
-  .pick({ id: true, title: true, intro: true, order: true })
   .partial()
   .extend({ id: contentSlugSchema })
   .strict()
 const postMetaOverride = postMeta
-  .pick({
-    slug: true,
-    category: true,
-    title: true,
-    summary: true,
-    date: true,
-    updated: true,
-    publishAt: true,
-    status: true,
-    readingMinutes: true,
-    tags: true,
-    author: true,
-    contentMode: true,
-    seoTitle: true,
-    seoDescription: true,
-    reviewedAt: true,
-    featured: true,
-    series: true,
-    seriesOrder: true,
-  })
   .partial()
   .extend({ slug: contentSlugSchema })
   .strict()
@@ -281,28 +252,5 @@ export const blogIndexOverrideSchema = z
   .strict()
 
 export const blogPostOverrideSchema = blogPostSchema
-  .pick({
-    slug: true,
-    category: true,
-    title: true,
-    summary: true,
-    date: true,
-    updated: true,
-    publishAt: true,
-    status: true,
-    readingMinutes: true,
-    tags: true,
-    author: true,
-    contentMode: true,
-    seoTitle: true,
-    seoDescription: true,
-    reviewedAt: true,
-    featured: true,
-    series: true,
-    seriesOrder: true,
-    html: true,
-    book: true,
-    faqs: true,
-  })
   .partial()
   .strict()
