@@ -81,12 +81,14 @@ export default function QuoteShare(props: Readonly<QuoteShareProps>) {
     document.addEventListener('selectionchange', update)
     document.addEventListener('pointerdown', onDown)
     document.addEventListener('pointerup', onUp)
+    document.addEventListener('pointercancel', onUp) // a touch scroll ends here, not in pointerup
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.clearTimeout(timer)
       document.removeEventListener('selectionchange', update)
       document.removeEventListener('pointerdown', onDown)
       document.removeEventListener('pointerup', onUp)
+      document.removeEventListener('pointercancel', onUp)
       window.removeEventListener('scroll', onScroll)
     }
   }, [])

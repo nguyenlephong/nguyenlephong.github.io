@@ -77,7 +77,8 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
     const startY = window.scrollY
     const save = () => {
       window.clearTimeout(timer)
-      if (!scrolled) return
+      // After an in-site link the DOM already holds the next article; measuring it would overwrite this one.
+      if (!scrolled || window.location.pathname !== path) return
       const now = measure()
       if (now) saveEntry({ path, title, kind, minutes, progress: Math.round(now.progress * 1000) / 1000, heading: now.heading, at: Date.now() })
     }

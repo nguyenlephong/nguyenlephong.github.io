@@ -2769,8 +2769,14 @@
   user-select: none;
 }
 @media (max-width: 480px) {
+  /* Hidden to the eye only: the arrow alone is no name for a screen reader. */
   .blog-pager__edge-text {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .blog-pager__edge {
     min-width: 2.4rem;
@@ -2785,9 +2791,14 @@
   .blog-command__bar {
     padding-left: 1rem;
   }
-  /* The count needs the room the field gives up at this width. */
+  /* The count needs the room the field gives up at this width; screen readers still hear it. */
   .blog-command__count {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   /* Bottom sheet: the filters never cover the field the reader is typing in. */
   .blog-command__palette,
