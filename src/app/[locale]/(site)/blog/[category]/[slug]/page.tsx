@@ -49,6 +49,7 @@ import ArticleRelatedLinks from '@/components/content/ArticleRelatedLinks'
 import { ArticleAuthorBox, ArticleByline } from '@/components/content/ArticleAuthor'
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
 import '../../blog.css'
+import { formatContentDate } from '@/lib/content/format-date'
 
 type Props = {
   params: Promise<{ locale: string; category: string; slug: string }>
@@ -57,16 +58,6 @@ type Props = {
 export function generateStaticParams() {
   if (process.env.NODE_ENV === 'development') return []
   return listBlogArticleRouteParams()
-}
-
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date)
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -483,7 +474,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <span>{post.author}</span>
                   )}
                   <span aria-hidden="true">·</span>
-                  <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                  <time dateTime={post.date}>{formatContentDate(post.date, locale, 'long')}</time>
                   <span aria-hidden="true">·</span>
                   <span>{t('readingTime', { minutes: post.readingMinutes })}</span>
                   <BlogViewCount label={t('engagement.views')} />

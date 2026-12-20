@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuCheck, LuPalette } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
+import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
 import {
   READING_BACKGROUNDS,
   READING_BACKGROUND_STORAGE_KEY,
@@ -35,8 +36,7 @@ export default function ReadingBackgroundSwitcher({
   const t = useTranslations('Nav.background')
   const [mounted, setMounted] = useState(false)
   const [current, setCurrent] = useState<ReadingBackground>('plain')
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+  const { ref, open, setOpen } = useDismissibleMenu()
 
   useEffect(() => {
     let cancelled = false
@@ -62,22 +62,6 @@ export default function ReadingBackgroundSwitcher({
       window.cancelAnimationFrame(frame)
     }
   }, [])
-
-  useEffect(() => {
-    if (!open) return
-    const onDocClick = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false)
-    }
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('mousedown', onDocClick)
-    document.addEventListener('keydown', onEsc)
-    return () => {
-      document.removeEventListener('mousedown', onDocClick)
-      document.removeEventListener('keydown', onEsc)
-    }
-  }, [open])
 
   const handlePick = (background: ReadingBackground) => {
     setCurrent(background)

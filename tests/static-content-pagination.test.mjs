@@ -392,10 +392,11 @@ test('archive routes and explorers keep pagination crawlable and search progress
     assert.equal(workflow.match(/run: npm run verify:pagination/g)?.length, 1)
   }
 
+  const searchIndexHook = await readFile('src/components/explorer/useSearchIndex.ts', 'utf8')
+  assert.match(searchIndexHook, /fetchVersionedSearchIndex/)
+  assert.match(searchIndexHook, /AbortController/)
   for (const explorer of [blogExplorer, notesExplorer]) {
-    assert.match(explorer, /fetchVersionedSearchIndex/)
-    assert.match(explorer, /searchLoadRef/)
-    assert.match(explorer, /AbortController/)
+    assert.match(explorer, /useSearchIndex\(searchIndexUrl/)
     assert.match(explorer, /useDeferredPostStats/)
     assert.match(explorer, /signalBrowsingIntent/)
     assert.doesNotMatch(explorer, /getAllPostStats/)

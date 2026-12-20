@@ -55,6 +55,7 @@ import {
 } from "@/components/content/ArticleAuthor";
 import "../notes.css";
 import "../../blog/blog.css";
+import { formatContentDate } from "@/lib/content/format-date";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -63,16 +64,6 @@ const FALLBACK_TOPIC_COLOR = "#b45309";
 export function generateStaticParams() {
   if (process.env.NODE_ENV === "development") return [];
   return listNoteParams();
-}
-
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  }).format(date);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -487,7 +478,7 @@ export default async function NotePage({ params }: Props) {
                     </>
                   )}
                   <time dateTime={note.date}>
-                    {formatDate(note.date, locale)}
+                    {formatContentDate(note.date, locale, "long")}
                   </time>
                   <span aria-hidden="true">·</span>
                   <span>

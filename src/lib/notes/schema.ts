@@ -150,35 +150,15 @@ export const noteSchema = noteMeta.extend({
 }).strict()
 
 const topicOverride = topic
-  .pick({ id: true, label: true, description: true, color: true })
   .partial()
   .extend({ id: contentSlugSchema })
   .strict()
 const hubOverride = hub
-  .pick({ topic: true, title: true, intro: true, order: true })
   .partial()
   .extend({ topic: contentSlugSchema })
   .strict()
 const noteMetaOverride = noteMeta
-  .pick({
-    slug: true,
-    title: true,
-    summary: true,
-    cardSummary: true,
-    date: true,
-    updated: true,
-    publishAt: true,
-    status: true,
-    readingMinutes: true,
-    tags: true,
-    topic: true,
-    author: true,
-    contentMode: true,
-    seoTitle: true,
-    seoDescription: true,
-    reviewedAt: true,
-    featured: true,
-  })
+  .omit({ baseLocale: true, locales: true })
   .partial()
   .extend({ slug: contentSlugSchema })
   .strict()
@@ -192,29 +172,5 @@ export const notesIndexOverrideSchema = z
   .strict()
 
 export const noteOverrideSchema = noteSchema
-  .pick({
-    slug: true,
-    title: true,
-    summary: true,
-    cardSummary: true,
-    date: true,
-    updated: true,
-    publishAt: true,
-    status: true,
-    readingMinutes: true,
-    tags: true,
-    topic: true,
-    author: true,
-    contentMode: true,
-    seoTitle: true,
-    seoDescription: true,
-    reviewedAt: true,
-    featured: true,
-    baseLocale: true,
-    locales: true,
-    html: true,
-    book: true,
-    faqs: true,
-  })
   .partial()
   .strict()

@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createArtifactIndex } from './lib/artifact-index.mjs'
+import { createArtifactIndex, toPosix } from './lib/artifact-index.mjs'
+import { mapWithConcurrency } from './lib/map-with-concurrency.mjs'
 
 const ROOT = process.cwd()
 const OUT_DIR = path.resolve(ROOT, 'out')
@@ -49,10 +50,6 @@ export async function pruneBuildOnlyExportAssets(outDir = OUT_DIR, artifactIndex
   )
 }
 
-function toPosix(value) {
-  return value.split(path.sep).join('/')
-}
-
 function routeUrlFromOutFile(relativePath) {
   const rel = toPosix(relativePath)
   if (rel === 'index.html') return '/index.html'
@@ -75,21 +72,6 @@ function htmlFileConcurrency() {
   const value = Number(process.env.OFFLINE_HTML_CONCURRENCY ?? DEFAULT_HTML_FILE_CONCURRENCY)
   if (!Number.isFinite(value) || value < 1) return DEFAULT_HTML_FILE_CONCURRENCY
   return Math.trunc(value)
-}
-
-async function mapWithConcurrency(items, concurrency, task) {
-  const limit = Math.max(1, Math.min(concurrency, items.length || 1))
-  let cursor = 0
-
-  await Promise.all(
-    Array.from({ length: limit }, async () => {
-      while (cursor < items.length) {
-        const index = cursor
-        cursor += 1
-        await task(items[index], index)
-      }
-    }),
-  )
 }
 
 function isLocaleScoped(relativePath, locale) {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { postStatsId } from '@/lib/firebase/postStats'
 import BlogPostCard from './BlogPostCard'
@@ -11,13 +11,12 @@ import {
 } from '@/components/explorer/useExplorer'
 import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/ExplorerShell'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
+import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import type { BlogAccent } from '@/lib/blog/types'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
 import BlogConstellationLazy from './BlogConstellationLazy'
 import {
-  fetchVersionedSearchIndex,
   isBlogSearchIndex,
-  type BlogSearchIndex,
   type BlogSearchItem,
 } from '@/lib/content/search-index'
 
@@ -70,20 +69,6 @@ export default function BlogExplorer({
 }: BlogExplorerProps) {
   const t = useTranslations('Pages.blog')
   useBlogCardClickTracking()
-  const [loadedSearch, setLoadedSearch] = useState<{
-    cards: CardMeta[]
-    url: string
-  } | null>(null)
-  const searchCards = loadedSearch?.url === searchIndexUrl ? loadedSearch.cards : null
-  const [searchStatus, setSearchStatus] = useState<
-    'idle' | 'loading' | 'ready' | 'error'
-  >('idle')
-  const searchLoadRef = useRef<{
-    controller: AbortController
-    promise: Promise<void>
-    url: string
-  } | null>(null)
-
   const filters: ExplorerFilterOption[] = useMemo(
     () =>
       categories.map((c) => ({
@@ -99,63 +84,19 @@ export default function BlogExplorer({
     [categories],
   )
 
-  const loadSearchIndex = useCallback(() => {
-    if (searchCards) return Promise.resolve()
-    if (searchLoadRef.current?.url === searchIndexUrl) {
-      return searchLoadRef.current.promise
-    }
-
-    searchLoadRef.current?.controller.abort()
-    const controller = new AbortController()
-
-    setSearchStatus('loading')
-    const pending = (async () => {
-      try {
-        const payload = await fetchVersionedSearchIndex<BlogSearchIndex>(
-          searchIndexUrl,
-          isBlogSearchIndex,
-          controller.signal,
-        )
-        if (!payload) {
-          throw new Error('Invalid or stale blog search index')
-        }
-        if (controller.signal.aborted || searchLoadRef.current?.controller !== controller) {
-          return
-        }
-
-        setLoadedSearch({
-          url: searchIndexUrl,
-          cards: payload.items.map((post) => {
-            const category = categoryBySlug.get(post.category)
-            return {
-              post,
-              accent: category?.accent ?? 'ocean',
-              categoryTitle: category?.title ?? post.category,
-              readingLabel: t('readingTime', { minutes: post.readingMinutes }),
-            }
-          }),
-        })
-        setSearchStatus('ready')
-      } catch {
-        if (controller.signal.aborted || searchLoadRef.current?.controller !== controller) {
-          return
-        }
-        setSearchStatus('error')
+  const toCard = useCallback(
+    (post: BlogSearchItem): CardMeta => {
+      const category = categoryBySlug.get(post.category)
+      return {
+        post,
+        accent: category?.accent ?? 'ocean',
+        categoryTitle: category?.title ?? post.category,
+        readingLabel: t('readingTime', { minutes: post.readingMinutes }),
       }
-    })().finally(() => {
-      if (searchLoadRef.current?.controller === controller) {
-        searchLoadRef.current = null
-      }
-    })
-
-    searchLoadRef.current = { controller, promise: pending, url: searchIndexUrl }
-    return pending
-  }, [categoryBySlug, searchCards, searchIndexUrl, t])
-
-  useEffect(() => () => {
-    searchLoadRef.current?.controller.abort()
-    searchLoadRef.current = null
-  }, [])
+    },
+    [categoryBySlug, t],
+  )
+  const { searchCards, searchStatus, loadSearchIndex } = useSearchIndex(searchIndexUrl, isBlogSearchIndex, toCard)
 
   const explorer = useExplorer<CardMeta>(
     cards,

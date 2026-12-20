@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
-function toPosix(value) {
+export function toPosix(value) {
   return value.split(path.sep).join('/')
 }
 
