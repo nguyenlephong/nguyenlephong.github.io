@@ -32,6 +32,7 @@ import NotesExplorer from '@/components/notes/NotesExplorer'
 import NotesStartLine, { type StartLine } from '@/components/notes/NotesStartLine'
 import startLines from '@/content/notes-start-lines.json'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
+import { formatContentDate } from '@/lib/content/format-date'
 
 export const FALLBACK_TOPIC_COLOR = '#b45309'
 const POPULAR_TAG_LIMIT = 12
@@ -45,16 +46,6 @@ function popularTags(notes: { tags: string[] }[]): string[] {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, POPULAR_TAG_LIMIT)
     .map(([tag]) => tag)
-}
-
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date)
 }
 
 export function notesPageCount(locale: string): number {
@@ -262,7 +253,7 @@ export default async function NotesCollectionPage({
           {latestDate && (
             <div>
               <dt>{t('stats.updated')}</dt>
-              <dd>{formatDate(latestDate, locale)}</dd>
+              <dd>{formatContentDate(latestDate, locale, 'long')}</dd>
             </div>
           )}
         </dl>

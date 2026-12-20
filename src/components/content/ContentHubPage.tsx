@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import { collectionPagePath } from '@/lib/content/pagination'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
+import { formatContentDate } from '@/lib/content/format-date'
 
 type HubKind = 'blog_series' | 'notes_topic'
 
@@ -47,15 +48,6 @@ interface ContentHubPageProps {
   accentColor?: string
   /** Locales that export this exact hub page; read by LocaleSwitcher. */
   availableLocales: readonly string[]
-}
-
-// Same format as the archive cards (NoteCard / BlogPostCard).
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' }).format(
-    date,
-  )
 }
 
 function localizedHref(locale: string, path: string): string {
@@ -194,7 +186,7 @@ export default function ContentHubPage({
                   <h2 className="blog-card__title">{card.title}</h2>
                   <p className="blog-card__summary">{card.summary}</p>
                   <div className="blog-card__meta">
-                    <time dateTime={card.date}>{formatDate(card.date, locale)}</time>
+                    <time dateTime={card.date}>{formatContentDate(card.date, locale)}</time>
                     <span aria-hidden="true">·</span>
                     <span>{card.readingLabel}</span>
                   </div>

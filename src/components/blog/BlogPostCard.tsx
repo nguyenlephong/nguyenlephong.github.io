@@ -3,6 +3,7 @@ import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import type { BlogAccent } from '@/lib/blog/types'
 import type { BlogSearchItem } from '@/lib/content/search-index'
 import { formatCount } from '@/lib/firebase/postStats'
+import { formatContentDate } from '@/lib/content/format-date'
 
 interface BlogPostCardProps {
   post: BlogSearchItem
@@ -22,16 +23,6 @@ interface BlogPostCardProps {
   viewsLabel?: string
   /** Listing surface that produced this card click. */
   source?: string
-}
-
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  }).format(date)
 }
 
 /**
@@ -64,7 +55,7 @@ export default function BlogPostCard({
           <h3 className="blog-card__title">{post.title}</h3>
           <p className="blog-card__summary">{post.summary}</p>
           <div className="blog-card__meta">
-            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            <time dateTime={post.date}>{formatContentDate(post.date, locale)}</time>
             <span aria-hidden="true">·</span>
             <span>{readingLabel}</span>
             {typeof viewCount === 'number' && viewCount >= 100 && (
