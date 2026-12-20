@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useRelatedLinkClickTracking } from '@/components/analytics/useRelatedLinkClickTracking'
-import { registerPageContext, track } from '@/lib/analytics'
+import { getAnalyticsPathname, registerPageContext, track } from '@/lib/analytics'
 import { subscribeWindowScroll } from './windowScroll'
 
 interface BlogReadingTrackerProps {
@@ -46,6 +46,7 @@ export default function BlogReadingTracker({
   )
 
   useEffect(() => {
+    const pathname = getAnalyticsPathname()
     const contentSurface = surface ?? (category === 'notes' ? 'notes' : 'blog')
     const eventPrefix = contentSurface === 'notes' ? 'notes' : 'blog'
     const baseProps = {
@@ -139,7 +140,7 @@ export default function BlogReadingTracker({
         max_scroll_depth: maxDepth,
         completed: completedRef.current,
         estimated_minutes: readingMinutes ?? null,
-      })
+      }, { pathnameOverride: pathname })
     }
 
     const onLeave = (): void => reportTime('page_leave')
@@ -150,6 +151,8 @@ export default function BlogReadingTracker({
     window.addEventListener('pagehide', onLeave)
 
     return () => {
+      // An in-site link never fires pagehide, and by now the URL is already the next page's.
+      onLeave()
       unsubscribeScroll()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', onLeave)
