@@ -438,17 +438,6 @@ export function getTopic(id: string, locale?: string): TopicMeta | null {
   return loadNotesIndex(locale).topics.find((t) => t.id === id) ?? null;
 }
 
-export function listNotesByTopic(locale?: string): Map<string, NoteMeta[]> {
-  const map = new Map<string, NoteMeta[]>();
-  for (const post of listNotes(locale)) {
-    const key = post.topic ?? "__uncategorized__";
-    const group = map.get(key) ?? [];
-    group.push(post);
-    map.set(key, group);
-  }
-  return map;
-}
-
 export function getTopicReadingContext(
   slug: string,
   locale?: string

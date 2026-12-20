@@ -1,9 +1,9 @@
 'use client'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useReducedMotion } from 'framer-motion'
 import { LuExternalLink } from 'react-icons/lu'
 import { Link } from '@/i18n/navigation'
+import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import type { ProjectType } from '@/app/app.type'
 import { track } from '@/lib/analytics'
 import {
@@ -98,7 +98,7 @@ export default function CaseFile({ id, project }: Props) {
   const labels = useTranslations('Projects.labels')
   const pillars = useTranslations('Summary.pillars')
   const locale = useLocale()
-  const reduced = useReducedMotion() ?? false
+  const reduced = useReducedMotion()
   const figureRef = useRef<HTMLElement>(null)
   const [plays, setPlays] = useState(0)
 

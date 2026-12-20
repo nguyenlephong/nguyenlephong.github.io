@@ -88,8 +88,7 @@
         "home": ["Hero", "Summary", "Experience", "Projects", "CTA"],
         "blog": ["Pages.blog"],
         "notes": ["Pages.notes"],
-        "gallery": ["Pages.gallery"],
-        "thoughts": ["Pages.thoughts"]
+        "gallery": ["Pages.gallery"]
       },
       "localizedRouteSamples": {
         "home": {

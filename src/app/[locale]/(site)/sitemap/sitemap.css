@@ -130,13 +130,6 @@
   gap: 0.4rem 1.5rem;
 }
 
-.site-index__subheading {
-  margin: 1.5rem 0 0.5rem;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--fg-muted);
-}
-
 /* MEP-33: a way back up after each long section (the page runs ~17,000 px at 375). */
 .site-index a.site-index__top {
   display: inline-flex;

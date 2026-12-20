@@ -546,26 +546,6 @@
         "earlier": "早期项目"
       }
     },
-    "thoughts": {
-      "eyebrow": "思想花园",
-      "title": "随想",
-      "intro": "一个不断生长的小笔记图谱。点击任意标题阅读全文。",
-      "empty": "暂无内容。",
-      "backToIndex": "返回列表",
-      "backlinks": "反向链接",
-      "maturity": {
-        "seed": "种子",
-        "budding": "萌芽",
-        "evergreen": "常青"
-      },
-      "viewGraph": "关系图",
-      "viewList": "列表",
-      "viewToggle": "切换视图",
-      "share": "分享",
-      "copied": "已复制!",
-      "copyLink": "复制链接",
-      "close": "关闭"
-    },
     "notes": {
       "eyebrow": "关于工作与生活",
       "title": "笔记",

@@ -33,7 +33,7 @@ deployment cost without adding indexable content.
 
 The compatibility audit found no browser reader for the historical
 `/blog-data`, `/notes-data`, or `/thoughts-data` URLs. The only readers are the
-filesystem loaders under `src/lib/{blog,notes,thoughts}`, content/schema tests,
+filesystem loaders under `src/lib/{blog,notes}`, content/schema tests,
 OG generators, and authoring scripts. Browser search uses the generated
 `/search/blog.json` and `/search/notes.json` endpoints. Moving 848 source files
 (10,163,237 bytes, 9.692 MiB) out of `public/` removes them from every static
