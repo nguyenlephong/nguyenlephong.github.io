@@ -7,62 +7,6 @@ async function readSources(paths) {
   return (await Promise.all(paths.map((path) => readFile(path, "utf8")))).join("\n");
 }
 
-const compactSystemNodeSize = { width: 136, height: 108 };
-
-const layeredPlatformOwnership = new Map([
-  ["layer-users", "layer-client"],
-  ["layer-admin", "layer-client"],
-  ["layer-cdn", "layer-edge"],
-  ["layer-gateway", "layer-edge"],
-  ["layer-auth", "layer-edge"],
-  ["layer-api", "layer-services"],
-  ["layer-order", "layer-services"],
-  ["layer-inventory", "layer-services"],
-  ["layer-bus", "layer-services"],
-  ["layer-worker", "layer-services"],
-  ["layer-postgres", "layer-data"],
-  ["layer-redis", "layer-data"],
-  ["layer-warehouse", "layer-data"],
-  ["layer-telemetry", "layer-ops"],
-  ["layer-audit", "layer-ops"],
-  ["layer-rollout", "layer-ops"],
-  ["layer-payment", "layer-external"],
-  ["layer-receipt", "layer-external"]
-]);
-
-function parseLayeredPlatformBounds(source) {
-  const groups = new Map();
-  const groupPattern = /platformGroupNode\("(?<id>layer-[^"]+)"[\s\S]*?\{ x: (?<x>-?\d+), y: (?<y>-?\d+) \}, \{ width: (?<width>\d+), height: (?<height>\d+) \}\)/g;
-  for (const match of source.matchAll(groupPattern)) {
-    const groupsData = match.groups;
-    if (!groupsData) continue;
-    groups.set(groupsData.id, {
-      x: Number(groupsData.x),
-      y: Number(groupsData.y),
-      width: Number(groupsData.width),
-      height: Number(groupsData.height)
-    });
-  }
-  return groups;
-}
-
-function parseLayeredSystemNodeBounds(source) {
-  const nodes = new Map();
-  const nodePattern = /systemIconNode\("(?<id>layer-[^"]+)"[\s\S]*?\{ x: (?<x>-?\d+), y: (?<y>-?\d+) \}\)/g;
-  for (const match of source.matchAll(nodePattern)) {
-    const nodeData = match.groups;
-    if (!nodeData) continue;
-    nodes.set(nodeData.id, {
-      x: Number(nodeData.x),
-      y: Number(nodeData.y),
-      width: compactSystemNodeSize.width,
-      height: compactSystemNodeSize.height
-    });
-  }
-  return nodes;
-}
-
-
 const STUDIO_DIR = "src/app/[locale]/(site)/studio";
 
 test("studio route is wired into routing, seo, navigation, analytics, and inventory content", async () => {
@@ -80,9 +24,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "studio-module-sources.ts",
     "studio.data.ts",
     "studio.localized-content.ts",
-    "studio.localized-workspace.ts",
     "studio.localized-demos.ts",
-    "studio.react-flow-architecture-demo.ts",
     "studio.react-flow-system-blueprint.ts"
   ]) {
     assert.ok(existsSync(`${STUDIO_DIR}/${file}`), file);
@@ -121,9 +63,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     studio,
     data,
     localizedContent,
-    localizedWorkspace,
     localizedDemos,
-    architectureDemo,
     systemBlueprintDemo,
     packageJson,
     enMessages,
@@ -153,9 +93,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     ]),
     readFile(`${STUDIO_DIR}/studio.data.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.localized-content.ts`, "utf8"),
-    readFile(`${STUDIO_DIR}/studio.localized-workspace.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.localized-demos.ts`, "utf8"),
-    readFile(`${STUDIO_DIR}/studio.react-flow-architecture-demo.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.react-flow-system-blueprint.ts`, "utf8"),
     readFile("package.json", "utf8"),
     readFile("messages/en.json", "utf8"),
@@ -218,20 +156,8 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   assert.doesNotMatch(packageJson, /"recharts":/);
 
   for (const expected of [
-    "Machine bootstrap",
-    "My AI Working System",
     "Engineering Foundations for AI-Assisted Work",
     "System Engineering Roadmap for AI-Assisted Work",
-    "Antigravity Awesome Skills",
-    "Open Design",
-    "Computer setup",
-    "Terminal setup",
-    "Multi-agent AI",
-    "OpenHands",
-    "CrewAI",
-    "npx antigravity-awesome-skills",
-    "https://github.com/sickn33/antigravity-awesome-skills",
-    "od mcp install codex",
     "Code Review",
     "Frontend Architecture",
     "Backend Architecture",
@@ -256,20 +182,10 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "Daily AI Practice Loop",
     "Weekly AI Workflow Review",
     "AI Tool Routing Guide",
-    "90-Day AI Practice Plan",
-    "React Flow Pattern Library",
-    "Architecture Decision Flow",
-    "Production Incident Flow",
-    "Release Readiness Flow",
-    "AI-Assisted Delivery Flow",
-    "Portfolio Story Flow",
-    "System Design Blueprint"
+    "90-Day AI Practice Plan"
   ]) {
     assert.match(data, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
-  assert.match(data, /architectureDemo:\s*reactFlowArchitectureDemo/);
-  assert.match(data, /architectureDemo:\s*reactFlowSystemBlueprintDemo/);
-  assert.match(data, /flowIds:\s*\["react-flow-architecture-demo", "react-flow-system-blueprint"\]/);
 
   for (const expected of [
     "getLocalizedStudioAiSkills",
@@ -287,40 +203,13 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "Danh sách kiểm tra khi giao phần mềm",
     "Lộ trình kỹ thuật hệ thống với AI",
     "Vòng học AI hằng ngày",
-    "getLocalizedStudioFlows",
-    "getLocalizedStudioFlowGroups",
-    "Quy trình thiết kế hệ thống",
-    "Quy trình ra quyết định kiến trúc",
-    "Quy trình xử lý sự cố",
-    "Quy trình AI-assisted Delivery",
-    "Bộ ví dụ React Flow",
-    "Bản thiết kế hệ thống bằng React Flow",
     "isVietnameseLocale"
   ]) {
     assert.match(localizedContent, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
   for (const expected of [
-    "Chuẩn bị máy mới",
-    "Cách tôi phối hợp các công cụ AI",
-    "Nền tảng kỹ thuật khi làm việc cùng AI",
-    "Lộ trình kỹ thuật hệ thống khi làm việc cùng AI",
-    "Thiết lập máy tính",
-    "Thiết lập dòng lệnh",
-    "Multi-agent AI",
-    "getLocalizedStudioFolders",
-    "getLocalizedStudioNotes"
-  ]) {
-    assert.match(localizedWorkspace, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-
-  for (const expected of [
-    "getLocalizedStudioDemoFlows",
-    "locale.toLowerCase().split",
-    "Sơ đồ dày thông tin theo phong cách production",
-    "title: localized?.title ?? node.title",
-    "title: localized?.title ?? view.title",
-    "label: copy.edges[edge.id] ?? edge.label"
+    "Sơ đồ dày thông tin theo phong cách production"
   ]) {
     assert.match(localizedDemos, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
@@ -328,68 +217,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   assert.match(localizedContent, /title:\s*"Design system và chất lượng UI"/);
   assert.match(localizedContent, /tags:\s*\["Design system", "UI", "Accessibility", "Responsive"\]/);
 
-
-  for (const expected of [
-    "Built-in primitives",
-    "React Flow example families",
-    "Software architecture nodes",
-    "Edge language",
-    "Canvas controls",
-    "Feature overview",
-    "Subflows and grouping",
-    "Dagre-style tree",
-    "Expand and collapse",
-    "Validation and helper lines",
-    "Whiteboard annotation",
-    "Styling and theming",
-    "Software architecture service map",
-    "System design icon map",
-    "Layered platform icon map",
-    "Event-driven architecture",
-    "Deployment topology",
-    "Data lineage",
-    "views: reactFlowViews",
-    "defaultViewId",
-    "system-design-icon-map",
-    "layered-platform-icon-map",
-    "systemIconNode",
-    "platformGroupNode",
-    "Client platform",
-    "Service platform",
-    "Data platform",
-    "External boundary",
-    "input",
-    "default",
-    "output",
-    "group",
-    "system",
-    "service",
-    "gateway",
-    "database",
-    "queue",
-    "topic",
-    "cache",
-    "worker",
-    "external",
-    "decision",
-    "risk",
-    "note",
-    "straight",
-    "step",
-    "smoothstep",
-    "simplebezier",
-    "API Gateway",
-    "Primary DB",
-    "Event topic",
-    "Postgres",
-    "Payment API",
-    "External SaaS",
-    "Rollback plan",
-    "compact: true",
-    "animated publish"
-  ]) {
-    assert.match(architectureDemo, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
 
   for (const expected of [
     "reactFlowSystemBlueprintDemo",
@@ -417,24 +244,11 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     assert.match(systemBlueprintDemo, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
-  const platformBounds = parseLayeredPlatformBounds(architectureDemo);
-  const layeredNodeBounds = parseLayeredSystemNodeBounds(architectureDemo);
-  for (const [nodeId, platformId] of layeredPlatformOwnership) {
-    const node = layeredNodeBounds.get(nodeId);
-    const platform = platformBounds.get(platformId);
-    assert.ok(node, `missing layered icon node ${nodeId}`);
-    assert.ok(platform, `missing layered platform wrapper ${platformId}`);
-    assert.ok(node.x >= platform.x, `${nodeId} exceeds ${platformId} left boundary`);
-    assert.ok(node.y >= platform.y, `${nodeId} exceeds ${platformId} top boundary`);
-    assert.ok(node.x + node.width <= platform.x + platform.width, `${nodeId} exceeds ${platformId} right boundary`);
-    assert.ok(node.y + node.height <= platform.y + platform.height, `${nodeId} exceeds ${platformId} bottom boundary`);
-  }
-
   const forbiddenEventNamePattern = new RegExp(
     `${["claw", "\\s*[- ]?\\s*a\\s*[- ]?\\s*thon"].join("")}|${["claw", "athon"].join("")}`,
     "i"
   );
-  assert.doesNotMatch(`${studio}\n${data}\n${localizedContent}\n${architectureDemo}`, forbiddenEventNamePattern);
+  assert.doesNotMatch(`${studio}\n${data}\n${localizedContent}`, forbiddenEventNamePattern);
 
   assert.match(enMessages, /"studio":\s*"Studio"/);
   assert.match(viMessages, /"studio":\s*"Studio"/);

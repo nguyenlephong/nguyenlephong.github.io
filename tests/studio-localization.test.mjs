@@ -18,10 +18,10 @@ require.extensions[".ts"] = (module, filename) => {
   module._compile(output, filename);
 };
 
-const data = require("../src/app/[locale]/(site)/studio/studio.data.ts");
 const localizedContent = require("../src/app/[locale]/(site)/studio/studio.localized-content.ts");
 const localizedDemos = require("../src/app/[locale]/(site)/studio/studio.localized-demos.ts");
-const localizedWorkspace = require("../src/app/[locale]/(site)/studio/studio.localized-workspace.ts");
+const { reactFlowSystemBlueprintDemo: englishDemo } = require("../src/app/[locale]/(site)/studio/studio.react-flow-system-blueprint.ts");
+const { studioAiSetupNotesByLocale } = require("../src/app/[locale]/(site)/studio/studio-ai-workflow-steps.ts");
 
 function flattenChecklistSteps(checklist) {
   const flattened = [];
@@ -84,61 +84,31 @@ test("Studio English and Vietnamese content preserve structure and contextual me
     "Nhờ AI review sau rollout, gồm kết quả, metric, vấn đề, tác động tới người dùng, technical debt, việc cần làm và bài học."
   );
 
-  const vietnameseNotes = localizedWorkspace.getLocalizedStudioNotes("vi");
-  assert.equal(vietnameseNotes.length, data.studioNotes.length);
-  assert.deepEqual(vietnameseNotes.map((note) => note.id), data.studioNotes.map((note) => note.id));
+  const { en: englishNotes, vi: vietnameseNotes } = studioAiSetupNotesByLocale;
+  assert.equal(englishNotes.length, 6);
+  assert.deepEqual(vietnameseNotes.map((note) => note.id), englishNotes.map((note) => note.id));
   assert.equal(vietnameseNotes[0].title, "Cách tôi phối hợp các công cụ AI");
-
-  const vietnameseFolders = localizedWorkspace.getLocalizedStudioFolders("vi");
-  assert.equal(vietnameseFolders.length, data.studioFolders.length);
-  assert.equal(vietnameseFolders[0].label, "Chuẩn bị máy mới");
 });
 
-test("Vietnamese React Flow demos keep technical labels and localize explanations", () => {
-  const englishFlows = localizedContent.getLocalizedStudioFlows("en");
-  const vietnameseFlows = localizedDemos.getLocalizedStudioDemoFlows(
-    localizedContent.getLocalizedStudioFlows("vi"),
-    "vi"
-  );
+test("Vietnamese system blueprint keeps its structure and technical labels and localizes explanations", () => {
+  const vietnameseDemo = localizedDemos.localizeStudioBlueprint(englishDemo);
+  const ids = (items) => items.map((item) => item.id);
+  assert.deepEqual(ids(vietnameseDemo.views), ids(englishDemo.views));
+  assert.deepEqual(ids(vietnameseDemo.nodes), ids(englishDemo.nodes));
+  assert.deepEqual(ids(vietnameseDemo.edges), ids(englishDemo.edges));
+  vietnameseDemo.views.forEach((view, index) => {
+    assert.deepEqual(ids(view.nodes), ids(englishDemo.views[index].nodes));
+  });
 
-  for (const flowId of ["react-flow-architecture-demo", "react-flow-system-blueprint"]) {
-    const englishFlow = englishFlows.find((flow) => flow.id === flowId);
-    const vietnameseFlow = vietnameseFlows.find((flow) => flow.id === flowId);
-    assert.ok(englishFlow?.architectureDemo);
-    assert.ok(vietnameseFlow?.architectureDemo);
+  assert.notEqual(vietnameseDemo.views[0].title, englishDemo.views[0].title);
+  assert.notEqual(vietnameseDemo.views[0].description, englishDemo.views[0].description);
+  assert.notEqual(vietnameseDemo.nodes[0].detail, englishDemo.nodes[0].detail);
 
-    const englishDemo = englishFlow.architectureDemo;
-    const vietnameseDemo = vietnameseFlow.architectureDemo;
-    assert.deepEqual(vietnameseDemo.views.map((view) => view.id), englishDemo.views.map((view) => view.id));
-    assert.deepEqual(vietnameseDemo.nodes.map((node) => node.id), englishDemo.nodes.map((node) => node.id));
-    assert.deepEqual(vietnameseDemo.edges.map((edge) => edge.id), englishDemo.edges.map((edge) => edge.id));
-    for (let index = 0; index < englishDemo.views.length; index += 1) {
-      assert.deepEqual(
-        vietnameseDemo.views[index].nodes.map((node) => node.id),
-        englishDemo.views[index].nodes.map((node) => node.id)
-      );
-      assert.deepEqual(
-        vietnameseDemo.views[index].edges.map((edge) => edge.id),
-        englishDemo.views[index].edges.map((edge) => edge.id)
-      );
-    }
-
-    assert.notEqual(vietnameseDemo.views[0].title, englishDemo.views[0].title);
-    assert.notEqual(vietnameseDemo.views[0].description, englishDemo.views[0].description);
-    assert.notEqual(vietnameseDemo.nodes[0].detail, englishDemo.nodes[0].detail);
-  }
-
-  const englishNodes = englishFlows.flatMap((flow) => flow.architectureDemo?.views.flatMap((view) => view.nodes) ?? []);
-  const vietnameseNodes = vietnameseFlows.flatMap((flow) => flow.architectureDemo?.views.flatMap((view) => view.nodes) ?? []);
-  const englishEdges = englishFlows.flatMap((flow) => flow.architectureDemo?.views.flatMap((view) => view.edges) ?? []);
-  const vietnameseEdges = vietnameseFlows.flatMap((flow) => flow.architectureDemo?.views.flatMap((view) => view.edges) ?? []);
-
-  assert.equal(englishNodes.find((node) => node.id === "api-gateway")?.title, "API Gateway");
-  assert.equal(vietnameseNodes.find((node) => node.id === "api-gateway")?.title, "API Gateway");
-  assert.equal(englishNodes.find((node) => node.id === "policy-decision")?.title, "Policy?");
-  assert.equal(vietnameseNodes.find((node) => node.id === "policy-decision")?.title, "Chính sách nào?");
-  assert.equal(englishNodes.find((node) => node.title === "Receipt")?.title, "Receipt");
-  assert.equal(vietnameseNodes.find((node) => node.id === englishNodes.find((item) => item.title === "Receipt")?.id)?.title, "Biên nhận");
-  assert.equal(englishEdges.find((edge) => edge.id === "lb-frontend")?.label, "healthy target");
-  assert.equal(vietnameseEdges.find((edge) => edge.id === "lb-frontend")?.label, "đích đạt health check");
+  const title = (demo, id) => demo.nodes.find((node) => node.id === id)?.title;
+  const label = (demo, id) => demo.edges.find((edge) => edge.id === id)?.label;
+  assert.equal(title(englishDemo, "api-gateway-blueprint"), "API Gateway");
+  assert.equal(title(vietnameseDemo, "api-gateway-blueprint"), "API Gateway");
+  assert.equal(title(vietnameseDemo, "client-phone"), "Di động / Trình duyệt");
+  assert.equal(label(englishDemo, "lb-frontend"), "healthy target");
+  assert.equal(label(vietnameseDemo, "lb-frontend"), "đích đạt health check");
 });

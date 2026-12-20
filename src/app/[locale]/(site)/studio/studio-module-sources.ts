@@ -1,28 +1,23 @@
 import { selectStudioDeliveryChecklists } from "./studio-route-catalog";
-import { studioAiWorkflowStepsByLocale } from "./studio-ai-workflow-steps";
 import {
-  studioAiSkills,
-  studioFlows,
-  studioFolders,
-  studioNotes,
-  studioWorkflowChecklists,
-  type StudioAiSkill,
-  type StudioChecklistStep,
-  type StudioFlowArchitectureNodeSpec,
-  type StudioNote,
-  type StudioWorkflowChecklist
-} from "./studio.data";
+  studioAiSetupNotesByLocale,
+  studioAiWorkflowStepsByLocale,
+  type StudioAiSetupNote,
+  type StudioAiWorkflowStep
+} from "./studio-ai-workflow-steps";
+import type { StudioAiSkill, StudioChecklistStep, StudioWorkflowChecklist } from "./studio.data";
 import { getLocalizedStudioAiSkills, getLocalizedStudioWorkflowChecklists } from "./studio.localized-content";
-import { getLocalizedStudioDemoFlows } from "./studio.localized-demos";
-import { getLocalizedStudioFolders, getLocalizedStudioNotes } from "./studio.localized-workspace";
+import { localizeStudioBlueprint } from "./studio.localized-demos";
+import {
+  reactFlowSystemBlueprintDemo,
+  type StudioFlowArchitectureNodeSpec
+} from "./studio.react-flow-system-blueprint";
 import type { StudioContentLocale } from "./studio-static-content";
 
 /** Server-side readers for the text and geometry the Studio pages render. */
 
 export function getStudioDeliveryChecklists(locale: StudioContentLocale): StudioWorkflowChecklist[] {
-  return selectStudioDeliveryChecklists(
-    locale === "vi" ? getLocalizedStudioWorkflowChecklists("vi") : studioWorkflowChecklists
-  );
+  return selectStudioDeliveryChecklists(getLocalizedStudioWorkflowChecklists(locale));
 }
 
 export function countChecklistSteps(steps: readonly StudioChecklistStep[]): number {
@@ -108,10 +103,7 @@ function exitPoint(box: StudioMapBox, tx: number, ty: number): [number, number] 
 
 /** The full blueprint flattened into SVG geometry, plus the bounds of each focused view. */
 export function getStudioSystemMap(locale: StudioContentLocale): StudioSystemMap {
-  const flows = locale === "vi" ? getLocalizedStudioDemoFlows(studioFlows, "vi") : studioFlows;
-  const demo = flows.find((flow) => flow.id === "react-flow-system-blueprint")?.architectureDemo;
-  if (!demo) return { bounds: { x: 0, y: 0, width: 1, height: 1 }, zones: [], nodes: [], edges: [], views: [] };
-
+  const demo = locale === "vi" ? localizeStudioBlueprint(reactFlowSystemBlueprintDemo) : reactFlowSystemBlueprintDemo;
   const zones: StudioMapZone[] = demo.nodes
     .filter((node) => node.kind === "group")
     .map((node) => ({ id: node.id, title: node.title, detail: node.detail, ...boxOf(node) }));
@@ -152,22 +144,15 @@ export function getStudioSystemMap(locale: StudioContentLocale): StudioSystemMap
 }
 
 export function getStudioAiSetup(locale: StudioContentLocale): {
-  workflowSteps: (typeof studioAiWorkflowStepsByLocale)["en"];
-  notes: Pick<StudioNote, "id" | "title" | "summary">[];
+  workflowSteps: StudioAiWorkflowStep[];
+  notes: StudioAiSetupNote[];
   skills: Pick<StudioAiSkill, "id" | "title" | "summary" | "category" | "markdown">[];
 } {
-  const folders = locale === "vi" ? getLocalizedStudioFolders("vi") : studioFolders;
-  const notes = locale === "vi" ? getLocalizedStudioNotes("vi") : studioNotes;
-  const skills = locale === "vi" ? getLocalizedStudioAiSkills("vi") : studioAiSkills;
-  const setupNoteIds = folders
-    .find((folder) => folder.id === "machine-bootstrap")
-    ?.groups.flatMap((group) => group.noteIds) ?? [];
   return {
     workflowSteps: studioAiWorkflowStepsByLocale[locale],
-    notes: [...new Set(setupNoteIds)].flatMap((id) => {
-      const note = notes.find((candidate) => candidate.id === id);
-      return note ? [{ id: note.id, title: note.title, summary: note.summary }] : [];
-    }),
-    skills: skills.map(({ id, title, summary, category, markdown }) => ({ id, title, summary, category, markdown }))
+    notes: studioAiSetupNotesByLocale[locale],
+    skills: getLocalizedStudioAiSkills(locale).map(({ id, title, summary, category, markdown }) => ({
+      id, title, summary, category, markdown
+    }))
   };
 }
