@@ -281,6 +281,10 @@ test('Pages workflow refuses manual or deploy jobs outside refs/heads/main', () 
   assert.match(deployJob, /if: github\.ref == 'refs\/heads\/main' && needs\.build\.result == 'success'/)
 })
 
+test('CI runs once per commit, on the pull request', () => {
+  assert.doesNotMatch(ciWorkflow, /^  push:/m)
+})
+
 test('CI is read-only, never persists checkout credentials, and scopes SONAR_TOKEN to the scan step', () => {
   assert.match(ciWorkflow, /^permissions:\n  contents: read$/m)
   const checkoutCount = ciWorkflow.match(/uses: actions\/checkout@v5/g)?.length ?? 0

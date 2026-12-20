@@ -1,9 +1,8 @@
 name: Frontend CI
 
+# Pull requests only: a push to dev with an open PR would run the same commit twice.
 on:
   pull_request:
-  push:
-    branches: [dev]
 
 permissions:
   contents: read
