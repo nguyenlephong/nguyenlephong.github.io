@@ -77,7 +77,7 @@ export async function resolveFile(requestPath, outDir = OUT_DIR) {
   return null
 }
 
-function contentTypeFor(filePath) {
+export function contentTypeFor(filePath) {
   return CONTENT_TYPES[path.extname(filePath)] ?? 'application/octet-stream'
 }
 

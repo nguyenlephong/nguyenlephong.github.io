@@ -10,6 +10,7 @@ import {
   articleOgPublicationInventory,
   loadMediaPublicationContract,
 } from './lib/media-publication-contract.mjs'
+import { toPosix } from './lib/artifact-index.mjs'
 import { githubRepositoryFromRemote } from './lib/github-origin.mjs'
 import {
   DEFAULT_OG_JPEG_QUALITY,
@@ -30,10 +31,6 @@ const SURFACE_NAMESPACES = {
   notes: 'og/notes',
 }
 const execFileAsync = promisify(execFile)
-
-function toPosix(value) {
-  return value.split(path.sep).join('/')
-}
 
 function isStrictlyInside(parentPath, candidatePath) {
   const relative = path.relative(parentPath, candidatePath)

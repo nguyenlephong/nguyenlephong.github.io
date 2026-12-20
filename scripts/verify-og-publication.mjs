@@ -4,6 +4,7 @@ import { open } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { mapWithConcurrency } from './lib/map-with-concurrency.mjs'
 import {
   articleOgPublicationInventory,
   loadMediaPublicationContract,
@@ -169,23 +170,6 @@ async function remotePublicationKeys({
 
 function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds))
-}
-
-async function mapWithConcurrency(items, concurrency, task) {
-  const results = new Array(items.length)
-  const workerCount = Math.max(1, Math.min(concurrency, items.length || 1))
-  let nextIndex = 0
-
-  await Promise.all(
-    Array.from({ length: workerCount }, async () => {
-      while (nextIndex < items.length) {
-        const index = nextIndex
-        nextIndex += 1
-        results[index] = await task(items[index], index)
-      }
-    }),
-  )
-  return results
 }
 
 function retryableStatus(status) {

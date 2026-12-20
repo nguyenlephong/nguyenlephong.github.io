@@ -2,6 +2,8 @@ import { createHash, randomUUID } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
+import { toPosix } from './artifact-index.mjs'
+
 const JOURNAL_FILE = 'journal.json'
 const LOCK_OWNER_FILE = 'owner.json'
 const LOCK_SCHEMA_VERSION = 1
@@ -10,10 +12,6 @@ const TRANSACTION_PREFIX = '.postbuild-og-transaction-'
 
 function comparePaths(left, right) {
   return left.localeCompare(right, 'en')
-}
-
-function toPosix(value) {
-  return value.split(path.sep).join('/')
 }
 
 function normalizeRelativePath(value) {

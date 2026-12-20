@@ -4,7 +4,7 @@ import { promises as fs } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveFile } from "./verify-offline.mjs";
+import { contentTypeFor, resolveFile } from "./verify-offline.mjs";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
@@ -12,28 +12,6 @@ const HOST = "127.0.0.1";
 const REQUESTED_PORT = Number(process.env.NOT_FOUND_VERIFY_PORT ?? "0");
 const SENSITIVE_PATH_SENTINEL = "nf-private-token-7d8c3a";
 const SENSITIVE_EMAIL_SENTINEL = "nf-private-owner@example.test";
-
-const CONTENT_TYPES = {
-  ".css": "text/css; charset=utf-8",
-  ".gif": "image/gif",
-  ".html": "text/html; charset=utf-8",
-  ".ico": "image/x-icon",
-  ".js": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".txt": "text/plain; charset=utf-8",
-  ".webmanifest": "application/manifest+json; charset=utf-8",
-  ".webp": "image/webp",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2",
-  ".xml": "application/xml; charset=utf-8"
-};
-
-function contentTypeFor(filePath) {
-  return CONTENT_TYPES[path.extname(filePath)] ?? "application/octet-stream";
-}
 
 async function startStaticServer() {
   const notFoundBody = await fs.readFile(path.join(OUT_DIR, "404.html"));

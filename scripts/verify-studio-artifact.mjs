@@ -138,7 +138,7 @@ function configuredBudgets(configPath, overrides) {
   return budgets;
 }
 
-function verifyPage({ outDir, relativePath, kind, maxBrotli, sourceFor, failures }) {
+function verifyPage({ outDir, relativePath, kind, maxBrotli, sourceFor, brotliSize, failures }) {
   const candidate = join(outDir, relativePath);
   if (!existsSync(candidate)) {
     failures.push(`Missing Studio page: ${relativePath}`);
@@ -180,7 +180,7 @@ function verifyPage({ outDir, relativePath, kind, maxBrotli, sourceFor, failures
       failures.push(`${relativePath} references a missing script: ${relative(outDir, file)}`);
       continue;
     }
-    brotli += brotliCompressSync(readFileSync(canonicalArtifactPath(outDir, file))).length;
+    brotli += brotliSize(file);
     seen.add(file);
     queue.push(file);
   }
@@ -245,6 +245,15 @@ export function verifyStudioArtifact({
     }
     return sourceCache.get(absoluteFile);
   };
+  // Every page loads mostly the same scripts, so each is compressed once.
+  const brotliCache = new Map();
+  const brotliSize = (file) => {
+    const absoluteFile = canonicalArtifactPath(absoluteOutDir, file);
+    if (!brotliCache.has(absoluteFile)) {
+      brotliCache.set(absoluteFile, brotliCompressSync(readFileSync(absoluteFile)).length);
+    }
+    return brotliCache.get(absoluteFile);
+  };
 
   const failures = [];
   const pages = STUDIO_LOCALES.flatMap((locale) => [
@@ -261,6 +270,7 @@ export function verifyStudioArtifact({
         kind,
         maxBrotli: budgets[kind],
         sourceFor,
+        brotliSize,
         failures
       })
     )

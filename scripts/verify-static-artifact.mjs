@@ -11,6 +11,7 @@ import {
 } from './lib/media-publication-contract.mjs'
 import { visitConsumerUrls } from './lib/consumer-url-tokens.mjs'
 import { verifyPageCsp } from './lib/content-security-policy.mjs'
+import { mapWithConcurrency } from './lib/map-with-concurrency.mjs'
 
 const DEFAULT_CONFIG = 'config/static-artifact-budgets.json'
 const DEFAULT_OUTPUT_DIRECTORY = 'out'
@@ -196,15 +197,15 @@ const SECRET_PATTERNS = [
 ]
 
 export function decodeXml(value) {
-  // Numeric references first so "&amp;#39;" stays a literal "&#39;"; React escapes ' as &#x27;.
+  // "&amp;" last so "&amp;#39;" stays a literal "&#39;"; React escapes ' as &#x27;.
   return value
     .replace(/&#x([0-9a-f]{1,6});/gi, (entity, hex) => decodeHtmlCodePoint(entity, hex, 16))
     .replace(/&#([0-9]{1,7});/g, (entity, decimal) => decodeHtmlCodePoint(entity, decimal, 10))
-    .replaceAll('&amp;', '&')
     .replaceAll('&quot;', '"')
     .replaceAll('&apos;', "'")
     .replaceAll('&lt;', '<')
     .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&')
 }
 
 function attributesFromTag(tag) {
@@ -232,21 +233,6 @@ function collectElementTexts(html, tagName) {
       .replace(/&nbsp;/gi, ' ')
       .replace(/\s+/g, ' ')
       .trim(),
-  )
-}
-
-async function mapWithConcurrency(items, concurrency, task) {
-  const limit = Math.max(1, Math.min(concurrency, items.length || 1))
-  let nextIndex = 0
-
-  await Promise.all(
-    Array.from({ length: limit }, async () => {
-      while (nextIndex < items.length) {
-        const item = items[nextIndex]
-        nextIndex += 1
-        await task(item)
-      }
-    }),
   )
 }
 
