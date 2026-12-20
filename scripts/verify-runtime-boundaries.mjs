@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createArtifactIndex } from "./lib/artifact-index.mjs";
-import { resolveFile } from "./verify-offline.mjs";
+import { contentTypeFor, resolveFile } from "./verify-offline.mjs";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
@@ -87,23 +87,6 @@ const PUBLIC_CSS_RUNTIME_CASES = [
   { name: "blogArticle", path: "/en/blog/culture/protecting-attention-in-a-busy-team", selector: ".blog-article", property: "position", value: "relative", stylesheets: 4 },
   { name: "notesArticle", path: "/en/notes/tri-tue-can-duc-hanh", selector: ".notes-reading", property: "position", value: "relative", stylesheets: 5 }
 ];
-
-const CONTENT_TYPES = {
-  ".css": "text/css; charset=utf-8",
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".txt": "text/plain; charset=utf-8",
-  ".webp": "image/webp",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2"
-};
-
-function contentTypeFor(filePath) {
-  return CONTENT_TYPES[path.extname(filePath)] ?? "application/octet-stream";
-}
 
 async function startStaticServer() {
   const server = createServer(async (request, response) => {

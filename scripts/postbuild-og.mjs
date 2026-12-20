@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 import { createArtifactIndex } from './lib/artifact-index.mjs'
 import { transformConsumerUrls, visitConsumerUrls } from './lib/consumer-url-tokens.mjs'
+import { mapWithConcurrency } from './lib/map-with-concurrency.mjs'
 import {
   applyOgArtifactTransaction,
   createOgTransactionWorkspace,
@@ -46,20 +47,6 @@ function metadataConcurrency() {
   const value = Number(process.env.POSTBUILD_METADATA_CONCURRENCY ?? DEFAULT_METADATA_CONCURRENCY)
   if (!Number.isFinite(value) || value < 1) return DEFAULT_METADATA_CONCURRENCY
   return Math.trunc(value)
-}
-
-async function mapWithConcurrency(items, concurrency, task) {
-  const limit = Math.max(1, Math.min(concurrency, items.length || 1))
-  let cursor = 0
-  await Promise.all(
-    Array.from({ length: limit }, async () => {
-      while (cursor < items.length) {
-        const index = cursor
-        cursor += 1
-        await task(items[index])
-      }
-    }),
-  )
 }
 
 function sha256(content) {
