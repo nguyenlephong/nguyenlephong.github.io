@@ -5,6 +5,7 @@ import IntentPrefetchLink from "@/components/navigation/IntentPrefetchLink";
 import { track } from "@/lib/analytics";
 import { formatCount } from "@/lib/firebase/postStats";
 import type { NoteSearchItem } from "@/lib/content/search-index";
+import { formatContentDate } from "@/lib/content/format-date";
 
 interface NoteCardProps {
   note: NoteSearchItem;
@@ -24,16 +25,6 @@ interface NoteCardProps {
   viewsLabel?: string;
   /** Listing surface that produced this card click. */
   source?: string;
-}
-
-function formatDate(iso: string, locale: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  }).format(date);
 }
 
 export default function NoteCard({
@@ -70,7 +61,7 @@ export default function NoteCard({
           <h3 className="blog-card__title">{note.title}</h3>
           <p className="blog-card__summary">{note.cardSummary}</p>
           <div className="blog-card__meta">
-            <time dateTime={note.date}>{formatDate(note.date, locale)}</time>
+            <time dateTime={note.date}>{formatContentDate(note.date, locale)}</time>
             <span aria-hidden="true">·</span>
             <span>{readingLabel}</span>
             {typeof viewCount === "number" && viewCount >= 100 && (

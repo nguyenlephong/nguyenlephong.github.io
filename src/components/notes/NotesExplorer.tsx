@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { postStatsId } from '@/lib/firebase/postStats'
 import NoteCard from './NoteCard'
@@ -10,11 +10,10 @@ import {
 } from '@/components/explorer/useExplorer'
 import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/ExplorerShell'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
+import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
 import {
-  fetchVersionedSearchIndex,
   isNotesSearchIndex,
-  type NotesSearchIndex,
   type NoteSearchItem,
 } from '@/lib/content/search-index'
 
@@ -67,20 +66,6 @@ export default function NotesExplorer({
   viewThreshold = 100,
 }: NotesExplorerProps) {
   const t = useTranslations('Pages.notes')
-  const [loadedSearch, setLoadedSearch] = useState<{
-    cards: NoteCardMeta[]
-    url: string
-  } | null>(null)
-  const searchCards = loadedSearch?.url === searchIndexUrl ? loadedSearch.cards : null
-  const [searchStatus, setSearchStatus] = useState<
-    'idle' | 'loading' | 'ready' | 'error'
-  >('idle')
-  const searchLoadRef = useRef<{
-    controller: AbortController
-    promise: Promise<void>
-    url: string
-  } | null>(null)
-
   const filters: ExplorerFilterOption[] = useMemo(
     () =>
       topics.map((tp) => ({ id: tp.id, label: tp.label, color: tp.color, href: tp.href })),
@@ -92,63 +77,19 @@ export default function NotesExplorer({
     [topics],
   )
 
-  const loadSearchIndex = useCallback(() => {
-    if (searchCards) return Promise.resolve()
-    if (searchLoadRef.current?.url === searchIndexUrl) {
-      return searchLoadRef.current.promise
-    }
-
-    searchLoadRef.current?.controller.abort()
-    const controller = new AbortController()
-
-    setSearchStatus('loading')
-    const pending = (async () => {
-      try {
-        const payload = await fetchVersionedSearchIndex<NotesSearchIndex>(
-          searchIndexUrl,
-          isNotesSearchIndex,
-          controller.signal,
-        )
-        if (!payload) {
-          throw new Error('Invalid or stale notes search index')
-        }
-        if (controller.signal.aborted || searchLoadRef.current?.controller !== controller) {
-          return
-        }
-
-        setLoadedSearch({
-          url: searchIndexUrl,
-          cards: payload.items.map((note) => {
-            const topic = note.topic ? topicById.get(note.topic) : undefined
-            return {
-              note,
-              topicLabel: topic?.label ?? note.topic ?? '',
-              topicColor: topic?.color ?? fallbackTopicColor,
-              readingLabel: t('readingTime', { minutes: note.readingMinutes }),
-            }
-          }),
-        })
-        setSearchStatus('ready')
-      } catch {
-        if (controller.signal.aborted || searchLoadRef.current?.controller !== controller) {
-          return
-        }
-        setSearchStatus('error')
+  const toCard = useCallback(
+    (note: NoteSearchItem): NoteCardMeta => {
+      const topic = note.topic ? topicById.get(note.topic) : undefined
+      return {
+        note,
+        topicLabel: topic?.label ?? note.topic ?? '',
+        topicColor: topic?.color ?? fallbackTopicColor,
+        readingLabel: t('readingTime', { minutes: note.readingMinutes }),
       }
-    })().finally(() => {
-      if (searchLoadRef.current?.controller === controller) {
-        searchLoadRef.current = null
-      }
-    })
-
-    searchLoadRef.current = { controller, promise: pending, url: searchIndexUrl }
-    return pending
-  }, [fallbackTopicColor, searchCards, searchIndexUrl, t, topicById])
-
-  useEffect(() => () => {
-    searchLoadRef.current?.controller.abort()
-    searchLoadRef.current = null
-  }, [])
+    },
+    [fallbackTopicColor, t, topicById],
+  )
+  const { searchCards, searchStatus, loadSearchIndex } = useSearchIndex(searchIndexUrl, isNotesSearchIndex, toCard)
 
   const explorer = useExplorer<NoteCardMeta>(
     cards,

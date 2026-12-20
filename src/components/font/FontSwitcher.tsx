@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuType, LuCheck } from 'react-icons/lu'
 import { FONT_STORAGE_KEY, READING_FONTS, type ReadingFont } from './FontScript'
 import { track } from '@/lib/analytics'
+import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
 
 interface FontMeta {
   id: ReadingFont
@@ -78,8 +79,7 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
   const t = useTranslations('Nav.font')
   const [mounted, setMounted] = useState(false)
   const [current, setCurrent] = useState<ReadingFont>('inter')
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+  const { ref, open, setOpen } = useDismissibleMenu()
 
   useEffect(() => {
     let cancelled = false
@@ -98,22 +98,6 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
       window.cancelAnimationFrame(frame)
     }
   }, [])
-
-  useEffect(() => {
-    if (!open) return
-    const onDocClick = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false)
-    }
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('mousedown', onDocClick)
-    document.addEventListener('keydown', onEsc)
-    return () => {
-      document.removeEventListener('mousedown', onDocClick)
-      document.removeEventListener('keydown', onEsc)
-    }
-  }, [open])
 
   const handlePick = (font: ReadingFont) => {
     setCurrent(font)
