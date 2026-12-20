@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { AppShowcaseItem } from '@/app/[locale]/(site)/apps/apps.data'
-import { loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
+import { HOVER_OK, loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
 import { track } from '@/lib/analytics'
-import { flyIntoDock, HOVER_OK, launchApp, makeIconsDraggable, openStagesFromIcons } from './appsMotion'
+import { flyIntoDock, launchApp, makeIconsDraggable, openStagesFromIcons } from './appsMotion'
 import './AppsDock.css'
 
 interface AppsDockProps {
@@ -52,9 +52,8 @@ export default function AppsDock({ apps, label }: Readonly<AppsDockProps>) {
     let revert = () => {}
 
     // If GSAP fails to load, the page simply stays the finished still page with a plain jump-list dock.
-    void Promise.all([loadGsap(), import('gsap/Draggable')]).then(([{ gsap, ScrollTrigger }, { Draggable }]) => {
+    void loadGsap().then(({ gsap, ScrollTrigger }) => {
       if (cancelled) return
-      gsap.registerPlugin(Draggable)
       const mm = gsap.matchMedia(page)
       let wasDragged = () => false
 
@@ -99,8 +98,16 @@ export default function AppsDock({ apps, label }: Readonly<AppsDockProps>) {
       })
 
       mm.add(`${MOTION_OK} and ${HOVER_OK}`, () => {
-        const drag = makeIconsDraggable(gsap, Draggable, page)
-        wasDragged = drag.wasDragged
+        let stopDrag = () => {}
+        let stopped = false
+        // Loaded here so phones, which cannot drag, never download the plugin.
+        void import('gsap/Draggable').then(({ Draggable }) => {
+          if (stopped) return
+          gsap.registerPlugin(Draggable)
+          const drag = makeIconsDraggable(gsap, Draggable, page)
+          wasDragged = drag.wasDragged
+          stopDrag = drag.kill
+        })
 
         // The dock lens: icons near the pointer grow and lift, like the Mac dock.
         // quickTo takes one real property; 'scale' is an alias and does nothing, so drive both axes.
@@ -130,7 +137,8 @@ export default function AppsDock({ apps, label }: Readonly<AppsDockProps>) {
         dock.addEventListener('pointermove', onMove)
         dock.addEventListener('pointerleave', onLeave)
         return () => {
-          drag.kill()
+          stopped = true
+          stopDrag()
           wasDragged = () => false
           dock.removeEventListener('pointermove', onMove)
           dock.removeEventListener('pointerleave', onLeave)

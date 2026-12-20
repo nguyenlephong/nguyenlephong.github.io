@@ -24,7 +24,8 @@ export default function CvMotion() {
     let cancelled = false
 
     const cancelIdle = whenIdle(async () => {
-      const { gsap, ScrollTrigger, SplitText } = await loadGsap()
+      const [{ gsap, ScrollTrigger }, { SplitText }] = await Promise.all([loadGsap(), import('gsap/SplitText')])
+      gsap.registerPlugin(SplitText)
       await document.fonts?.ready
       if (cancelled) return
       const belowFold = (el: HTMLElement) => el.getBoundingClientRect().top > window.innerHeight
