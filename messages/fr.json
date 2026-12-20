@@ -196,7 +196,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core : plateforme, sécurité, connexion et UI partagée.",
+        "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core de deux personnes : plateforme, sécurité, connexion et UI partagée.",
         "contributions": {
           "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026), et sur Web de 67,7 % à 82,0 %. Cause et côté de chaque échec enregistrés, puis la plus grosse erreur côté PC corrigée en premier : divisée par près de 10.",
           "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68.",
@@ -310,7 +310,7 @@
   "CTA": {
     "title": "Si le poste correspond, écrivez-moi.",
     "openToLabel": "Postes visés",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "Lieu",
     "where": "Hô Chi Minh-Ville ou à distance (UTC+7)",
     "emailLabel": "E-mail",

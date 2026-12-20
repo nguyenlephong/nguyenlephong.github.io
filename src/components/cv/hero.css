@@ -128,12 +128,22 @@
 .hero-role-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .hero-bio {
   max-width: 58ch;
-  margin: 0 0 2rem;
+  margin: 0 0 0.75rem;
   font-size: var(--text-base);
   line-height: 1.6;
   color: var(--fg-muted);
   text-wrap: pretty;
 }
+/* Target roles sit under the bio so a recruiter sees them without scrolling to the contact section. */
+.hero-seek {
+  max-width: 58ch;
+  margin: 0 0 2rem;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.hero-seek span { font-weight: 600; color: var(--fg); }
 .hero-cta {
   display: flex; flex-wrap: wrap; gap: 0.75rem;
   margin-bottom: 1.25rem;
@@ -392,6 +402,7 @@
   .hero-role { margin-bottom: 0.5rem; }
   .social-row { gap: 0.25rem 1rem; }
   .social-link { font-size: 13px; }
-  .hero-bio { font-size: var(--text-sm); margin-bottom: 1.5rem; }
+  .hero-bio { font-size: var(--text-sm); margin-bottom: 0.5rem; }
+  .hero-seek { font-size: 13px; margin-bottom: 1.5rem; }
   .hero-cta .btn { flex: 1 1 0; white-space: nowrap; }
 }

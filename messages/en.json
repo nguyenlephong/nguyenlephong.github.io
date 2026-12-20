@@ -197,7 +197,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Rehired as Lead in March 2026, seven months after leaving for NDSVN. I own cross-device sync, backup and storage on the desktop client (18M+ MAU), and since November 2026 I also lead the Core team: app platform, security, login and shared UI.",
+        "scope": "Rehired as Lead in March 2026, seven months after leaving for NDSVN. I own cross-device sync, backup and storage on the desktop client (18M+ MAU), and since November 2026 I also lead the two-person Core team: app platform, security, login and shared UI.",
         "contributions": {
           "0": "Raised <b>sync v2</b> success on PC from 43.7% to <b>73.1%</b> with the Mobile and Server teams (Aug to Dec 2026). We first logged where and why each failed sync broke. The biggest PC-side failure, the conversation list not loading, then dropped almost tenfold.",
           "1": "Rebuilt <b>zCloud offload</b> so a file is deleted from the PC only after zCloud confirms it can give it back. Finished runs went from 21.7% to <b>93.5%</b>, and a run without errors takes 17 minutes instead of 68.",
@@ -342,7 +342,7 @@
   "CTA": {
     "title": "If the role fits, email me.",
     "openToLabel": "Open to",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "Where",
     "where": "Ho Chi Minh City or remote (UTC+7)",
     "emailLabel": "Email",
@@ -663,7 +663,7 @@
           "dates": "2020–2024",
           "where": "PrimeData",
           "env": "B2B product startup",
-          "body": "I built the CDxP front end from zero, had the first client in production after three months, and led the front-end team of four for almost four years. CDxP unifies customer data from disconnected systems into one profile per person, for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine. I worked the whole data loop: SDKs capturing about <b>100,000 events a day</b>, the 360-degree customer profile, segments, and a campaign builder that acts on those segments.",
+          "body": "I built the CDxP front end from zero, had the first client in production after three months, and led the front-end team of four from March 2022. CDxP unifies customer data from disconnected systems into one profile per person, for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine. I worked the whole data loop: SDKs capturing about <b>100,000 events a day</b>, the 360-degree customer profile, segments, and a campaign builder that acts on those segments.",
           "shift": "A B2B startup sells what clients can see working on a stack like their own, and about 80% of the clients we demoed signed. Feature flags, size budgets and a test suite we released against became habits here too.",
           "measure": "10+ business clients"
         },
@@ -687,7 +687,7 @@
           "dates": "2026–now",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, own startup, B2B SaaS",
-          "body": "Zalo hired me back as Lead in March 2026. I own sync, backup and storage on the desktop client, and since November 2026 I also lead the Core team. With the Mobile and Server teams, we raised sync v2 success on PC from 43.7% to <b>73.1%</b> between August and December 2026. Outside Zalo, I co-founded BonBon Mobility: it won Tasco Foundry's Wash3000 out of about 100 applicants and closed a <b>$500K</b> pre-seed round led by Tasco. At LogiUP, a multi-tenant logistics SaaS, I am Tech Lead and system architect for a team of four.",
+          "body": "Zalo hired me back as Lead in March 2026. I own sync, backup and storage on the desktop client, and since November 2026 I also lead the two-person Core team. With the Mobile and Server teams, we raised sync v2 success on PC from 43.7% to <b>73.1%</b> between August and December 2026. Outside Zalo, I co-founded BonBon Mobility: it won Tasco Foundry's Wash3000 out of about 100 applicants and closed a <b>$500K</b> pre-seed round led by Tasco. At LogiUP, a multi-tenant logistics SaaS, I am Tech Lead and system architect for a team of four.",
           "shift": "In this role most of my work is decisions: how the architecture splits, what ships default off and what a partner's security review will accept.",
           "measure": "$500K pre-seed"
         }

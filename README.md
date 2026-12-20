@@ -33,7 +33,7 @@ React / Electron / Node.js / Go / NestJS / Kotlin / Kubernetes
 - Shipped PC message backup with restore on mobile for device-change, lost-phone, and reinstall recovery paths; the July 2026 launch was [covered by VnExpress](https://vnexpress.net/ba-tinh-nang-moi-cua-zalo-5097444.html).
 - With the Mobile and Server teams, raised Zalo PC sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%.
 - Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it: completed runs rose from 21.7% to 93.5%.
-- Since November 2026, lead the Zalo PC Core team: app platform, security, login and shared UI.
+- Since November 2026, lead the two-person Zalo PC Core team: app platform, security, login and shared UI.
 - Built the PrimeData CDxP front end from zero and led its 4-person front-end team: a customer data platform for 10+ businesses including Canifa, Dien May Cho Lon and 30Shine, about 100,000 events a day, first client in production after 3 months.
 
 ## Operating Range
@@ -62,7 +62,7 @@ Core routes:
 
 ### Zalo PC, VNG - Lead Software Engineer
 
-- Returned to Zalo PC as Lead Software Engineer in March 2026. Own cross-device sync, backup and storage on the desktop client (18M+ MAU); since November 2026 also lead the Core team.
+- Returned to Zalo PC as Lead Software Engineer in March 2026. Own cross-device sync, backup and storage on the desktop client (18M+ MAU); since November 2026 also lead the two-person Core team.
 - With the Mobile and Server teams, raised sync v2 success on PC from 43.7% to 73.1% (Aug to Dec 2026), and on Web from 67.7% to 82.0%. Logged the cause and side of every failed sync, then fixed the largest PC-side error first: it fell nearly tenfold.
 - Rebuilt zCloud offload so a file leaves the disk only when zCloud can return it. Completed runs rose from 21.7% to 93.5% and a run takes 17 minutes instead of 68.
 - Designed and built PC message backup with restore on mobile, rolled out in waves behind remote switches. It reached all users six weeks after the internal release (Aug 2026).
