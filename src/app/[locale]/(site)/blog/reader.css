@@ -709,3 +709,9 @@ html[data-reading-background='night'] {
 .article-author__follow-label {
   color: var(--fg-muted);
 }
+
+/* More columns scroll sideways on phones; the 460px base left them one word wide.
+   Lives here because only article pages have tables. */
+.blog-content table:has(th:nth-child(3)) {
+  min-width: 640px;
+}
