@@ -8,7 +8,7 @@ import {
   type RefObject
 } from "react";
 import { useTranslations } from "next-intl";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { track } from "@/lib/analytics";
 import CapabilityMapDiagram, {
   MAP_VIEWBOX,
@@ -85,7 +85,7 @@ export default function CapabilityMap() {
   const t = useTranslations("Summary.pillars");
   const caseLabels = useTranslations("Projects.labels");
   const summary = useTranslations("Summary");
-  const reduced = useReducedMotion() ?? false;
+  const reduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);

@@ -1,4 +1,4 @@
-import { htmlToPlainText } from '@/lib/thoughts/seo'
+import { htmlToPlainText } from '@/lib/seo/html-text'
 
 /** Latin-script snippets get roughly 155 characters in search results. */
 const LATIN_MAX = 158

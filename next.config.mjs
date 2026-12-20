@@ -45,7 +45,6 @@ const nextConfig = {
       "react-icons/md",
       "react-icons/io",
       "react-icons/vsc",
-      "framer-motion",
     ],
   },
   webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {

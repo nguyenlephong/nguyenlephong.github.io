@@ -92,9 +92,6 @@ export type AnalyticsEvent =
   | 'about_link_click'
   // Site index
   | 'sitemap_view'
-  // Thoughts
-  | 'thoughts_view_toggle'
-  | 'thoughts_share'
   // Blog and notes explorer
   | 'blog_view'
   | 'blog_category_view'

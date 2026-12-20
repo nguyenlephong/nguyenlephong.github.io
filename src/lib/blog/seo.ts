@@ -1,12 +1,11 @@
 /**
  * Compatibility exports for older content modules. Locale identity lives at
- * the neutral SEO boundary; only HTML description extraction remains shared
- * with the legacy Thoughts helper.
+ * the neutral SEO boundary.
  */
 export {
   buildDescription,
   htmlToPlainText,
-} from '@/lib/thoughts/seo'
+} from '@/lib/seo/html-text'
 export {
   OG_LOCALE_MAP,
   canonicalFor,

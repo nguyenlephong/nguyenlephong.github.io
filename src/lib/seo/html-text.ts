@@ -23,12 +23,3 @@ export function buildDescription(html: string, max = MAX_DESC): string {
   const lastSpace = cut.lastIndexOf(' ')
   return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…'
 }
-
-export {
-  OG_LOCALE_MAP,
-  canonicalFor,
-  localeAlternates,
-  localizedPageIdentity,
-  ogLocaleFor,
-  preferredContentLocale,
-} from '@/lib/seo/locale'

@@ -464,26 +464,6 @@
         "earlier": "Dự án trước đây"
       }
     },
-    "thoughts": {
-      "eyebrow": "Vườn ý nghĩ",
-      "title": "Suy nghĩ",
-      "intro": "Một mảnh vườn nhỏ chứa các ghi chú đang lớn dần. Bấm vào bất kỳ tựa nào để đọc thêm.",
-      "empty": "Chưa có suy nghĩ nào.",
-      "backToIndex": "Về danh sách",
-      "backlinks": "Liên kết ngược",
-      "maturity": {
-        "seed": "Mầm",
-        "budding": "Nẩy mầm",
-        "evergreen": "Trưởng thành"
-      },
-      "viewGraph": "Đồ thị",
-      "viewList": "Danh sách",
-      "viewToggle": "Đổi chế độ xem",
-      "share": "Chia sẻ",
-      "copied": "Đã sao chép!",
-      "copyLink": "Sao chép liên kết",
-      "close": "Đóng"
-    },
     "notes": {
       "eyebrow": "Chuyện nghề, chuyện đời",
       "title": "Ghi chép",

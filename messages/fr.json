@@ -546,26 +546,6 @@
         "earlier": "Projets antérieurs"
       }
     },
-    "thoughts": {
-      "eyebrow": "Jardin de pensées",
-      "title": "Pensées",
-      "intro": "Un petit graphe vivant de notes. Cliquez sur un titre pour en lire plus.",
-      "empty": "Aucune pensée pour l’instant.",
-      "backToIndex": "Retour à la liste",
-      "backlinks": "Rétroliens",
-      "maturity": {
-        "seed": "Graine",
-        "budding": "Bourgeon",
-        "evergreen": "Persistant"
-      },
-      "viewGraph": "Graphe",
-      "viewList": "Liste",
-      "viewToggle": "Changer de vue",
-      "share": "Partager",
-      "copied": "Copié !",
-      "copyLink": "Copier le lien",
-      "close": "Fermer"
-    },
     "notes": {
       "eyebrow": "Sur le travail et la vie",
       "title": "Notes",

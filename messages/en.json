@@ -464,26 +464,6 @@
         "earlier": "Earlier projects"
       }
     },
-    "thoughts": {
-      "eyebrow": "Thought garden",
-      "title": "Thoughts",
-      "intro": "A small, living graph of notes. Some are ripe; most are still seedlings. Click any title to read more.",
-      "empty": "No thoughts yet.",
-      "backToIndex": "Back to thoughts",
-      "backlinks": "Backlinks",
-      "maturity": {
-        "seed": "Seed",
-        "budding": "Budding",
-        "evergreen": "Evergreen"
-      },
-      "viewGraph": "Graph",
-      "viewList": "List",
-      "viewToggle": "Switch view",
-      "share": "Share",
-      "copied": "Copied!",
-      "copyLink": "Copy link",
-      "close": "Close"
-    },
     "notes": {
       "eyebrow": "On work and life",
       "title": "Notes",

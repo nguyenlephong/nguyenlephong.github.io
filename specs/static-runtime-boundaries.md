@@ -28,8 +28,7 @@ route group to give public pages and Studio different runtime boundaries.
   reading-background prepaint scripts, theme synchronization, route progress,
   offline navigation and status, header, footer, and the scoped site
   client-message provider. Those prepaint scripts remain site-wide for every
-  public route. No route mounts a motion provider; Gallery dropped
-  `framer-motion` entirely. Reader tools are not site-wide;
+  public route. No route mounts a motion provider. Reader tools are not site-wide;
   `ArticleReaderTools` is mounted only by the nested Blog and Notes article
   layouts.
 - Source inventory permits scoped providers only at the public-site, home,

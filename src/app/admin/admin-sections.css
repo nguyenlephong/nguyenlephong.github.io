@@ -111,7 +111,6 @@ a.admin-post__title:hover {
   transition: transform 600ms var(--ease);
 }
 .admin-glow-bar--accent { --cat: var(--accent); }
-.admin-glow-bar--thin { height: 2px; margin-top: 0.5rem; max-width: 22rem; }
 :root[data-theme='light'] .admin-glow-bar__fill,
 :root[data-theme='light'] .at-share-fill { box-shadow: 0 0 8px color-mix(in oklab, var(--cat, var(--accent)) 40%, transparent); }
 
