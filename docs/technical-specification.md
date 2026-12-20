@@ -60,9 +60,8 @@ The locale prefix is always present in public URLs.
 | SEO structured data     | `schema-dts` and manual JSON-LD           | Person, WebSite, Blog, BlogPosting, Article, BreadcrumbList, FAQPage, ImageGallery, ItemList.            |
 | Social images           | `next/og`, `ImageResponse`, Node scripts  | Generates and caches OpenGraph images for profile, blog, notes, apps, and gallery pages.                 |
 | Styling                 | Global CSS, CSS variables, `next/font`    | Theme system, reading backgrounds, responsive layout, typography.                                        |
-| Motion                  | CSS transitions, `useReducedMotion`       | No `LazyMotion` provider; CV sections read `framer-motion`'s `useReducedMotion` hook only.              |
+| Motion                  | CSS transitions, `useReducedMotion`       | No `LazyMotion` provider; CV sections use the local `useReducedMotion` hook; GSAP loads lazily.         |
 | Icons                   | `react-icons`                             | Navigation, cards, controls, app visuals.                                                                |
-| Graph/visual tools      | D3 packages                               | Thought graph components exist in the repo, although no active App Router thoughts route is present now. |
 | Analytics               | PostHog, Google Analytics, Google AdSense | Page views, scroll depth, read time, outbound clicks, app interactions, ads script.                      |
 | Engagement storage      | Firebase Firestore                        | Public article counters for views, shares, and reactions.                                                |
 | Static hosting          | GitHub Pages                              | Main deployment target for the `out/` static export.                                                     |
@@ -109,7 +108,7 @@ It must either be built ahead of time or handled by client-side JavaScript.
 | `messages`             | Locale message files for UI copy.                                                           |
 | `content/blog-data`    | Build-only canonical blog metadata/posts and locale overrides.                              |
 | `content/notes-data`   | Build-only canonical notes metadata/posts and Vietnamese overrides.                         |
-| `content/thoughts-data` | Thought graph/content data used by thought components, currently without an active route.   |
+| `content/thoughts-data` | Authored thought notes, kept as source content; no route or component reads them.           |
 | `public/og-cache`      | Cached generated OpenGraph PNGs.                                                            |
 | `scripts`              | Build helpers for OG generation, post-build rewriting, version bumping, favicon generation. |
 | `tests`                | Node test-runner tests for schemas, route/UI contracts, privacy rules, and OG targeting.    |
@@ -129,7 +128,7 @@ It does not load Google Analytics or AdSense, mount
 theme, font, and reading-background prepaint scripts on every public route,
 then mounts Google Analytics and AdSense resources, the scoped site message
 provider, header, footer, route progress, and offline support.
-No route mounts a motion provider; Gallery dropped `framer-motion` entirely.
+No route mounts a motion provider.
 `ArticleReaderTools` is mounted only by the nested Blog and Notes article
 layouts. Home, Blog, Notes, and Gallery add a second provider only around their
 message-consuming client subtree. The pathless `(site)` segment does not appear
@@ -182,7 +181,7 @@ See [C4 Content Component Diagram](./diagrams/c4-component-content.puml).
 
 Profile-style pages use TypeScript modules under `src/content`:
 
-- `profile.ts` for contact, social links, skills, achievements, and education
+- `profile.ts` for contact, social links, and education
 - `experience.ts` for career experience
 - `projects.ts` for selected project history
 - `gallery.ts` for certificates, awards, projects, and activities
@@ -1038,10 +1037,8 @@ Main deployment path:
 `firebase.json` also points hosting at `out/`, so Firebase Hosting can serve the
 same static export if used.
 
-The root `Dockerfile` and `devops/Dockerfile.local` exist, but the active public
-deployment story is static export and GitHub Pages. Because `next.config.mjs`
-uses `output: "export"`, any server-style Docker deployment should be reviewed
-before relying on it as the primary production path.
+There is no container build: `next.config.mjs` uses `output: "export"`, so the
+deployable is the static `out/` directory.
 
 ## 14. Privacy and Security Notes
 

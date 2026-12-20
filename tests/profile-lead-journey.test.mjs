@@ -108,7 +108,6 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
     renderer,
     section,
     contact,
-    reveal,
     css
   ] = await Promise.all([
     read("src/app/[locale]/(site)/page.tsx"),
@@ -121,7 +120,6 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
     readParticleRuntime(),
     read("src/components/cv/Section.tsx"),
     read("src/components/cv/ContactCTA.tsx"),
-    read("src/components/motion/Reveal.tsx"),
     read("src/app/[locale]/(site)/home.css")
   ]);
 
@@ -140,7 +138,6 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
   assert.doesNotMatch(page, /MotionProvider|framer-motion/);
   assert.doesNotMatch(section, /framer-motion|useReducedMotion|<m\./);
   assert.doesNotMatch(contact, /framer-motion|useReducedMotion|<m\./);
-  assert.doesNotMatch(reveal, /framer-motion|useReducedMotion|<m\./);
   assert.match(backdrop, /<canvas[^>]+className="ai-particle-field"/);
   assert.match(backdrop, /mountScrollParticleRenderer/);
   assert.match(renderer, /getContext\("webgl"/);

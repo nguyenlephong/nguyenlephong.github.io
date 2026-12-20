@@ -54,11 +54,6 @@ function readConfig(): FirebaseConfig | null {
   }
 }
 
-/** True when the env is wired up — lets callers skip work without importing the SDK. */
-export function isFirebaseConfigured(): boolean {
-  return readConfig() !== null
-}
-
 let dbPromise: Promise<Firestore | null> | null = null
 
 const appCheckSiteKey =

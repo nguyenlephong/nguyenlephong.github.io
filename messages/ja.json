@@ -546,26 +546,6 @@
         "earlier": "以前のプロジェクト"
       }
     },
-    "thoughts": {
-      "eyebrow": "思考の庭",
-      "title": "思考",
-      "intro": "成長中のノートの小さなグラフ。タイトルをクリックして読んでください。",
-      "empty": "まだありません。",
-      "backToIndex": "一覧に戻る",
-      "backlinks": "バックリンク",
-      "maturity": {
-        "seed": "種",
-        "budding": "芽生え",
-        "evergreen": "常緑"
-      },
-      "viewGraph": "グラフ",
-      "viewList": "リスト",
-      "viewToggle": "表示切替",
-      "share": "シェア",
-      "copied": "コピーしました!",
-      "copyLink": "リンクをコピー",
-      "close": "閉じる"
-    },
     "notes": {
       "eyebrow": "仕事と暮らしのこと",
       "title": "ノート",

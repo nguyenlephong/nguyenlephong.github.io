@@ -37,28 +37,3 @@ export type ProjectType = {
     logo: string
   }
 }
-
-export type AchievementType = {
-  title: string;
-  year: number;
-  description: string[]
-}
-
-export type EducationType = {
-  school: string;
-  duration: string;
-  GPA: number;
-  description: string[]
-}
-
-export type ContactType = {
-  email: string;
-  phone: string;
-  github: string;
-  youtube: string;
-  leetcode: string;
-  linkedin: string;
-  twitter: string;
-  facebook: string;
-  instagram: string;
-}

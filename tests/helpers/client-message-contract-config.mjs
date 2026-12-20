@@ -57,10 +57,7 @@ const CLIENT_PROVIDER_CONSUMER_ROUTES = {
   "src/components/search/GlobalSearchDialog.tsx": "site",
   "src/components/search/GlobalSearchStart.tsx": "site",
   "src/components/theme/ThemeSync.tsx": "site",
-  "src/components/theme/ThemeToggle.tsx": "site",
-  "src/components/thoughts/ThoughtGraph.tsx": "thoughts",
-  "src/components/thoughts/ThoughtList.tsx": "thoughts",
-  "src/components/thoughts/ThoughtsViewClient.tsx": "thoughts"
+  "src/components/theme/ThemeToggle.tsx": "site"
 };
 
 export {

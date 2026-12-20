@@ -47,8 +47,7 @@ const CATALOG = {
   Pages: {
     blog: { title: "Blog" },
     notes: { title: "Notes" },
-    gallery: { title: "Gallery" },
-    thoughts: { title: "Thoughts" }
+    gallery: { title: "Gallery" }
   },
   About: { title: "About" },
   ReaderTools: { label: "Reader tools" }

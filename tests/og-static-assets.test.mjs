@@ -24,7 +24,6 @@ test("article metadata uses CDN-backed static OG images", () => {
   );
   const staticImages = readFileSync("src/lib/og/static-images.ts", "utf8");
   const generator = readFileSync("scripts/generate-static-og.mjs", "utf8");
-  const sync = readFileSync("scripts/sync-icdn-assets.mjs", "utf8");
   const publisher = readFileSync("scripts/publish-og-assets.mjs", "utf8");
   const publicationContract = JSON.parse(
     readFileSync("config/media-publication.json", "utf8")
@@ -68,8 +67,6 @@ test("article metadata uses CDN-backed static OG images", () => {
   assert.match(generator, /publication\.sourceExtension/);
   assert.match(publisher, /publication\.publicationDirectory/);
   assert.match(publisher, /publication\.publicationExtension/);
-  assert.doesNotMatch(sync, /mediaPublicationContract|kind:\s*['"]og['"]/);
-  assert.doesNotMatch(sync, /OWNED_DIRS\s*=\s*\[[^\]]*['"]og['"]/s);
 });
 
 test("article dynamic OG routes are removed from the build graph", () => {

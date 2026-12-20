@@ -82,20 +82,3 @@ export async function changeReaction(
     ? repository.changeReaction(id, { previous, next })
     : false
 }
-
-/**
- * Backward-compatible single-reaction mutation. New callers should use
- * changeReaction so switches decrement the old and increment the new counter
- * in one transaction.
- */
-export function applyReaction(
-  id: string,
-  reaction: ReactionKey,
-  delta: 1 | -1,
-): Promise<boolean> {
-  return changeReaction(
-    id,
-    delta === -1 ? reaction : null,
-    delta === 1 ? reaction : null,
-  )
-}

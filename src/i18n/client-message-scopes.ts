@@ -6,8 +6,7 @@ export const CLIENT_MESSAGE_SCOPE_PATHS = {
   home: ["Hero", "Summary", "Experience", "Projects", "CTA"],
   blog: ["Pages.blog"],
   notes: ["Pages.notes"],
-  gallery: ["Pages.gallery"],
-  thoughts: ["Pages.thoughts"]
+  gallery: ["Pages.gallery"]
 } as const;
 
 export type ClientMessageScope = keyof typeof CLIENT_MESSAGE_SCOPE_PATHS;
@@ -19,7 +18,6 @@ export const CLIENT_MESSAGE_ROUTE_SCOPES = {
   blog: ["site", "blog"],
   notes: ["site", "notes"],
   gallery: ["site", "gallery"],
-  thoughts: ["site", "thoughts"],
   studio: ["site"]
 } as const satisfies Record<string, readonly ClientMessageScope[]>;
 
