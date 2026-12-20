@@ -196,7 +196,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "2026 年 3 月以 Lead 身份重新加入，距离离开去 NDSVN 七个月。我负责桌面客户端（18M+ MAU）的跨设备同步、备份与存储，并从 2026 年 11 月起带领 Core 团队：应用平台、安全、登录与通用 UI。",
+        "scope": "2026 年 3 月以 Lead 身份重新加入，距离离开去 NDSVN 七个月。我负责桌面客户端（18M+ MAU）的跨设备同步、备份与存储，并从 2026 年 11 月起带领 2 人的 Core 团队：应用平台、安全、登录与通用 UI。",
         "contributions": {
           "0": "与 Mobile、Server 团队一起，把 PC 端 <b>sync v2</b> 成功率从 43.7% 提升到 <b>73.1%</b>（2026 年 8 月至 12 月），Web 端从 67.7% 提升到 82.0%。为每次失败的 sync 记录原因和出错的一方，先修 PC 端最大的错误，使其减少近 10 倍。",
           "1": "按一条原则重做 <b>zCloud offload</b>：只有能从 zCloud 取回的文件才从磁盘删除。完成率从 21.7% 升到 <b>93.5%</b>，单次运行从 68 分钟缩短到 17 分钟。",
@@ -310,7 +310,7 @@
   "CTA": {
     "title": "如果职位合适，欢迎发邮件给我。",
     "openToLabel": "意向职位",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "工作地点",
     "where": "胡志明市或远程 (UTC+7)",
     "emailLabel": "邮箱",

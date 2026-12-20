@@ -197,7 +197,7 @@
     },
     "roles": {
       "zaloLead": {
-        "scope": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, bảy tháng sau khi tôi sang NDSVN. Tôi phụ trách sync đa thiết bị, sao lưu và lưu trữ trên app desktop (hơn 18 triệu MAU), từ tháng 11/2026 dẫn thêm team Core: nền tảng app, bảo mật, đăng nhập và UI dùng chung.",
+        "scope": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026, bảy tháng sau khi tôi sang NDSVN. Tôi phụ trách sync đa thiết bị, sao lưu và lưu trữ trên app desktop (hơn 18 triệu MAU), từ tháng 11/2026 dẫn thêm team Core 2 người: nền tảng app, bảo mật, đăng nhập và UI dùng chung.",
         "contributions": {
           "0": "Cùng team Mobile và Server nâng tỷ lệ <b>sync v2</b> thành công trên PC từ 43,7% lên <b>73,1%</b> (tháng 8 đến 12/2026). Trước hết ghi log mỗi lượt sync hỏng ở phía nào, vì sao. Lỗi lớn nhất phía PC là không tải được danh sách hội thoại, sau khi sửa giảm gần 10 lần.",
           "1": "Làm lại <b>zCloud offload</b>: file chỉ bị xoá khỏi máy khi zCloud xác nhận trả lại được. Tỷ lệ lượt chạy hoàn tất từ 21,7% lên <b>93,5%</b>, một lượt chạy không lỗi giờ còn 17 phút thay vì 68.",
@@ -342,7 +342,7 @@
   "CTA": {
     "title": "Thấy vị trí hợp thì bạn cứ email cho tôi.",
     "openToLabel": "Vị trí mong muốn",
-    "openTo": "Staff/Principal Engineer, Lead Fullstack / Product Engineer, Engineering Manager",
+    "openTo": "Engineering Manager, Staff/Principal Engineer, Lead Fullstack / Product Engineer",
     "whereLabel": "Nơi làm việc",
     "where": "TP. Hồ Chí Minh hoặc remote (UTC+7)",
     "emailLabel": "Email",
@@ -663,7 +663,7 @@
           "dates": "2020–2024",
           "where": "PrimeData",
           "env": "Startup sản phẩm B2B",
-          "body": "Tôi dựng front-end của CDxP từ con số không, đưa lên production cho khách hàng đầu tiên sau 3 tháng, rồi dẫn team front-end bốn người suốt gần bốn năm. CDxP gom dữ liệu khách hàng từ nhiều hệ thống rời rạc về một hồ sơ cho mỗi người, phục vụ hơn 10 doanh nghiệp như Canifa, Điện Máy Chợ Lớn và 30Shine. Tôi làm trọn vòng dữ liệu đó: SDK thu khoảng <b>100.000 event mỗi ngày</b>, hồ sơ khách hàng 360 độ, phân nhóm khách, rồi campaign builder chạy chiến dịch trên chính nhóm khách ấy.",
+          "body": "Tôi dựng front-end của CDxP từ con số không, đưa lên production cho khách hàng đầu tiên sau 3 tháng, rồi dẫn team front-end bốn người từ tháng 3/2022. CDxP gom dữ liệu khách hàng từ nhiều hệ thống rời rạc về một hồ sơ cho mỗi người, phục vụ hơn 10 doanh nghiệp như Canifa, Điện Máy Chợ Lớn và 30Shine. Tôi làm trọn vòng dữ liệu đó: SDK thu khoảng <b>100.000 event mỗi ngày</b>, hồ sơ khách hàng 360 độ, phân nhóm khách, rồi campaign builder chạy chiến dịch trên chính nhóm khách ấy.",
           "shift": "Ở startup B2B, khách hàng chỉ tin khi thấy sản phẩm chạy trên hệ thống giống của họ. Khoảng 80% khách được demo đã ký hợp đồng. Feature flag, giới hạn dung lượng và bộ test chạy trước mỗi release cũng thành thói quen từ đây.",
           "measure": "hơn 10 doanh nghiệp"
         },
@@ -687,7 +687,7 @@
           "dates": "2026–nay",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, startup của mình, SaaS B2B",
-          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026. Tôi phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên <b>73,1%</b> trong tháng 8 đến 12/2026. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
+          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026. Tôi phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core 2 người. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên <b>73,1%</b> trong tháng 8 đến 12/2026. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
           "shift": "Ở vai trò này, phần lớn việc của tôi là ra quyết định: tách kiến trúc thế nào, cái gì ship ở trạng thái tắt sẵn, đối tác review bảo mật thì chấp nhận được tới đâu.",
           "measure": "pre-seed 500.000 USD"
         }
