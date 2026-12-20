@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { GalleryPhoto } from '@/content/gallery'
-import { loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
+import { HOVER_OK, MOTION_OK } from '@/components/motion/loadGsap'
 
 type Props = {
   photos: GalleryPhoto[]
@@ -19,7 +19,6 @@ const SLOTS = [
   [0.82, 3, 4],
   [0.97, 18, -9],
 ] as const
-const HOVER_OK = '(hover: hover) and (pointer: fine)'
 
 /**
  * A table of polaroids above the proof wall: tossed in once on load, draggable and throwable with a mouse,
@@ -36,53 +35,62 @@ export default function GalleryTable({ photos, onOpen }: Props) {
     let cancelled = false
     let revert = () => {}
     // If GSAP fails to load, the pile just stays where the CSS put it; clicks still open the lightbox.
-    void Promise.all([loadGsap(), import('gsap/Draggable'), import('gsap/InertiaPlugin')]).then(
-      ([{ gsap }, { Draggable }, { InertiaPlugin }]) => {
-        if (cancelled) return
-        gsap.registerPlugin(Draggable, InertiaPlugin)
-        const mm = gsap.matchMedia(table)
-        mm.add(MOTION_OK, () => {
-          // Tossed from above the viewport, spinning, landing with a small bounce, one after another.
-          gsap.from('.gallery-polaroid', {
-            y: () => -window.innerHeight * 0.9,
-            x: (i: number) => (i % 2 ? 1 : -1) * (60 + i * 14),
-            rotation: (i: number) => (i % 2 ? 1 : -1) * 70,
-            opacity: 0,
-            duration: 1.1,
-            ease: 'back.out(1.3)',
-            stagger: 0.09,
-            delay: 0.25,
-          })
+    void import('gsap').then(({ gsap }) => {
+      if (cancelled) return
+      const mm = gsap.matchMedia(table)
+      mm.add(MOTION_OK, () => {
+        // Tossed from above the viewport, spinning, landing with a small bounce, one after another.
+        gsap.from('.gallery-polaroid', {
+          y: () => -window.innerHeight * 0.9,
+          x: (i: number) => (i % 2 ? 1 : -1) * (60 + i * 14),
+          rotation: (i: number) => (i % 2 ? 1 : -1) * 70,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'back.out(1.3)',
+          stagger: 0.09,
+          delay: 0.25,
         })
-        mm.add(`${MOTION_OK} and ${HOVER_OK}`, () => {
-          const items = gsap.utils.toArray<HTMLElement>('.gallery-polaroid', table)
-          // One Draggable per polaroid, so each callback closes over its own element instead of using `this`.
-          const drags = items.flatMap((item) =>
-            Draggable.create(item, {
-              type: 'x,y',
-              bounds: table,
-              inertia: true,
-              edgeResistance: 0.75,
-              onPress: () => {
-                gsap.to(item, { scale: 1.06, boxShadow: '0 30px 60px -18px rgb(0 0 0 / 0.55)', duration: 0.2 })
-              },
-              onDragStart: () => {
-                dragged.current = true
-              },
-              onRelease: () => {
-                gsap.to(item, { scale: 1, boxShadow: '0 14px 30px -14px rgb(0 0 0 / 0.5)', duration: 0.35 })
-                // The click that ends a drag must not open the lightbox.
-                window.setTimeout(() => {
-                  dragged.current = false
-                }, 0)
-              },
-            })
-          )
-          return () => drags.forEach((d) => d.kill())
-        })
-        revert = () => mm.revert()
-      }
-    )
+      })
+      mm.add(`${MOTION_OK} and ${HOVER_OK}`, () => {
+        const items = gsap.utils.toArray<HTMLElement>('.gallery-polaroid', table)
+        let drags: Draggable[] = []
+        let stopped = false
+        // Loaded here so phones, which cannot drag, never download the plugins.
+        void Promise.all([import('gsap/Draggable'), import('gsap/InertiaPlugin')]).then(
+          ([{ Draggable }, { InertiaPlugin }]) => {
+            if (stopped) return
+            gsap.registerPlugin(Draggable, InertiaPlugin)
+            // One Draggable per polaroid, so each callback closes over its own element instead of using `this`.
+            drags = items.flatMap((item) =>
+              Draggable.create(item, {
+                type: 'x,y',
+                bounds: table,
+                inertia: true,
+                edgeResistance: 0.75,
+                onPress: () => {
+                  gsap.to(item, { scale: 1.06, boxShadow: '0 30px 60px -18px rgb(0 0 0 / 0.55)', duration: 0.2 })
+                },
+                onDragStart: () => {
+                  dragged.current = true
+                },
+                onRelease: () => {
+                  gsap.to(item, { scale: 1, boxShadow: '0 14px 30px -14px rgb(0 0 0 / 0.5)', duration: 0.35 })
+                  // The click that ends a drag must not open the lightbox.
+                  window.setTimeout(() => {
+                    dragged.current = false
+                  }, 0)
+                },
+              })
+            )
+          }
+        )
+        return () => {
+          stopped = true
+          drags.forEach((d) => d.kill())
+        }
+      })
+      revert = () => mm.revert()
+    })
     return () => {
       cancelled = true
       revert()
