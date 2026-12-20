@@ -23,7 +23,7 @@ import {
   CONTENT_HUB_LOCALES,
   NOTE_HUB_TOPIC_IDS
 } from "@/lib/content/route-contract";
-import { getContentVersionTracker } from "@/lib/content/freshness";
+import { createCatalogCache } from "@/lib/content/catalog-cache";
 import { isContentPublished } from "@/lib/content/publication";
 import { rewriteContentAssetValues } from "@/lib/assets/icdn";
 import {
@@ -42,10 +42,6 @@ import type {
 } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "content", "notes-data");
-const contentVersionTracker =
-  process.env.NODE_ENV === "production"
-    ? null
-    : getContentVersionTracker(DATA_DIR);
 const NOTE_METADATA_FIELDS = [
   "slug",
   "title",
@@ -81,27 +77,15 @@ interface NotesCatalog {
   postsBySlug: Map<string, NoteMeta>;
 }
 
-interface NotesCatalogSnapshot {
-  version: number;
-  catalog: NotesCatalog;
-}
+const catalogCache = createCatalogCache<NotesIndexFile, NotesCatalog>({
+  label: "Notes",
+  dir: DATA_DIR,
+  build: buildBaseCatalog,
+  localize: buildVietnameseIndex
+});
 
-const MAX_STABLE_SNAPSHOT_ATTEMPTS = 3;
-let baseCatalogCache: NotesCatalogSnapshot | null = null;
-const localizedIndexCache = new Map<
-  string,
-  { version: number; index: NotesIndexFile }
->();
-
-function currentContentVersion(): number {
-  return contentVersionTracker?.currentVersion() ?? 0;
-}
-
-/** See `invalidateBlogContentCatalog`; module reloads reset this cache for HMR. */
-export function invalidateNotesContentCatalog(): void {
-  baseCatalogCache = null;
-  localizedIndexCache.clear();
-}
+/** See `invalidateBlogContentCatalog`. */
+export const invalidateNotesContentCatalog = catalogCache.invalidate;
 
 export interface TopicReadingContext {
   topic: TopicMeta | null;
@@ -134,26 +118,6 @@ export function getNoteContentLocales(slug: string): Locale[] {
 
 function baseIndex(): NotesIndexFile {
   return baseCatalog().index;
-}
-
-/** Stable base snapshot shared by canonical and localized catalog builds. */
-function baseCatalogSnapshot(): NotesCatalogSnapshot {
-  for (let attempt = 1; attempt <= MAX_STABLE_SNAPSHOT_ATTEMPTS; attempt += 1) {
-    const version = currentContentVersion();
-    if (baseCatalogCache?.version === version) return baseCatalogCache;
-
-    const catalog = buildBaseCatalog();
-    if (currentContentVersion() !== version) continue;
-
-    const snapshot = { version, catalog };
-    baseCatalogCache = snapshot;
-    localizedIndexCache.clear();
-    return snapshot;
-  }
-
-  throw new Error(
-    "Notes content changed repeatedly while building a stable catalog snapshot"
-  );
 }
 
 function buildBaseCatalog(): NotesCatalog {
@@ -214,7 +178,7 @@ function buildBaseCatalog(): NotesCatalog {
 }
 
 function baseCatalog(): NotesCatalog {
-  return baseCatalogSnapshot().catalog;
+  return catalogCache.catalog();
 }
 
 /**
@@ -225,119 +189,105 @@ function baseCatalog(): NotesCatalog {
 export function loadNotesIndex(locale?: string): NotesIndexFile {
   if (contentLocale(locale) !== "vi") return baseIndex();
 
-  for (let attempt = 1; attempt <= MAX_STABLE_SNAPSHOT_ATTEMPTS; attempt += 1) {
-    const baseSnapshot = baseCatalogSnapshot();
-    const { version, catalog } = baseSnapshot;
-    if (currentContentVersion() !== version) continue;
+  return catalogCache.localizedIndex("vi");
+}
 
-    const cached = localizedIndexCache.get("vi");
-    if (cached?.version === version) return cached.index;
+function buildVietnameseIndex(catalog: NotesCatalog): NotesIndexFile {
+  const overridePath = path.join(DATA_DIR, "vi", "_index.json");
+  const override = readJsonValidated(
+    overridePath,
+    notesIndexOverrideSchema
+  );
+  if (!override) return catalog.index;
 
-    const overridePath = path.join(DATA_DIR, "vi", "_index.json");
-    const override = readJsonValidated(
-      overridePath,
-      notesIndexOverrideSchema
-    );
-    if (!override) {
-      if (currentContentVersion() === version) return catalog.index;
-      continue;
-    }
-
-    assertKnownKeys(
-      "Localized note hubs (vi)",
+  assertKnownKeys(
+    "Localized note hubs (vi)",
+    catalog.index.hubs.map((hub) => hub.topic),
+    override.hubs?.map((hub) => hub.topic) ?? []
+  );
+  if (catalog.index.hubs.length > 0) {
+    assertExactIdentifierSet(
+      "Vietnamese Notes hub catalog",
       catalog.index.hubs.map((hub) => hub.topic),
       override.hubs?.map((hub) => hub.topic) ?? []
     );
-    if (catalog.index.hubs.length > 0) {
-      assertExactIdentifierSet(
-        "Vietnamese Notes hub catalog",
-        catalog.index.hubs.map((hub) => hub.topic),
-        override.hubs?.map((hub) => hub.topic) ?? []
-      );
-    }
-    for (const localizedHub of override.hubs ?? []) {
-      const canonicalHub = catalog.index.hubs.find(
-        (hub) => hub.topic === localizedHub.topic
-      );
-      if (!canonicalHub) continue;
-      assertProvidedMetadataParity(
-        "Localized Notes hub (vi)",
-        canonicalHub as unknown as Record<string, unknown>,
-        localizedHub as unknown as Record<string, unknown>,
-        overridePath,
-        ["topic", "order"]
-      );
-    }
-    assertKnownKeys(
-      "Localized note topics (vi)",
-      catalog.index.topics.map((topic) => topic.id),
-      override.topics?.map((topic) => topic.id) ?? []
+  }
+  for (const localizedHub of override.hubs ?? []) {
+    const canonicalHub = catalog.index.hubs.find(
+      (hub) => hub.topic === localizedHub.topic
     );
-    assertKnownKeys(
-      "Localized notes (vi)",
-      catalog.index.posts.map((post) => post.slug),
-      override.posts?.map((post) => post.slug) ?? []
+    if (!canonicalHub) continue;
+    assertProvidedMetadataParity(
+      "Localized Notes hub (vi)",
+      canonicalHub as unknown as Record<string, unknown>,
+      localizedHub as unknown as Record<string, unknown>,
+      overridePath,
+      ["topic", "order"]
     );
-    for (const localizedNote of override.posts ?? []) {
-      const canonicalNote = catalog.postsBySlug.get(localizedNote.slug);
-      if (!canonicalNote) continue;
-      assertProvidedMetadataParity(
-        "Localized notes index (vi)",
-        canonicalNote as unknown as Record<string, unknown>,
-        localizedNote as unknown as Record<string, unknown>,
-        overridePath,
-        NOTE_CANONICAL_OVERRIDE_FIELDS
-      );
-    }
-
-    const index = notesIndexSchema.parse(rewriteContentAssetValues({
-      hubs: overlayByKey(
-        catalog.index.hubs,
-        override.hubs,
-        (hub) => hub.topic
-      ),
-      topics: overlayByKey(
-        catalog.index.topics,
-        override.topics,
-        (t) => t.id
-      ),
-      posts: overlayByKey(catalog.index.posts, override.posts, (p) => p.slug)
-    }));
-
-    const expectedSlugs = catalog.index.posts
-      .filter((post) => post.locales?.includes("vi"))
-      .map((post) => post.slug);
-    const bodyDirectory = path.join(DATA_DIR, "vi", "posts");
-    assertExactSlugSet(
-      "Localized notes (vi)",
-      expectedSlugs,
-      listJsonSlugs(bodyDirectory)
+  }
+  assertKnownKeys(
+    "Localized note topics (vi)",
+    catalog.index.topics.map((topic) => topic.id),
+    override.topics?.map((topic) => topic.id) ?? []
+  );
+  assertKnownKeys(
+    "Localized notes (vi)",
+    catalog.index.posts.map((post) => post.slug),
+    override.posts?.map((post) => post.slug) ?? []
+  );
+  for (const localizedNote of override.posts ?? []) {
+    const canonicalNote = catalog.postsBySlug.get(localizedNote.slug);
+    if (!canonicalNote) continue;
+    assertProvidedMetadataParity(
+      "Localized notes index (vi)",
+      canonicalNote as unknown as Record<string, unknown>,
+      localizedNote as unknown as Record<string, unknown>,
+      overridePath,
+      NOTE_CANONICAL_OVERRIDE_FIELDS
     );
-    const indexBySlug = new Map(index.posts.map((post) => [post.slug, post]));
-    for (const slug of expectedSlugs) {
-      const bodyPath = path.join(bodyDirectory, `${slug}.json`);
-      const body = loadNoteBody(slug, "vi");
-      const indexedNote = indexBySlug.get(slug);
-      if (!body || !indexedNote) {
-        throw new Error(`Localized notes (vi) could not resolve "${slug}"`);
-      }
-      assertIndexBodyMetadataParity(
-        "Localized notes (vi)",
-        indexedNote as unknown as Record<string, unknown>,
-        body as unknown as Record<string, unknown>,
-        bodyPath,
-        NOTE_METADATA_FIELDS
-      );
-    }
-
-    if (currentContentVersion() !== version) continue;
-    localizedIndexCache.set("vi", { version, index });
-    return index;
   }
 
-  throw new Error(
-    "Notes content (vi) changed repeatedly while building a stable localized catalog"
+  const index = notesIndexSchema.parse(rewriteContentAssetValues({
+    hubs: overlayByKey(
+      catalog.index.hubs,
+      override.hubs,
+      (hub) => hub.topic
+    ),
+    topics: overlayByKey(
+      catalog.index.topics,
+      override.topics,
+      (t) => t.id
+    ),
+    posts: overlayByKey(catalog.index.posts, override.posts, (p) => p.slug)
+  }));
+
+  const expectedSlugs = catalog.index.posts
+    .filter((post) => post.locales?.includes("vi"))
+    .map((post) => post.slug);
+  const bodyDirectory = path.join(DATA_DIR, "vi", "posts");
+  assertExactSlugSet(
+    "Localized notes (vi)",
+    expectedSlugs,
+    listJsonSlugs(bodyDirectory)
   );
+  const indexBySlug = new Map(index.posts.map((post) => [post.slug, post]));
+  for (const slug of expectedSlugs) {
+    const bodyPath = path.join(bodyDirectory, `${slug}.json`);
+    const body = loadNoteBody(slug, "vi");
+    const indexedNote = indexBySlug.get(slug);
+    if (!body || !indexedNote) {
+      throw new Error(`Localized notes (vi) could not resolve "${slug}"`);
+    }
+    assertIndexBodyMetadataParity(
+      "Localized notes (vi)",
+      indexedNote as unknown as Record<string, unknown>,
+      body as unknown as Record<string, unknown>,
+      bodyPath,
+      NOTE_METADATA_FIELDS
+    );
+  }
+
+  return index;
 }
 
 /** Notes visible for a locale — both English and Vietnamese serve the shared set. */
