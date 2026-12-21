@@ -312,9 +312,10 @@
     },
     {
       "slug": "dung-bao-gio-di-an-mot-minh-keith-ferrazzi",
-      "title": "Đừng bao giờ đi ăn một mình: quan hệ tốt được chuẩn bị trước khi cần",
-      "summary": "Đọc Đừng bao giờ đi ăn một mình của Keith Ferrazzi và Tahl Raz làm mình nghĩ lại về networking: không phải đi gom danh thiếp, cũng không phải tiếp cận người khác bằng sự thực dụng. Quan hệ tốt bắt đầu từ việc có mặt ở đúng sân chơi, làm việc đủ tốt để người khác nhớ, cho đi không ghi nợ, chuẩn bị trước mỗi cuộc gặp, follow up tử tế, và trở thành một người đủ hữu ích để cuộc trò chuyện có lý do tiếp tục.",
-      "cardSummary": "Quan hệ tốt được xây trước khi cần, rồi được giữ ấm bằng sự tử tế và cụ thể.",
+      "title": "Đừng bao giờ đi ăn một mình (Keith Ferrazzi): vì sao nên giữ liên lạc với người quen sơ",
+      "summary": "Đọc Đừng bao giờ đi ăn một mình của Keith Ferrazzi cùng thử nghiệm LinkedIn trên 20 triệu người: quan hệ nào giúp đổi việc nhiều nhất, và giữ liên lạc ra sao.",
+      "readingMinutes": 16,
+      "cardSummary": "Người quen vừa phải giúp đổi việc nhiều hơn bạn thân.",
       "tags": [
         "Kết nối",
         "Keith Ferrazzi",
@@ -322,7 +323,8 @@
         "Sự nghiệp",
         "Giao tiếp"
       ],
-      "date": "2026-09-23"
+      "date": "2026-09-23",
+      "updated": "2026-12-21"
     },
     {
       "slug": "duong-tang-giu-vision-va-trao-quyen",
@@ -388,10 +390,10 @@
     },
     {
       "slug": "giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi",
-      "title": "Giữa Lưu Bị và Tào Tháo: đi làm cần tình người, nhưng không thể thiếu luật chơi",
-      "summary": "Một ghi chép từ tư liệu quản trị Tam Quốc về hai lực một nhóm đều cần: lòng tin để người ta dám đi cùng nhau, và hệ thống để công việc không phải sống nhờ ký ức, quan hệ hay tâm trạng của vài người.",
-      "cardSummary": "Nhóm khỏe không chọn tình người hay hệ thống; nhóm khỏe biết lúc nào cần thêm lòng tin và lúc nào phải viết luật chơi cho rõ.",
-      "readingMinutes": 7,
+      "title": "Lưu Bị hay Tào Tháo: quản team bằng tình người hay bằng luật chơi",
+      "summary": "Chuyện Tào Tháo cắt tóc thay đầu không có trong chính văn Tam Quốc chí, còn nhà Thục của Lưu Bị có luật thành văn. Team cần cả lòng tin lẫn luật chơi công bằng.",
+      "cardSummary": "Bốn câu để xem một luật của team có công bằng không.",
+      "readingMinutes": 13,
       "tags": [
         "Tam Quốc",
         "Lãnh đạo",
@@ -400,7 +402,8 @@
         "Startup",
         "Sự nghiệp"
       ],
-      "date": "2026-10-29"
+      "date": "2026-10-29",
+      "updated": "2026-12-21"
     },
     {
       "slug": "half-light-half-shadow",
@@ -639,9 +642,10 @@
     },
     {
       "slug": "nha-lanh-dao-360-lanh-dao-khong-doi-chuc-danh",
-      "title": "Nhà Lãnh Đạo 360: lãnh đạo bắt đầu từ ảnh hưởng, không phải chức danh",
-      "summary": "Một ghi chú đọc Nhà Lãnh Đạo 360 về các ngộ nhận phổ biến của người ở vị trí cấp trung: chờ chức danh mới dám lãnh đạo, tưởng lên cao sẽ tự do hơn, nghĩ quyền lực chính thức sẽ khiến người khác đi theo, hoặc xem vị trí giữa chỉ là nơi tạm trú. Bài viết nhìn leadership như một quá trình tích lũy ảnh hưởng qua công việc thật, quan hệ thật, trách nhiệm thật và khả năng tạo giá trị từ đúng vị trí hiện tại.",
-      "cardSummary": "Lãnh đạo không bắt đầu ở chiếc ghế cao hơn; nó bắt đầu từ ảnh hưởng tích cực mình tạo ra ở vị trí hiện tại.",
+      "title": "Nhà Lãnh Đạo 360 Độ (John Maxwell): lãnh đạo khi chưa có chức danh",
+      "summary": "Đọc Nhà Lãnh Đạo 360 Độ của John Maxwell: bảy ngộ nhận về chức danh, nghiên cứu nói gì về ảnh hưởng và tự do khi lên cao, kèm ví dụ một QC đổi quy trình.",
+      "readingMinutes": 15,
+      "cardSummary": "Cách tạo ảnh hưởng khi chưa có chức danh.",
       "tags": [
         "Nhà Lãnh Đạo 360",
         "Lãnh đạo",
@@ -649,13 +653,15 @@
         "Ảnh hưởng",
         "Công sở"
       ],
-      "date": "2026-10-23"
+      "date": "2026-10-23",
+      "updated": "2026-12-21"
     },
     {
       "slug": "nha-lanh-dao-360-lanh-dao-ngang",
-      "title": "Nhà Lãnh Đạo 360: lãnh đạo ngang là thắng cùng đồng cấp",
-      "summary": "Một ghi chú đọc Nhà Lãnh Đạo 360 về lead across: cách tạo ảnh hưởng với đồng cấp khi không có quyền ra lệnh. Bài viết nhìn vào chu trình quan tâm, học hỏi, đánh giá cao, đóng góp và cùng thắng; đồng thời bàn về cạnh tranh lành mạnh, tránh đấu đá chính trị, mở rộng vòng tròn quan hệ, bảo vệ ý tưởng tốt nhất và không cần tỏ ra hoàn hảo trong công sở.",
-      "cardSummary": "Lãnh đạo ngang bắt đầu khi mình giúp đồng cấp mạnh hơn, thay vì xem họ như đối thủ cần vượt qua.",
+      "title": "Nhà Lãnh Đạo 360 Độ: lãnh đạo ngang, làm việc với đồng cấp khi không có quyền ra lệnh",
+      "summary": "Phần lãnh đạo ngang trong Nhà Lãnh Đạo 360 Độ của Maxwell: vòng lặp bảy bước với đồng cấp, cái giá của người hay giúp, sáu câu hỏi trước khi nhờ team khác.",
+      "readingMinutes": 15,
+      "cardSummary": "Sáu câu tự hỏi trước khi nhờ team khác một việc.",
       "tags": [
         "Nhà Lãnh Đạo 360",
         "Dẫn dắt đồng cấp",
@@ -663,13 +669,15 @@
         "Đồng cấp",
         "Công sở"
       ],
-      "date": "2026-10-21"
+      "date": "2026-10-21",
+      "updated": "2026-12-21"
     },
     {
       "slug": "nha-lanh-dao-360-lanh-dao-nguoc",
-      "title": "Nhà Lãnh Đạo 360: lãnh đạo ngược không phải nịnh sếp",
-      "summary": "Một ghi chú đọc Nhà Lãnh Đạo 360 về lead up: cách tạo ảnh hưởng với cấp trên bằng năng lực tự quản, chuẩn bị kỹ trước mỗi lần gặp, nói sự thật đúng lúc, mang giải pháp thay vì chỉ mang vấn đề, biết khi nào nên tiến hay lùi, và trở thành người chia sẻ gánh nặng cho tổ chức mà không đánh mất ranh giới cá nhân.",
-      "cardSummary": "Lead up không phải nịnh sếp; đó là năng lực làm cho người phía trên và tổ chức ra quyết định tốt hơn.",
+      "title": "Nhà Lãnh Đạo 360 Độ: lãnh đạo cấp trên mà không cần nịnh sếp",
+      "summary": "Phần lãnh đạo ngược trong Nhà Lãnh Đạo 360 Độ của Maxwell: vì sao nói thật với sếp có giá, khi nào mang phương án, khi nào báo rủi ro ngay, kèm mẫu một trang.",
+      "readingMinutes": 15,
+      "cardSummary": "Cách nói thật với sếp mà ít phải trả giá.",
       "tags": [
         "Nhà Lãnh Đạo 360",
         "Dẫn dắt cấp trên",
@@ -677,13 +685,15 @@
         "Sự nghiệp",
         "Công sở"
       ],
-      "date": "2026-10-21"
+      "date": "2026-10-21",
+      "updated": "2026-12-21"
     },
     {
       "slug": "nha-lanh-dao-360-lanh-dao-xuoi",
-      "title": "Nhà Lãnh Đạo 360: lãnh đạo xuống dưới là phát triển con người",
-      "summary": "Một ghi chú đọc Nhà Lãnh Đạo 360 về lead down: cách lãnh đạo cấp dưới không chỉ bằng giao việc và kiểm soát, mà bằng kết nối trực tiếp, nhìn thấy tiềm năng của từng người, cho họ vay niềm tin khi cần, phát triển con người dài hạn, đặt người vào đúng sở trường, làm gương, truyền tải tầm nhìn rõ ràng và tưởng thưởng đúng hành vi muốn lặp lại.",
-      "cardSummary": "Lead down không chỉ là giao việc; đó là làm cho người phía dưới lớn lên trong lúc công việc được hoàn thành.",
+      "title": "Nhà Lãnh Đạo 360 Độ: lãnh đạo cấp dưới, phát triển người trong team",
+      "summary": "Phần lãnh đạo xuôi trong Nhà Lãnh Đạo 360 Độ của Maxwell, đối chiếu nghiên cứu: đi quanh team chỉ có ích khi sửa được vấn đề. Kèm bảng kế hoạch 1:1 mẫu.",
+      "readingMinutes": 15,
+      "cardSummary": "Đi quanh team chỉ có ích khi sửa được việc. Kèm bảng kế hoạch 1:1.",
       "tags": [
         "Nhà Lãnh Đạo 360",
         "Dẫn dắt cấp dưới",
@@ -691,7 +701,8 @@
         "Quản lý con người",
         "Công sở"
       ],
-      "date": "2026-10-20"
+      "date": "2026-10-20",
+      "updated": "2026-12-21"
     },
     {
       "slug": "nhung-cau-noi-nhat-duoc-tren-duong",
@@ -821,9 +832,10 @@
     },
     {
       "slug": "quy-nhan-thay-gi-o-ban",
-      "title": "Trước quý nhân, điều thông minh nhất là thật",
-      "summary": "Một bài viết về giá trị của sự chân thành, khả năng tự hoàn thiện và cách đứng trước người giỏi mà không cần diễn. Quý nhân thật sự không cứu mình khỏi cuộc đời; họ nhìn xem mình có biết lớn lên sau khi được giúp hay không, và đôi khi lời cảm ơn có trọng lượng nhất chính là sự trưởng thành bền bỉ, ít làm phiền, tạo giá trị dài hạn.",
-      "cardSummary": "Người giỏi không đầu tư vào màn trình diễn; họ thường đầu tư vào sự chân thành, giá trị, dấu hiệu trưởng thành thật và cách mình hồi đáp sau khi được giúp.",
+      "title": "Quý nhân thấy gì ở bạn: trước người có thể nâng mình, cứ nói thật",
+      "summary": "Quý nhân ở công sở là sponsor, người đem uy tín ra bảo lãnh cho bạn. Vì sao nói thật chỗ mình yếu đáng tin hơn lấy lòng, và cảm ơn họ thế nào cho đúng.",
+      "readingMinutes": 14,
+      "cardSummary": "Bốn câu nên nói thay trước người có thể nâng mình.",
       "tags": [
         "Sự nghiệp",
         "Phát triển bản thân",
@@ -833,7 +845,8 @@
         "Tự hoàn thiện",
         "Mối quan hệ"
       ],
-      "date": "2026-10-18"
+      "date": "2026-10-18",
+      "updated": "2026-12-21"
     },
     {
       "slug": "reading-is-catching-balls",
@@ -1049,10 +1062,10 @@
     },
     {
       "slug": "tay-du-ky-nhu-mot-project-team-di-qua-81-kiep-nan",
-      "title": "Tây Du Ký như một nhóm dự án: đường dài mới lộ cách phối hợp",
-      "summary": "Một cách đọc vui nhưng thực tế về hành trình thỉnh kinh như một dự án dài: mục tiêu chung, nhiều vai không hoàn hảo, vướng mắc nối tiếp, lúc cần chuyển cấp và những bài học chỉ xuất hiện sau khi nhóm đã cùng vấp.",
-      "cardSummary": "Nhóm bền không phải vì ai cũng toàn năng; nhóm bền vì biết ai giữ hướng, ai phá khó, ai giữ nhịp và lúc nào cần nhờ quyền lực bên ngoài.",
-      "readingMinutes": 7,
+      "title": "81 kiếp nạn trong Tây Du Ký: đọc như sổ sự cố của một project team",
+      "summary": "Kiếp nạn thứ 81 trong Tây Du Ký có vì sổ chỉ đếm được 80 nạn và vì Đường Tăng quên một lời hứa. Đọc hành trình như sổ sự cố: chuyển cấp, retro, action item.",
+      "cardSummary": "Nạn thứ 81 sinh ra từ một lời hứa bị quên. Kèm mẫu sổ sự cố.",
+      "readingMinutes": 12,
       "tags": [
         "Tây Du Ký",
         "Quản lý dự án",
@@ -1061,7 +1074,8 @@
         "Sự cố",
         "Sự nghiệp"
       ],
-      "date": "2026-11-01"
+      "date": "2026-11-01",
+      "updated": "2026-12-21"
     },
     {
       "slug": "thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai",
@@ -1413,16 +1427,18 @@
     },
     {
       "slug": "tu-duy-he-thong-trong-cong-viec-steven-schuster",
-      "title": "The Art of Thinking in Systems: đừng dập triệu chứng rồi gọi là giải pháp",
-      "summary": "Một ghi chú đọc The Art of Thinking in Systems qua chuyện đi làm: vấn đề lặp lại thường không nằm ở một người hay một sự cố riêng lẻ, mà ở nút nghẽn, độ trễ, cơ chế khuyến khích và vòng phản hồi vẫn đang âm thầm tạo ra cùng một kết quả.",
-      "cardSummary": "Khi một lỗi cứ quay lại, đừng chỉ nhìn chỗ đang ồn nhất; hãy nhìn vòng lặp vẫn đều đặn sản xuất ra nó.",
+      "title": "Tư duy hệ thống (The Art of Thinking in Systems): vì sao lỗi cũ cứ quay lại",
+      "summary": "Đọc The Art of Thinking in Systems của Steven Schuster cạnh Meadows và trò chơi bia của MIT: vì sao lỗi cũ cứ quay lại và nên sửa ở chỗ nào trong team.",
+      "readingMinutes": 11,
+      "cardSummary": "Vì sao lỗi cũ cứ quay lại, và nên sửa ở chỗ nào.",
       "tags": [
         "Tư duy hệ thống",
         "Ra quyết định",
         "Công việc",
         "Phát triển bản thân"
       ],
-      "date": "2026-10-29"
+      "date": "2026-10-29",
+      "updated": "2026-12-21"
     },
     {
       "slug": "vocabulary-as-api-for-second-brain",
@@ -1623,11 +1639,12 @@
     },
     {
       "slug": "ly-thuyet-tro-choi-tran-phach-ham",
-      "title": "Lý thuyết trò chơi: hợp tác khôn ngoan không phải là nhường phần thắng",
-      "summary": "Đọc Lý thuyết trò chơi của Trần Phách Hàm như một lời nhắc thực tế về cách con người ra quyết định khi lợi ích đan vào nhau. Từ Pareto Efficiency, Prisoner's Dilemma, Win-Win cooperation đến các ví dụ trong thương mại điện tử, công sở và tâm lý học, bài viết nhìn game theory như một cách thiết kế cuộc chơi để hợp tác trở nên có lý hơn.",
-      "cardSummary": "Hợp tác bền không đến từ lòng tốt mơ hồ, mà từ một cuộc chơi được thiết kế đủ rõ.",
+      "title": "Lý thuyết trò chơi của Trần Phách Hàm: khi nào hợp tác ở chỗ làm đứng vững",
+      "summary": "Đọc Lý thuyết trò chơi của Trần Phách Hàm cạnh giải đấu của Axelrod, Nash và Pareto: vì sao hợp tác ở chỗ làm đứng vững được, và lúc nào nó dễ vỡ nhất.",
+      "cardSummary": "Khi nào hợp tác ở chỗ làm bền. Kèm sáu câu để tự soi.",
       "date": "2026-10-07",
-      "readingMinutes": 10,
+      "updated": "2026-12-21",
+      "readingMinutes": 16,
       "tags": [
         "Lý thuyết trò chơi",
         "Trần Phách Hàm",
