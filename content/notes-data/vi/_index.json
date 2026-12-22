@@ -198,9 +198,9 @@
     {
       "slug": "choice-or-fate",
       "title": "Gặp chuyện mình không chọn, phần nào mình kiểm soát được?",
-      "summary": "Bị reorg, layoff hay kế hoạch đổ bể vì thị trường: chia ra ba cột kiểm soát, tác động, chấp nhận, rồi soát lại vì cảm giác kiểm soát hay lệch cả hai chiều.",
-      "readingMinutes": 6,
-      "cardSummary": "Chia chuyện mình không chọn ra ba cột: kiểm soát được, tác động được, chấp nhận. Cảm giác kiểm soát của mình hay lệch cả hai chiều, nên soát lại.",
+      "summary": "Người ta đoán cái nút vô dụng chạy 27% số lần. Bị reorg thì chia chuyện ra ba cột kiểm soát, tác động, chấp nhận, rồi soát lại cảm giác của chính mình.",
+      "readingMinutes": 8,
+      "cardSummary": "Cái nút vô dụng được đoán chạy 27% số lần. Bị reorg, chia chuyện ra ba cột đã.",
       "tags": [
         "Suy ngẫm",
         "Triết lý sống",
@@ -210,7 +210,7 @@
         "Ra quyết định"
       ],
       "date": "2026-07-23",
-      "updated": "2026-12-16"
+      "updated": "2026-12-22"
     },
     {
       "slug": "code-run-on-people",
@@ -241,9 +241,9 @@
     {
       "slug": "complexity-is-inevitable-simplicity-is-sustainable",
       "title": "Essential và accidental complexity: phức tạp nào nên giữ, phức tạp nào nên xoá",
-      "summary": "Ticket 1 point mà làm ba ngày thường do phức tạp team tự thêm. Cách phân biệt essential và accidental complexity, cái giá để cắt bớt và vài thói quen nên thử.",
-      "readingMinutes": 7,
-      "cardSummary": "Có phần phức tạp đi theo bài toán. Phần team tự thêm vào thì xoá được.",
+      "summary": "Phức tạp nào đi theo bài toán, phức tạp nào team tự thêm? Brooks, Out of the Tar Pit, Rich Hickey, cùng một bước AI ngốn một phần ba hoá đơn mà không ai đọc.",
+      "readingMinutes": 9,
+      "cardSummary": "Có phần phức tạp đi theo bài toán. Phần team tự thêm thì xoá được, nhưng phải trả trước.",
       "tags": [
         "Thiết kế hệ thống",
         "Kiến trúc phần mềm",
@@ -253,7 +253,7 @@
         "Ra quyết định"
       ],
       "date": "2026-07-20",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "dac-nhan-tam-dale-carnegie",
@@ -415,9 +415,9 @@
     {
       "slug": "half-light-half-shadow",
       "title": "Làm sao để cứng rắn ở chỗ làm mà không thành người khó chịu",
-      "summary": "Hiền quá thì bị lấn, gắt quá thì mất người. Nghiên cứu về tính quyết đoán nói gì và cách nói \"không\" một lần, rõ ràng khi họp sprint, review code hay lúc sự cố.",
-      "readingMinutes": 6,
-      "cardSummary": "Hiền quá hay gắt quá đều phải trả giá ở chỗ làm. Nói rõ điều cần làm một lần, kèm lý do, rồi hỏi lại người kia thấy thế nào.",
+      "summary": "Trong lời chê về tính quyết đoán ở chỗ làm, 48% nói gắt quá, 52% nói hiền quá. Nghiên cứu nói gì, và cách nói \"không\" một lần, rõ ràng, rồi hỏi lại người nghe.",
+      "readingMinutes": 7,
+      "cardSummary": "Hiền quá hay gắt quá đều bị chê. Nói rõ một lần, kèm lý do, rồi hỏi lại người nghe.",
       "tags": [
         "Suy ngẫm",
         "Công sở",
@@ -427,7 +427,7 @@
         "Tự nhận thức"
       ],
       "date": "2026-07-28",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "hanh-phuc-nhan-vien-den-tu-ket-qua",
@@ -819,9 +819,9 @@
     {
       "slug": "questions-before-marriage",
       "title": "Trước khi cưới nên nói với nhau những chuyện gì?",
-      "summary": "Bảy chuyện nên nói trước khi cưới: tiền và nợ, ở với ai, con cái, việc nhà, Tết về nhà ai, chuyển việc, cãi nhau. Kèm câu nên hỏi và thế nào là trả lời ổn.",
-      "readingMinutes": 9,
-      "cardSummary": "Không cần đồng ý mọi thứ, chỉ cần biết hai người khác nhau ở đâu và khi đó tính sao.",
+      "summary": "Những chuyện nên nói trước khi cưới: tiền, nợ và luật tài sản vợ chồng, nhà đứng tên ai, con cái, việc nhà, Tết, chuyển việc, cãi nhau. Kèm câu nên hỏi.",
+      "readingMinutes": 12,
+      "cardSummary": "Không cần đồng ý mọi thứ. Cần biết hai người khác nhau ở đâu, và luật đã mặc định gì.",
       "tags": [
         "Hôn nhân",
         "Tiền hôn nhân",
@@ -831,7 +831,7 @@
         "Kế hoạch cuộc sống"
       ],
       "date": "2026-06-20",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "quiet-rules-for-moving-through-the-world",
@@ -1102,9 +1102,9 @@
     {
       "slug": "thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai",
       "title": "Thấy người khác thành công mà mình chạnh lòng thì làm gì?",
-      "summary": "Đồng nghiệp được thăng chức, bạn vừa mừng vừa chạnh lòng. Vài cách nhỏ để gọi tên cảm giác ghen tị, chúc mừng cho thật lòng và tìm ra một điều đáng học.",
-      "cardSummary": "Chạnh lòng khi người khác thành công là chuyện rất người. Điều nên để ý là cảm giác đó đẩy mình đi lên hay kéo người kia xuống.",
-      "readingMinutes": 5,
+      "summary": "Ghen tị khi đồng nghiệp thành công có thể kéo mình lên hoặc làm mình muốn họ tụt xuống. Nghiên cứu nói gì, chỗ còn tranh cãi, và cách dùng cái nhói ấy.",
+      "cardSummary": "Ghen tị có thể kéo mình lên hoặc kéo người ta xuống. Ý nghĩ đầu tiên cho biết hướng nào.",
+      "readingMinutes": 7,
       "tags": [
         "Sự nghiệp",
         "Tư duy",
@@ -1114,7 +1114,7 @@
         "Phát triển bản thân"
       ],
       "date": "2026-11-07",
-      "updated": "2026-12-08"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-48-laws-of-power-robert-greene",
@@ -1135,8 +1135,8 @@
     {
       "slug": "the-approval-race",
       "title": "Làm sao để bớt cần được công nhận ở chỗ làm?",
-      "summary": "Gửi update xong cứ mở group xem lead thả tim chưa? Vì sao ở chỗ làm mình cần được công nhận đến vậy, cái giá phải trả và bốn cách nhỏ để tự chấm bài cho mình.",
-      "readingMinutes": 7,
+      "summary": "Gửi update xong cứ mở group xem lead thả tim chưa? Vì sao ở chỗ làm mình cần được công nhận đến vậy, cái giá phải trả, và cách tự chấm bài cho mình trước.",
+      "readingMinutes": 8,
       "cardSummary": "Tự đặt chuẩn trước khi ship để thiếu một cái emoji không còn giống bị chấm điểm.",
       "tags": [
         "Sự nghiệp",
@@ -1147,7 +1147,7 @@
         "Phát triển bản thân"
       ],
       "date": "2026-07-29",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-cost-of-delayed-action",
@@ -1194,9 +1194,9 @@
     {
       "slug": "the-master-who-plays-the-fool",
       "title": "Đại trí nhược ngu ở chỗ làm: người giỏi không cần thắng mọi cuộc tranh luận",
-      "summary": "Đại trí nhược ngu đến từ thư Tô Thức. Ở chỗ làm, đó là người hỏi đúng câu trong review, dám nói mình chưa rõ, ghi công đồng đội và đổi ý khi data nói khác.",
-      "readingMinutes": 7,
-      "cardSummary": "Người được team tin thường hỏi đúng câu và ghi công đồng đội bằng tên.",
+      "summary": "Đại trí nhược ngu đến từ thư Tô Thức khen người chịu rời ghế sớm. Ở chỗ làm, đó là người dám hỏi câu nghe ngố, ghi công đúng tên và đổi ý khi số liệu nói khác.",
+      "readingMinutes": 8,
+      "cardSummary": "Câu gốc của Tô Thức khen người chịu rời ghế sớm, chẳng dính gì tới chuyện giấu bài.",
       "tags": [
         "Khiêm tốn trí tuệ",
         "Làm việc nhóm",
@@ -1206,7 +1206,7 @@
         "Suy ngẫm"
       ],
       "date": "2026-07-29",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-monkey-eight-hours-and-unquestioned-rules",
@@ -1259,9 +1259,9 @@
     {
       "slug": "the-quiet-art-of-letting-go",
       "title": "Khi nào nên buông một dự án hay mục tiêu đã làm dở?",
-      "summary": "Làm dở bốn tháng rồi có nên làm tiếp? Nghiên cứu về chi phí chìm và cách buông mục tiêu nói gì, cùng một câu hỏi giúp dev, lead quyết dừng hay đi tiếp.",
-      "readingMinutes": 6,
-      "cardSummary": "Dừng một mục tiêu không còn đem lại gì mới là nửa đầu của buông. Nửa sau là chọn mục tiêu tiếp theo, càng sớm càng tốt.",
+      "summary": "41 trên 48 người chọn làm nốt dự án đã thua đối thủ. Nghiên cứu về chi phí chìm và buông mục tiêu nói gì, cùng câu hỏi giúp dev, lead chọn dừng hay đi tiếp.",
+      "readingMinutes": 8,
+      "cardSummary": "Dừng mục tiêu đã hết đường mới là nửa đầu của buông. Nửa sau là có ngay mục tiêu mới.",
       "tags": [
         "Phát triển bản thân",
         "Buông bỏ",
@@ -1271,7 +1271,7 @@
         "Tâm lý học"
       ],
       "date": "2026-07-15",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-space-between-feeling-and-doing",
@@ -1335,9 +1335,9 @@
     {
       "slug": "things-no-one-teaches-you",
       "title": "Những điều không ai dạy bạn khi đi làm",
-      "summary": "Bốn chuyện phải đi làm vài năm mới thấm: giữ uy tín ở team mới, góp ý thẳng mà không phũ, ngủ đủ trước release và nên làm gì khi đồng nghiệp hỏi vay tiền.",
-      "readingMinutes": 5,
-      "cardSummary": "Uy tín ở team mới, góp ý trong code review, giấc ngủ trước release và chuyện cho đồng nghiệp vay tiền. Bốn điều không có trong tài liệu onboarding.",
+      "summary": "Git blame trước khi refactor, estimate kèm điều kiện, góp ý thẳng mà không phũ, ngủ 6 tiếng hai tuần liền và tin nhắn ghi lại khi cho đồng nghiệp vay tiền.",
+      "readingMinutes": 7,
+      "cardSummary": "Git blame trước khi refactor, ngủ đủ trước release, ghi lại khi cho đồng nghiệp vay.",
       "tags": [
         "Sự nghiệp",
         "Bài học cuộc sống",
@@ -1347,7 +1347,7 @@
         "Giấc ngủ"
       ],
       "date": "2026-07-30",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "think-and-grow-rich-napoleon-hill",
@@ -1956,11 +1956,11 @@
     {
       "slug": "tranh-bay-lua-dao-dau-tu",
       "title": "Nhận biết lừa đảo đầu tư trước khi chuyển tiền, và việc cần làm nếu đã lỡ",
-      "summary": "Vừa lỡ chuyển tiền thì làm bốn việc ở đầu bài. Chưa chuyển thì dành năm phút hỏi sáu câu: tiền lời từ đâu ra, ai cấp phép, hôm nay rút hết được không.",
-      "cardSummary": "Cái lờ bắt cá vào thì dễ, ra mới vướng. Lừa đảo đầu tư cũng đan như vậy, nên hãy nhìn lối ra trước khi bước vào.",
+      "summary": "Lỡ chuyển tiền thì làm ngay bốn việc ở đầu bài. Chưa chuyển thì dành năm phút cho sáu câu hỏi: tiền lời từ đâu, ai cấp phép, hôm nay rút hết được không.",
+      "cardSummary": "Một vụ mất 9,4 tỷ kể từng bước, sáu câu hỏi trước khi chuyển và việc cần làm nếu đã lỡ.",
       "date": "2026-06-28",
-      "updated": "2026-12-18",
-      "readingMinutes": 13,
+      "updated": "2026-12-22",
+      "readingMinutes": 17,
       "tags": [
         "Tài chính cá nhân",
         "Lừa đảo",
@@ -2180,12 +2180,12 @@
     },
     {
       "slug": "the-quiet-engineering-behind-bonbons-500k-round",
-      "title": "Dưới một dòng chú thích ảnh: BonBon, 500.000 USD và những điều người đồng sáng lập học được",
-      "summary": "Ghi chép của một người đồng sáng lập BonBon sau khi Tasco dẫn dắt vòng pre-seed 500.000 USD, có GenAI Fund tham gia: ý nghĩa thật của một vòng gọi vốn khi nhìn từ bên trong, cơ hội trong thị trường hơn 12.500 tiệm rửa và chăm sóc xe, những thách thức không nên tô hồng, và vài bài học cho bất kỳ ai đang làm một việc chưa ai nhìn thấy.",
-      "cardSummary": "Tên mình nằm trong một dòng chú thích ảnh. Phần còn lại của câu chuyện thì chưa lên báo.",
+      "title": "Phía sau vòng pre-seed 500.000 USD của BonBon",
+      "summary": "Tasco dẫn dắt vòng pre-seed 500.000 USD vào BonBon, GenAI Fund đồng đầu tư. Người đồng sáng lập kể phía sau: vì sao là rửa xe, Mini App và mấy con dốc.",
+      "cardSummary": "Tên mình đứng cuối một dòng chú thích ảnh. Đây là phần chưa lên báo.",
       "date": "2026-09-22",
-      "updated": "2026-09-25",
-      "readingMinutes": 11,
+      "updated": "2026-12-22",
+      "readingMinutes": 14,
       "tags": [
         "Sự nghiệp",
         "Startup",
