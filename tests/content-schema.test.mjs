@@ -360,27 +360,27 @@ test("scoped notes keep filename slug and localized index dates aligned", () => 
     {
       slug: "the-trap-of-information-consumption",
       date: "2026-09-22",
-      readingMinutes: { en: 2 },
+      readingMinutes: { en: 4 },
     },
     {
       slug: "work-messages-aggressive-bias",
       date: "2026-09-23",
-      readingMinutes: { en: 2 },
+      readingMinutes: { en: 4 },
     },
     {
       slug: "tao-niem-tin-khong-phai-tao-ao-giac",
       date: "2026-11-11",
-      readingMinutes: { en: 4, vi: 7 },
+      readingMinutes: { en: 6, vi: 7 },
     },
     {
       slug: "su-ro-rang-la-mot-dang-noi-luc",
       date: "2026-11-12",
-      readingMinutes: { en: 4, vi: 6 },
+      readingMinutes: { en: 5, vi: 5 },
     },
     {
       slug: "tri-tue-can-duc-hanh",
       date: "2026-11-12",
-      readingMinutes: { en: 4, vi: 6 },
+      readingMinutes: { en: 6, vi: 6 },
     },
   ];
 
@@ -406,9 +406,9 @@ test("scoped notes keep filename slug and localized index dates aligned", () => 
 
 test("loadNote overlays localized Vietnamese reading minutes", () => {
   const scopedNotes = [
-    ["tao-niem-tin-khong-phai-tao-ao-giac", 4, 7],
-    ["su-ro-rang-la-mot-dang-noi-luc", 4, 6],
-    ["tri-tue-can-duc-hanh", 4, 6],
+    ["tao-niem-tin-khong-phai-tao-ao-giac", 6, 7],
+    ["su-ro-rang-la-mot-dang-noi-luc", 5, 5],
+    ["tri-tue-can-duc-hanh", 6, 6],
   ];
 
   for (const [slug, enReadingMinutes, viReadingMinutes] of scopedNotes) {

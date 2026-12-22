@@ -346,9 +346,9 @@
     {
       "slug": "duong-tang-giu-vision-va-trao-quyen",
       "title": "Đường Tăng giữ hướng: người dẫn dắt không cần giỏi hết, nhưng phải biết trao quyền",
-      "summary": "Một ghi chép từ tư liệu Tây Du Ký về vai trò người giữ mục tiêu: không cần xử lý mọi chi tiết giỏi nhất, nhưng phải biết chọn điều không làm, đặt việc đúng người, trao quyền đủ rộng và kiểm tra đúng chỗ.",
-      "cardSummary": "Người dẫn dắt không cần cầm mọi vô lăng; người dẫn dắt cần giữ được hướng để nhiều người giỏi không kéo nhóm về nhiều phía.",
-      "readingMinutes": 6,
+      "summary": "CV của Đường Tăng rất tệ: không biết đánh, nhìn yêu ra người, hứa ba năm đi mất mười bốn. Vậy ông giữ được gì mà cả đoàn cần, và ông giao việc cho ai, ra sao?",
+      "cardSummary": "Người dẫn dắt không cầm mọi vô lăng, chỉ giữ hướng để người giỏi khỏi kéo nhiều phía.",
+      "readingMinutes": 8,
       "tags": [
         "Tây Du Ký",
         "Đường Tăng",
@@ -357,7 +357,8 @@
         "Tầm nhìn",
         "Sự nghiệp"
       ],
-      "date": "2026-11-04"
+      "date": "2026-11-04",
+      "updated": "2026-12-22"
     },
     {
       "slug": "feel-the-sensation",
@@ -442,8 +443,8 @@
     {
       "slug": "hanh-phuc-nhan-vien-den-tu-ket-qua",
       "title": "Hạnh phúc của nhân viên thường bắt đầu từ kết quả có ý nghĩa",
-      "summary": "Một ghi chú về hạnh phúc nơi công sở nhìn qua hai chữ R: Relationships và Results. Quan hệ tốt giúp con người thấy an toàn hơn, nhưng kết quả rõ ràng mới thường tạo ra tác động, sự công nhận và cảm giác mình đang đóng góp thật. Khi mục tiêu minh bạch, chỉ số được giải thích, và mỗi người hiểu Why trước khi làm What, hiệu quả có thể tạo ra hạnh phúc, rồi hạnh phúc lại làm con người hiệu quả hơn.",
-      "cardSummary": "Quan hệ tốt làm công việc dễ thở hơn, nhưng kết quả có ý nghĩa mới thường làm người đi làm thấy mình đang thật sự đóng góp.",
+      "summary": "Quan hệ tốt hay kết quả rõ làm người ta vui khi đi làm? Hai chữ R từ đâu ra, số liệu nghiêng về bên nào, và cách nối mục tiêu xuống tận việc của hôm nay.",
+      "cardSummary": "Quan hệ tốt làm việc dễ thở hơn, còn kết quả rõ cho mình thấy mình có ích.",
       "tags": [
         "Sự nghiệp",
         "Hạnh phúc nhân viên",
@@ -453,7 +454,8 @@
         "Công sở"
       ],
       "date": "2026-10-12",
-      "readingMinutes": 7
+      "updated": "2026-12-22",
+      "readingMinutes": 9
     },
     {
       "slug": "healthy-disagreement",
@@ -564,9 +566,10 @@
     },
     {
       "slug": "lam-viec-bang-cai-tam-va-su-chu-dong",
-      "title": "Làm việc bằng cái tâm: trở thành người đáng tin trước khi đòi việc lớn hơn",
-      "summary": "Một bài viết bình tĩnh về các nguyên tắc đi làm: đóng góp thay vì chỉ có mặt, học sao cho mình đáng tiền, không ảo tưởng ngành nào dễ kiếm tiền, xem ức chế như dữ liệu để trưởng thành, tích lũy kiến thức - kinh nghiệm - trải nghiệm, làm việc bằng cái tâm nhưng không cổ vũ làm quá sức.",
-      "cardSummary": "Một ghi chú về trách nhiệm, ownership, giá trị học được và thái độ làm việc bền vững.",
+      "title": "Làm việc bằng cái tâm: đáng tin trước khi đòi việc lớn hơn",
+      "summary": "Nhiều lời khuyên đi làm đúng ở lõi mà nói quá gắt. Mình giữ phần đáng giữ, viết lại phần còn lại: đóng góp, đáng tiền, ức chế, cái tâm, và không làm quá sức.",
+      "readingMinutes": 9,
+      "cardSummary": "Giữ phần lõi của mấy lời khuyên đi làm gắt gỏng, viết lại phần còn lại.",
       "tags": [
         "Sự nghiệp",
         "Thái độ làm việc",
@@ -575,7 +578,8 @@
         "Kỷ luật",
         "Đi làm"
       ],
-      "date": "2026-10-05"
+      "date": "2026-10-05",
+      "updated": "2026-12-22"
     },
     {
       "slug": "letter-to-my-20s",
@@ -607,10 +611,10 @@
     },
     {
       "slug": "luu-bi-nhan-tri-noi-cong-so",
-      "title": "Lưu Bị và nhân trị nơi công sở: giữ người bằng việc làm, không phải lời hay",
-      "summary": "Một ghi chép từ tư liệu quản trị Tam Quốc về cách lãnh đạo lấy con người làm gốc: lòng tin là tài sản vận hành thật, sự khiêm tốn mở chỗ cho người giỏi, nhưng tình nghĩa vẫn cần ranh giới để không che mất năng lực và lợi ích chung.",
-      "cardSummary": "Lòng tin giữ một nhóm non trẻ đi cùng nhau; ranh giới giữ lòng tin khỏi biến thành thiên vị và né tránh.",
-      "readingMinutes": 6,
+      "title": "Lưu Bị và nhân trị nơi công sở: giữ người bằng việc làm",
+      "summary": "Lưu Bị để Từ Thứ đi dù có kế giữ lại, và cũng chính ông nổi giận đem quân đánh Ngô rồi thua. Hai chuyện để nghĩ về lòng tin và ranh giới khi dẫn một nhóm.",
+      "cardSummary": "Lòng tin giữ một nhóm non trẻ đi cùng nhau, ranh giới giữ lòng tin khỏi thành thiên vị.",
+      "readingMinutes": 8,
       "tags": [
         "Tam Quốc",
         "Lưu Bị",
@@ -619,7 +623,8 @@
         "Nhân sự",
         "Sự nghiệp"
       ],
-      "date": "2026-10-31"
+      "date": "2026-10-31",
+      "updated": "2026-12-22"
     },
     {
       "slug": "meaning-is-in-the-living",
@@ -765,14 +770,16 @@
     {
       "slug": "play-the-game",
       "title": "Muốn giỏi cuộc chơi, cuối cùng vẫn phải bước vào sân",
-      "summary": "Đứng ngoài quan sát, đọc luật hay diễn tập trong đầu đều có ích, nhưng không thay được cảm giác thật khi mình đang ở trong cuộc. Ghi chú này nhắc rằng chiến lược chỉ sống dậy khi va vào áp lực, phản hồi và những chỉnh sửa nhỏ chỉ xuất hiện sau khi mình thật sự chơi.",
-      "cardSummary": "Muốn hiểu cuộc chơi, cuối cùng vẫn phải bước vào sân và chạm bóng thật.",
+      "summary": "Xem moonwalk hai mươi lần, người ta tin mình nhảy đẹp hơn nhưng nhảy vẫn vậy. Vì sao xem, đọc luật và lên kế hoạch chỉ là khởi động, muốn giỏi thì phải chơi.",
+      "readingMinutes": 4,
+      "cardSummary": "Kế hoạch là màn khởi động. Muốn giỏi thì phải bước vào sân và chạm bóng thật.",
       "tags": [
         "Hành động",
         "Học qua làm",
         "Trải nghiệm"
       ],
-      "date": "2026-08-26"
+      "date": "2026-08-26",
+      "updated": "2026-12-22"
     },
     {
       "slug": "programmable-self",
@@ -1089,9 +1096,9 @@
     {
       "slug": "tao-thao-phap-tri-trong-van-phong",
       "title": "Tào Tháo và pháp trị ở văn phòng: bớt quản người bằng cảm xúc",
-      "summary": "Một ghi chép từ tư liệu quản trị Tam Quốc về phần đáng học trong cách dùng người và xây hệ thống gắn với Tào Tháo: đúng người đúng việc, luồng vận hành rõ, luật chơi nhất quán — cùng lời cảnh báo khi kỷ luật trượt thành soi xét và nghi ngờ.",
-      "cardSummary": "Nhóm lớn không thể chạy bằng quan hệ và trí nhớ; luật chơi tốt lấy bớt phần đoán mò khỏi một ngày làm việc.",
-      "readingMinutes": 7,
+      "summary": "Phong thư niêm sẵn ở Hợp Phì, vụ cãi nhau về thuế ruộng và đám quan đi soi: ba chuyện trong sử về Tào Tháo để nghĩ xem luật ở văn phòng nên rõ tới đâu.",
+      "cardSummary": "Luật tốt bớt cho người ta phải đoán. Luật chạy bằng nghi ngờ dạy người ta im.",
+      "readingMinutes": 9,
       "tags": [
         "Tam Quốc",
         "Tào Tháo",
@@ -1100,7 +1107,8 @@
         "Hệ thống",
         "Sự nghiệp"
       ],
-      "date": "2026-10-30"
+      "date": "2026-10-30",
+      "updated": "2026-12-22"
     },
     {
       "slug": "tay-du-ky-nhu-mot-project-team-di-qua-81-kiep-nan",
@@ -1315,21 +1323,22 @@
     {
       "slug": "the-trap-of-information-consumption",
       "title": "Cái bẫy học mãi mà chưa làm",
-      "summary": "Đọc thêm tạo cảm giác đang tiến lên, nhưng năng lực chỉ hình thành khi kiến thức đi qua một lần thử cụ thể. Lối ra không phải ngừng đọc, mà là chọn đầu ra trước khi chọn đầu vào, học đúng lúc cần và đếm những việc đã làm thay vì số thứ đã lưu.",
-      "cardSummary": "Chọn đầu ra trước khi chọn đầu vào, để điều đã đọc có một chỗ biến thành việc làm.",
+      "summary": "Đọc một bài 14 lần thì tự tin hơn, nhưng một tuần sau lại nhớ ít hơn người đọc 3 lần rồi tự viết lại. Dấu hiệu của cái bẫy đọc mãi chưa làm và cách bước ra.",
+      "cardSummary": "Chọn đầu ra trước khi chọn đầu vào, để điều đã đọc có chỗ mà dùng.",
       "tags": [
         "Học tập",
         "Trì hoãn",
         "Khẩu phần thông tin"
       ],
       "date": "2026-09-22",
-      "readingMinutes": 4
+      "updated": "2026-12-22",
+      "readingMinutes": 6
     },
     {
       "slug": "the-visual-mba-jason-barron",
-      "title": "The Visual MBA: đọc kinh doanh như một hệ thống phải vận hành được",
-      "summary": "Ghi chú đọc The Visual MBA của Jason Barron qua các mảng lãnh đạo, tài chính, kế toán quản trị, marketing, vận hành, nhân sự, thương lượng, chiến lược, đạo đức, startup, đổi mới, hiệu suất và quản trị toàn cầu. Bài viết giữ lại tinh thần ghi chú gốc: thực tế, hơi vui, ưu tiên công thức có thể áp dụng, và xem kinh doanh như một hệ thống gồm con người, tiền, sản phẩm, thị trường và năng lực triển khai.",
-      "cardSummary": "Một ghi chú gọn về business basics: tiền, người, sản phẩm, vận hành, chiến lược và khả năng triển khai.",
+      "title": "The Visual MBA (Jason Barron): đọc kinh doanh như một hệ thống phải chạy được",
+      "summary": "Ghi chú đọc The Visual MBA của Jason Barron: từ quầy nước chanh phải bán 4.040 cốc tới marketing, tuyển người, gọi vốn, đạo đức và cách doanh nghiệp vận hành.",
+      "cardSummary": "Quầy nước chanh 4.040 cốc và những mảng căn bản của một doanh nghiệp.",
       "tags": [
         "The Visual MBA",
         "Jason Barron",
@@ -1338,13 +1347,15 @@
         "Startup"
       ],
       "date": "2026-10-14",
-      "readingMinutes": 12
+      "updated": "2026-12-22",
+      "readingMinutes": 18
     },
     {
       "slug": "the-world-is-flat-thomas-friedman",
-      "title": "The World Is Flat: thế giới phẳng hơn không có nghĩa là dễ hơn",
-      "summary": "Một ghi chú đọc The World Is Flat của Thomas L. Friedman với góc nhìn hiện đại: toàn cầu hóa, outsourcing, phần mềm, Internet và cộng tác xuyên biên giới làm cơ hội mở rộng hơn, nhưng cũng làm cạnh tranh, kỹ năng, tiếng Anh, kỷ luật tự học và khả năng thích nghi trở nên quan trọng hơn.",
-      "cardSummary": "Thế giới phẳng hơn mở thêm cửa, nhưng người đi qua cửa vẫn cần kỹ năng, ngôn ngữ, kỷ luật và khả năng thích nghi.",
+      "title": "The World Is Flat (Thomas Friedman): thế giới phẳng hơn không có nghĩa là dễ hơn",
+      "summary": "Ghi chú đọc The World Is Flat của Thomas Friedman: mười lực làm phẳng, số liệu 2026 cho thấy thế giới phẳng tới đâu, và người đi làm ở Việt Nam nên chuẩn bị gì.",
+      "readingMinutes": 8,
+      "cardSummary": "Thế giới phẳng tới đâu rồi, và mình nên chuẩn bị gì.",
       "tags": [
         "The World Is Flat",
         "Thomas Friedman",
@@ -1352,7 +1363,8 @@
         "Sự nghiệp",
         "Công nghệ"
       ],
-      "date": "2026-10-24"
+      "date": "2026-10-24",
+      "updated": "2026-12-22"
     },
     {
       "slug": "things-no-one-teaches-you",
@@ -1434,9 +1446,9 @@
     {
       "slug": "ton-ngo-khong-nhan-tai-10x-va-vong-kim-co",
       "title": "Tôn Ngộ Không ở công sở: người 10x cũng cần một “Vòng Kim Cô”",
-      "summary": "Một ghi chép từ tư liệu Tây Du Ký về nhân tài 10x trong công việc: tốc độ và năng lực phá khó có thể cứu cả nhóm, nhưng chỉ thật sự bền khi đi cùng phạm vi tự quyết rõ, cơ chế phản hồi và trách nhiệm làm năng lực ấy lan ra ngoài một người.",
-      "cardSummary": "Đừng kìm người giỏi cho dễ quản; hãy cho họ đường chạy rõ để tốc độ không biến thành rủi ro cho cả nhóm.",
-      "readingMinutes": 7,
+      "summary": "Đường Tăng niệm chú siết đầu Ngộ Không ở tám hồi Tây Du Ký, hiếm khi vì chuyện giết người. Từ đó nghĩ về ranh giới cho người 10x: ít, rõ, vẫn giữ được tốc độ.",
+      "cardSummary": "Đừng kìm người giỏi cho dễ quản. Cho họ đường chạy rõ, và đừng để cả phòng chờ họ.",
+      "readingMinutes": 8,
       "tags": [
         "Tây Du Ký",
         "Tôn Ngộ Không",
@@ -1445,14 +1457,15 @@
         "Ranh giới",
         "Sự nghiệp"
       ],
-      "date": "2026-11-03"
+      "date": "2026-11-03",
+      "updated": "2026-12-22"
     },
     {
       "slug": "truoc-khi-cham-chi-hon-hay-chon-huong-co-don-bay",
       "title": "Trước khi chăm chỉ hơn, hãy chọn hướng có đòn bẩy",
-      "summary": "Một ghi chép về cách để nỗ lực hôm nay không mất sạch sau giờ làm: biến việc lặp thành kỹ năng, tài liệu, danh sách kiểm tra, công cụ và khoảng thở tài chính — những thứ có thể tiếp tục tạo giá trị mà không đòi mình luôn có mặt.",
-      "cardSummary": "Chăm chỉ vẫn cần; câu hỏi đáng tiền hơn là sau một ngày làm việc, mình đã để lại gì cho ngày mai ngoài sự mệt.",
-      "readingMinutes": 6,
+      "summary": "Làm nhiều giờ mà sáng mai chẳng còn lại gì ngoài mệt? Cách đóng gói việc lặp thành tài liệu, checklist, script, và một phép tính xem khi nào thì đáng làm.",
+      "cardSummary": "Sau một ngày làm việc, ngoài sự mệt, còn thứ gì chạy tiếp cho mình ngày mai?",
+      "readingMinutes": 7,
       "tags": [
         "Sự nghiệp",
         "Đòn bẩy",
@@ -1461,7 +1474,8 @@
         "Học tập",
         "Ra quyết định"
       ],
-      "date": "2026-11-10"
+      "date": "2026-11-10",
+      "updated": "2026-12-22"
     },
     {
       "slug": "trust",
@@ -1553,16 +1567,17 @@
     },
     {
       "slug": "work-messages-aggressive-bias",
-      "title": "Vì sao tin nhắn công việc thường nghe sắc hơn ý người gửi",
-      "summary": "Khi nét mặt, giọng nói và hoàn cảnh biến mất khỏi khung chat, người đọc phải tự điền phần còn thiếu — thường bằng cách hiểu căng hơn dự định của người gửi. Có thể bù lại từ hai phía: người viết thêm bối cảnh vừa đủ, người đọc chừa một nhịp trước khi kết luận.",
-      "cardSummary": "Khung chat làm mất giọng nói và nét mặt; thêm bối cảnh khi viết, thêm khoảng thở khi đọc.",
+      "title": "Vì sao tin nhắn công việc hay nghe gắt hơn ý người gửi",
+      "summary": "Chỉ một dấu chấm sau chữ “Ok” cũng đủ làm câu trả lời nghe lạnh đi. Vì sao khung chat hay bị đọc gắt, người gửi nên thêm gì và người đọc nên chừa lại chỗ nào.",
+      "cardSummary": "Khung chat làm mất giọng nói: người viết thêm bối cảnh, người đọc chừa khoảng thở.",
       "tags": [
         "Giao tiếp",
         "Làm việc từ xa",
         "Làm việc nhóm"
       ],
       "date": "2026-09-23",
-      "readingMinutes": 3
+      "updated": "2026-12-22",
+      "readingMinutes": 5
     },
     {
       "slug": "write-to-attend",
@@ -1612,10 +1627,11 @@
     {
       "slug": "su-ro-rang-la-mot-dang-noi-luc",
       "title": "Sự rõ ràng là một dạng nội lực",
-      "summary": "Rõ ràng không làm mọi cuộc trò chuyện dễ chịu ngay lập tức, nhưng giúp người khác biết điều gì đã chắc, điều gì còn bỏ ngỏ và họ có thể dựa vào đâu. Đó là một dạng nội lực yên lặng: không dùng lời mập mờ để giữ thế, không giấu ranh giới sau những câu hứa lửng, và không bắt người khác trả phí bằng việc đoán ý.",
-      "cardSummary": "Rõ ràng là khi lời nói có ranh giới, lời hứa có trọng lượng và người khác không phải trả phí bằng việc đoán ý.",
+      "summary": "Nói rõ thì hết chỗ núp, nên rõ ràng cần nội lực. Vì sao ta hay nói mập mờ, ai trả giá cho nó, và một câu \"Để tôi xem thêm\" viết lại cho rõ thì trông ra sao.",
+      "cardSummary": "Lời nói có ranh giới, lời hứa có trọng lượng, và không ai phải ngồi đoán ý.",
       "date": "2026-11-12",
-      "readingMinutes": 6,
+      "updated": "2026-12-22",
+      "readingMinutes": 5,
       "tags": [
         "Giao tiếp",
         "Minh bạch",
@@ -1629,9 +1645,10 @@
     {
       "slug": "tao-niem-tin-khong-phai-tao-ao-giac",
       "title": "Niềm tin không dựng bằng lời trấn an",
-      "summary": "Người ta không tin lâu vì mình nói chắc. Niềm tin bền hơn khi phần chưa rõ được nói thật, giới hạn được đặt lên bàn, việc nhỏ có bằng chứng và lời hứa lỡ nhịp được sửa cho đàng hoàng.",
-      "cardSummary": "Nói thật phần chưa chắc, làm được việc nhỏ đã hứa và sửa tử tế khi lỡ hẹn: niềm tin thường lớn lên từ những chuyện như vậy.",
+      "summary": "\"Chắc vẫn kịp, mọi người yên tâm\" làm phòng họp dễ thở được mười phút. Cách nói phần chưa chắc, đưa bằng chứng nhỏ, đặt giới hạn và sửa sai khi lỡ hẹn.",
+      "cardSummary": "Nói thật phần chưa chắc, làm việc nhỏ đã hứa, sửa tử tế khi lỡ hẹn.",
       "date": "2026-11-11",
+      "updated": "2026-12-22",
       "readingMinutes": 7,
       "tags": [
         "Niềm tin",
@@ -1646,9 +1663,10 @@
     {
       "slug": "tri-tue-can-duc-hanh",
       "title": "Trí tuệ cần đức hạnh để không hóa thành dao sắc",
-      "summary": "Trí tuệ giúp ta nhìn nhanh hơn, nói thuyết phục hơn và tác động xa hơn; tự nó không chọn hướng. Đức hạnh nằm trong những quyết định rất đời thường: có dùng điểm yếu mình nhìn thấy để thắng hay không, có nói đủ sự thật để người khác tự quyết hay không, và có biến một nhận xét đúng thành điều thật sự hữu ích hay không.",
-      "cardSummary": "Trí tuệ tạo độ sắc; đức hạnh quyết định độ sắc ấy đang phục vụ điều gì và phải dừng ở đâu.",
+      "summary": "Vì sao người xưa đặt đức trước tài? Một chuyện chọn người thừa kế trong Tư trị thông giám, con dao trên bàn bếp và những lựa chọn rất nhỏ ở chỗ làm bây giờ.",
+      "cardSummary": "Trí tuệ tạo độ sắc, đức hạnh quyết định nó phục vụ điều gì và dừng ở đâu.",
       "date": "2026-11-12",
+      "updated": "2026-12-22",
       "readingMinutes": 6,
       "tags": [
         "Đức hạnh",
@@ -1741,10 +1759,11 @@
     {
       "slug": "song-nhieu-vai-va-thay-doi-toan-dien",
       "title": "Sống nhiều vai và cái giá của thay đổi toàn diện",
-      "summary": "Một ghi chú từ hai tập podcast #web5ngay: sống một cuộc đời nhiều vai là học cách đổi vai phù hợp trong từng bối cảnh xã hội và công việc; còn thay đổi toàn diện trong thời gian ngắn thường đòi hỏi ta làm những việc người khác không sẵn lòng làm, từ thay đổi thói quen chăm sóc bản thân đến kỷ luật giảm cân.",
-      "cardSummary": "Trưởng thành là biết đổi vai đúng lúc và chịu làm những việc người khác thường né tránh.",
+      "summary": "Đổi vai khác sống hai mặt ở đâu, và vì sao thay đổi nhanh thường đến từ những việc khá chán. Ghi lại từ hai tập podcast #web5ngay về khả năng tự điều chỉnh.",
+      "cardSummary": "Trưởng thành là biết đổi vai đúng lúc và chịu làm những việc người khác thường né.",
       "date": "2026-10-10",
-      "readingMinutes": 6,
+      "updated": "2026-12-22",
+      "readingMinutes": 8,
       "tags": [
         "#web5ngay",
         "Podcast",
@@ -1760,10 +1779,11 @@
     {
       "slug": "thu-chap-pha-hoc-ma-khong-mac-ket",
       "title": "Thụ, chấp, phá: học mà không mắc kẹt trong cái biết",
-      "summary": "Một ghi chú suy ngẫm về cách học trong thời đại AI: thụ để tiếp nhận, chấp để biến tri thức thành niềm tin có ích, rồi phá để vượt qua chính giới hạn của cái mình từng biết. Bài viết đi qua câu nói \"Mình biết rồi\", knowledge obesity, niềm tin cứng từ kinh nghiệm dài hạn, nhãn dán ban đầu, process decrypt, Ecology check và PAIR framework.",
-      "cardSummary": "Biết nhiều chưa chắc là học sâu; đôi khi cần phá chính cái biết cũ để học tiếp.",
+      "summary": "Thụ là nhận vào, chấp là giữ lại, phá là nới ra đúng lúc. Một cái khung nhỏ để soi câu \"Mình biết rồi\", kèm PAIR, process decrypt và Ecology check khi dùng AI.",
+      "cardSummary": "Biết nhiều chưa chắc là học sâu, có khi phải phá chính cái biết cũ để học tiếp.",
       "date": "2026-10-10",
-      "readingMinutes": 8,
+      "updated": "2026-12-22",
+      "readingMinutes": 11,
       "tags": [
         "Học tập",
         "Tư duy",
@@ -1779,10 +1799,11 @@
     {
       "slug": "ton-trong-nguoi-khac-soi-lai-minh-truoc-khi-phan-xet",
       "title": "Tôn trọng người khác: soi lại mình trước khi phán xét",
-      "summary": "Một ghi chú chiêm nghiệm về sự tôn trọng trong công việc và đời sống: tôn trọng hành trình của người khác, tự soi lại khi mình phán xét, hiểu động lực nơi công sở, dùng feedback theo hướng 3 lời khen 1 góp ý, và quay về Vòng tròn kiểm soát để sửa điều nằm trong tay mình.",
-      "cardSummary": "Tôn trọng người khác cũng là một cách nhìn lại giới hạn, thiên kiến và trách nhiệm của chính mình.",
+      "summary": "\"Hồi đó mình chịu được, sao họ không?\" Vì sao người từng trải lại dễ khắt khe, cách góp ý 3 khen 1 sửa, và phần nào trong chuyện này thật ra nằm ở mình.",
+      "cardSummary": "Trước khi thu nhỏ một người trong đầu mình, thử nới rộng góc nhìn của mình.",
       "date": "2026-10-12",
-      "readingMinutes": 8,
+      "updated": "2026-12-22",
+      "readingMinutes": 10,
       "tags": [
         "Tôn trọng",
         "Suy ngẫm",
