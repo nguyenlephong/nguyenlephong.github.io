@@ -85,10 +85,11 @@
     {
       "slug": "tri-tue-can-duc-hanh",
       "title": "Wisdom Needs Character So It Does Not Become a Sharp Knife",
-      "summary": "A reflective note on why intelligence, skill, and quick judgment need character beside them. Without restraint, care, and responsibility, the same sharp mind that solves problems can also hurt trust, relationships, and the systems around it.",
-      "cardSummary": "A sharp mind is useful only when character helps decide where the edge should point.",
+      "summary": "Why did people once put character before talent? An old story about choosing an heir, a knife on a kitchen table, and the small choices smart people make at work.",
+      "cardSummary": "A sharp mind is useful only when character decides where the edge should point.",
       "date": "2026-11-12",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 6,
       "tags": [
         "Character",
         "Wisdom",
@@ -107,10 +108,11 @@
     {
       "slug": "su-ro-rang-la-mot-dang-noi-luc",
       "title": "Clarity Is a Form of Strength",
-      "summary": "A note on clarity as a quiet form of strength in work and relationships. Clear words, clear boundaries, and clear expectations reduce unnecessary guessing and make trust easier to maintain.",
-      "cardSummary": "Clarity is not cold. It is one way to make trust easier to carry.",
+      "summary": "Clear words leave you fewer places to hide, which is why they take strength. Who pays when we stay vague, and what \"let me think about it\" looks like written clearly.",
+      "cardSummary": "Clear words leave fewer places to hide, and nobody else has to guess.",
       "date": "2026-11-12",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 5,
       "tags": [
         "Communication",
         "Clarity",
@@ -128,11 +130,12 @@
     },
     {
       "slug": "tao-niem-tin-khong-phai-tao-ao-giac",
-      "title": "Trust Is Earned, Not Staged",
-      "summary": "Trust does not require pretending uncertainty has disappeared. It grows when people can see what is known, what is limited, what has been proved, and how a missed promise will be repaired.",
-      "cardSummary": "Name the uncertainty, prove one small thing, keep the next promise, and repair the misses without hiding them.",
+      "title": "Trust doesn't come from reassurance",
+      "summary": "\"We should still be fine\" buys a few seconds of relief. How to state what you don't know, offer a small proof, show the limits, and repair a missed promise.",
+      "cardSummary": "Name the uncertainty, prove one small thing, and repair the misses openly.",
       "date": "2026-11-11",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 6,
       "tags": [
         "Trust",
         "Strategy",
@@ -150,10 +153,10 @@
     },
     {
       "slug": "truoc-khi-cham-chi-hon-hay-chon-huong-co-don-bay",
-      "title": "Before Working Harder, Check Whether the Direction Can Grow",
-      "summary": "A calm career note on why effort needs direction, leverage, and compounding skill. Salary is valuable, but if every unit of income depends only on the next hour of work, people can become tired without becoming freer. The note reflects on linear income, skill assets, reusable systems, and the habit of turning daily work into something that keeps growing after the workday ends.",
-      "cardSummary": "Hard work matters, but the question is whether today’s effort leaves behind skill, systems, and leverage for tomorrow.",
-      "readingMinutes": 7,
+      "title": "Before you work harder, check whether the direction can grow",
+      "summary": "Long hours can leave nothing behind but tiredness. How to turn repeat work into documents, checklists and scripts, and the math for when it pays off.",
+      "cardSummary": "Besides being tired, what will today's work still be doing for you tomorrow?",
+      "readingMinutes": 6,
       "tags": [
         "Career",
         "Leverage",
@@ -163,6 +166,7 @@
         "Decision Making"
       ],
       "date": "2026-11-10",
+      "updated": "2026-12-22",
       "author": "Nguyen Le Phong",
       "topic": "su-nghiep",
       "baseLocale": "en",
@@ -198,9 +202,9 @@
     {
       "slug": "duong-tang-giu-vision-va-trao-quyen",
       "title": "Tang Sanzang Holds the Vision: A Leader Does Not Need to Do Everything, but Must Keep the Direction",
-      "summary": "A reflective note from Journey to the West on Tang Sanzang as a workplace leader: a leader does not have to be the strongest technical operator, but must keep the goal clear, understand each person’s strengths, delegate with trust, verify without micromanaging, and protect shared values when the team goes through pressure.",
-      "cardSummary": "A leader does not need to do everything, but someone must keep the direction steady so strong people do not pull the team apart.",
-      "readingMinutes": 7,
+      "summary": "Tang Sanzang can't fight, can't spot a demon and misses his deadline by eleven years. What he does hold, and how he hands out work, is a useful lesson in leading.",
+      "cardSummary": "A leader can leave the driving to others, but someone must keep the direction steady.",
+      "readingMinutes": 8,
       "tags": [
         "Journey to the West",
         "Tang Sanzang",
@@ -210,6 +214,7 @@
         "Career"
       ],
       "date": "2026-11-04",
+      "updated": "2026-12-22",
       "author": "Nguyen Le Phong",
       "topic": "su-nghiep",
       "baseLocale": "en",
@@ -221,9 +226,9 @@
     {
       "slug": "ton-ngo-khong-nhan-tai-10x-va-vong-kim-co",
       "title": "Sun Wukong at Work: 10x Talent Needs Room to Move and Clear Boundaries",
-      "summary": "A reflective note from Journey to the West on Sun Wukong as a 10x talent at work: enormous problem-solving ability, speed, and networks can save a team, but without boundaries, feedback, and a shared goal, the same talent can become a cultural and operational risk.",
-      "cardSummary": "The strongest person on a team should not be made smaller, but their strength still needs boundaries so talent does not become risk.",
-      "readingMinutes": 7,
+      "summary": "Tang Sanzang tightens the headband in eight chapters of Journey to the West, rarely over an actual killing. What that says about setting limits for a 10x teammate.",
+      "cardSummary": "Don't shrink your strongest person. Give them a clear track, and stop waiting on them.",
+      "readingMinutes": 8,
       "tags": [
         "Journey to the West",
         "Sun Wukong",
@@ -233,6 +238,7 @@
         "Career"
       ],
       "date": "2026-11-03",
+      "updated": "2026-12-22",
       "author": "Nguyen Le Phong",
       "topic": "su-nghiep",
       "baseLocale": "en",
@@ -291,10 +297,10 @@
     },
     {
       "slug": "luu-bi-nhan-tri-noi-cong-so",
-      "title": "Liu Bei and People-Centered Leadership at Work: Trust Must Become Behavior, Not Just Warm Words",
-      "summary": "A reflective note from Three Kingdoms management material on Liu Bei’s people-centered leadership: how trust, humility, and attention to people can hold a team together, while still needing clear boundaries so loyalty and kindness do not blur capability, feedback, or the common good.",
-      "cardSummary": "Trust is the glue of a small team, but without boundaries it can also make management decisions blurry.",
-      "readingMinutes": 7,
+      "title": "Liu Bei and People-Centered Leadership at Work: Trust You Can Point To",
+      "summary": "Liu Bei let his best strategist leave when he could have kept him, then went to war in anger and lost. Two stories about trust and its limits, checked against history.",
+      "cardSummary": "Trust holds a young team together. Boundaries keep it from turning into favoritism.",
+      "readingMinutes": 8,
       "tags": [
         "Three Kingdoms",
         "Liu Bei",
@@ -304,6 +310,7 @@
         "Career"
       ],
       "date": "2026-10-31",
+      "updated": "2026-12-22",
       "author": "Nguyen Le Phong",
       "topic": "su-nghiep",
       "baseLocale": "en",
@@ -314,10 +321,10 @@
     },
     {
       "slug": "tao-thao-phap-tri-trong-van-phong",
-      "title": "Cao Cao and Rule-Based Management at Work: Good Systems Help Teams Stop Managing by Emotion",
-      "summary": "A reflective note from Three Kingdoms management material on Cao Cao’s pragmatic, rule-based style: merit, role fit, operating systems, and clear rules can reduce ambiguity, but discipline must not turn into surveillance, fear, or suspicion.",
-      "cardSummary": "A larger team cannot run on personal warmth alone; it needs clear rules so well-intentioned people do not have to guess every day.",
-      "readingMinutes": 7,
+      "title": "Cao Cao and Rule-Based Management at Work: Less Managing by Mood",
+      "summary": "A sealed order at Hefei, an argument over farm rents and a corps of informers: what the records say about Cao Cao, and where clear rules at work should stop.",
+      "cardSummary": "Good rules spare people the guessing. Rules that run on suspicion teach silence.",
+      "readingMinutes": 9,
       "tags": [
         "Three Kingdoms",
         "Cao Cao",
@@ -327,6 +334,7 @@
         "Career"
       ],
       "date": "2026-10-30",
+      "updated": "2026-12-22",
       "author": "Nguyen Le Phong",
       "topic": "su-nghiep",
       "baseLocale": "en",
@@ -457,10 +465,11 @@
     },
     {
       "slug": "the-world-is-flat-thomas-friedman",
-      "title": "The World Is Flat: A Flatter World Is Not Automatically an Easier One",
-      "summary": "A reading note on Thomas L. Friedman's The World Is Flat through a modern lens: globalization, outsourcing, software, the Internet, and cross-border collaboration make opportunity wider, but they also make competition, skills, English, self-learning discipline, and adaptability more important.",
-      "cardSummary": "A flatter world opens more doors, but walking through them still requires skill, language, discipline, and adaptability.",
+      "title": "The World Is Flat by Thomas Friedman: A Flatter World Is Not an Easier One",
+      "summary": "Reading notes on Thomas Friedman's The World Is Flat: the ten flatteners, what 2026 data says about how flat the world really is, and what to prepare for your career.",
+      "cardSummary": "How flat the world really is, and what to prepare for it.",
       "date": "2026-10-24",
+      "updated": "2026-12-22",
       "readingMinutes": 7,
       "tags": [
         "The World Is Flat",
@@ -677,11 +686,12 @@
     },
     {
       "slug": "the-visual-mba-jason-barron",
-      "title": "The Visual MBA: Reading Business as a System That Has to Run",
-      "summary": "A book reflection on The Visual MBA by Jason Barron, focusing less on business vocabulary and more on seeing a company as an operating system of customers, money, people, positioning, execution, and feedback loops.",
-      "cardSummary": "Business becomes easier to understand when it is seen as a system that must actually run, not a pile of impressive terms.",
+      "title": "The Visual MBA by Jason Barron: Reading Business as a System That Has to Run",
+      "summary": "Reading notes on The Visual MBA by Jason Barron, from a lemonade stand that must sell 4,040 cups to marketing, hiring, raising money, ethics and strategy.",
+      "cardSummary": "A lemonade stand, 4,040 cups, and the basic parts of a business.",
       "date": "2026-10-14",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 16,
       "tags": [
         "The Visual MBA",
         "Jason Barron",
@@ -724,10 +734,11 @@
     {
       "slug": "hanh-phuc-nhan-vien-den-tu-ket-qua",
       "title": "Employee Happiness Often Starts with Meaningful Results",
-      "summary": "A workplace reflection on employee happiness as something deeper than perks or cheerful language. People often feel better at work when their effort leads to meaningful progress, clear contribution, and results they can trust.",
-      "cardSummary": "People do not only need comfort at work. They also need to see that their effort matters.",
+      "summary": "Do good relationships or clear results make people happy at work? Where the two R's come from, what the data says, and how to tie a goal to today's work.",
+      "cardSummary": "Good relationships make work easier. Clear results show people they matter.",
       "date": "2026-10-12",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 8,
       "tags": [
         "Career",
         "Employee Happiness",
@@ -748,10 +759,11 @@
     {
       "slug": "ton-trong-nguoi-khac-soi-lai-minh-truoc-khi-phan-xet",
       "title": "Respecting Others: Looking Back at Myself Before Judging",
-      "summary": "A reflection on respect as the habit of checking our own assumptions before turning another person into a conclusion. Good feedback and good leadership both require this pause.",
-      "cardSummary": "Respect begins in the small pause before judgment becomes a story about someone else.",
+      "summary": "\"I got through it, so why can't they?\" Why experience can make us harsher, how to give three compliments and one suggestion, and which part of the judgment is mine.",
+      "cardSummary": "Before making someone smaller in my mind, I should make my own view larger.",
       "date": "2026-10-12",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 9,
       "tags": [
         "Respect",
         "Reflection",
@@ -772,10 +784,11 @@
     {
       "slug": "thu-chap-pha-hoc-ma-khong-mac-ket",
       "title": "Receive, Hold, Break: Learning Without Getting Trapped by What I Know",
-      "summary": "A reflection on learning as a cycle: receive knowledge with humility, hold it long enough to practice, and break from it when context changes. The point is not to collect beliefs, but to keep thinking alive.",
-      "cardSummary": "Good learning is not only absorbing knowledge. It is knowing when to practice it and when to loosen it.",
+      "summary": "Receive, hold, break (thụ, chấp, phá) is a small frame for the moment you think \"I already know this\", with PAIR and an ecology check for working with AI.",
+      "cardSummary": "Knowing a lot is not learning deeply. Sometimes you have to break what you know.",
       "date": "2026-10-10",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 10,
       "tags": [
         "Learning",
         "Thinking",
@@ -796,10 +809,11 @@
     {
       "slug": "song-nhieu-vai-va-thay-doi-toan-dien",
       "title": "Living Many Roles and the Cost of Whole-Life Change",
-      "summary": "A reflection on trying to change many areas of life at once while carrying different social roles. Growth is real, but it has a cost in attention, energy, relationships, and recovery.",
-      "cardSummary": "Changing your whole life sounds inspiring until you count the roles that still need care every day.",
+      "summary": "Where changing roles ends and being two-faced begins, and why fast change is usually built from dull choices. Notes from two podcast episodes on adjusting yourself.",
+      "cardSummary": "Change roles at the right time, and do the dull work other people would rather skip.",
       "date": "2026-10-10",
-      "readingMinutes": 4,
+      "updated": "2026-12-22",
+      "readingMinutes": 7,
       "tags": [
         "Podcast",
         "Self Development",
@@ -1130,11 +1144,12 @@
     },
     {
       "slug": "lam-viec-bang-cai-tam-va-su-chu-dong",
-      "title": "Work With Care: Becoming Worth Trust Before Asking for Bigger Roles",
-      "summary": "A grounded reflection on work principles: contribution over passive presence, becoming worth the money before chasing only money, learning from every role, handling frustration as data, working with care, and building a sustainable career without glorifying overwork.",
-      "cardSummary": "A calm note on responsibility, ownership, learning value, and sustainable work ethic.",
+      "title": "Work with care: earn trust before you ask for a bigger role",
+      "summary": "Plenty of career advice is right at the core and too harsh in the telling. I keep the core and rewrite the rest: contribution, pay, frustration, heart, rest.",
+      "cardSummary": "Keeping the core of some harsh career advice, and rewriting the rest.",
       "date": "2026-10-05",
-      "readingMinutes": 10,
+      "updated": "2026-12-22",
+      "readingMinutes": 7,
       "tags": [
         "Career",
         "Work Ethic",
@@ -2623,11 +2638,12 @@
     },
     {
       "slug": "play-the-game",
-      "title": "Play the Game",
-      "summary": "The best way to get good at the game is to play it. No amount of watching from the sidelines, studying the rulebook, or rehearsing in your head substitutes for the feel of the ball, the pressure of the moment, the corrections you only learn on the field. Strategy without play is a map of a country you never visit.",
+      "title": "Play the Game: You Get Good by Getting on the Field",
+      "summary": "People who watched a moonwalk 20 times expected to dance it better, and did no better. Why watching, rules and planning are the warm-up, and playing is the game.",
       "cardSummary": "Strategy without play is a beautifully drawn map of a country you never visit.",
       "date": "2026-08-26",
-      "readingMinutes": 2,
+      "updated": "2026-12-22",
+      "readingMinutes": 3,
       "tags": [
         "Action",
         "Learning by Doing",
@@ -2887,10 +2903,11 @@
     {
       "slug": "the-trap-of-information-consumption",
       "title": "When Information Consumption Replaces Action",
-      "summary": "A common risk in learning: the input keeps flowing, the shelf keeps filling, yet nothing turns into capability. It feels like learning — which is exactly why it is hard to notice from inside. Symptoms, causes, and the way out: set implementation intentions, prefer just-in-time learning, and track actions taken instead of inputs consumed.",
-      "cardSummary": "It feels like learning, which is why it needs one small action to become real.",
+      "summary": "Students who reread a passage 14 times felt surest and remembered least a week later. How to spot reading that never becomes doing, and how to get out of it.",
+      "cardSummary": "It feels like learning, which is why the trap is so hard to see from inside.",
       "date": "2026-09-22",
-      "readingMinutes": 2,
+      "updated": "2026-12-22",
+      "readingMinutes": 4,
       "tags": [
         "Learning",
         "Procrastination",
@@ -3018,10 +3035,11 @@
     {
       "slug": "work-messages-aggressive-bias",
       "title": "Why Work Messages Can Feel Sharper Than Intended",
-      "summary": "The same words that land softly across a table can arrive with an unintended edge in a chat box. With no face or tone to lean on, the mind fills the vacuum with its least generous guess. Since the bias is predictable, offset it from both sides: send messages with context, and read messages with a little more room.",
+      "summary": "A period after a one-word reply can be enough to make it read colder. Why chat messages feel sharper than intended, and what the sender and the reader can each do.",
       "cardSummary": "A terse “ok” often means someone is busy, not that they are upset with you.",
       "date": "2026-09-23",
-      "readingMinutes": 2,
+      "updated": "2026-12-22",
+      "readingMinutes": 4,
       "tags": [
         "Communication",
         "Remote Work",
