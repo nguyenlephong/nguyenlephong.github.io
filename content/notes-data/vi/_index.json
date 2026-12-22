@@ -109,26 +109,30 @@
     {
       "slug": "anchoring-on-tool-capability-limits-the-mind",
       "title": "Đừng để công cụ giới hạn cách mình nghĩ",
-      "summary": "Một app nhanh hơn hay một framework sắc hơn chỉ giúp được khi nó phục vụ đúng phần tư duy bên dưới. Ghi chú này nhắc mình cầm công cụ lỏng tay hơn: dùng như một thử nghiệm, bóc về first principles khi cần, và rời đi khi công cụ bắt đầu biến thành cái trần của cách mình nghĩ.",
-      "cardSummary": "Công cụ tốt nên mở rộng cách mình nghĩ, không nên trở thành cái trần mới.",
+      "summary": "Trẻ 5 tuổi dùng cái hộp theo cách mới nhanh hơn trẻ 7 tuổi. Hiện tượng cố định chức năng nói gì về công cụ ta dùng mỗi ngày, và cách cầm chúng lỏng tay hơn.",
+      "readingMinutes": 5,
+      "cardSummary": "Một công cụ bạn không bỏ được đã thành cái trần cho cách bạn nghĩ.",
       "tags": [
         "Công cụ",
         "Tư duy",
         "Tư duy nguyên lý gốc"
       ],
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "updated": "2026-12-22"
     },
     {
       "slug": "articulation-skill",
-      "title": "Kỹ năng diễn đạt",
-      "summary": "Diễn đạt là sự kiểm chứng tối hậu của tư duy: nếu bạn không đặt được một ý tưởng thành lời — khi viết, khi nói, hay trong một prompt — thì hoặc ý nghĩ chưa từng được kết luận, hoặc bạn chưa thật sự hiểu nó. Cảm giác dễ chịu 'mình hiểu rồi' sống vô hạn trong đầu, vì cái đầu không bao giờ đòi các mảnh phải khớp nhau. Trang giấy thì có.",
-      "cardSummary": "Diễn đạt không chỉ ghi lại suy nghĩ; nó giúp suy nghĩ đi tới đoạn kết rõ hơn.",
+      "title": "Kỹ năng diễn đạt: viết ra được mới biết mình hiểu tới đâu",
+      "summary": "Cảm giác \"mình hiểu rồi\" sống rất lâu trong đầu, cho tới lúc phải viết ra. Thí nghiệm tự chấm điểm ở Yale, con vịt cao su và bốn câu hỏi để tự kiểm tra.",
+      "readingMinutes": 5,
+      "cardSummary": "Viết ra là cách nhanh nhất để biết mình hiểu thật hay chỉ thấy quen.",
       "tags": [
         "Viết",
         "Tư duy",
         "Giao tiếp"
       ],
-      "date": "2026-08-05"
+      "date": "2026-08-05",
+      "updated": "2026-12-22"
     },
     {
       "slug": "atomic-habits-james-clear",
@@ -148,10 +152,10 @@
     },
     {
       "slug": "bat-gioi-sa-tang-bach-long-ma-nhung-vai-tham-lang-trong-team",
-      "title": "Bát Giới, Sa Tăng và Bạch Long Mã: những vai thầm lặng giữ nhóm khỏi đứt nhịp",
-      "summary": "Một ghi chép từ tư liệu Tây Du Ký về ba kiểu đóng góp dễ bị bỏ qua trong công việc: người làm căn phòng bớt căng, người giữ vận hành đều và phần hạ tầng chỉ được nhớ tới khi hỏng — cùng câu hỏi làm sao để sự chăm chỉ ngày càng có chiều sâu.",
-      "cardSummary": "Có đóng góp chỉ hiện ra khi người làm nó vắng mặt: không khí nặng hơn, thông tin đứt hơn và phần việc nhỏ bắt đầu rơi xuống sàn.",
-      "readingMinutes": 7,
+      "title": "Bát Giới, Sa Tăng và Bạch Long Mã: những vai ít được ghi công trong team",
+      "summary": "Đọc lại Tây Du Ký để thấy ba kiểu đóng góp hay bị quên trong team: người nhận việc bẩn, người giữ lời hứa với nhau và phần hạ tầng chỉ được nhắc tới khi hỏng.",
+      "cardSummary": "Hồi 30, con ngựa trắng bày cách cứu cả đoàn mà không ai khen. Team bạn có ai như vậy?",
+      "readingMinutes": 13,
       "tags": [
         "Tây Du Ký",
         "Bát Giới",
@@ -160,7 +164,8 @@
         "Làm việc nhóm",
         "Sự nghiệp"
       ],
-      "date": "2026-11-03"
+      "date": "2026-11-03",
+      "updated": "2026-12-22"
     },
     {
       "slug": "bay-thoi-quen-hieu-qua-stephen-covey",
@@ -209,15 +214,17 @@
     },
     {
       "slug": "code-run-on-people",
-      "title": "Code vẫn cần con người hiểu",
-      "summary": "AI agent có thể viết và đọc nhiều phần code hơn trước, nhưng điều đó không làm con người biến mất khỏi hệ thống. Ghi chú này nhìn lại câu nói “code viết cho người đọc”: có lẽ phần cần rõ ràng đang dịch lên một tầng cao hơn, từ từng dòng implementation sang prompt, spec, context và quyết định kiến trúc.",
-      "cardSummary": "AI có thể viết code, nhưng con người vẫn cần viết rõ bối cảnh, ý định và trade-off.",
+      "title": "Khi AI viết code, con người còn cần đọc gì?",
+      "summary": "AI viết ngày càng nhiều code, nhưng câu \"chương trình viết cho người đọc\" vẫn đúng, chỉ dịch lên một tầng: prompt, spec, quyết định kiến trúc và lý do đằng sau.",
+      "readingMinutes": 4,
+      "cardSummary": "AI viết nhiều code hơn. Thứ người viết cho người đọc đã dịch lên tầng ý định.",
       "tags": [
         "Kỹ thuật phần mềm",
         "AI",
         "Code dễ đọc"
       ],
-      "date": "2026-09-09"
+      "date": "2026-09-09",
+      "updated": "2026-12-22"
     },
     {
       "slug": "completeness-learning-bias",
@@ -483,27 +490,31 @@
     },
     {
       "slug": "human-vs-ai-brain-elasticity",
-      "title": "Điều con người vẫn hơn AI: khả năng tự mềm dẻo và học tiếp",
-      "summary": "AI hiện đại có thể nhanh và rộng, nhưng bộ não người vẫn có một lợi thế nền tảng: nó tự tinh chỉnh qua từng lần sống, học, nhớ và kết nối ý tưởng. Ghi chú này so sánh weights đóng băng sau huấn luyện với tâm trí luôn mềm dẻo, để nhắc mình rằng khả năng học tiếp vẫn là phần rất đáng quý của con người.",
-      "cardSummary": "AI giữ weights sau huấn luyện; con người vẫn tự chỉnh mình qua từng lần sống và học.",
+      "title": "Vì sao AI đóng băng weights còn não người vẫn học tiếp",
+      "summary": "Weights của AI đứng yên sau train, một phần vì mạng nơ-ron học tiếp dễ quên cái cũ. Não người tự chỉnh mỗi lần dùng và giữ phần quan trọng, miễn còn dùng.",
+      "readingMinutes": 6,
+      "cardSummary": "AI đóng băng weights sau train. Não người tự chỉnh khi dùng, và phai khi bỏ.",
       "tags": [
         "AI",
         "Bộ não",
         "Học tập"
       ],
-      "date": "2026-08-30"
+      "date": "2026-08-30",
+      "updated": "2026-12-22"
     },
     {
       "slug": "indecisiveness",
-      "title": "Khi cân nhắc quá nhiều làm mình đứng yên",
-      "summary": "Có lúc bảng pros-cons không giúp mình rõ hơn, mà chỉ thêm nhiều cách để các lựa chọn trông ngang nhau. Ghi chú này nói về những khoảnh khắc chọn một hướng đủ tốt còn nhẹ hơn việc tiếp tục tối ưu trong đầu, và vì sao cam kết đôi khi là cách duy nhất để có thêm dữ kiện thật.",
-      "cardSummary": "Có lúc chọn một hướng đủ tốt dạy mình nhiều hơn việc đứng yên để tìm lựa chọn hoàn hảo.",
+      "title": "Do dự: khi bảng ưu nhược điểm làm mình đứng yên",
+      "summary": "Khi bảng ưu nhược điểm chỉ làm mình xoay vòng: nghiên cứu về người luôn tìm cái tốt nhất thật ra nói gì, cửa một chiều, cửa hai chiều và luật mười phút.",
+      "readingMinutes": 4,
+      "cardSummary": "Có lúc chính bảng ưu nhược điểm giữ mình đứng yên. Hỏi trước: cửa này quay lại được không?",
       "tags": [
         "Ra quyết định",
         "Nghĩ quá nhiều",
         "Hành động"
       ],
-      "date": "2026-08-28"
+      "date": "2026-08-28",
+      "updated": "2026-12-22"
     },
     {
       "slug": "inductive-and-deductive-thinking",
@@ -614,15 +625,17 @@
     },
     {
       "slug": "modal-thinking",
-      "title": "Tư duy theo chế độ — tách quyết định khỏi thực thi",
-      "summary": "Giữ việc quyết định và việc thực thi trong hai chế độ tách biệt, và đừng bao giờ để chúng chạy cùng lúc. Trong chế độ quyết định, dựa vào lịch sử của chính mình và nhớ rằng một lựa chọn tùy ý vẫn hơn một lựa chọn bốc đồng. Trong chế độ thực thi, không còn gì để cân nhắc — phán xét nước đi là việc của chế độ quyết định, sau này, với cái đầu nguội.",
-      "cardSummary": "Tách quyết định khỏi thực thi giúp mình bớt kéo một việc theo hai hướng cùng lúc.",
+      "title": "Tư duy theo chế độ: quyết xong thì làm, đừng vừa làm vừa quyết lại",
+      "summary": "Tách chế độ quyết định khỏi chế độ thực thi: thí nghiệm của Gollwitzer nói gì, khi nào được dừng giữa chừng, và một đoạn ghi chú ngắn để khỏi quyết lại mãi.",
+      "readingMinutes": 5,
+      "cardSummary": "Quyết xong thì làm. Ghi sẵn điều kiện mở lại, để việc đánh giá cho lúc đầu đã nguội.",
       "tags": [
         "Ra quyết định",
         "Tập trung",
         "Kỷ luật"
       ],
-      "date": "2026-08-26"
+      "date": "2026-08-26",
+      "updated": "2026-12-22"
     },
     {
       "slug": "nha-gia-kim-paulo-coelho",
@@ -706,9 +719,9 @@
     },
     {
       "slug": "nhung-cau-noi-nhat-duoc-tren-duong",
-      "title": "Những câu nói nhặt được trên đường: một bộ não thứ hai để tự nhắc mình",
-      "summary": "Một ghi chú chiêm nghiệm từ những câu nói, thành ngữ và mẩu quan sát nhặt được từ nhiều nguồn: nói ít làm rõ, chọn môi trường học, đi qua nghịch cảnh, sống bớt diễn, giữ ranh giới với người khác, và lãnh đạo bằng khả năng truyền cảm hứng thay vì chỉ ép người khác làm.",
-      "cardSummary": "Một bản đồ nhỏ để nhớ lại những câu nói đời thường mà mình muốn đem theo khi làm việc, học và sống.",
+      "title": "Những câu nói hay nhặt được trên đường, và ai thật sự đã nói chúng",
+      "summary": "Những câu nói hay về cuộc sống, kèm nguồn gốc thật: câu máy bay ngược gió chẳng có bằng chứng là của Henry Ford, còn câu đạp xe thì Einstein viết thật.",
+      "cardSummary": "Những câu nói hay mình mang theo, và ai thật sự đã nói ra chúng.",
       "tags": [
         "Suy ngẫm",
         "Bộ não thứ hai",
@@ -718,7 +731,8 @@
         "Phát triển bản thân"
       ],
       "date": "2026-10-16",
-      "readingMinutes": 11
+      "updated": "2026-12-22",
+      "readingMinutes": 25
     },
     {
       "slug": "perfect-tools-syndrome",
@@ -762,39 +776,45 @@
     },
     {
       "slug": "programming-abstractions",
-      "title": "Các tầng trừu tượng trong lập trình",
-      "summary": "Mỗi tầng trừu tượng là một giả định: nếu đúng chỗ, các thay đổi sau này xếp lên sạch hơn; nếu đến quá sớm, mọi thay đổi đặt lên nó đều khó gánh hơn. Cảm giác thỏa mãn khi đặt tên được mọi thứ là có thật — và chính điều đó khiến nó cần sự tiết chế. Khái quát hóa code chuyên biệt về sau thường dễ hơn gỡ rối một thiết kế trừu tượng quá đà.",
-      "cardSummary": "Mỗi abstraction là một giả định; càng sớm càng cần khiêm tốn với giả định đó.",
+      "title": "Abstraction là một ván cược: đừng trừu tượng hoá quá sớm",
+      "summary": "Mỗi abstraction là một ván cược. Thắng thì thay đổi sau xếp lên dễ, thua thì sửa gì cũng khó. Vì sao abstraction sớm tốn kém, và cách lùi lại khi lỡ cược sai.",
+      "readingMinutes": 5,
+      "cardSummary": "Mỗi abstraction là một ván cược. Cược càng sớm càng nên khiêm tốn.",
       "tags": [
         "Kỹ thuật phần mềm",
         "Trừu tượng hóa",
         "Thiết kế code"
       ],
-      "date": "2026-08-24"
+      "date": "2026-08-24",
+      "updated": "2026-12-22"
     },
     {
       "slug": "programming-beacons",
-      "title": "Những tín hiệu nhỏ giúp code dễ đọc hơn",
-      "summary": "Code dễ đọc không chỉ nhờ comment dài hay tài liệu đầy đủ. Nhiều khi nó đến từ những tín hiệu rất nhỏ: tên biến, cấu trúc, cách đặt hàm, những dấu hiệu giúp người sau đoán đúng bối cảnh trước khi truy vết chi tiết. Ghi chú này gọi chúng là những ngọn hải đăng trong code.",
-      "cardSummary": "Tên gọi và cấu trúc tốt là những ngọn đèn nhỏ giúp người đọc code đi đúng hướng.",
+      "title": "Beacon trong code: tên biến tốt giúp người sau đọc nhanh hơn",
+      "summary": "Thấy chữ node là đoán được code đang duyệt một cái cây. Nghiên cứu gọi những manh mối đó là beacon. Chúng giúp ai, và chuyện gì xảy ra khi cái tên nói dối.",
+      "readingMinutes": 4,
+      "cardSummary": "Tên tốt cho người sau đoán đúng code làm gì. Tên sai thì đoán sai mà không biết.",
       "tags": [
         "Kỹ thuật phần mềm",
         "Code dễ đọc",
         "Đặt tên"
       ],
-      "date": "2026-08-24"
+      "date": "2026-08-24",
+      "updated": "2026-12-22"
     },
     {
       "slug": "purpose-of-highlights",
-      "title": "Highlight để làm gì?",
-      "summary": "Highlight dễ cho cảm giác mình đang học, nhưng nếu không quay lại dùng, nó chỉ là một lớp màu đẹp trên trang. Ghi chú này hỏi lại ba điều đơn giản: vì sao mình highlight, highlight loại ý nào, và đoạn đó sẽ dẫn tới hành động, câu hỏi hay lần dùng lại nào sau này.",
-      "cardSummary": "Highlight chỉ có giá trị khi nó còn dẫn tới một hành động, một câu hỏi hoặc một lần dùng lại.",
+      "title": "Highlight khi đọc sách để làm gì?",
+      "summary": "Tô vàng kín sách mà chẳng mở lại lần nào? Nghiên cứu xếp highlight vào nhóm cách học ít hiệu quả. Hai loại highlight đáng giữ, và việc nên làm với từng loại.",
+      "readingMinutes": 4,
+      "cardSummary": "Highlight chỉ đáng giá khi nó dẫn tới một câu hỏi, một việc làm hay một lần dùng lại.",
       "tags": [
         "Đọc sách",
         "Ghi chú",
         "Học tập"
       ],
-      "date": "2026-08-23"
+      "date": "2026-08-23",
+      "updated": "2026-12-22"
     },
     {
       "slug": "questions-before-marriage",
@@ -925,15 +945,17 @@
     },
     {
       "slug": "sense",
-      "title": "Trực giác",
-      "summary": "Ngoài năm giác quan còn một tín hiệu bên trong bừng lên khi bộ não tự cảm nhận chính nó — một chớp lóe phi ngôn từ, đến trước khi bạn kịp có lời cho nó. Những trực giác ấy là nhiều năm kinh nghiệm được nén lại: suy luận thì đắt như inference với đầy đủ ngữ cảnh, trực giác thì rẻ như một mô hình đã luyện trả lời từ trọng số. Nhưng hành động luôn đi trước trực giác, không bao giờ ngược lại.",
-      "cardSummary": "Trực giác là tín hiệu nén từ trải nghiệm; đáng nghe, nhưng vẫn cần được kiểm chứng.",
+      "title": "Trực giác là kinh nghiệm được nén lại: khi nào nên tin nó",
+      "summary": "Trực giác là kinh nghiệm đã nén, rẻ như model trả lời từ weights. Kahneman và Klein chỉ ra lúc nào nên tin nó, và vì sao cảm giác chắc chắn chưa chứng minh gì.",
+      "readingMinutes": 6,
+      "cardSummary": "Trực giác là kinh nghiệm đã nén. Tin được khi việc có quy luật và phản hồi nhanh.",
       "tags": [
         "Trực giác",
         "Kinh nghiệm",
         "Tự nhận thức"
       ],
-      "date": "2026-08-21"
+      "date": "2026-08-21",
+      "updated": "2026-12-22"
     },
     {
       "slug": "seven-laws-of-doing-great-things",
@@ -1129,15 +1151,17 @@
     },
     {
       "slug": "the-cost-of-delayed-action",
-      "title": "Cái giá của việc trì hoãn hành động",
-      "summary": "Khoảnh khắc một ý tưởng nảy ra là lúc động lực hữu cơ của nó cao nhất — từ đó nó phân rã, thường nhanh hơn ta tưởng. Trì hoãn không ướp một việc trong hổ phách; nó để điện tích rò rỉ dần. Cách giảm thiểu: một hành động tượng trưng, bước nhỏ nhất phá vỡ ma sát tĩnh và cho động lực một chỗ bám.",
-      "cardSummary": "Trì hoãn không giữ nguyên động lực; nó để điện tích của ý tưởng rò đi từng chút.",
+      "title": "Cái giá của trì hoãn: vì sao việc để lâu trong todo càng khó bắt đầu",
+      "summary": "Vì sao một dòng todo để lâu đọc lên như bài tập của người khác: nghiên cứu về mình của tương lai, chỗ ý này chưa đúng, và hành động tượng trưng để bắt đầu.",
+      "readingMinutes": 5,
+      "cardSummary": "Trì hoãn không giữ việc tươi nguyên, nó để điện tích rò ra từng chút.",
       "tags": [
         "Trì hoãn",
         "Năng suất",
         "Hành động"
       ],
-      "date": "2026-08-18"
+      "date": "2026-08-18",
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-foundation-comes-first",
@@ -1220,15 +1244,17 @@
     },
     {
       "slug": "the-physics-laws-of-life",
-      "title": "Những quy luật vật lý của cuộc sống",
-      "summary": "Vài khuôn mẫu lặp lại đáng tin tới mức chúng giống định luật vật lý hơn lời khuyên: quán tính (khởi động tốn hơn duy trì), trọng lực (nhắm nhỉnh hơn năng lực hiện tại một chút), entropy (bỏ mặc là mọi thứ rã ra — trật tự cần năng lượng liên tục), và sóng (đáy thấp chính là thứ làm nên đỉnh cao).",
-      "cardSummary": "Một vài quy luật của thói quen và công việc lặp lại chắc đến mức giống vật lý đời thường.",
+      "title": "Những quy luật vật lý của cuộc sống: quán tính, entropy và vùng vừa sức",
+      "summary": "Quán tính, trọng lực, entropy và sóng áp vào thói quen, công việc, kèm phần vật lý thật: vì sao khởi động khó là do ma sát, và mốc đúng 85% từ đâu mà ra.",
+      "readingMinutes": 7,
+      "cardSummary": "Bốn ẩn dụ vật lý cho thói quen và công việc, và chỗ mỗi ẩn dụ hết khớp.",
       "tags": [
         "Mô hình tư duy",
         "Thói quen",
         "Bài học cuộc sống"
       ],
-      "date": "2026-08-04"
+      "date": "2026-08-04",
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-quiet-art-of-letting-go",
@@ -1341,15 +1367,17 @@
     },
     {
       "slug": "thinking-and-doing-rhythm",
-      "title": "Nhịp giữa suy nghĩ và hành động",
-      "summary": "Ta nghĩ nhanh hơn ta làm — tâm trí phóng trước ba nước trong khi đôi tay còn ở bước một, và khoảng hở ấy có thể khiến ta tưởng mọi thứ đang sai dù chưa chắc vậy. Nhịp thực dụng: nghĩ vừa đủ để làm, làm, rồi nghĩ tiếp với những gì vừa học được. Nghĩ mà không làm là tưởng tượng; làm mà không nghĩ là bốc đồng; năng lực hành động là sự hợp nhất của cả hai.",
-      "cardSummary": "Một vòng nghĩ-làm dạy nhiều hơn nhiều vòng chỉ nghĩ trong đầu.",
+      "title": "Nhịp nghĩ và làm: nghĩ vừa đủ, làm, rồi nghĩ tiếp",
+      "summary": "Sinh viên đoán 33,9 ngày nộp khoá luận, thực tế mất 55,5. Vì sao kế hoạch trong đầu trôi xa thực tế, và nhịp nghĩ vừa đủ, làm, rồi nghĩ tiếp chạy ra sao.",
+      "readingMinutes": 4,
+      "cardSummary": "Một vòng nghĩ rồi làm dạy nhiều hơn mười vòng chỉ nghĩ trong đầu.",
       "tags": [
         "Hành động",
         "Năng suất",
         "Chủ động"
       ],
-      "date": "2026-08-17"
+      "date": "2026-08-17",
+      "updated": "2026-12-22"
     },
     {
       "slug": "thinking-excuses",
@@ -1485,15 +1513,17 @@
     },
     {
       "slug": "why-taking-notes",
-      "title": "Tại sao phải ghi chú?",
-      "summary": "Một chồng ghi chú bạn không bao giờ quay lại chỉ là một kiểu bừa bộn gọn gàng hơn. Ghi chú xứng đáng tồn tại vì một lý do khiêm tốn hơn: tâm trí tuyệt vời ở việc nghĩ và tệ hại ở việc lưu. Một ghi chú tốt lập trình cho phiên bản tương lai của bạn và mang tiếp những gì bạn từng hiểu — và tay nghề của ghi chú quyết định bao nhiêu phần bị mất trong cú chuyển giao ấy.",
-      "cardSummary": "Tâm trí giỏi suy nghĩ hơn lưu trữ; ghi chú tốt là một cách đỡ tải khiêm tốn.",
+      "title": "Vì sao nên ghi chú, dù lúc đó chắc mình sẽ nhớ",
+      "summary": "Đầu mình giỏi nghĩ nhưng dở lưu. Ghi chú đáng viết khi nó bàn giao lý do và ngữ cảnh cho chính bạn của vài tháng sau. Kèm mẫu bốn dòng để dùng ngay tuần này.",
+      "readingMinutes": 5,
+      "cardSummary": "Đầu giỏi nghĩ mà dở lưu. Ghi chú tốt là lần bàn giao cho chính bạn vài tháng sau.",
       "tags": [
         "Ghi chú",
         "Trí nhớ",
         "Quản lý tri thức"
       ],
-      "date": "2026-08-06"
+      "date": "2026-08-06",
+      "updated": "2026-12-22"
     },
     {
       "slug": "work-messages-aggressive-bias",
@@ -1510,15 +1540,17 @@
     },
     {
       "slug": "write-to-attend",
-      "title": "Viết để chú tâm",
-      "summary": "Một kiểu viết mà trang giấy không phải đích đến — chính việc viết mới là. Ghi chú thoáng qua, nét vẽ nguệch ngoạc, chữ viết trên tablet: cốt lõi là sự hiện diện, để một phần trong bạn chủ động vươn về phía ý nghĩ. Bắt đầu không ma sát, dùng xong là bỏ — xử lý chúng, rồi vứt đi.",
-      "cardSummary": "Trang giấy không phải đích đến; hành động viết mới là cách kéo sự chú ý trở về.",
+      "title": "Viết để chú tâm: ghi chú nháp viết xong là bỏ",
+      "summary": "Có kiểu viết chỉ để đầu óc ở lại với ý nghĩ: ghi nháp trên giấy, lọc trong một hai ngày rồi bỏ. Kèm chuyện nghiên cứu ghi tay nổi tiếng không lặp lại được.",
+      "readingMinutes": 4,
+      "cardSummary": "Ghi nháp để đầu óc ở lại với ý nghĩ. Lọc trong một hai ngày, rồi vứt.",
       "tags": [
         "Viết",
         "Chú tâm",
         "Hiện diện"
       ],
-      "date": "2026-08-10"
+      "date": "2026-08-10",
+      "updated": "2026-12-22"
     },
     {
       "slug": "write-to-understand-and-transfer",
@@ -1602,11 +1634,12 @@
     },
     {
       "slug": "binh-phap-nhin-thau-con-nguoi",
-      "title": "Binh pháp cao nhất không phải đánh trận. Mà là nhìn thấu con người.",
-      "summary": "Một ghi chú chiêm nghiệm về cách đọc nhân tính trong các mối quan hệ: mong muốn, nỗi sợ, cảm xúc, lợi ích, đường lui, lòng tin, ranh giới và nghệ thuật giữ thế.",
-      "cardSummary": "Nhìn con người rõ hơn không phải để lạnh lùng hơn, mà để tin chậm, giữ ranh giới và bớt bị cảm xúc kéo khỏi đại cục.",
+      "title": "Binh pháp Tôn Tử dạy gì về chuyện nhìn thấu con người",
+      "summary": "Câu gốc của Tôn Tử là \"trăm trận không nguy\", chưa từng hứa trăm trận trăm thắng. Đọc lại binh pháp để hiểu người: họ muốn gì, sợ mất gì, còn lối ra nào.",
+      "cardSummary": "Tôn Tử viết \"trăm trận không nguy\". Hiểu người để khỏi bất ngờ, chừa cho họ lối ra.",
       "date": "2026-10-16",
-      "readingMinutes": 6,
+      "updated": "2026-12-22",
+      "readingMinutes": 13,
       "tags": [
         "Nhân tính",
         "Mối quan hệ",
@@ -1621,11 +1654,12 @@
     },
     {
       "slug": "echology-check",
-      "title": "Echology check: kiểm tra một ý tưởng trước khi nó làm lệch cả hệ sinh thái",
-      "summary": "Một ghi chú suy ngẫm về Echology check: cách kiểm tra một cách làm mới không chỉ bằng tốc độ hay hiệu quả trước mắt, mà bằng tác động của nó lên hệ sinh thái xung quanh: con người, kỹ năng, trách nhiệm, niềm tin, dữ liệu, gia đình và nhịp sống dài hạn.",
-      "cardSummary": "Một cách dừng lại trước khi tối ưu một việc nhỏ nhưng vô tình làm lệch cả hệ thống lớn hơn.",
+      "title": "Ecology check: hỏi gì trước khi một cách làm mới làm lệch mọi thứ quanh nó",
+      "summary": "Ecology check là nhịp dừng trước khi áp dụng một công cụ hay thói quen mới: nó giúp ai, làm khó ai, giấu chi phí nào. Kèm chỗ yếu của NLP và một checklist.",
+      "cardSummary": "Một cách làm mới có thể nhanh hơn mà vẫn đẩy phần mệt sang người khác.",
       "date": "2026-10-17",
-      "readingMinutes": 8,
+      "updated": "2026-12-22",
+      "readingMinutes": 14,
       "tags": [
         "Tư duy hệ thống",
         "AI",
@@ -1658,11 +1692,12 @@
     },
     {
       "slug": "nhin-thau-nhan-tinh-su-kho-khan-trong-moi-quan-he-ban-be",
-      "title": "Nhìn thấu nhân tính: tỉnh táo hơn trong những mối quan hệ bạn bè",
-      "summary": "Một bài chiêm nghiệm về những lần mình vỡ mộng trong tình bạn: khi lợi ích, kỳ vọng, đố kỵ ngầm và những chiếc mặt nạ xã hội cùng chen vào một mối quan hệ tưởng rất đơn giản. Bài viết không cổ vũ nghi ngờ mọi người; nó chỉ nhắc mình tin chậm hơn, giữ ranh giới rõ hơn và bớt đòi hỏi người khác phải hoàn hảo.",
-      "cardSummary": "Tình bạn trưởng thành hơn khi mình tin chậm, giữ ranh giới và nhìn con người bằng sự tỉnh táo.",
+      "title": "Bạn bè xa dần khi lớn lên: nhìn rõ hơn mà không cay nghiệt",
+      "summary": "Bạn thân dời hẹn lần thứ ba thì nghĩ sao? Cần bao nhiêu giờ để thành bạn thân, vì sao trả ơn quá nhanh lại thấy xa, và cách giữ ranh giới mà vẫn tử tế.",
+      "cardSummary": "Bạn thân dời hẹn lần thứ ba: nhìn rõ hơn mà không vội kết luận ai sai.",
       "date": "2026-10-09",
-      "readingMinutes": 8,
+      "updated": "2026-12-22",
+      "readingMinutes": 15,
       "tags": [
         "Tình bạn",
         "Nhân tính",
@@ -1697,7 +1732,7 @@
     {
       "slug": "thu-chap-pha-hoc-ma-khong-mac-ket",
       "title": "Thụ, chấp, phá: học mà không mắc kẹt trong cái biết",
-      "summary": "Một ghi chú suy ngẫm về cách học trong thời đại AI: thụ để tiếp nhận, chấp để biến tri thức thành niềm tin có ích, rồi phá để vượt qua chính giới hạn của cái mình từng biết. Bài viết đi qua câu nói \"Mình biết rồi\", knowledge obesity, niềm tin cứng từ kinh nghiệm dài hạn, nhãn dán ban đầu, process decrypt, Echology check và PAIR framework.",
+      "summary": "Một ghi chú suy ngẫm về cách học trong thời đại AI: thụ để tiếp nhận, chấp để biến tri thức thành niềm tin có ích, rồi phá để vượt qua chính giới hạn của cái mình từng biết. Bài viết đi qua câu nói \"Mình biết rồi\", knowledge obesity, niềm tin cứng từ kinh nghiệm dài hạn, nhãn dán ban đầu, process decrypt, Ecology check và PAIR framework.",
       "cardSummary": "Biết nhiều chưa chắc là học sâu; đôi khi cần phá chính cái biết cũ để học tiếp.",
       "date": "2026-10-10",
       "readingMinutes": 8,
