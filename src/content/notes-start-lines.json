@@ -26,7 +26,7 @@
     },
     {
       "slug": "complexity-is-inevitable-simplicity-is-sustainable",
-      "text": "Every flag left in a code path doubles the combinations that path can run in."
+      "text": "Every flag left on a code path doubles the combinations that path can run in."
     },
     {
       "slug": "tu-duy-he-thong-trong-cong-viec-steven-schuster",
@@ -76,7 +76,7 @@
   "vi": [
     {
       "slug": "the-approval-race",
-      "text": "Tín hiệu chính thức thì hiếm, tín hiệu ngầm thì ở khắp nơi, nên thiếu một cái emoji thôi mình cũng đọc ra đủ thứ ý nghĩa."
+      "text": "Tín hiệu chính thức thì hiếm, tín hiệu ngầm thì ở khắp nơi, thế là thiếu một cái emoji thôi cũng bị mình đọc thành dữ liệu."
     },
     {
       "slug": "work-messages-aggressive-bias",
@@ -84,7 +84,7 @@
     },
     {
       "slug": "the-quiet-engineering-behind-bonbons-500k-round",
-      "text": "Mục tiêu cuối cùng nghe hơi ngược đời: làm cho mỗi lần release thật nhàm chán."
+      "text": "Mục tiêu nghe hơi ngược đời: làm cho lần release nào cũng thật nhàm chán."
     },
     {
       "slug": "the-48-laws-of-power-robert-greene",
@@ -100,11 +100,11 @@
     },
     {
       "slug": "choice-or-fate",
-      "text": "Cảm giác kiểm soát của con người hay bị kéo về khoảng giữa."
+      "text": "Cột kiểm soát được mà trống trơn thì nhìn lại: giờ giấc, lời bạn nói, những gì bạn ghi lại và người bạn chủ động hỏi gần như luôn nằm ở đó."
     },
     {
       "slug": "thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai",
-      "text": "Một dự án chạy tốt có khi chỉ nhắc rằng sáu tháng đều tay thường thắng hai tuần hăng máu."
+      "text": "Có dự án chạy tốt mà chẳng có bí quyết gì ghê gớm, chỉ là sáu tháng làm đều tay, trong khi mình quen kiểu hăng máu hai tuần rồi buông."
     },
     {
       "slug": "thinking-and-doing-rhythm",
@@ -120,7 +120,7 @@
     },
     {
       "slug": "things-no-one-teaches-you",
-      "text": "Đoạn code xấu đó nhiều khi là bản vá cho một sự cố production năm ngoái mà chưa ai kịp viết lại cho gọn."
+      "text": "Đọc commit message và ticket gắn kèm, nhiều khi bạn sẽ thấy đoạn code xấu đó là bản vá cho một sự cố production năm ngoái mà chưa ai kịp viết lại cho gọn."
     },
     {
       "slug": "the-trap-of-information-consumption",
