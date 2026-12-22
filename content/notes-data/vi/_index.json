@@ -84,27 +84,31 @@
   "posts": [
     {
       "slug": "a-reading-system",
-      "title": "Một hệ thống đọc sách",
-      "summary": "Mình từng đọc xong một cuốn sách rồi nhận ra mình gần như không kể lại được nó nói gì. Qua nhiều năm, nỗi khó chịu ấy thành một hệ thống đọc nhỏ: buông cảm giác tội lỗi với sách đọc dở, coi tủ sách như khu vườn thay vì hàng đợi, và một đường ống highlight-ôn tập giữ lại điều quan trọng mà không phải đọc lại điều không cần.",
-      "cardSummary": "Ba vấn đề nhỏ người đọc nào cũng gặp, và hệ thống đọc giúp mình giữ lại điều thật sự cần.",
+      "title": "Hệ thống đọc sách: sách đọc dở, highlight và ôn lại",
+      "summary": "Đọc xong không kể lại được sách nói gì, áy náy vì sách đọc dở, ngại đọc lại? Một hệ thống đọc nhỏ dựa trên các cấp độ đọc của Adler và một đường ống highlight.",
+      "readingMinutes": 7,
+      "cardSummary": "Ba nỗi khổ của người đọc sách, và một hệ thống nhỏ: cấp độ đọc, tủ sách, highlight.",
       "tags": [
         "Đọc sách",
         "Hệ thống học",
         "Ghi chú"
       ],
-      "date": "2026-09-14"
+      "date": "2026-09-14",
+      "updated": "2026-12-22"
     },
     {
       "slug": "ai-reduces-the-information-privilege",
-      "title": "AI làm giảm lợi thế thông tin",
-      "summary": "Suốt phần lớn lịch sử, biết nhiều tạo ra một lợi thế bị giới hạn bởi học vấn, địa lý, ngôn ngữ và quan hệ. AI lặng lẽ hạ thấp rào cản ấy: thông tin bớt khan hiếm, và thứ trở nên giá trị hơn là mọi điều xung quanh nó — tư duy trừu tượng, câu hỏi tốt hơn, và năng lực thẩm định câu trả lời. Dữ kiện giờ dễ tiếp cận hơn; cách đóng khung vấn đề mới là kỹ năng quan trọng.",
-      "cardSummary": "Điểm nghẽn chuyển từ “có thông tin không” sang “đặt đúng câu hỏi chưa”.",
+      "title": "AI làm thông tin rẻ đi, lợi thế chuyển sang cách đặt câu hỏi",
+      "summary": "Có trợ lý AI, người mới vào hai tháng làm ngang người đã làm hơn sáu tháng mà không có AI. Nắm dữ kiện bớt quan trọng, đặt đúng câu hỏi quan trọng hơn nhiều.",
+      "readingMinutes": 6,
+      "cardSummary": "Nút thắt dời từ “có thông tin chưa” sang “nói rõ được mình cần gì chưa”.",
       "tags": [
         "AI",
         "Học tập",
         "Đặt câu hỏi"
       ],
-      "date": "2026-08-09"
+      "date": "2026-08-09",
+      "updated": "2026-12-22"
     },
     {
       "slug": "anchoring-on-tool-capability-limits-the-mind",
@@ -123,9 +127,9 @@
     {
       "slug": "articulation-skill",
       "title": "Kỹ năng diễn đạt: viết ra được mới biết mình hiểu tới đâu",
-      "summary": "Cảm giác \"mình hiểu rồi\" sống rất lâu trong đầu, cho tới lúc phải viết ra. Thí nghiệm tự chấm điểm ở Yale, con vịt cao su và bốn câu hỏi để tự kiểm tra.",
+      "summary": "Diễn đạt là phép kiểm chứng cuối cùng của suy nghĩ: chưa nói được thành lời thì ý chưa xong, hoặc bạn chưa thật sự hiểu. Kèm bốn câu hỏi để tự kiểm tra.",
       "readingMinutes": 5,
-      "cardSummary": "Viết ra là cách nhanh nhất để biết mình hiểu thật hay chỉ thấy quen.",
+      "cardSummary": "Viết chính là nghĩ. Suy nghĩ được làm cho xong trên trang viết.",
       "tags": [
         "Viết",
         "Tư duy",
@@ -185,15 +189,17 @@
     },
     {
       "slug": "be-mindful-of-what-you-put-into-your-bucket",
-      "title": "Chọn kỹ những gì mình nạp vào mỗi ngày",
-      "summary": "Mỗi ngày mình đều múc vào đầu rất nhiều thứ: tin tức, cuộc trò chuyện, ý tưởng, hình ảnh, lời than phiền, một đoạn sách hay một cuộc họp dài. Ghi chú này dùng hình ảnh chiếc xô nhỏ để nhắc rằng sự chú ý có dung lượng hữu hạn; thứ mình nạp vào đều đặn sẽ quyết định cái cây bên trong được nuôi hay bị làm đục.",
-      "cardSummary": "Sự chú ý có dung lượng hữu hạn; đầu vào mỗi ngày sẽ nuôi hoặc làm đục điều mình đang xây.",
+      "title": "Chọn kỹ những gì mình nạp vào mỗi ngày: chiếc xô và cái cây",
+      "summary": "42% người được hỏi ở 48 thị trường nói có lúc né tin tức, nhiều người vì tâm trạng. Hình ảnh chiếc xô nước mang đi tưới cây, và chuyện chọn đầu vào mỗi ngày.",
+      "readingMinutes": 5,
+      "cardSummary": "Một ngày là một chiếc xô có hạn: nước múc vào hoặc nuôi cây, hoặc làm đục.",
       "tags": [
         "Sự chú ý",
         "Khẩu phần thông tin",
         "Thói quen"
       ],
-      "date": "2026-09-11"
+      "date": "2026-09-11",
+      "updated": "2026-12-22"
     },
     {
       "slug": "choice-or-fate",
@@ -228,15 +234,17 @@
     },
     {
       "slug": "completeness-learning-bias",
-      "title": "Nỗi sợ học thiếu khiến mình mắc kẹt",
-      "summary": "Cảm giác phải học cho đủ dễ biến mục lục thành checklist và khiến mình đọc lại những phần không còn cần thiết. Ghi chú này nhắc rằng ý tưởng lớn hơn một chương sách hay một khóa học cụ thể; điều quan trọng là biết mình đang cần hiểu gì, rồi để tri thức xuất hiện qua sách, dự án, cuộc trò chuyện và lần va chạm thật.",
-      "cardSummary": "Học đủ không phải đọc hết; đôi khi là biết phần nào cần đi qua và phần nào có thể gặp lại sau.",
+      "title": "Nỗi sợ học thiếu: bỏ một chương có thật sự mất kiến thức?",
+      "summary": "Áy náy vì bỏ một chương khiến mục lục thành checklist. Dữ liệu MOOC và cách đọc ba lượt gợi ý đọc theo bản đồ, kèm những lúc không nên bỏ qua chương nào.",
+      "readingMinutes": 5,
+      "cardSummary": "Chương bỏ qua chỉ là một lối tới ý tưởng, hiếm khi là lối duy nhất.",
       "tags": [
         "Học tập",
         "Thiên kiến",
         "Sách"
       ],
-      "date": "2026-09-08"
+      "date": "2026-09-08",
+      "updated": "2026-12-22"
     },
     {
       "slug": "complexity-is-inevitable-simplicity-is-sustainable",
@@ -290,15 +298,17 @@
     },
     {
       "slug": "different-purposes-of-writing",
-      "title": "Viết để làm gì: nghĩ, nhớ, chia sẻ hay chuyển giao",
-      "summary": "“Viết nhiều hơn” là lời khuyên tốt, nhưng chưa đủ. Mỗi kiểu viết có một nhiệm vụ khác nhau: viết để chú tâm, viết để hiểu, viết để nhớ, viết để truyền đạt hoặc để chuyển giao điều mình biết cho người khác. Ghi chú này giúp gọi tên đúng chế độ viết, để câu hỏi “mình viết tốt chưa?” có điểm tựa rõ hơn.",
-      "cardSummary": "Viết tốt hơn bắt đầu từ việc biết mình đang viết để nghĩ, để nhớ, để chia sẻ hay để chuyển giao.",
+      "title": "Viết để làm gì: viết để chú tâm hay viết để hiểu và chuyển giao",
+      "summary": "\"Viết nhiều hơn\" mới là nửa lời khuyên. Viết để chú tâm thì viết xong bỏ được, viết để chuyển giao thì người khác phải lần theo được. Mỗi kiểu một thước đo.",
+      "readingMinutes": 6,
+      "cardSummary": "Biết mình viết để chú tâm hay để chuyển giao rồi mới biết chấm bài viết ra sao.",
       "tags": [
         "Viết",
         "Chú tâm",
         "Chia sẻ tri thức"
       ],
-      "date": "2026-09-06"
+      "date": "2026-09-06",
+      "updated": "2026-12-22"
     },
     {
       "slug": "dreamers-doers-and-grit",
@@ -461,15 +471,17 @@
     },
     {
       "slug": "how-i-write-notes",
-      "title": "Cách mình viết ghi chú",
-      "summary": "Vài năm duy trì một vault tri thức cá nhân trong Obsidian, chưng cất thành những thói quen sống sót qua va chạm với thực tế: viết thẳng vào vault, viết ở chất lượng sẵn sàng cho người khác xem với từ khóa in đậm, liên kết không ngừng, và đừng sợ xóa. Vault không phải bãi rác — nó là cung điện nơi ý tưởng được củng cố.",
-      "cardSummary": "Không phải hệ thống hoàn hảo từ đầu, chỉ là những thói quen ghi chú sống sót qua thực tế.",
+      "title": "Cách mình viết ghi chú trong Obsidian",
+      "summary": "Vài năm giữ vault Obsidian để lại bốn thói quen: viết thẳng vào vault, viết đủ rõ để đưa người khác xem, nối link liên tục, không ghi ý chưa rõ vì sợ quên.",
+      "readingMinutes": 8,
+      "cardSummary": "Bốn thói quen ghi chú còn lại sau vài năm dùng Obsidian, và chỗ chúng có thể sai.",
       "tags": [
         "Ghi chú",
         "Obsidian",
         "Quản lý tri thức"
       ],
-      "date": "2026-09-01"
+      "date": "2026-09-01",
+      "updated": "2026-12-22"
     },
     {
       "slug": "how-people-actually-work",
@@ -506,7 +518,7 @@
       "slug": "indecisiveness",
       "title": "Do dự: khi bảng ưu nhược điểm làm mình đứng yên",
       "summary": "Khi bảng ưu nhược điểm chỉ làm mình xoay vòng: nghiên cứu về người luôn tìm cái tốt nhất thật ra nói gì, cửa một chiều, cửa hai chiều và luật mười phút.",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "cardSummary": "Có lúc chính bảng ưu nhược điểm giữ mình đứng yên. Hỏi trước: cửa này quay lại được không?",
       "tags": [
         "Ra quyết định",
@@ -537,8 +549,8 @@
       "slug": "know-your-work-rights",
       "title": "Nghỉ việc, chuyển việc cần biết gì về báo trước, BHXH, trợ cấp thất nghiệp và thuế",
       "summary": "Nghỉ việc cần báo trước bao lâu, lấy giấy tờ gì, trợ cấp thất nghiệp 2026, rút BHXH 1 lần và quyết toán thuế TNCN khi đổi việc, theo luật đang áp dụng.",
-      "readingMinutes": 12,
-      "cardSummary": "Nghỉ việc đúng luật: báo trước bao lâu, giấy tờ nào cần cầm về, BHTN và thuế.",
+      "readingMinutes": 15,
+      "cardSummary": "Nghỉ việc đúng luật: báo trước bao lâu, giấy tờ cần cầm về, BHTN, BHXH và thuế.",
       "tags": [
         "Quyền lợi người lao động",
         "Bảo hiểm xã hội",
@@ -548,7 +560,7 @@
         "Nghỉ việc và chuyển việc"
       ],
       "date": "2026-06-16",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "lam-viec-bang-cai-tam-va-su-chu-dong",
@@ -567,15 +579,17 @@
     },
     {
       "slug": "letter-to-my-20s",
-      "title": "Mình sẽ nói gì với chính mình ở tuổi 20",
-      "summary": "Nếu có thể gửi một mẩu thư ngắn về cho tuổi hai mươi của mình, nó sẽ không phải một chiến lược — chỉ một nhúm điều học được theo cách chậm rãi: xây hệ thống thay vì dựa vào ý chí, cứ ra mắt thứ chưa hoàn hảo, để ý những ngày bình thường, nhớ rằng bản ngã chỉ là hành khách, và nhân cách được chứng minh dưới áp lực, không phải trong êm ấm.",
-      "cardSummary": "Không phải chiến lược sống, chỉ là vài điều học chậm rồi mới thấy đáng giữ.",
+      "title": "Nếu được gửi thư cho mình năm 20 tuổi",
+      "summary": "Tám điều mình muốn gửi về tuổi 20: xây hệ thống, ra mắt thứ chưa hoàn hảo, quyết khi ít thông tin và chịu trách nhiệm. Kèm năm điều người sắp mất hay tiếc.",
+      "readingMinutes": 3,
+      "cardSummary": "Tám điều phải học chậm mới hiểu, viết gửi về tuổi hai mươi.",
       "tags": [
         "Bài học cuộc sống",
         "Trưởng thành",
         "Tuổi trẻ"
       ],
-      "date": "2026-08-27"
+      "date": "2026-08-27",
+      "updated": "2026-12-22"
     },
     {
       "slug": "life-running-digital-engine",
@@ -626,9 +640,9 @@
     {
       "slug": "modal-thinking",
       "title": "Tư duy theo chế độ: quyết xong thì làm, đừng vừa làm vừa quyết lại",
-      "summary": "Tách chế độ quyết định khỏi chế độ thực thi: thí nghiệm của Gollwitzer nói gì, khi nào được dừng giữa chừng, và một đoạn ghi chú ngắn để khỏi quyết lại mãi.",
-      "readingMinutes": 5,
-      "cardSummary": "Quyết xong thì làm. Ghi sẵn điều kiện mở lại, để việc đánh giá cho lúc đầu đã nguội.",
+      "summary": "Tách chế độ quyết định khỏi chế độ thực thi: thí nghiệm của Gollwitzer nói gì, khi nào được quyết lại, và một đoạn ghi chú ngắn để khỏi quyết lại mãi.",
+      "readingMinutes": 6,
+      "cardSummary": "Quyết xong thì làm, đừng bao giờ để hai chế độ chạy cùng lúc.",
       "tags": [
         "Ra quyết định",
         "Tập trung",
@@ -792,7 +806,7 @@
       "slug": "programming-beacons",
       "title": "Beacon trong code: tên biến tốt giúp người sau đọc nhanh hơn",
       "summary": "Thấy chữ node là đoán được code đang duyệt một cái cây. Nghiên cứu gọi những manh mối đó là beacon. Chúng giúp ai, và chuyện gì xảy ra khi cái tên nói dối.",
-      "readingMinutes": 4,
+      "readingMinutes": 5,
       "cardSummary": "Tên tốt cho người sau đoán đúng code làm gì. Tên sai thì đoán sai mà không biết.",
       "tags": [
         "Kỹ thuật phần mềm",
@@ -805,7 +819,7 @@
     {
       "slug": "purpose-of-highlights",
       "title": "Highlight khi đọc sách để làm gì?",
-      "summary": "Tô vàng kín sách mà chẳng mở lại lần nào? Nghiên cứu xếp highlight vào nhóm cách học ít hiệu quả. Hai loại highlight đáng giữ, và việc nên làm với từng loại.",
+      "summary": "Vì sao mình highlight, highlight cái gì, rồi dùng vào việc gì? Hai loại đáng giữ là cộng hưởng và dấu sao, kèm chuyện nghiên cứu nói gì về thói quen này.",
       "readingMinutes": 4,
       "cardSummary": "Highlight chỉ đáng giá khi nó dẫn tới một câu hỏi, một việc làm hay một lần dùng lại.",
       "tags": [
@@ -870,27 +884,31 @@
     },
     {
       "slug": "reading-is-catching-balls",
-      "title": "Đọc sách như bắt bóng",
-      "summary": "Từ How to Read a Book: quan hệ giữa người viết và người đọc giống hệt giữa pitcher và catcher trong bóng chày. Cả ném-viết lẫn bắt-đọc đều là nỗ lực chủ động, đòi hỏi sức — không có chuyện bắt bóng thụ động, và ý nghĩa không tự bay vào tâm trí. Thành công của cả hoạt động nằm ở việc hai bên phối hợp tốt tới đâu.",
-      "cardSummary": "Đọc không phải nhận nghĩa sẵn; nó là một động tác chủ động cần sức và sự chú tâm.",
+      "title": "Đọc sách như bắt bóng: người ném và người bắt trong How to Read a Book",
+      "summary": "Adler và Van Doren ví người đọc như người bắt bóng chày: bắt bóng cũng là việc nặng. Phép so sánh đúng ở đâu, gãy ở đâu, và áp vào viết doc ở chỗ làm ra sao.",
+      "readingMinutes": 5,
+      "cardSummary": "Người đọc là người bắt bóng: cú ném hay là cú khó mà vẫn bắt được.",
       "tags": [
         "Đọc sách",
         "Viết",
         "Giao tiếp"
       ],
-      "date": "2026-08-23"
+      "date": "2026-08-23",
+      "updated": "2026-12-22"
     },
     {
       "slug": "recognizable-patterns-of-valuable-thoughts",
-      "title": "Suy nghĩ giá trị thường để lại dấu vết gì?",
-      "summary": "Định nghĩa một suy nghĩ giá trị không dễ, nhưng mình có thể nhận ra những vòng nghĩ không đưa tới đâu: tua lại quá khứ chỉ để tua, tự tô vẽ bản thân, hoặc xoay quanh vấn đề không có hành động khả thi. Ghi chú này tìm những dấu vết ngược lại: một bước tiếp theo, một câu hỏi rõ hơn, hoặc một hiểu biết mới.",
-      "cardSummary": "Suy nghĩ có giá trị thường để lại một bước tiếp theo, một câu hỏi rõ hơn hoặc một hiểu biết mới.",
+      "title": "Suy nghĩ có giá trị và những vòng nghĩ không lối ra",
+      "summary": "Có suy nghĩ chạy như while (!ready) {}: bận mà không lối ra. Nghiên cứu về nghĩ lặp, self-distancing và hiệu ứng Einstellung cho thấy vòng nào có bước tiến.",
+      "readingMinutes": 6,
+      "cardSummary": "Suy nghĩ có ích đổi được một chút state mỗi vòng, vòng không lối ra chỉ quay.",
       "tags": [
         "Tư duy",
         "Tự nhận thức",
         "Chú tâm"
       ],
-      "date": "2026-08-22"
+      "date": "2026-08-22",
+      "updated": "2026-12-22"
     },
     {
       "slug": "roads-to-c-level",
@@ -946,9 +964,9 @@
     {
       "slug": "sense",
       "title": "Trực giác là kinh nghiệm được nén lại: khi nào nên tin nó",
-      "summary": "Trực giác là kinh nghiệm đã nén, rẻ như model trả lời từ weights. Kahneman và Klein chỉ ra lúc nào nên tin nó, và vì sao cảm giác chắc chắn chưa chứng minh gì.",
+      "summary": "Trực giác là nhiều năm kinh nghiệm nén lại, rẻ như model trả lời từ weights. Hành động đi trước trực giác, không có chiều ngược lại. Kèm lúc nào nên tin nó.",
       "readingMinutes": 6,
-      "cardSummary": "Trực giác là kinh nghiệm đã nén. Tin được khi việc có quy luật và phản hồi nhanh.",
+      "cardSummary": "Trực giác là tín hiệu nén từ trải nghiệm: đáng nghe, nhưng vẫn cần được kiểm chứng.",
       "tags": [
         "Trực giác",
         "Kinh nghiệm",
@@ -1024,15 +1042,17 @@
     },
     {
       "slug": "start-new-behaviors-in-boring-easy-mode",
-      "title": "Khi tập thói quen mới, hãy bắt đầu ở chế độ 'dễ và chán'",
-      "summary": "Cơn hứng ban đầu đánh lừa bạn xem nhẹ ma sát của một thói quen mới khi ánh hào quang phai đi. Cách sửa ngược đời: nhắm thấp xuống — mười phút luyện tập, mười thẻ flashcard, một ghi chú mỗi ngày — nhỏ đủ để đạt được kể cả ngày tồi tệ. Và hãy dừng khi còn đang muốn thêm: cơn thèm chưa tiêu hết ấy chính là thứ kéo bạn quay lại ngày mai.",
-      "cardSummary": "Bắt đầu nhỏ đến mức hơi chán giúp thói quen còn đủ lực để quay lại ngày mai.",
+      "title": "Tập thói quen mới: bắt đầu ở chế độ dễ tới mức hơi chán",
+      "summary": "Cơn hứng đầu làm ta đặt mục tiêu quá cao. Nhắm thấp tới mức hơi chán, dừng khi còn muốn làm tiếp: Hemingway, Tiny Habits nói gì, và chỗ cách này hết đúng.",
+      "readingMinutes": 5,
+      "cardSummary": "Đặt mục tiêu nhỏ tới mức hơi chán, và dừng khi còn muốn làm tiếp.",
       "tags": [
         "Thói quen",
         "Sự đều đặn",
         "Trưởng thành"
       ],
-      "date": "2026-08-19"
+      "date": "2026-08-19",
+      "updated": "2026-12-22"
     },
     {
       "slug": "tam-ly-hoc-hanh-vi-katy-milkman",
@@ -1153,7 +1173,7 @@
       "slug": "the-cost-of-delayed-action",
       "title": "Cái giá của trì hoãn: vì sao việc để lâu trong todo càng khó bắt đầu",
       "summary": "Vì sao một dòng todo để lâu đọc lên như bài tập của người khác: nghiên cứu về mình của tương lai, chỗ ý này chưa đúng, và hành động tượng trưng để bắt đầu.",
-      "readingMinutes": 5,
+      "readingMinutes": 6,
       "cardSummary": "Trì hoãn không giữ việc tươi nguyên, nó để điện tích rò ra từng chút.",
       "tags": [
         "Trì hoãn",
@@ -1181,15 +1201,17 @@
     },
     {
       "slug": "the-heuristics-for-what-to-do-now",
-      "title": "Khi không biết làm gì tiếp, hãy nghe những tín hiệu nhỏ",
-      "summary": "Có lúc câu trả lời đã ở trong mình, chỉ là nó bất tiện nên mình không muốn nghe. Ghi chú này gợi ý ba tín hiệu để chọn việc tiếp theo: việc mình đang né, việc phá vỡ cảm giác đủ đầy giả tạo, và giấc mơ mình hay gạt đi là viển vông. Chúng thường không dễ chịu, nhưng lại chỉ đúng nơi cần nhìn.",
-      "cardSummary": "Khi không biết làm gì, hãy nhìn vào việc mình né tránh, điều làm mình không yên và ước mơ bị gạt đi.",
+      "title": "Không biết nên làm gì tiếp? Ba tín hiệu mình hay lờ đi",
+      "summary": "Không biết làm gì tiếp thì câu trả lời thường đã có, chỉ là bất tiện. Ba tín hiệu đáng nghe: việc mình né, việc làm mình thấy thiếu, giấc mơ mình gạt đi.",
+      "readingMinutes": 5,
+      "cardSummary": "Việc mình né, việc làm mình thấy thiếu, giấc mơ bị gạt đi: cả ba chỉ một hướng.",
       "tags": [
         "Phương hướng",
         "Tự nhận thức",
         "Ra quyết định"
       ],
-      "date": "2026-08-17"
+      "date": "2026-08-17",
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-master-who-plays-the-fool",
@@ -1247,7 +1269,7 @@
       "title": "Những quy luật vật lý của cuộc sống: quán tính, entropy và vùng vừa sức",
       "summary": "Quán tính, trọng lực, entropy và sóng áp vào thói quen, công việc, kèm phần vật lý thật: vì sao khởi động khó là do ma sát, và mốc đúng 85% từ đâu mà ra.",
       "readingMinutes": 7,
-      "cardSummary": "Bốn ẩn dụ vật lý cho thói quen và công việc, và chỗ mỗi ẩn dụ hết khớp.",
+      "cardSummary": "Mượn từ vật chất và năng lượng, nhưng ràng buộc thói quen, công việc, quan hệ chặt chẳng kém.",
       "tags": [
         "Mô hình tư duy",
         "Thói quen",
@@ -1370,7 +1392,7 @@
       "title": "Nhịp nghĩ và làm: nghĩ vừa đủ, làm, rồi nghĩ tiếp",
       "summary": "Sinh viên đoán 33,9 ngày nộp khoá luận, thực tế mất 55,5. Vì sao kế hoạch trong đầu trôi xa thực tế, và nhịp nghĩ vừa đủ, làm, rồi nghĩ tiếp chạy ra sao.",
       "readingMinutes": 4,
-      "cardSummary": "Một vòng nghĩ rồi làm dạy nhiều hơn mười vòng chỉ nghĩ trong đầu.",
+      "cardSummary": "Một vòng nghĩ rồi làm dạy nhiều hơn mười vòng nghĩ, nghĩ, nghĩ.",
       "tags": [
         "Hành động",
         "Năng suất",
@@ -1381,15 +1403,17 @@
     },
     {
       "slug": "thinking-excuses",
-      "title": "Khi suy nghĩ trở thành cái cớ",
-      "summary": "Mình từng tin quá mạnh rằng suy nghĩ có thể giải quyết mọi thứ. Nó trở thành cái cớ để mình né hành động, khoác lên mình vẻ chuyên cần. Phép tính khó chịu: những ý tưởng mới mất dần trọng lượng trong khi ý tưởng hiện tại còn nằm đó chưa được thử — và suy nghĩ quyến rũ chính vì, trong đầu bạn, ý tưởng chưa phải va vào ma sát thật.",
-      "cardSummary": "Suy nghĩ có thể là nơi trú ẩn dễ chịu nếu nó không chạm vào hành động.",
+      "title": "Khi suy nghĩ thành cái cớ để khỏi phải làm",
+      "summary": "Từng tin suy nghĩ giải được mọi thứ, tới khi nó thành chỗ trốn trông rất chăm chỉ. Một nghiên cứu về người hay nghiền ngẫm, và vì sao ý chưa thử thì đẹp mãi.",
+      "readingMinutes": 4,
+      "cardSummary": "Suy nghĩ thành chỗ trốn dễ chịu khi nó không bao giờ chạm tới hành động.",
       "tags": [
         "Trì hoãn",
         "Hành động",
         "Tự nhận thức"
       ],
-      "date": "2026-08-16"
+      "date": "2026-08-16",
+      "updated": "2026-12-22"
     },
     {
       "slug": "thinking-fast-and-slow-tu-duy-nhanh-va-cham",
@@ -1470,22 +1494,24 @@
     },
     {
       "slug": "vocabulary-as-api-for-second-brain",
-      "title": "Vốn từ là API của second brain",
-      "summary": "Một vault ghi chú có thể là đồ thị rất giàu, nhưng mình vẫn đi qua nó bằng từ ngữ. Nếu cùng một ý hôm nay gọi là “information overload”, hôm sau lại gọi là “consumption pattern”, hai ghi chú có thể không bao giờ gặp nhau. Ghi chú này nhắc rằng vốn từ nhất quán không chỉ giúp tìm lại ý tưởng; nó còn định hình những gì mình nghĩ được.",
-      "cardSummary": "Đổi tên endpoint làm client gãy; đổi từ trong second brain cũng làm ý tưởng lạc nhau.",
+      "title": "Vốn từ là API của second brain: đặt tên để ghi chú tìm thấy nhau",
+      "summary": "Hai người chọn trùng một từ cho cùng một thứ dưới 20% số lần. Note tháng Ba và tháng Chín của bạn cũng vậy, nên mỗi ý cần một tên chính, tên cũ giữ làm alias.",
+      "readingMinutes": 6,
+      "cardSummary": "Đổi tên endpoint thì client gãy, đổi tên một ý thì các note thôi gặp nhau.",
       "tags": [
         "Quản lý tri thức",
         "Vốn từ",
         "Ghi chú"
       ],
-      "date": "2026-08-13"
+      "date": "2026-08-13",
+      "updated": "2026-12-22"
     },
     {
       "slug": "wedding-prep-for-grooms",
       "title": "Chú rể cần chuẩn bị gì cho đám cưới? Các bước, chi phí và đăng ký kết hôn",
       "summary": "Chú rể cần lo gì khi cưới: các bước từ dạm ngõ tới lễ cưới, cách tính tiền tiệc theo số bàn, nói chuyện sính lễ và đăng ký kết hôn miễn phí ở UBND xã.",
-      "readingMinutes": 9,
-      "cardSummary": "Chốt danh sách khách trước, tính tiền tiệc theo số bàn, nói chuyện sính lễ sớm và đừng quên đăng ký kết hôn.",
+      "readingMinutes": 10,
+      "cardSummary": "Chốt danh sách khách, tính tiền tiệc theo bàn, nói sớm chuyện sính lễ.",
       "tags": [
         "Cưới hỏi",
         "Chi phí đám cưới",
@@ -1495,7 +1521,7 @@
         "Kế hoạch cuộc sống"
       ],
       "date": "2026-06-20",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "what-if-i-found-a-startup",
@@ -1516,7 +1542,7 @@
       "title": "Vì sao nên ghi chú, dù lúc đó chắc mình sẽ nhớ",
       "summary": "Đầu mình giỏi nghĩ nhưng dở lưu. Ghi chú đáng viết khi nó bàn giao lý do và ngữ cảnh cho chính bạn của vài tháng sau. Kèm mẫu bốn dòng để dùng ngay tuần này.",
       "readingMinutes": 5,
-      "cardSummary": "Đầu giỏi nghĩ mà dở lưu. Ghi chú tốt là lần bàn giao cho chính bạn vài tháng sau.",
+      "cardSummary": "Đầu giỏi nghĩ mà dở lưu. Ghi chú tốt là một lá chắn nhỏ trước cái tật hay quên.",
       "tags": [
         "Ghi chú",
         "Trí nhớ",
@@ -1541,9 +1567,9 @@
     {
       "slug": "write-to-attend",
       "title": "Viết để chú tâm: ghi chú nháp viết xong là bỏ",
-      "summary": "Có kiểu viết chỉ để đầu óc ở lại với ý nghĩ: ghi nháp trên giấy, lọc trong một hai ngày rồi bỏ. Kèm chuyện nghiên cứu ghi tay nổi tiếng không lặp lại được.",
-      "readingMinutes": 4,
-      "cardSummary": "Ghi nháp để đầu óc ở lại với ý nghĩ. Lọc trong một hai ngày, rồi vứt.",
+      "summary": "Có kiểu viết chỉ để đầu óc ở lại với ý nghĩ: trang giấy không phải đích đến, chính việc viết mới là đích. Ghi nháp xong thì lọc lại đều đặn, rồi vứt đi.",
+      "readingMinutes": 5,
+      "cardSummary": "Trang giấy không phải đích đến, việc viết mới là đích. Ghi nháp lọc xong thì vứt.",
       "tags": [
         "Viết",
         "Chú tâm",
@@ -1554,15 +1580,17 @@
     },
     {
       "slug": "write-to-understand-and-transfer",
-      "title": "Viết để hiểu và để truyền đạt",
-      "summary": "Viết thành câu hoàn chỉnh là cách rất thật để thấy các khoảng trống trong hiểu biết của bạn — trong đầu bạn có thể gật gù với một ý tưởng, nhưng trên trang giấy mọi khoảng trống đều tự hiện ra. Nhọc công mà cũng đầy vui thú, đó là cách permanent notes ra đời; và nếu một ghi chú đọc lại thấy nhạt, có thể ý nghĩ chưa được ghim đủ rõ.",
-      "cardSummary": "Trang viết cho thấy lỗ hổng hiểu biết mà trong đầu mình dễ bỏ qua.",
+      "title": "Viết để hiểu và để truyền đạt: khi ghi chú cũ đọc lại thấy nhạt",
+      "summary": "Viết dài chưa chắc giúp hiểu hơn. Ghi chú đáng giữ là ghi chú mà chính bạn vài tháng sau đọc vẫn thấy có ý, và người khác đọc xong cũng làm tiếp được việc.",
+      "readingMinutes": 5,
+      "cardSummary": "Ghi chú đọc lại thấy nhạt thường là dấu hiệu ý chưa từng được ghim xuống.",
       "tags": [
         "Viết",
         "Thấu hiểu",
         "Chia sẻ tri thức"
       ],
-      "date": "2026-08-10"
+      "date": "2026-08-10",
+      "updated": "2026-12-22"
     },
     {
       "slug": "you-are-not-a-machine",
@@ -1855,10 +1883,10 @@
       "slug": "mua-xe-lan-dau-chi-phi-va-quyet-dinh",
       "title": "Chi phí lăn bánh và tiền nuôi ô tô mỗi tháng khi mua xe lần đầu",
       "summary": "Sedan 600 triệu ở Hà Nội tốn thêm khoảng 88 triệu lăn bánh và hơn 12 triệu mỗi tháng để nuôi. Khoản nặng nhất là khấu hao và gửi xe, xăng chưa tới 1/10.",
-      "cardSummary": "Giá niêm yết là khoản ít bất ngờ nhất. Tính đủ tiền lăn bánh, khấu hao và gửi xe, rồi so với tiền gọi xe cho đúng những chuyến bạn đi.",
+      "cardSummary": "Lăn bánh thêm 88 triệu, nuôi xe 12 triệu/tháng: khấu hao và gửi xe nặng nhất.",
       "date": "2026-07-07",
-      "updated": "2026-12-16",
-      "readingMinutes": 7,
+      "updated": "2026-12-22",
+      "readingMinutes": 9,
       "tags": [
         "Ô tô",
         "Tài chính cá nhân",
@@ -1871,9 +1899,9 @@
       "slug": "quy-khan-cap-tu-a-den-z",
       "title": "Quỹ khẩn cấp bao nhiêu là đủ và nên để ở đâu?",
       "summary": "Quỹ khẩn cấp bao nhiêu là đủ khi bạn đã đóng bảo hiểm thất nghiệp? Bảng tính theo luật 2026, mức trần trợ cấp và chỗ để tiền không mất lãi khi rút gấp.",
-      "cardSummary": "Con số 3–6 tháng chi tiêu chưa tính bảo hiểm thất nghiệp. Tính đúng phần BHTN đỡ được, quỹ của bạn có thể nhỏ hơn, hoặc lớn hơn bạn tưởng.",
+      "cardSummary": "Con số 3–6 tháng chi tiêu chưa tính BHTN. Tính phần trợ cấp đỡ được rồi mới để dành.",
       "date": "2026-07-04",
-      "updated": "2026-12-16",
+      "updated": "2026-12-22",
       "readingMinutes": 7,
       "tags": [
         "Tài chính cá nhân",
@@ -1906,10 +1934,10 @@
       "slug": "thinh-vuong-tai-chinh-de-tien-lam-viec-cho-ban",
       "title": "Tự do tài chính cần bao nhiêu tiền? Tính lại quy tắc 4% cho người Việt",
       "summary": "Quy tắc 4% (25 lần chi tiêu năm) lấy từ dữ liệu Mỹ. Cách tính lại số tiền cần để tự do tài chính ở Việt Nam, và vì sao tỷ lệ tiết kiệm quyết định số năm.",
-      "cardSummary": "25 lần chi tiêu năm là con số tính từ dữ liệu Mỹ cho 30 năm nghỉ hưu. Muốn nghỉ sớm ở Việt Nam, bạn cần tính lại bằng lãi thực và số năm của chính mình.",
+      "cardSummary": "25 lần chi tiêu là con số Mỹ cho 30 năm. Nghỉ sớm ở Việt Nam cần quanh 30–40 lần.",
       "date": "2026-06-24",
-      "updated": "2026-12-16",
-      "readingMinutes": 9,
+      "updated": "2026-12-22",
+      "readingMinutes": 10,
       "tags": [
         "Tài chính cá nhân",
         "Tự do tài chính",
@@ -2086,11 +2114,11 @@
     {
       "slug": "vay-ngan-hang-mua-nha-don-bay-thong-minh",
       "title": "Vay mua nhà hết lãi suất ưu đãi thì mỗi tháng trả bao nhiêu?",
-      "summary": "Vay 2 tỷ trong 20 năm, hết 24 tháng ưu đãi thì khoản trả mỗi tháng tăng gần 50%. Cách đọc biên độ, phí trả nợ trước hạn và những câu nên hỏi trước khi ký.",
-      "cardSummary": "Con số trên banner chỉ đúng trong kỳ cố định. Thứ theo bạn lâu hơn nhiều là biên độ và phí trả nợ trước hạn ghi trong hợp đồng.",
+      "summary": "Vay 2 tỷ trong 20 năm, hết 24 tháng ưu đãi 6,5% thì khoản trả mỗi tháng tăng gần 50%. Cách đọc biên độ, phí trả nợ trước hạn và Thông tư 39 trước khi ký.",
+      "cardSummary": "Hết ưu đãi, khoản trả tăng gần 50%. Đọc biên độ và phí trả trước trước khi ký.",
       "date": "2026-06-15",
-      "updated": "2026-12-16",
-      "readingMinutes": 9,
+      "updated": "2026-12-22",
+      "readingMinutes": 10,
       "tags": [
         "Bất động sản",
         "Vay vốn",
