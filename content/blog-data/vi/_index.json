@@ -2864,7 +2864,7 @@
       "summary": "Review code tử tế mà không hạ chuẩn: comment vào code, nói lý do và hướng sửa, gắn nhãn nit hay blocker, phản hồi nhanh, giữ PR nhỏ. Kèm comment mẫu viết lại.",
       "date": "2026-06-01",
       "updated": "2026-12-22",
-      "readingMinutes": 20,
+      "readingMinutes": 21,
       "tags": [
         "Văn hoá kỹ thuật",
         "Code Review",
@@ -2905,7 +2905,7 @@
       "summary": "Cách viết pull request tốt: mỗi PR một việc, title nói rõ làm gì, description ghi vì sao, cách test, rủi ro. Kèm template copy được và ví dụ thật của Google.",
       "date": "2026-05-31",
       "updated": "2026-12-22",
-      "readingMinutes": 12,
+      "readingMinutes": 13,
       "tags": [
         "Văn hoá kỹ thuật",
         "Pull Requests",
