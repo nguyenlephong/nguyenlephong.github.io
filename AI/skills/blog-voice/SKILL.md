@@ -17,7 +17,7 @@ This skill overrides the tone rules in `AI/skills/calm-content-writer/SKILL.md` 
 - Energy comes from concrete detail and a little humor, not from exclamation marks or hype words. One exclamation mark per post at most.
 - Be kind about people and strict about ideas. Name the mistake, never mock the person who made it.
 - Show, then tell: a real example (a PR comment, a snippet, a message, a number) before the rule.
-- End on something the reader can do this week. No slogan, no "in conclusion", no question asking readers to comment.
+- End where the post naturally stops: the last step of the worked example, the limit of the idea, one plain sentence of opinion, or a concrete action when the post is a how-to. Never a slogan, a moral, "in conclusion", or a question asking readers to comment.
 
 ### Vietnamese
 
@@ -34,6 +34,17 @@ This skill overrides the tone rules in `AI/skills/calm-content-writer/SKILL.md` 
 - A dry joke is fine. Sarcasm about people is not.
 - American spelling unless the post already uses British.
 
+## Shape: no house template
+
+A December 2026 audit of the Google-indexed posts found that the rewrites had converged on one skeleton: a staged "you" scene, one study, a checklist or table, a callback to the scene, a "this week" homework box, and captions that restate the point as a moral. Each piece read fine alone; two in a row read like a machine. Readers and Google both see the pattern. So:
+
+- Pick the shape from the subject. Open with the claim itself, a number and where it comes from, a short real exchange (a PR comment, a log line, an email), the misconception most readers hold, a check the reader can repeat, or a definition when the reader searched for the term. A hypothetical "bạn" / "you" scene is one option among these, not the default; before using it, look at the last few posts in the same category and pick a different move if they open that way.
+- Use a study, a checklist, a table or a callback only where it carries the point. Many posts need none of them.
+- A "this week" action belongs only in how-to posts, and only when the action is specific. Do not put a "Try this week" or "Short answer" box at the end of every post.
+- Invented examples are fine when they are labeled as made up ("say a teammate...", "giả sử", "a made-up ticket"). An unlabeled scene with a ticket number reads as a real story.
+- Rhythm: mix long and short paragraphs, allow an aside or a dry half-joke where a person would make one, and never end two paragraphs in a row on an aphorism.
+- Several posts in one series or category must not share an opening move, ending move or worked example. When a fact from the evidence ledger fits more than one post, use it in one and link from the others.
+
 ## Hard bans (both locales)
 
 Run `node scripts/report-content-tone.mjs --slug <slug> --strict` before calling a post done. It catches the mechanical ones (em dash, contrast framing, staged openers, mood words, AI vocabulary) and reports "biến X thành Y" and semicolons without failing. Check the rest by reading:
@@ -46,12 +57,15 @@ Run `node scripts/report-content-tone.mjs --slug <slug> --strict` before calling
 - One-line closers that repeat the paragraph ("That's the real win.", "Read that again."), forced triads, bold labels on every bullet, decorative emojis (✦, 🚀).
 - Invented first-person stories. "I once..." / "mình từng..." only when the story is in the evidence ledger (`AI/research/cv-evidence-inventory-2026-11-12.md`) or Phong told it. Otherwise write a clearly hypothetical scene with "you" / "bạn" or "say a teammate...".
 - Numbers without a source. Every statistic, threshold or study claim needs a source in the post (inline link) or must go.
+- Captions and alt text written without looking at the image. Open every image (fetch the src, convert webp with `sips -s format png`) and describe what is really in it: the number of people, what is on the screens, what is on the table. A caption may add a checked fact, never a moral or a restatement of the paragraph. Do not name a person unless the image or the gallery record shows who it is.
+- Guessed gender or ethnicity, for researchers, quoted people and people in photos alike: use the surname, "they" / "người", "anh chị ấy". No "ông/bà", "man/woman", "his/her" unless the person's own pages state it.
+- Facts that age without a date. For AI, tooling, prices, laws and benchmarks, check the official page on the day you write and put the month in the text ("as of December 2026"). Laws change: check the current consolidated text and any amendment that is passed but not yet in force.
 
 ## Process per post
 
 1. **Read** the current EN and VI fully. Write down the 3 to 5 ideas worth keeping. Drop ideas that are wrong, dated or generic.
 2. **Research** at least two primary sources (official docs, the original paper or book, a well-known practitioner's own writing). Check every number and every "studies show". Keep the URLs; cite them inline with `<a href>` and in the PR description. For AI and tooling posts, note the date you checked.
-3. **Outline**: the opening example, one main idea, the practical parts, the ending action. Reuse the post's existing figures, diagrams, tables and callouts when they still fit; fix their captions and alt text to the same voice.
+3. **Outline**: the opening move (see Shape), one main idea, the practical parts, the ending move. Check that the opening and ending differ from the last posts in the same category. Reuse the post's existing figures, diagrams, tables and callouts when they still fit; fix their captions and alt text to the same voice.
 4. **Write VI and EN separately**, same ideas and same numbers, different sentences. Neither is a translation of the other.
 5. **Metadata**: `title` (no "The Art of", no colon-subtitle formula unless it really helps), `summary` (EN 140-170 chars; VI 150-160 chars), `tags` (keep existing tag names unless wrong), `faqs` (answers that stand alone, same facts as the body), `readingMinutes` (words / 220, rounded). Keep `slug`, `category`, `date`, `author`.
 6. **Check**: read aloud, run the tone report (zero hard-ban hits), run `npm test`, and look at the page in the dev server if figures or tables changed.
@@ -62,6 +76,7 @@ VI, mở bài:
 
 - Trước: "Hãy tưởng tượng: bạn mở pull request vào sáng thứ Hai, tự hào về đoạn code sạch nhất mình viết trong nhiều tháng. Chiều đến, một comment duy nhất khiến bạn sợ cả tuần. Không phải vì phản hồi sai — mà vì cách nó được truyền đạt."
 - Sau: "Sáng thứ Hai bạn mở một PR, trong bụng hơi tự hào vì lâu lắm mới viết được đoạn code gọn vậy. Chiều có đúng một comment: "Sao lại làm phức tạp vậy?". Góp ý chưa chắc đã sai. Có điều đọc xong bạn chẳng biết sửa từ đâu, và cả tuần sau cứ ngại mở PR mới."
+- Cũng được (mở bằng một chi tiết có thật, không dựng cảnh): ""In my quest for a better patch, this made sense to me." Linus Torvalds viết câu này ngày 16/9/2018, trong email thông báo Linux 4.19-rc4, ngay sau đoạn tự nhận những lần công kích người khác trên mailing list là sai."
 
 EN, a claim:
 
@@ -87,5 +102,10 @@ Phong's review of the pilot flagged these VI patterns as "still sounds translate
 - [ ] Every number and study claim links to its source.
 - [ ] No first-person story outside the ledger.
 - [ ] VI reads natively when read aloud alone; 2 to 4 casual words at most.
-- [ ] Title, summary, FAQ, alt text and captions rewritten too, not just the body.
+- [ ] Title, summary, FAQ, alt text and captions rewritten too, not just the body; every caption checked against the actual image.
+- [ ] Opening and ending moves differ from the other posts in the same category; no "this week" box unless the post is a how-to.
+- [ ] No guessed gender or ethnicity anywhere, captions included.
+- [ ] Aging facts dated; laws checked against the current text.
+- [ ] Tables have 2 columns (3+ columns get a 640px min-width and scroll off a phone screen) and sit in `<div class="blog-table-wrap">`.
+- [ ] Internal links use `/en|vi/blog/<category>/<slug>` with the post's real category, or `/en|vi/notes/<slug>`.
 - [ ] `slug`, `category`, `date` unchanged; `npm test` passes.

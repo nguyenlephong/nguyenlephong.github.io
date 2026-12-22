@@ -3491,7 +3491,7 @@
       "summary": "How to review code kindly without lowering the bar: comment on the code, give a reason and a fix, label nits and blockers, reply fast, keep PRs small.",
       "date": "2026-06-01",
       "updated": "2026-12-22",
-      "readingMinutes": 17,
+      "readingMinutes": 18,
       "tags": [
         "Engineering Culture",
         "Code Review",
@@ -3548,7 +3548,7 @@
       "summary": "How to write a good pull request: one change per PR, a title that says what it does, and a description with the why, how to test and the risks. Template included.",
       "date": "2026-05-31",
       "updated": "2026-12-22",
-      "readingMinutes": 12,
+      "readingMinutes": 13,
       "tags": [
         "Engineering Culture",
         "Pull Requests",
