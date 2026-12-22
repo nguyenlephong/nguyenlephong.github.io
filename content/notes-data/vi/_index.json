@@ -274,8 +274,8 @@
     {
       "slug": "dealing-with-people-you-dislike",
       "title": "Ngày nào cũng phải làm việc với đồng nghiệp khó chịu thì làm sao?",
-      "summary": "Phải làm việc hằng ngày với người mình không ưa? Cách tách cảm xúc khỏi việc bị chặn, kiểm tra câu chuyện mình tự kể, nói ranh giới và báo lead bằng dữ kiện.",
-      "readingMinutes": 8,
+      "summary": "Không ưa đồng nghiệp là chuyện thường. Tách việc bị chặn khỏi chuyện khó chịu, xem lại câu chuyện mình tự kể, nói ranh giới rõ và báo lead bằng ngày giờ.",
+      "readingMinutes": 9,
       "cardSummary": "Không ưa đồng nghiệp là chuyện thường. Cần xử lý là hành vi đang chặn việc.",
       "tags": [
         "Quan hệ công sở",
@@ -286,7 +286,7 @@
         "Tâm lý học"
       ],
       "date": "2026-08-01",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "different-purposes-of-writing",
@@ -473,10 +473,10 @@
     },
     {
       "slug": "how-people-actually-work",
-      "title": "Bốn điều về tâm lý con người giúp làm việc với đồng nghiệp dễ hơn",
-      "summary": "Tin nhắn ngắn đọc ra lạnh hơn ý người viết, estimate hay trễ, người ta giữ thể diện trước khi đổi ý, xả giận làm giận thêm. Nghiên cứu nói gì và cách áp dụng.",
-      "readingMinutes": 6,
-      "cardSummary": "Bốn phát hiện tâm lý học về cách con người phản ứng ở chỗ làm, mỗi điều gắn với một cảnh quen: review, estimate, họp thiết kế, tin nhắn lúc khuya.",
+      "title": "Con người thật sự làm việc thế nào: những phát hiện tâm lý học đứng vững",
+      "summary": "Chuyện hiệu ứng Hawthorne không khớp dữ liệu gốc. Điều đứng vững hơn: tin nhắn ngắn đọc ra lạnh, estimate hay trễ, giữ thể diện, xả giận làm giận thêm.",
+      "readingMinutes": 9,
+      "cardSummary": "Hiệu ứng Hawthorne sai với dữ liệu gốc. Còn đây là những điều đứng vững hơn.",
       "tags": [
         "Tâm lý học",
         "Công sở",
@@ -486,7 +486,7 @@
         "Trí tuệ cảm xúc"
       ],
       "date": "2026-07-24",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "human-vs-ai-brain-elasticity",
@@ -518,10 +518,10 @@
     },
     {
       "slug": "inductive-and-deductive-thinking",
-      "title": "Tư duy quy nạp, diễn dịch và abduction trong công việc hằng ngày của dev",
-      "summary": "Quy nạp, diễn dịch và abduction qua vụ crash sau release, flaky test và ước lượng sprint: mỗi kiểu hỏng ở đâu, kèm một thói quen nhỏ cho con bug tiếp theo.",
-      "readingMinutes": 7,
-      "cardSummary": "Lần debug nào cũng dùng cả ba kiểu suy luận, và mỗi kiểu hỏng ở một chỗ khá dễ đoán.",
+      "title": "Tư duy diễn dịch, quy nạp và abduction trong một buổi debug",
+      "summary": "Diễn dịch, quy nạp và abduction trong một buổi debug: mỗi kiểu hỏng ở đâu, vì sao nguyên nhân thật hay vắng khỏi danh sách, và ba dòng nên ghi trước khi sửa.",
+      "readingMinutes": 8,
+      "cardSummary": "Ba kiểu suy luận trong một buổi debug, và mỗi kiểu hay hỏng ở đâu.",
       "tags": [
         "Tư duy quy nạp",
         "Tư duy diễn dịch",
@@ -531,7 +531,7 @@
         "Kỹ thuật phần mềm"
       ],
       "date": "2026-09-15",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "know-your-work-rights",
@@ -895,9 +895,9 @@
     {
       "slug": "roads-to-c-level",
       "title": "Làm sao để lên C-level như CTO, CEO ở công ty lớn?",
-      "summary": "Lãnh đạo cấp C ở tập đoàn lớn trung bình 57 tuổi và từng làm qua gần ba mảng. Họ đã đi lên bằng đường nào, và dev 25-35 tuổi làm được gì ngay trong năm nay?",
-      "readingMinutes": 7,
-      "cardSummary": "Ghế C-level ở công ty lớn thường đến muộn, với người đã làm qua nhiều mảng và từng cầm một khối kinh doanh. Với dev 25-35 tuổi, năm nay nên bắt đầu từ chuyện hiểu công ty kiếm tiền ra sao.",
+      "summary": "Lãnh đạo cấp C ở tập đoàn lớn của Mỹ trung bình 57 tuổi và từng làm qua gần ba mảng. Họ đã đi lên bằng đường nào, và một dev 25-35 tuổi làm được gì từ bây giờ?",
+      "readingMinutes": 9,
+      "cardSummary": "C-level ở tập đoàn lớn trung bình 57 tuổi, đi lên qua nhiều mảng khác nhau.",
       "tags": [
         "Sự nghiệp",
         "Lãnh đạo",
@@ -907,7 +907,7 @@
         "Phát triển bản thân"
       ],
       "date": "2026-07-12",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "salary-is-seed-capital",
@@ -929,9 +929,9 @@
     {
       "slug": "same-facts-different-story",
       "title": "Framing effect là gì? Cùng một con số, nói khác đi là quyết định khác",
-      "summary": "Framing effect: cùng một sự thật, kể theo phần được hay phần mất là người nghe chọn khác. Nghiên cứu nói gì, và cách viết status, báo cáo sự cố cho đủ hai mặt.",
-      "readingMinutes": 6,
-      "cardSummary": "Cùng một con số, kể theo phần được hay phần mất là đủ đổi quyết định của cả team. Hai thói quen giúp status và báo cáo sự cố cho người đọc thấy đủ hai mặt.",
+      "summary": "72% chọn phương án khi nó được kể là cứu người, 22% khi kể là người chết. Nghiên cứu framing nói gì, có lặp lại được không, và nên viết con số ra sao.",
+      "readingMinutes": 8,
+      "cardSummary": "Cùng một phương án, 72% hay 22% người chọn tuỳ vào cách nói. Framing ở chỗ làm.",
       "tags": [
         "Góc nhìn",
         "Giao tiếp",
@@ -941,7 +941,7 @@
         "Công sở"
       ],
       "date": "2026-07-19",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "sense",
@@ -977,9 +977,9 @@
     {
       "slug": "software-engineer-career-path",
       "title": "Junior, Middle, Senior engineer khác nhau ở đâu và sau Senior đi đâu",
-      "summary": "Junior, Middle, Senior khác nhau ở độ lớn của việc, độ mơ hồ và số người bạn kéo theo. Sau Senior có nhánh IC và quản lý. Cách đọc ladder và hỏi sếp cho trúng.",
-      "readingMinutes": 8,
-      "cardSummary": "Level đo bằng độ mơ hồ của việc người ta dám giao cho bạn, số năm chỉ đi kèm.",
+      "summary": "Junior, Middle, Senior khác nhau ở độ lớn của việc, độ mơ hồ và tầm ảnh hưởng, số năm chỉ đi kèm. Sau Senior có nhánh IC và quản lý. Cách đọc ladder và hỏi sếp.",
+      "readingMinutes": 9,
+      "cardSummary": "Level đo độ mơ hồ của việc người ta giao cho bạn, số năm chỉ đi kèm.",
       "tags": [
         "Sự nghiệp",
         "Kỹ thuật phần mềm",
@@ -989,7 +989,7 @@
         "Cố vấn"
       ],
       "date": "2026-06-22",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "software-engineering-fatigue",
@@ -1008,9 +1008,9 @@
     {
       "slug": "solitude-of-great-minds",
       "title": "Thích ở một mình có phải là cô đơn không?",
-      "summary": "Thời gian một mình do mình chọn giúp bớt căng thẳng mà không làm mình cô đơn hơn. Nghiên cứu nói gì, và dev, lead giữ giờ tập trung cho mình và team ra sao.",
-      "readingMinutes": 6,
-      "cardSummary": "Ở một mình do mình chọn giúp bớt căng thẳng và có chỗ cho việc khó. Ở một mình vì không còn lựa chọn mới là lúc cô đơn bắt đầu.",
+      "summary": "Ở một mình do mình chọn đi kèm ít căng thẳng hơn mà không làm mình cô đơn hơn. Nghiên cứu nói gì, và dev, lead giữ giờ tập trung cho mình và team ra sao.",
+      "readingMinutes": 8,
+      "cardSummary": "Ở một mình do mình chọn khác với cô đơn. Nghiên cứu nói gì, team giữ giờ tập trung ra sao.",
       "tags": [
         "Cô đơn",
         "Tập trung",
@@ -1020,7 +1020,7 @@
         "Phát triển bản thân"
       ],
       "date": "2026-07-10",
-      "updated": "2026-12-15"
+      "updated": "2026-12-22"
     },
     {
       "slug": "start-new-behaviors-in-boring-easy-mode",
@@ -1166,9 +1166,9 @@
     {
       "slug": "the-foundation-comes-first",
       "title": "Thấy mình chậm hơn đồng nghiệp? Vì sao nền móng lâu mới thấy kết quả",
-      "summary": "Đồng nghiệp có tính năng để demo, còn bạn viết test, học nền tảng mà chưa thấy gì. Nghiên cứu DORA nói gì về đoạn trũng này, kèm bài tự kiểm tra mỗi tuần.",
+      "summary": "Đồng nghiệp có tính năng để demo, còn bạn viết test, học nền tảng mà chưa thấy gì. Báo cáo DORA 2018 nói gì về đoạn trũng này, kèm bài tự kiểm tra mỗi tuần.",
       "readingMinutes": 6,
-      "cardSummary": "Team ship nhanh nhất cũng là team ít sự cố nhất, và nhiều team từng trông chậm hơn lúc đầu. Một bài tự kiểm tra ngắn để giữ những việc chưa ai thấy.",
+      "cardSummary": "Team giữa bảng làm tay nhiều hơn cả team cuối bảng. Đoạn trũng đó có tên: chữ J.",
       "tags": [
         "Sự nghiệp",
         "Phát triển bản thân",
@@ -1177,7 +1177,7 @@
         "Tư duy dài hạn"
       ],
       "date": "2026-09-17",
-      "updated": "2026-12-16"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-heuristics-for-what-to-do-now",
@@ -1228,9 +1228,9 @@
     {
       "slug": "the-old-man-who-lost-his-horse",
       "title": "Tái ông mất ngựa nghĩa là gì, và vì sao đừng vội kết luận sau một cú vấp",
-      "summary": "Chuyện gốc tái ông mất ngựa trong Hoài Nam Tử, nghiên cứu cho thấy người ta đoán nỗi buồn kéo dài lâu hơn thực tế, và một quy tắc chờ trước khi kết luận.",
-      "readingMinutes": 7,
-      "cardSummary": "Sau một cú vấp, người ta thường đoán mình sẽ buồn lâu hơn thực tế. Ghi lại kết luận hôm nay, hẹn ngày đọc lại rồi hãy chốt.",
+      "summary": "Nguyên văn chuyện tái ông mất ngựa trong Hoài Nam Tử, điều tâm lý học đo được về nỗi buồn sau cú vấp, và cách ghi lại kết luận hôm nay rồi hẹn ngày đọc lại.",
+      "readingMinutes": 9,
+      "cardSummary": "Tái ông mất ngựa trong nguyên văn, và vì sao kết luận tuần đầu thường quá khắt khe.",
       "tags": [
         "Suy ngẫm",
         "Triết lý sống",
@@ -1240,7 +1240,7 @@
         "Đạo giáo"
       ],
       "date": "2026-07-22",
-      "updated": "2026-12-16"
+      "updated": "2026-12-22"
     },
     {
       "slug": "the-physics-laws-of-life",
@@ -1394,8 +1394,8 @@
     {
       "slug": "thinking-fast-and-slow-tu-duy-nhanh-va-cham",
       "title": "Tóm tắt Tư duy nhanh và chậm: chương nào còn đúng, chương nào đã lung lay",
-      "summary": "Tóm tắt Tư duy nhanh và chậm của Daniel Kahneman theo từng chương: phần nào còn vững sau khủng hoảng tái lập, phần nào đã lung lay và cách dùng ở chỗ làm.",
-      "cardSummary": "Chính Kahneman từng thừa nhận một chương trong sách dựa vào nghiên cứu có cỡ mẫu quá nhỏ. Bảng tra chương nào còn vững và cách dùng khi ước lượng, review, tuyển người.",
+      "summary": "Tóm tắt Tư duy nhanh và chậm theo từng chương: priming, ego depletion, thẩm phán đói đã lung lay ra sao, phần nào còn vững và đem dùng ở chỗ làm thế nào.",
+      "cardSummary": "Chương nào của Tư duy nhanh và chậm còn vững, chương nào chính Kahneman đã nhận sai.",
       "tags": [
         "Thinking Fast and Slow",
         "Tư duy nhanh và chậm",
@@ -1404,8 +1404,8 @@
         "Ra quyết định"
       ],
       "date": "2026-10-13",
-      "updated": "2026-12-16",
-      "readingMinutes": 9
+      "updated": "2026-12-22",
+      "readingMinutes": 11
     },
     {
       "slug": "ton-ngo-khong-nhan-tai-10x-va-vong-kim-co",
@@ -1500,16 +1500,16 @@
     {
       "slug": "what-if-i-found-a-startup",
       "title": "Nếu khởi nghiệp, mình sẽ xây văn hoá công ty thế nào",
-      "summary": "Nguyên tắc mình sẽ đặt trước khi tuyển người đầu tiên: cởi mở mặc định, không nhận thiên tài khó ở, contract-to-hire, pod nhỏ, glory list, mention như hộp thư.",
-      "readingMinutes": 6,
-      "cardSummary": "Luật cho một công ty chưa thành lập. Phần lớn áp dụng được ngay trong team bạn đang dẫn.",
+      "summary": "Luật mình sẽ đặt trước khi tuyển người đầu tiên: mention như hộp thư, cởi mở mặc định, không nhận thiên tài khó ở, contract-to-hire, pod nhỏ, glory list.",
+      "readingMinutes": 8,
+      "cardSummary": "Mention là hộp thư, tuyển chậm, pod nhỏ: luật cho một công ty chưa thành lập.",
       "tags": [
         "Khởi nghiệp",
         "Văn hóa",
         "Tuyển dụng"
       ],
       "date": "2026-08-11",
-      "updated": "2026-12-16"
+      "updated": "2026-12-22"
     },
     {
       "slug": "why-taking-notes",
@@ -1567,9 +1567,9 @@
     {
       "slug": "you-are-not-a-machine",
       "title": "Kiệt sức vì công việc và cách nghỉ cho thật sự hồi sức",
-      "summary": "Burnout theo WHO là gì, OT nhiều đổi được bao nhiêu việc, nghỉ kiểu nào mới hồi sức, và vài việc nhỏ cho người chưa thể nghỉ việc mà vẫn phải chạy release.",
-      "readingMinutes": 8,
-      "cardSummary": "Burnout là gì, OT đổi được bao nhiêu việc, và nghỉ kiểu nào mới hồi sức.",
+      "summary": "Làm 70 giờ mỗi tuần ra gần bằng 56 giờ. OT đổi được bao nhiêu việc, burnout theo WHO là gì, luật cho làm thêm tới đâu và nghỉ kiểu nào mới thật sự hồi sức.",
+      "readingMinutes": 10,
+      "cardSummary": "OT đổi được bao nhiêu việc, burnout là gì, và nghỉ kiểu nào mới hồi sức.",
       "tags": [
         "Suy ngẫm",
         "Sức khỏe tinh thần",
@@ -1579,7 +1579,7 @@
         "Làm thêm giờ"
       ],
       "date": "2026-07-30",
-      "updated": "2026-12-14"
+      "updated": "2026-12-22"
     },
     {
       "slug": "su-ro-rang-la-mot-dang-noi-luc",
@@ -1805,9 +1805,9 @@
       "slug": "lam-chu-su-nghiep-bien-cong-viec-thanh-be-phong",
       "title": "Chán công việc hiện tại, có nên nghỉ để đi tìm đam mê?",
       "summary": "Chán việc sau vài năm chưa chắc là do sai nghề. Trước khi nghỉ đi tìm đam mê, thử job crafting một sprint: nhận thêm việc, làm cùng người mới, nhìn lại ý nghĩa.",
-      "cardSummary": "Trước khi nghỉ việc đi tìm đam mê, thử sửa lại chính công việc đang làm trong một sprint. Đam mê thường đến sau tay nghề.",
+      "cardSummary": "Trước khi nghỉ đi tìm đam mê, thử sửa lại chính công việc đang làm trong một sprint.",
       "date": "2026-07-06",
-      "updated": "2026-12-16",
+      "updated": "2026-12-22",
       "readingMinutes": 7,
       "tags": [
         "Sự nghiệp",
@@ -2070,11 +2070,11 @@
     {
       "slug": "tam-ly-mua-nha-tranh-bay-nguoi-ban",
       "title": "Mua nhà bị hối đặt cọc, làm sao để không chốt vội?",
-      "summary": "Môi giới hối cọc, \"chỉ còn 2 căn\", có khách khác đang hỏi: tâm lý mua nhà nào khiến mình dễ xuôi theo, nghiên cứu nói gì và vài luật nhỏ để không chốt vội.",
-      "cardSummary": "Bị hối cọc thì chỉ vào luật đã viết sẵn. Căn nhà tốt vẫn còn đó sau một đêm, còn quyết định vội thì khó rút lại.",
+      "summary": "Môi giới lâu năm còn bị giá rao kéo đi. Nghiên cứu về neo giá, khan hiếm, tiếc công nói gì, và vài luật nếu-thì viết sẵn để không bị hối chốt cọc vội.",
+      "cardSummary": "Giá rao kéo cả môi giới lâu năm. Viết sẵn luật nếu-thì trước khi bị hối cọc.",
       "date": "2026-06-06",
-      "updated": "2026-12-15",
-      "readingMinutes": 8,
+      "updated": "2026-12-22",
+      "readingMinutes": 10,
       "tags": [
         "Bất động sản",
         "Tâm lý",
@@ -2102,11 +2102,11 @@
     {
       "slug": "bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh",
       "title": "Những rủi ro mất tiền khi mua nhà và giấy tờ cần xem trước khi cọc",
-      "summary": "Lãi thả nổi sau ưu đãi, cọc giữ chỗ quá sớm, chậm bàn giao: tiền mất ở đâu khi mua nhà và giấy tờ nào chặn được, theo luật đã kiểm tra ngày 14/12/2026.",
-      "cardSummary": "Tiền mất khi mua nhà thường đi qua một giấy tờ chưa xin hoặc một điều khoản chưa đọc.",
+      "summary": "Lãi thả nổi sau ưu đãi, cọc giữ chỗ quá sớm, tờ từ chối bảo lãnh, chậm sổ: tiền mất ở đâu khi mua nhà và giấy tờ nào chặn được, luật kiểm tra 22/12/2026.",
+      "cardSummary": "Tiền mất khi mua nhà hay đi qua một tờ giấy chưa đọc hoặc một khoản chuyển quá sớm.",
       "date": "2026-06-04",
-      "updated": "2026-12-14",
-      "readingMinutes": 11,
+      "updated": "2026-12-22",
+      "readingMinutes": 14,
       "tags": [
         "Bất động sản",
         "Cảnh báo",
