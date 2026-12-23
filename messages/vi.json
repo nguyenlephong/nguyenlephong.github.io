@@ -118,18 +118,18 @@
       "zeroToPilot": {
         "tab": "Từ 0 tới pilot",
         "meta": "BonBon Mobility · Đồng sáng lập",
-        "figure": "3 tháng",
-        "figureLabel": "từ MVP đến pilot thực địa",
+        "figure": "4 tuần",
+        "figureLabel": "từ ý tưởng tới sản phẩm chạy được",
         "title": "Làm sản phẩm từ con số không, chạy ngay trong app của đối tác",
-        "body": "BonBon là Mini App chạy trong app VETC (4,3 triệu người dùng, số Tasco công bố tháng 4/2026). Chủ xe đăng nhập luôn bằng phiên VETC đang có, không phải nhập OTP lần nữa. Team đi từ MVP tới pilot thực địa trong 3 tháng của chương trình Wash3000, rồi thắng chương trình và gọi được vòng pre-seed 500.000 USD do Tasco dẫn dắt."
+        "body": "BonBon là Mini App chạy trong app VETC (4,3 triệu người dùng, số Tasco công bố tháng 4/2026). Chủ xe đăng nhập luôn bằng phiên VETC đang có, không phải nhập OTP lần nữa. Team mất bốn tuần từ ý tưởng tới sản phẩm chạy được, pilot thực địa một tháng, rồi thắng Wash3000 và gọi được vòng pre-seed 500.000 USD do Tasco dẫn dắt."
       },
       "multiTenant": {
         "tab": "Chứng từ ra tờ khai",
         "meta": "LogiUP · Tech Lead",
         "figure": "51,5%",
-        "figureLabel": "chi phí AI mỗi chứng từ giảm, dữ liệu trích xuất giữ nguyên",
+        "figureLabel": "chi phí AI mỗi chứng từ giảm, đo bằng A/B test",
         "title": "Đọc bộ chứng từ, soạn sẵn tờ khai xuất cho đại lý hải quan",
-        "body": "Theo chính các chuyên viên hải quan, khai một tờ khai mất khoảng 15 phút, còn dò lại chứng từ mất nửa ngày tới cả ngày. Tôi thiết kế luồng để chuyên viên chỉ cần tải bộ chứng từ lên: bản scan không có lớp chữ đi qua service OCR riêng để nhận đúng loại chứng từ, AI trích từng trường vào 8 phần của tờ khai, chuyên viên xác nhận từng ô rồi mới xuất file ECUS. Tờ khai xuất chạy production từ 05/11/2026. Đo lại bill AI, tôi bỏ một bước audit mà không ai dùng tới kết quả, chi phí mỗi chứng từ giảm 51,5% còn dữ liệu trích xuất không đổi."
+        "body": "Theo chính các chuyên viên hải quan, khai một tờ khai mất khoảng 15 phút, còn dò lại chứng từ mất nửa ngày tới cả ngày. Tôi thiết kế luồng để chuyên viên chỉ cần tải bộ chứng từ lên: bản scan không có lớp chữ đi qua service OCR riêng để nhận đúng loại chứng từ, AI trích từng trường vào 8 phần của tờ khai, chuyên viên xác nhận từng ô rồi mới xuất file ECUS. Tờ khai xuất chạy production từ 05/11/2026. Đo lại bill AI, tôi bỏ một bước audit mà không ai dùng tới kết quả, chi phí mỗi chứng từ giảm 51,5% trong một A/B test nhỏ, recall chỉ lệch trong khoảng sai số."
       },
       "rollouts": {
         "tab": "Rollout từng bước",
@@ -292,7 +292,7 @@
           "title": "Giảm một nửa chi phí AI",
           "body": {
             "0": "Công ty đặt mục tiêu giảm một nửa chi phí AI, ticket ban đầu yêu cầu dựng OCR chạy local. Trước khi làm, tôi xem lại bill: khoảng ba phần tư chi phí nằm ở output token, còn OCR chỉ tác động tới phần input, vốn chỉ khoảng 12%. Một phần ba chi phí đang trả cho bước audit, sinh ra những trường mà cả backend lẫn màn hình review đều không dùng.",
-            "1": "Tôi tắt bước audit và bỏ phần bắt model chép lại nội dung từng trang. Bước dò thêm các trường ngoài mẫu thì giữ lại, vì thiếu nó, chứng từ có thể không đủ dữ liệu và bị từ chối. Chi phí AI mỗi chứng từ giảm <b>51,5%</b> mà lượng dữ liệu trích xuất không đổi. Bản này đang chạy production."
+            "1": "Tôi tắt bước audit và bỏ phần bắt model chép lại nội dung từng trang. Bước dò thêm các trường ngoài mẫu thì giữ lại, vì thiếu nó, chứng từ có thể không đủ dữ liệu và bị từ chối. Trong một A/B test nhỏ, chi phí AI mỗi chứng từ giảm <b>51,5%</b>, recall chỉ lệch trong khoảng sai số. Bản này đang chạy production."
           }
         }
       }
@@ -315,8 +315,8 @@
         "1": {
           "title": "Một đơn rửa xe, ba phía cùng theo",
           "body": {
-            "0": "Nhân viên garage quét biển số trên Bonbon Go rồi đẩy đơn qua các bước nhận xe, rửa xong, giao xe. Chủ xe theo dõi cùng đơn đó trên Mini App và thêm dịch vụ trong lúc chờ. Khó ở chỗ nhiều phía cùng sửa một đơn: thanh toán và voucher phải chịu được request gửi lại, còn ưu đãi lần đầu qua mã QR, nếu khớp theo biển số khách tự khai, thì một người nhận được nhiều lần.",
-            "1": "Tôi viết spec và làm phần lõi order, từ usecase phía backend tới app Bonbon Go. Lúc ghi nhận thanh toán, backend khoá dòng order trước, nên request gửi lại bị chặn từ trước khi đụng tới voucher. Thanh toán và voucher nằm chung một transaction, sự kiện SSE chỉ phát sau khi commit. Ưu đãi QR giới hạn một lần cho mỗi cặp tài khoản và garage bằng partial unique index, cột ưu đãi không đi qua hàm update chung, nên một lần lưu dữ liệu cũ không xoá được nó.",
+            "0": "Nhân viên garage quét biển số trên Bonbon Go rồi đẩy đơn qua các bước nhận xe, rửa xong, giao xe. Chủ xe theo dõi cùng đơn đó trên Mini App và thêm dịch vụ trong lúc chờ. Khó ở chỗ nhiều phía cùng sửa một đơn: hai nhân viên có thể cùng nhận một lịch đặt trên hai máy, còn ưu đãi lần đầu qua mã QR, nếu khớp theo biển số khách tự khai, thì một người nhận được nhiều lần.",
+            "1": "Tôi viết spec, viết phần lớn app Bonbon Go và phần backend xử lý hai chỗ khó này. Hai máy cùng nhận một lịch đặt thì máy chậm hơn được trả về đúng đơn mà máy kia vừa tạo, nên hai bên mở cùng một đơn, không ai bị báo lỗi. Ưu đãi QR giới hạn một lần cho mỗi cặp tài khoản và garage bằng partial unique index. Chỉ lệnh nhận và lệnh gỡ ưu đãi mới ghi vào các cột này, nên một lần lưu dữ liệu cũ không xoá được nó.",
             "2": "Trong lúc rửa, nhân viên ghi lỗi trên xe kèm ảnh và dịch vụ nên làm. Chủ xe thấy ngay trên trang trạng thái đơn và bấm thêm vào lượt rửa. Phần thêm dịch vụ đi lại luồng sửa đơn có sẵn, không mở thêm đường tạo đơn mới."
           }
         },
