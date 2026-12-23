@@ -236,7 +236,7 @@ def generate_pdf(data: dict, output: Path) -> None:
         escaped(contact["phone"]),
         link(f'mailto:{contact["email"]}', contact["email"]),
         *(
-            link(contact[key], re.sub(r"^https://(www\.)?|/$", "", contact[key]))
+            link(contact[key], contact[key].removeprefix("https://").removeprefix("www.").rstrip("/"))
             for key in ("portfolio", "linkedin", "github")
         ),
     ]

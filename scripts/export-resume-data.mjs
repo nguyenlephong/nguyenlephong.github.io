@@ -51,7 +51,7 @@ const richText = (value) =>
     .map((part) =>
       /^<\/?b>$/.test(part)
         ? part
-        : toAscii(decodeEntities(part.replace(/<[^>]+>/g, '')))
+        : toAscii(decodeEntities(part))
             .replaceAll('&', '&amp;')
             .replaceAll('<', '&lt;'),
     )
