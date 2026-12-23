@@ -1,0 +1,27 @@
+/* Loaded with blog-diagram-steps.ts, only on articles that carry a <figure data-dgm-play>. */
+.dgm-replay {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0.6rem auto 0;
+  padding: 0 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--d-fast);
+}
+.dgm-replay:hover {
+  border-color: var(--blog-accent);
+}
+.dgm-replay:active {
+  translate: 0 1px;
+}
+.dgm-replay:focus-visible {
+  outline: 2px solid var(--blog-accent-ink, var(--accent));
+  outline-offset: 2px;
+}
