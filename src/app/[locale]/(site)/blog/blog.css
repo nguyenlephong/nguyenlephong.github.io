@@ -1559,6 +1559,13 @@
   font-size: var(--text-sm);
   min-width: 460px;
 }
+/* Two columns fit a phone, so they wrap instead of scrolling sideways. */
+.blog-content table:not(:has(tr > :nth-child(3))) {
+  min-width: 0;
+}
+.blog-content table:not(:has(tr > :nth-child(3))) th {
+  white-space: normal;
+}
 .blog-content thead th {
   text-align: left;
   font-weight: 650;
