@@ -454,11 +454,11 @@
     {
       "slug": "writing-status-updates-people-can-act-on",
       "category": "ways-of-working",
-      "title": "Viết status update sao cho người đọc biết phải làm gì",
-      "summary": "Status update là công cụ để phối hợp. Nói điều cần nhờ ngay dòng đầu, có bằng chứng, có người phụ trách, hẹn giờ cập nhật tiếp và nói rõ việc gì không cần làm.",
+      "title": "Viết status update khi dự án đang trễ dần",
+      "summary": "Một dự án thư viện đang trễ và bốn tin status update gửi bốn thứ Sáu liền, kèm phản ứng của người đọc: từ màu xanh mơ hồ tới một lời nhờ được đồng ý ngay.",
       "date": "2026-11-03",
-      "updated": "2026-11-18",
-      "readingMinutes": 4,
+      "updated": "2026-12-23",
+      "readingMinutes": 7,
       "tags": [
         "Ways of Working",
         "Communication",
@@ -508,11 +508,11 @@
     {
       "slug": "what-calm-ownership-looks-like-in-practice",
       "category": "culture",
-      "title": "Ownership tốt trông thế nào mỗi ngày",
-      "summary": "Own một việc là gọi tên được quyết định tiếp theo, bàn giao sao cho người khác nhặt lên được và nói thật cái mình chưa biết. Online suốt ngày là chuyện khác.",
+      "title": "Câu \"việc này của bạn nhé\" cần kèm theo những gì",
+      "summary": "Một màn bàn giao ở trang công thức nấu ăn (ví dụ bịa), viết hai lần: chín câu người nhận phải đi hỏi sau bản đầu, và bản ghi chú để thứ Hai bắt tay vào làm.",
       "date": "2026-11-01",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
         "Ownership",
@@ -598,11 +598,11 @@
     {
       "slug": "the-quiet-skill-of-asking-for-help-early",
       "category": "culture",
-      "title": "Hỏi sớm khi vấn đề còn nhỏ",
-      "summary": "Hỏi giúp sớm thì hơi ngại, nhưng người ta sẵn lòng giúp hơn mình tưởng. Khi nào nên hỏi, hỏi sao cho gọn trong hai dòng, và trả lời sao để team dám hỏi sớm.",
+      "title": "Nửa tiếng không ra thì hỏi: tính giá của việc tự mò",
+      "summary": "Một mô hình chi phí nhỏ với số bịa cho thấy mốc rẻ nằm quanh nửa tiếng tự mò, và khi nào cố cả tiếng hoặc hơn lại là đúng. Kèm script để bạn tự tính.",
       "date": "2026-10-27",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
         "Teamwork",
@@ -778,11 +778,11 @@
     {
       "slug": "the-culture-hidden-in-small-reviews",
       "category": "culture",
-      "title": "Một lượt review nhỏ dạy team những gì",
-      "summary": "PR mười dòng hiếm khi làm sản phẩm khác đi, nhưng lượt review trên nó dạy cả team cách nói về chất lượng. Nghiên cứu của Google nói gì và team bạn nên đổi gì.",
+      "title": "Một diff mười dòng, bốn kiểu review",
+      "summary": "Bốn reviewer cùng đọc một thay đổi mười dòng ở hàm tính phí gửi xe. Người viết học được gì từ mỗi người, và nghiên cứu của Google nói gì về review nhỏ.",
       "date": "2026-10-19",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
         "Code Review",
@@ -869,10 +869,10 @@
       "slug": "how-trust-grows-in-ordinary-follow-through",
       "category": "culture",
       "title": "Niềm tin lớn lên từ những việc nhỏ được làm tới nơi",
-      "summary": "Niềm tin trong team ít khi đến từ pha cứu nguy lớn. Nó lớn lên từ lời hứa nhỏ được giữ, tin báo sớm khi trễ hạn và sửa sai thẳng thắn, kèm mẫu tin nhắn.",
+      "summary": "Mười lăm lời hứa nhỏ của một developer trong hai tuần, mỗi cái kết thúc ra sao và người đang chờ rút ra điều gì. Niềm tin trong một team được dựng lên từ đó.",
       "date": "2026-10-15",
-      "updated": "2026-11-17",
-      "readingMinutes": 4,
+      "updated": "2026-12-23",
+      "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
         "Trust",
@@ -1138,11 +1138,11 @@
     {
       "slug": "when-silence-in-a-team-becomes-a-signal",
       "category": "culture",
-      "title": "Khi team im lặng, đó là một tín hiệu",
-      "summary": "Ba giây im lặng sau câu \"có ai lo gì không?\" chưa chắc là đồng ý. Im lặng trong team có thể mang nghĩa gì, vì sao lên tiếng thấy rủi ro và cách nghe ra sớm.",
+      "title": "Hỏi \"Có ai lo gì không?\" mà cả phòng im",
+      "summary": "Năm người cùng im sau câu \"có ai lo gì không?\" vì năm lý do khác nhau. Một buổi họp giả định, từng người đang nghĩ gì và câu nào nên hỏi để tới được họ.",
       "date": "2026-10-06",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 8,
       "tags": [
         "Engineering Culture",
         "Team Communication",
@@ -1228,11 +1228,11 @@
     {
       "slug": "quiet-skill-of-asking-for-help",
       "category": "culture",
-      "title": "Nhờ giúp sao cho người ta dễ gật đầu",
-      "summary": "Người ta sẵn lòng giúp nhiều hơn mình hay đoán. Cách gói một lời nhờ cho rõ, nên hỏi ai và khi được nhờ thì giúp sao cho khỏi giành luôn bàn phím của bạn mình.",
+      "title": "Nhờ giúp sao cho người bận cũng trả lời: sửa một tin nhắn năm lần",
+      "summary": "\"Rảnh không, cái này lỗi rồi\" thì ai cũng khó trả lời. Sửa năm lần để thành câu hỏi đồng nghiệp đang bận vẫn xử lý được, có repro chạy thật và lời nhờ rõ.",
       "date": "2026-10-01",
-      "updated": "2026-11-17",
-      "readingMinutes": 4,
+      "updated": "2026-12-23",
+      "readingMinutes": 6,
       "tags": [
         "Engineering Culture",
         "Team Trust",
@@ -1372,11 +1372,11 @@
     {
       "slug": "loneliness-of-the-solo-developer",
       "category": "perspectives",
-      "title": "Làm dev một mình thì ai review cho bạn?",
-      "summary": "Làm phần mềm một mình thì nhanh và tự do, nhưng thiếu người góp ý, mọi quyết định dồn về một người. Vài thói quen nhỏ giúp bạn đi đường dài mà không cần team.",
+      "title": "Làm dev một mình: một tháng bình thường thì hỏng chỗ nào",
+      "summary": "Tuần một không ai review, tuần hai không ai cho ý kiến, tuần ba không ai trực thay. Một tháng làm dev một mình và thứ rẻ tiền lấp vào từng chiếc ghế trống.",
       "date": "2026-09-22",
-      "updated": "2026-11-18",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 6,
       "tags": [
         "Solo Developer",
         "Reflection",
@@ -1498,11 +1498,11 @@
     {
       "slug": "navigating-office-politics",
       "category": "culture",
-      "title": "Chính trị văn phòng: chơi đẹp và chơi công khai",
-      "summary": "Chính trị văn phòng nổi lên khi dữ kiện chưa đủ để chốt việc. Cách nhìn ra sức ép phía sau, trao đổi trước công khai, phản biện rồi cùng làm và biết lúc nên đi.",
+      "title": "Hai giám đốc muốn hai việc ngược nhau từ team bạn",
+      "summary": "Chính trị văn phòng nhìn gần: một quyết định giữa hai giám đốc (chuyện bịa), từ tin đồn tới commit, ai mất gì và trọn cuộc nói chuyện trước buổi họp.",
       "date": "2026-09-18",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 8,
       "tags": [
         "Engineering Culture",
         "Office Politics",
@@ -1678,11 +1678,11 @@
     {
       "slug": "onboarding-that-actually-helps-new-teammates",
       "category": "culture",
-      "title": "Onboarding sao cho người mới đỡ phải tự bơi",
-      "summary": "Onboarding tốt cho người mới một tấm bản đồ, một buddy, vài task nhỏ mà thật và chỗ để hỏi thoải mái. Nên chuẩn bị gì, nghiên cứu nói gì, làm sao biết hiệu quả.",
+      "title": "Developer mới nên làm gì trong tuần đầu tiên?",
+      "summary": "Lịch tuần đầu theo từng ngày cho một team năm người: bạn mới làm gì, vì sao làm vào hôm đó, và dấu hiệu nào cho thấy onboarding đang trật nhịp cần sửa ngay.",
       "date": "2026-08-04",
-      "updated": "2026-11-17",
-      "readingMinutes": 6,
+      "updated": "2026-12-23",
+      "readingMinutes": 8,
       "tags": [
         "Engineering Culture",
         "Onboarding",
@@ -1732,16 +1732,16 @@
     {
       "slug": "mentoring-junior-developers-effectively",
       "category": "perspectives",
-      "title": "Kèm junior: thứ các bạn ấy cần nhất là context",
-      "summary": "Junior mới đi làm code được, cái thiếu là context và sự mạnh dạn hỏi sớm. Cách giao task, nói to cách nghĩ, cho sai ở chỗ an toàn, đọc câu hỏi như tín hiệu.",
+      "title": "Một tiếng đầu khi bạn junior kẹt bug: người kèm nên làm gì",
+      "summary": "Một tiếng bị kẹt, kể theo từng phút trên một bug so sánh giờ chạy được: bạn junior thử gì, người kèm hỏi gì, và lúc nào người kèm nên im để bạn ấy tự nghĩ.",
       "date": "2026-08-02",
-      "updated": "2026-11-18",
-      "readingMinutes": 6,
+      "updated": "2026-12-23",
+      "readingMinutes": 8,
       "tags": [
         "Software Engineering",
         "Mentorship",
         "Junior Developer",
-        "Code Review",
+        "Gỡ lỗi",
         "Psychological Safety",
         "Phát triển sự nghiệp"
       ],
@@ -1929,11 +1929,11 @@
     {
       "slug": "handling-toxic-rockstars",
       "category": "culture",
-      "title": "Khi người giỏi nhất team lại khó làm việc cùng nhất",
-      "summary": "Giỏi, nhanh mà khó làm việc cùng. Nghiên cứu nói gì về cái giá của một người gây hại, vì sao team cứ chịu trả và cách đặt ranh giới mà vẫn chừa đường sửa.",
+      "title": "Đồng nghiệp giỏi mà khó làm chung: ghi chép ba tháng",
+      "summary": "Một engineer rất giỏi làm cả team khổ. Ba tháng ghi chú của một manager (bịa), kèm việc các nghiên cứu về đồng nghiệp toxic thật sự đo được những gì.",
       "date": "2026-07-22",
-      "updated": "2026-11-17",
-      "readingMinutes": 7,
+      "updated": "2026-12-23",
+      "readingMinutes": 10,
       "tags": [
         "Văn hoá kỹ thuật",
         "Lãnh đạo",
@@ -2881,11 +2881,11 @@
     {
       "slug": "how-to-be-a-kind-engineer",
       "category": "culture",
-      "title": "Kỹ sư tử tế vẫn dám nói điều khó nghe",
-      "summary": "Tử tế khác với dễ chịu. Cách một kỹ sư tử tế góp ý thẳng, làm postmortem không đổ lỗi, từ chối sớm và để ý tới đồng đội, kèm nghiên cứu giải thích vì sao.",
+      "title": "Tử tế ở công sở: viết lại sáu tin nhắn chỉ mới dễ nghe",
+      "summary": "Sáu tin nhắn một người dễ mến vẫn gửi ở công ty, từ \"LGTM\" tới \"Mình lo được\", mỗi cái viết lại cho tử tế kèm lý do vì sao bản đó giúp được nhiều hơn.",
       "date": "2026-05-31",
-      "updated": "2026-11-17",
-      "readingMinutes": 11,
+      "updated": "2026-12-23",
+      "readingMinutes": 13,
       "tags": [
         "Văn hoá kỹ thuật",
         "Kind Engineering",
@@ -3086,8 +3086,9 @@
     },
     {
       "slug": "over-managed-and-under-led",
-      "title": "Board kín việc mà team vẫn lạc hướng",
-      "summary": "Team chạy đủ sprint mà vẫn lạc hướng. Mượn cách John Kotter tách quản lý với lãnh đạo để nhận ra chỗ hụt, cùng vài thói quen nhỏ giúp team rõ đích đến trở lại.",
+      "title": "Board xanh hết mà không ai biết đang xây cái này để làm gì",
+      "summary": "Một ngày thứ Ba bịa trên lịch của bạn lead, đi từng ô: team thừa quản lý, thiếu dẫn dắt đưa hướng đi trở lại ra sao mà vẫn giữ estimate, board, tiến độ.",
+      "readingMinutes": 8,
       "tags": [
         "Leadership",
         "Management",
@@ -3096,12 +3097,13 @@
         "Engineering Culture"
       ],
       "date": "2026-07-03",
-      "updated": "2026-11-17"
+      "updated": "2026-12-23"
     },
     {
       "slug": "vision-without-craft",
-      "title": "Muốn chọn đúng hướng, leader phải hiểu việc bên dưới",
-      "summary": "Bennis nói lãnh đạo là chọn đúng việc. Robert Sutton thêm vế sau: không hiểu cần gì để làm cho đúng thì cũng chẳng chọn đúng được. Vậy ở gần công việc kiểu gì?",
+      "title": "Engineering leader có nên code nữa không?",
+      "summary": "Hai phe ở dạng mạnh nhất, có Bennis, Sutton và Majors: vì sao leader nên buông editor, vì sao xa công việc thì trả giá, và ở gần kiểu gì khi không còn code.",
+      "readingMinutes": 8,
       "tags": [
         "Leadership",
         "Management",
@@ -3110,12 +3112,13 @@
         "Engineering Culture"
       ],
       "date": "2026-07-04",
-      "updated": "2026-11-17"
+      "updated": "2026-12-23"
     },
     {
       "slug": "signals-or-messages",
-      "title": "Ra hiệu hay nói thẳng: vì sao câu \"nói chuyện chút nhé\" làm hỏng cả cuối tuần",
-      "summary": "Câu mơ hồ gửi đi thấy an toàn, tới nơi lại thành nỗi lo. Zaleznik nói gì về ra hiệu và nói thẳng, sự không chắc chắn gây căng thẳng ra sao và cách viết cho rõ.",
+      "title": "\"Nói chuyện chút nhé\": câu nhắn mơ hồ làm gì người đọc nó",
+      "summary": "Zaleznik tách ra hiệu khỏi nói thẳng từ năm 1977. Một thí nghiệm cho thấy vì sao không biết lại nặng đầu đến vậy. Và vài lúc câu mơ hồ mới là câu đúng.",
+      "readingMinutes": 7,
       "tags": [
         "Leadership",
         "Management",
@@ -3124,7 +3127,7 @@
         "Team Collaboration"
       ],
       "date": "2026-07-05",
-      "updated": "2026-11-17"
+      "updated": "2026-12-23"
     },
     {
       "slug": "sitting-with-the-problem",
@@ -3429,11 +3432,11 @@
     {
       "slug": "building-diverse-engineering-teams",
       "category": "culture",
-      "title": "Xây team đa dạng: ký offer xong mới là bắt đầu",
-      "summary": "Team đa dạng bắt được nhiều lỗi hơn, với điều kiện góc nhìn khác biệt đi tới quyết định. Nghiên cứu nói gì, cùng thói quen tuyển người, họp và review nên có.",
+      "title": "Team đa dạng có thật sự làm việc hiệu quả hơn không?",
+      "summary": "Nghiên cứu cho thấy trung bình chỉ nhỉnh hơn chút. Meta-analysis và phản biện số McKinsey nói gì, lead đổi được gì trong buổi họp và các vòng lọc tuyển dụng.",
       "date": "2026-09-05",
-      "updated": "2026-11-17",
-      "readingMinutes": 6,
+      "updated": "2026-12-23",
+      "readingMinutes": 9,
       "tags": [
         "Engineering Culture",
         "Diversity",
@@ -3524,11 +3527,11 @@
     {
       "slug": "managing-up-communicating-with-non-technical-leadership",
       "category": "culture",
-      "title": "Managing up: nói chuyện với lãnh đạo không rành kỹ thuật",
-      "summary": "Sếp hỏi \"gần xong chưa em?\" thì trả lời sao cho họ quyết được: kết luận trước, ảnh hưởng trước cơ chế, vài phương án rõ ràng và một con số cho độ chắc chắn.",
+      "title": "Managing up: trả lời sao khi sếp hỏi \"gần xong chưa?\"",
+      "summary": "Cùng một cuộc nói chuyện năm phút với sếp không rành kỹ thuật, diễn hai lần: lần đầu là \"cũng gần rồi\", lần sau sếp quyết được, kèm tin nhắn chốt lại.",
       "date": "2026-08-30",
-      "updated": "2026-11-17",
-      "readingMinutes": 5,
+      "updated": "2026-12-23",
+      "readingMinutes": 7,
       "tags": [
         "Engineering Culture",
         "Managing Up",
