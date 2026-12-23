@@ -14,6 +14,6 @@ export const education = [
         "Bachelor of Information Technology, Minor in Software Engineering"
       ],
       GPA: 3.36,
-      duration: "Sep. 2015 - Dec 2019"
+      duration: "Sep 2015 - Dec 2019"
     }
 ]

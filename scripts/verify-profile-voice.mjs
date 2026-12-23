@@ -35,6 +35,7 @@ export const SOURCE_SURFACES = {
   'src/lib/seo/profile-schema.ts': ALL_LOCALE_RULES,
   'src/content/experience.ts': ALL_LOCALE_RULES,
   'src/content/projects.ts': ALL_LOCALE_RULES,
+  'src/content/resume.ts': ALL_LOCALE_RULES,
   'src/content/profile.ts': ALL_LOCALE_RULES,
   'src/content/faq.ts': ALL_LOCALE_RULES,
   'scripts/export-resume-data.mjs': ALL_LOCALE_RULES,
