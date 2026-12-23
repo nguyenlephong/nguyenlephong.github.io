@@ -24,8 +24,6 @@ export type ProjectType = {
   name: string;
   technologies: string[];
   duration: string;
-  description: string[];
-  accomplishment: string[]
   evidence?: {
     href: string
     publisher: string
