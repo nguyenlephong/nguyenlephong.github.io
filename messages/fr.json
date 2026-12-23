@@ -117,8 +117,8 @@
       "zeroToPilot": {
         "tab": "De zéro au pilote",
         "meta": "BonBon Mobility · Cofondateur",
-        "figure": "3 mois",
-        "figureLabel": "du MVP à un pilote terrain",
+        "figure": "4 semaines",
+        "figureLabel": "de l’idée à un produit qui tourne",
         "title": "Construire un produit de zéro, dans l'application d'un partenaire",
         "body": "BonBon tourne comme une Mini App de 12 écrans dans l'écosystème VETC et ses 4,3 M d'utilisateurs ; les automobilistes se connectent en silence avec leur session VETC, sans OTP supplémentaire. L'équipe a ensuite remporté Wash3000 et bouclé un tour pre-seed de 500 000 $ mené par Tasco."
       },
@@ -126,9 +126,9 @@
         "tab": "Des pièces à la déclaration",
         "meta": "LogiUP · Tech Lead",
         "figure": "51,5 %",
-        "figureLabel": "de coût IA en moins par document, mêmes données extraites",
+        "figureLabel": "de coût IA en moins par document, en test A/B",
         "title": "Préparer la déclaration d'export à partir des pièces d'une expédition",
-        "body": "Le déclarant dépose les pièces de l'expédition. Les scans sans couche texte passent par un service OCR séparé qui identifie le type de chaque pièce, l'IA extrait chaque champ dans les 8 sections de la déclaration, et le déclarant valide chaque valeur avant l'export du fichier ECUS. Les déclarations d'export tournent en production depuis le 5 novembre 2026. Après mesure de la facture IA, j'ai retiré une étape d'audit dont personne n'utilisait le résultat : le coût par document a baissé de 51,5 %, avec les mêmes données extraites."
+        "body": "Le déclarant dépose les pièces de l'expédition. Les scans sans couche texte passent par un service OCR séparé qui identifie le type de chaque pièce, l'IA extrait chaque champ dans les 8 sections de la déclaration, et le déclarant valide chaque valeur avant l'export du fichier ECUS. Les déclarations d'export tournent en production depuis le 5 novembre 2026. Après mesure de la facture IA, j'ai retiré une étape d'audit dont personne n'utilisait le résultat : le coût par document a baissé de 51,5 % lors d'un petit test A/B, rappel inchangé à la marge de bruit près."
       },
       "rollouts": {
         "tab": "Déploiements progressifs",
@@ -289,13 +289,13 @@
       "context": "BonBon relie les automobilistes aux garages de lavage et d'entretien. Cofondateur, j'ai construit le produit : une Mini App de 12 écrans dans l'app VETC (<b>4,3 M d'utilisateurs</b> en avril 2026, selon Tasco). Chaque release passe par la validation des changements de VETC et sa revue de sécurité OWASP.",
       "decisions": {
         "0": "Les automobilistes se connectent avec leur session VETC, sans second OTP.",
-        "1": "Sessions en mémoire seulement : les règles de VETC interdisent tout token dans le navigateur.",
+        "1": "Un index unique en base limite l'offre QR de première visite à une fois par compte et par garage.",
         "2": "Chaque nouvelle fonction a un kill switch éteint par défaut : on la coupe sans release."
       },
       "outcome": {
         "0": "Lauréat de Tasco Foundry Wash3000 : environ <b>100</b> candidatures, un top 10, trois finalistes, un gagnant (GenAI Fund, sept. 2026).",
         "1": "Levée pre-seed de <b>500 k$</b> menée par Tasco, co-investie par GenAI Fund (sept. 2026).",
-        "2": "<b>3 mois</b> du MVP au pilote terrain, la durée du programme Wash3000."
+        "2": "<b>4 semaines</b> de l’idée à un produit qui tourne, puis un pilote terrain d’un mois."
       }
     },
     "sat": {
