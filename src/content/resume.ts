@@ -57,7 +57,7 @@ export const resume = {
   // Older jobs keep one highlight each; the site still lists them in full.
   earlier: {
     zaloSenior: ["50+ devs", "on the design system I led", "A Storybook library. Shipped dark mode, dynamic theming and the download module."],
-    primedata: ["3 months", "first commit to first client", "Built the front end from scratch, then led its team of 4. <b>Most Valuable Employee 2020</b>."],
+    primedata: ["3 months", "first commit to first client", "Built the front end from scratch and later led its team of 4. The platform served 10+ businesses, among them Canifa and 30Shine. <b>Most Valuable Employee 2020</b>."],
     first: ["Best Rookie", "of the Year 2019, at Splus", "One of the founding engineers at Propman Guru, then client projects at Splus."]
   } satisfies Record<string, Point>,
 
