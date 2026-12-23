@@ -23,7 +23,7 @@ React / Electron / Node.js / Go / NestJS / Kotlin / Kubernetes
 
 ## Recruiter Snapshot
 
-- Co-founded [BonBon Mobility](https://bonbon.com.vn/): MVP to live field pilot in 3 months, Top 3 then winner of Tasco × GenAI Fund's Wash3000, and a $500K pre-seed round led by Tasco (Sep 2026) with GenAI Fund co-investing.
+- Co-founded [BonBon Mobility](https://bonbon.com.vn/): idea to working product in 4 weeks, a one-month field pilot, winner of Tasco × GenAI Fund's Wash3000, and a $500K pre-seed round led by Tasco (Sep 2026) with GenAI Fund co-investing.
 - Architected BonBon's 12-screen Mini App inside VETC's 4.3M-user app ecosystem, and authored 4,000+ commits across the Go API and the web/Mini App monorepo, backed by about 90 specs and 425 Go test files.
 - Tech Lead and system architect of LogiUP: 4-person team, tenant isolation, a self-owned OAuth 2.1/OIDC provider that replaced a hosted IdP in production 11 days after the spec, Electron desktop, and an AI-assisted customs workflow with export declarations in production since Nov 2026.
 - Led an 11-person delivery team across development and QC.
@@ -71,7 +71,7 @@ Core routes:
 
 ### BonBon Mobility - Co-founder
 
-- Took [BonBon Mobility](https://bonbon.com.vn/), a car-care O2O platform, from MVP to a live field pilot in 3 months and into Tasco × GenAI Fund's Wash3000, where it was a Top 3 finalist and went on to win the program.
+- Took [BonBon Mobility](https://bonbon.com.vn/), a car-care O2O platform, from idea to a working product in 4 weeks, then through a one-month field pilot, and won Tasco × GenAI Fund's Wash3000.
 - Raised a $500K pre-seed round led by Tasco with GenAI Fund participating (announced September 21, 2026).
 - Architected the 12-screen VETC Mini App with silent partner-code login, memory-only sessions, deep links, and privacy allow-listed analytics.
 - Authored most of the platform: 4,000+ commits across the Go API and the web, Mini App, and design-system monorepo, with 800+ unit tests and kill-switch feature flags for safe releases.
@@ -80,7 +80,7 @@ Core routes:
 
 - Lead a 4-person team and own the architecture and the spec repository.
 - Designed the multi-tenant SaaS: customer subdomains, tenant-scoped RBAC, wildcard TLS, a self-owned OAuth 2.1/OIDC provider, one Next.js UI for web and Electron, and a NestJS platform.
-- Shipped the AI-assisted customs workflow, where a person confirms every value the AI drafts. An A/B test in Sep 2026 cut AI extraction cost per document by 51.5% with recall unchanged. Export declarations reached production on Nov 5, 2026.
+- Shipped the AI-assisted customs workflow, where a person confirms every value the AI drafts. An A/B test in Sep 2026 cut AI extraction cost per document by 51.5% with recall inside the margin of error. Export declarations reached production on Nov 5, 2026.
 
 ### NDSVN - Senior Software Engineer Lead
 
