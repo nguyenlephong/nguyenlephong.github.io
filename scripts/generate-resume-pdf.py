@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the public ATS-friendly resume from the repository profile data."""
+"""Generate the public résumé: one A4 sheet, printed on both sides."""
 
 from __future__ import annotations
 
@@ -10,44 +10,60 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 try:
+    import brotli  # noqa: F401  (fontTools needs it to read woff2)
+    from fontTools.ttLib import TTFont as FontFile
+    from fontTools.varLib.instancer import instantiateVariableFont
     from pypdf import PdfReader
     from reportlab.lib import colors
-    from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+    from reportlab.lib.enums import TA_RIGHT
     from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import (
+        BaseDocTemplate,
+        Frame,
         HRFlowable,
-        KeepTogether,
         PageBreak,
+        PageTemplate,
+        Flowable,
         Paragraph,
-        SimpleDocTemplate,
         Spacer,
         Table,
-        TableStyle,
     )
 except ImportError as error:
     raise SystemExit(
         "Missing resume PDF dependencies. Run: "
-        "python3 -m pip install reportlab pypdf"
+        "python3 -m pip install reportlab pypdf fonttools brotli"
     ) from error
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = PROJECT_ROOT / "output/pdf/NguyenLePhong_Lead_Software_Engineer.pdf"
 PUBLIC_OUTPUT = PROJECT_ROOT / "public/NguyenLePhong_Lead_Software_Engineer.pdf"
+SITE_FONT = PROJECT_ROOT / "src/fonts/InterVariable-latin-vi.woff2"
 
+# Teal is the site's accent, the deep end of PANTONE 14-4812 Aqua Splash (src/app/document.css).
+# On the résumé it marks the one result of each entry and nothing else, so the eye can run down one column.
 NAVY = colors.HexColor("#17324D")
-# Accents follow the site: PANTONE 14-4812 Aqua Splash and its deep end (see src/app/document.css).
-TEAL = colors.HexColor("#157079")  # deep aqua, 5.8:1 on white
-SPLASH = colors.HexColor("#85CED1")  # Aqua Splash itself, only as a non-text band
+TEAL = colors.HexColor("#157079")  # 5.8:1 on white
 INK = colors.HexColor("#1B2631")
 MUTED = colors.HexColor("#52606D")
-RULE = colors.HexColor("#CBD5E1")
-PALE = colors.HexColor("#E9F6F7")  # Aqua Splash at 18% on white
+RULE = colors.HexColor("#8795A3")  # dark enough for a laser printer
+
+MARGIN_X = 15 * mm
+MARGIN_TOP = 12 * mm
+MARGIN_BOTTOM = 13 * mm
+CONTENT_WIDTH = A4[0] - 2 * MARGIN_X
+# Left column: dates and results. Right column: what was done.
+GUTTER = 41 * mm
+# Index in data["experience"] of the first role on the back of the sheet.
+BACK_PAGE_START = 3
 
 
 def parse_args() -> argparse.Namespace:
@@ -73,374 +89,226 @@ def load_resume_data() -> dict:
     return json.loads(result.stdout)
 
 
+def register_fonts() -> None:
+    """Embed the site's own Inter, cut to the two weights the résumé uses."""
+    with tempfile.TemporaryDirectory() as folder:
+        for name, weight in (("Inter", 400), ("Inter-Bold", 650)):
+            font = instantiateVariableFont(FontFile(SITE_FONT), {"wght": weight})
+            font.flavor = None
+            # ReportLab keys embedded fonts by PostScript name; two "Inter" files would collide.
+            font["name"].setName(name, 6, 3, 1, 0x409)
+            font["name"].setName(name, 6, 1, 0, 0)
+            path = Path(folder) / f"{name}.ttf"
+            font.save(path)
+            pdfmetrics.registerFont(TTFont(name, str(path)))
+    pdfmetrics.registerFontFamily(
+        "Inter", normal="Inter", bold="Inter-Bold", italic="Inter", boldItalic="Inter-Bold"
+    )
+
+
 def escaped(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
+def link(href: str, label: str) -> str:
+    return f'<link href="{escaped(href)}">{escaped(label)}</link>'
+
+
 def build_styles() -> dict[str, ParagraphStyle]:
-    styles = getSampleStyleSheet()
+    def style(name: str, size: float, leading: float, **options) -> ParagraphStyle:
+        options.setdefault("fontName", "Inter")
+        options.setdefault("textColor", INK)
+        return ParagraphStyle(name, fontSize=size, leading=leading, **options)
+
     return {
-        "name": ParagraphStyle(
-            "ResumeName",
-            parent=styles["Title"],
-            fontName="Helvetica-Bold",
-            fontSize=22,
-            leading=24,
-            textColor=NAVY,
-            alignment=TA_CENTER,
-            spaceAfter=2,
-        ),
-        "headline": ParagraphStyle(
-            "ResumeHeadline",
-            parent=styles["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=10.5,
-            leading=13,
-            textColor=TEAL,
-            alignment=TA_CENTER,
-            spaceAfter=3,
-        ),
-        "contact": ParagraphStyle(
-            "ResumeContact",
-            parent=styles["Normal"],
-            fontName="Helvetica",
-            fontSize=8.2,
-            leading=10,
-            textColor=MUTED,
-            alignment=TA_CENTER,
-            spaceAfter=2,
-        ),
-        "section": ParagraphStyle(
-            "ResumeSection",
-            parent=styles["Heading2"],
-            fontName="Helvetica-Bold",
-            fontSize=10.5,
-            leading=12,
-            textColor=NAVY,
-            spaceBefore=5,
-            spaceAfter=2,
-        ),
-        "body": ParagraphStyle(
-            "ResumeBody",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=8.4,
-            leading=10.5,
-            textColor=INK,
-            spaceAfter=2.5,
-        ),
-        "body_small": ParagraphStyle(
-            "ResumeBodySmall",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=7.7,
-            leading=9.5,
-            textColor=INK,
-            spaceAfter=1.5,
-        ),
-        "bullet": ParagraphStyle(
-            "ResumeBullet",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=8.1,
-            leading=10.1,
-            textColor=INK,
-            leftIndent=10,
-            firstLineIndent=-7,
-            spaceAfter=1.7,
-        ),
-        "company": ParagraphStyle(
-            "ResumeCompany",
-            parent=styles["BodyText"],
-            fontName="Helvetica-Bold",
-            fontSize=9.6,
-            leading=11,
-            textColor=NAVY,
-        ),
-        "role": ParagraphStyle(
-            "ResumeRole",
-            parent=styles["BodyText"],
-            fontName="Helvetica-Bold",
-            fontSize=8.3,
-            leading=10,
-            textColor=TEAL,
-        ),
-        "meta": ParagraphStyle(
-            "ResumeMeta",
-            parent=styles["BodyText"],
-            fontName="Helvetica",
-            fontSize=7.8,
-            leading=9.5,
-            textColor=MUTED,
-            alignment=TA_RIGHT,
-        ),
-        "tech": ParagraphStyle(
-            "ResumeTech",
-            parent=styles["BodyText"],
-            fontName="Helvetica-Oblique",
-            fontSize=7.3,
-            leading=9,
-            textColor=MUTED,
-            spaceAfter=3,
-        ),
+        "name": style("Name", 28, 32, fontName="Inter-Bold", textColor=NAVY, leftIndent=-0.95),
+        "headline": style("Headline", 10.8, 14.4, textColor=NAVY),
+        "contact": style("Contact", 8.2, 11.8, textColor=MUTED, alignment=TA_RIGHT),
+        "where": style("Where", 8.2, 11.8, textColor=MUTED),
+        "summary": style("Summary", 12, 17.4, textColor=NAVY),
+        "section": style("Section", 13, 16, fontName="Inter-Bold", textColor=NAVY),
+        "role": style("Role", 13, 16, textColor=NAVY),
+        "date": style("Date", 8.6, 14, textColor=MUTED),
+        "label": style("Label", 9.5, 13.5, fontName="Inter-Bold", textColor=NAVY),
+        "body": style("Body", 9.5, 13.5),
+        "tech": style("Tech", 7.9, 11.4, textColor=MUTED),
     }
 
 
+def row(left: Flowable, right: Paragraph, gap: float = 0) -> Table:
+    # Drop the smaller text so both columns share a baseline. A large figure keeps to the top instead.
+    drop = right.style.fontSize - left.style.fontSize if isinstance(left, Paragraph) else 0
+    return Table(
+        [[left, right]],
+        colWidths=[GUTTER, CONTENT_WIDTH - GUTTER],
+        style=[
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (0, 0), max(drop, 0)),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), gap),
+        ],
+    )
+
+
+class Figure(Flowable):
+    """A result as tall as two lines of body text: capitals start level with line one, the unit sits by line two."""
+
+    def __init__(self, figure: str, unit: str) -> None:
+        super().__init__()
+        self.figure, self.unit = figure, unit
+        self.width, self.height = GUTTER, 27
+
+    def draw(self) -> None:
+        self.canv.setFillColor(TEAL)
+        self.canv.setFont("Inter-Bold", 17.5)
+        self.canv.drawString(-0.6, self.height - 15, f"{self.figure} ")  # the space keeps text extraction from gluing it to the unit
+        self.canv.setFillColor(MUTED)
+        self.canv.setFont("Inter", 7.8)
+        self.canv.drawString(0, self.height - 25.4, self.unit)
+
+
+def point_row(point: dict, styles: dict[str, ParagraphStyle]) -> Table:
+    how = Paragraph(point["how"], styles["body"])
+    if not point["unit"]:
+        return row(Paragraph(escaped(point["figure"]), styles["label"]), how, 6)
+    return row(Figure(point["figure"], point["unit"]), how, 6)
+
+
+def rule() -> HRFlowable:
+    return HRFlowable(width="100%", thickness=0.5, color=RULE, spaceBefore=10, spaceAfter=8)
+
+
 def section_heading(title: str, styles: dict[str, ParagraphStyle]) -> list:
-    return [
-        Paragraph(escaped(title.upper()), styles["section"]),
-        HRFlowable(width="100%", thickness=0.7, color=RULE, spaceAfter=3),
-    ]
+    return [rule(), Paragraph(escaped(title), styles["section"]), Spacer(1, 3)]
 
 
 def job_block(job: dict, styles: dict[str, ParagraphStyle]) -> list:
-    heading = Table(
-        [
-            [
-                Paragraph(escaped(job["company"]), styles["company"]),
-                Paragraph(escaped(job["location"]), styles["meta"]),
-            ],
-            [
-                Paragraph(escaped(job["title"]), styles["role"]),
-                Paragraph(escaped(job["duration"]), styles["meta"]),
-            ],
-        ],
-        colWidths=[118 * mm, 62 * mm],
-        hAlign="LEFT",
-    )
-    heading.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, 0), 1),
-                ("BOTTOMPADDING", (0, 1), (-1, 1), 2),
-            ]
-        )
-    )
-
-    first_items = [heading]
-    if job["summary"]:
-        first_items.append(Paragraph(escaped(job["summary"]), styles["body_small"]))
-    if job["contributions"]:
-        first_items.append(
-            Paragraph(f"- {escaped(job['contributions'][0])}", styles["bullet"])
-        )
-
-    items = [KeepTogether(first_items)]
-    for contribution in job["contributions"][1:]:
-        items.append(Paragraph(f"- {escaped(contribution)}", styles["bullet"]))
-    if job["technologies"]:
-        items.append(
-            Paragraph(
-                f"<b>Technologies:</b> {escaped(', '.join(job['technologies']))}",
-                styles["tech"],
-            )
-        )
-    return items
+    heading = f'<b>{escaped(job["company"])}</b>, {escaped(job["title"])}'
+    stack = escaped(", ".join(job["technologies"]))
+    press = ", ".join(link(item["href"], item["label"]) for item in job["links"])
+    return [
+        row(Paragraph(escaped(job["duration"]), styles["date"]), Paragraph(heading, styles["role"]), 2),
+        row(Paragraph(f"Press: {press}" if press else "", styles["date"]), Paragraph(job["scope"], styles["body"]), 7),
+        *(point_row(point, styles) for point in job["points"]),
+        row(Paragraph("", styles["tech"]), Paragraph(stack, styles["tech"])),
+    ]
 
 
-def footer(canvas, document) -> None:
+def page_footer(canvas, document) -> None:
     canvas.saveState()
-    canvas.setTitle("Nguyen Le Phong - Lead Software Engineer Resume")
-    canvas.setAuthor("Nguyen Le Phong")
-    canvas.setSubject(
-        "Lead Software Engineer resume - Zalo PC, LogiUP, BonBon, and technical leadership"
-    )
-    canvas.setKeywords(
-        "Lead Software Engineer, Technical Lead, Zalo PC, LogiUP, BonBon, Go, Python, React, System Design"
-    )
-    canvas.setFillColor(SPLASH)
-    canvas.rect(0, A4[1] - 2.2 * mm, A4[0], 2.2 * mm, stroke=0, fill=1)
-    canvas.setStrokeColor(RULE)
-    canvas.setLineWidth(0.4)
-    canvas.line(15 * mm, 10 * mm, A4[0] - 15 * mm, 10 * mm)
-    canvas.setFont("Helvetica", 7)
+    canvas.setFont("Inter", 7.5)
     canvas.setFillColor(MUTED)
-    canvas.drawString(15 * mm, 6.8 * mm, "Nguyen Le Phong | Lead Software Engineer")
-    canvas.drawRightString(
-        A4[0] - 15 * mm, 6.8 * mm, f"Page {document.page}"
-    )
+    if document.page > 1:
+        canvas.drawString(MARGIN_X, 7 * mm, "Nguyen Le Phong, Lead Software Engineer")
+    canvas.drawRightString(A4[0] - MARGIN_X, 7 * mm, f"{document.page} / 2")
     canvas.restoreState()
 
 
 def generate_pdf(data: dict, output: Path) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
+    register_fonts()
     styles = build_styles()
-    document = SimpleDocTemplate(
+    document = BaseDocTemplate(
         str(output),
         pagesize=A4,
-        leftMargin=15 * mm,
-        rightMargin=15 * mm,
-        topMargin=11 * mm,
-        bottomMargin=14 * mm,
         title="Nguyen Le Phong - Lead Software Engineer Resume",
         author="Nguyen Le Phong",
-        subject="Current Lead Software Engineer resume",
+        subject="Lead Software Engineer at Zalo PC, co-founder of BonBon Mobility",
+        keywords="Lead Software Engineer, Engineering Manager, Tech Lead, Zalo PC, BonBon, LogiUP, TypeScript, React, Electron, Go",
     )
+    frame = Frame(
+        MARGIN_X,
+        MARGIN_BOTTOM,
+        CONTENT_WIDTH,
+        A4[1] - MARGIN_TOP - MARGIN_BOTTOM,
+        leftPadding=0,
+        rightPadding=0,
+        topPadding=0,
+        bottomPadding=0,
+    )
+    document.addPageTemplates(PageTemplate(frames=[frame], onPageEnd=page_footer))
 
     contact = data["contact"]
-    contact_line = " | ".join(
-        [
-            escaped(contact["phone"]),
-            f'<link href="mailto:{escaped(contact["email"])}">{escaped(contact["email"])}</link>',
-            f'<link href="{escaped(contact["linkedin"])}">LinkedIn</link>',
-            f'<link href="{escaped(contact["github"])}">GitHub</link>',
-            f'<link href="{escaped(contact["portfolio"])}">Portfolio</link>',
-        ]
+    # Addresses are spelled out, so they still work on paper.
+    contact_lines = [
+        escaped(contact["phone"]),
+        link(f'mailto:{contact["email"]}', contact["email"]),
+        *(
+            link(contact[key], re.sub(r"^https://(www\.)?|/$", "", contact[key]))
+            for key in ("portfolio", "linkedin", "github")
+        ),
+    ]
+    header = Table(
+        [[
+            [Paragraph(escaped(data["name"]), styles["name"]), Spacer(1, 6.2), Paragraph(escaped(data["headline"]), styles["headline"]), Paragraph(escaped(data["where"]), styles["where"])],
+            Paragraph("<br/>".join(contact_lines), styles["contact"]),
+        ]],
+        colWidths=[CONTENT_WIDTH - 58 * mm, 58 * mm],
+        style=[
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (0, 0), 0),
+            ("TOPPADDING", (1, 0), (1, 0), 5.4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ],
     )
-
     story = [
-        Paragraph(escaped(data["name"].upper()), styles["name"]),
-        Paragraph(escaped(data["headline"]), styles["headline"]),
-        Paragraph(contact_line, styles["contact"]),
-        Paragraph(escaped(data["location"]), styles["contact"]),
-        Spacer(1, 2),
+        header,
+        Paragraph(data["summary"], styles["summary"]),
+        Spacer(1, 4),
+        Paragraph(f'8+ years of experience. Open to {escaped(data["openTo"])}', styles["where"]),
     ]
-
-    story.extend(section_heading("Professional Summary", styles))
-    story.extend(Paragraph(escaped(item), styles["body"]) for item in data["summary"])
-
-    story.extend(section_heading("Core Expertise", styles))
-    strength_rows = [
-        [
-            Paragraph(f"<b>{escaped(item['label'])}</b>", styles["body_small"]),
-            Paragraph(escaped(item["value"]), styles["body_small"]),
-        ]
-        for item in data["strengths"]
-    ]
-    strength_table = Table(strength_rows, colWidths=[40 * mm, 140 * mm])
-    strength_table.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("BACKGROUND", (0, 0), (0, -1), PALE),
-                ("BOX", (0, 0), (-1, -1), 0.35, RULE),
-                ("INNERGRID", (0, 0), (-1, -1), 0.25, RULE),
-                ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-            ]
-        )
-    )
-    story.append(strength_table)
-
-    story.extend(section_heading("Professional Experience", styles))
     for index, job in enumerate(data["experience"]):
-        if index == 3:
+        if index == BACK_PAGE_START:
             story.append(PageBreak())
-            story.extend(section_heading("Professional Experience - Continued", styles))
+        else:
+            story.append(rule())
         story.extend(job_block(job, styles))
-
-    story.extend(section_heading("Selected Projects", styles))
-    for project in data["projects"]:
-        project_heading = Table(
-            [
-                [
-                    Paragraph(escaped(project["name"]), styles["company"]),
-                    Paragraph(escaped(project["duration"]), styles["meta"]),
-                ]
-            ],
-            colWidths=[140 * mm, 40 * mm],
+    story.extend(section_heading("Earlier", styles))
+    for item in data["earlier"]:
+        title = f', {escaped(item["title"])}' if item["title"] else ""
+        heading = f'<font color="#17324D"><b>{escaped(item["company"])}</b>{title}</font>, {escaped(item["duration"])}'
+        story.append(point_row({**item, "how": f'{heading}<br/>{item["how"]}'}, styles))
+    for title, items in (("Skills", data["skills"]), ("Also", data["also"])):
+        story.extend(section_heading(title, styles))
+        story.extend(
+            row(Paragraph(escaped(item["label"]), styles["label"]), Paragraph(item["text"], styles["body"]), 4)
+            for item in items
         )
-        project_heading.setStyle(
-            TableStyle(
-                [
-                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                    ("TOPPADDING", (0, 0), (-1, -1), 0),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-                ]
-            )
-        )
-        project_first_items = [
-            project_heading,
-            Paragraph(
-                f"<b>Technologies:</b> {escaped(', '.join(project['technologies']))}",
-                styles["tech"],
-            ),
-        ]
-        if project["accomplishments"]:
-            project_first_items.append(
-                Paragraph(
-                    f"- {escaped(project['accomplishments'][0])}",
-                    styles["bullet"],
-                )
-            )
-        story.append(KeepTogether(project_first_items))
-        for accomplishment in project["accomplishments"][1:]:
-            story.append(
-                Paragraph(f"- {escaped(accomplishment)}", styles["bullet"])
-            )
-
-    story.append(Spacer(1, 3))
-    story.extend(section_heading("Education", styles))
-    for item in data["education"]:
-        education_row = Table(
-            [
-                [
-                    Paragraph(
-                        f"<b>{escaped(item['school'])}</b><br/>{escaped(item['degree'])} - GPA {escaped(item['gpa'])}",
-                        styles["body"],
-                    ),
-                    Paragraph(escaped(item["duration"]), styles["meta"]),
-                ]
-            ],
-            colWidths=[140 * mm, 40 * mm],
-        )
-        education_row.setStyle(
-            TableStyle(
-                [
-                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                    ("TOPPADDING", (0, 0), (-1, -1), 0),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-                ]
-            )
-        )
-        story.append(education_row)
-
-    document.build(story, onFirstPage=footer, onLaterPages=footer)
+    document.build(story)
 
 
 def verify_pdf(output: Path) -> None:
     reader = PdfReader(str(output))
-    text = "\n".join(page.extract_text() or "" for page in reader.pages)
-    normalized_text = re.sub(r"\s+", " ", text)
-    required = [
+    pages = [re.sub(r"\s+", " ", page.extract_text() or "") for page in reader.pages]
+    if len(pages) != 2:
+        raise RuntimeError(f"Expected one A4 sheet (two pages), generated {len(pages)} pages")
+    front = [
         "Lead Software Engineer",
-        "building production products",
-        "Mar 2026 - Present",
-        "message backup",
-        "73.1%",
-        "LogiUP - Multi-tenant Logistics SaaS",
-        "BonBon Mobility - VETC Mini App & Automotive Platform",
-        "4-person engineering team",
-        "Tech Lead and system architect",
-        "Electron desktop",
-        "OAuth 2.1/OIDC",
-        "11 days after the spec",
-        "Wash3000",
-        "$500K pre-seed round led by Tasco",
-        "sync v2",
-        "4.3M users",
-        "Aug 2025 - Mar 2026",
         "8+ years",
+        "Mar 2026 - Present",
+        "sync success, from 43.7%",
+        "PC message backup",
+        "$500K",
+        "Tasco Foundry Wash3000",
+        "4.3M users",
+        "8 developers and 3 QC",
     ]
-    missing = [value for value in required if value not in normalized_text]
+    back = [
+        "Tech Lead and system architect",
+        "4-person engineering team",
+        "Electron desktop app",
+        "OAuth 2.1/OIDC",
+        "PrimeData VN",
+        "Best Rookie of the Year 2019",
+        "Nong Lam University",
+    ]
+    missing = [text for text in front if text not in pages[0]] + [text for text in back if text not in pages[1]]
     if missing:
-        raise RuntimeError(f"Generated resume is missing required text: {missing}")
-    if len(reader.pages) != 2:
-        raise RuntimeError(
-            f"Expected a concise two-page resume, generated {len(reader.pages)} pages"
-        )
-    if output.stat().st_size < 8_000:
-        raise RuntimeError("Generated PDF is unexpectedly small")
+        raise RuntimeError(f"Generated resume is missing required text, or it moved to the other side: {missing}")
 
 
 def main() -> None:

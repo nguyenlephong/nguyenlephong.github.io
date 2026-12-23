@@ -89,7 +89,7 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
 });
 
 test('case files and the smaller entries are wired to the map and tracked on view, not hover', async () => {
-  const [projects, component, caseFile, map, diagram, exporter, analytics, pdf, schema] =
+  const [projects, component, caseFile, map, diagram, exporter, analytics, pdf, schema, resume] =
     await Promise.all([
       read('src/content/projects.ts'),
       read('src/components/cv/Projects.tsx'),
@@ -100,6 +100,7 @@ test('case files and the smaller entries are wired to the map and tracked on vie
       read('src/lib/analytics.ts'),
       read('scripts/generate-resume-pdf.py'),
       read('src/lib/seo/profile-schema.ts'),
+      read('src/content/resume.ts'),
     ]);
 
   assert.ok(
@@ -116,7 +117,6 @@ test('case files and the smaller entries are wired to the map and tracked on vie
   assert.doesNotMatch(projects, /Savyu|Mobivi|Mona House|name: "CDP"|parasite/);
   assert.match(projects, /publisher: "Tasco"/);
   assert.match(projects, /publisher: "GenAI Fund"/);
-  assert.match(projects, /Co-founded BonBon[\s\S]*?\$500K pre-seed round led by Tasco/);
 
   assert.match(component, /'LogiUP - Multi-tenant Logistics SaaS': 'logiup'/);
   assert.match(component, /'BonBon Mobility - VETC Mini App & Automotive Platform': 'bonbon'/);
@@ -166,23 +166,21 @@ test('case files and the smaller entries are wired to the map and tracked on vie
   }
   assert.match(topology, /e\.id === 'bonbon' \|\| e\.id === 'logiup'\) openCaseFile\(e\.id, 'hero'\)/);
 
-  assert.match(exporter, /\['LogiUP - Multi-tenant Logistics SaaS', \[0, 1, 2, 3, 4\]\]/);
-  assert.match(exporter, /\['BonBon Mobility - VETC Mini App & Automotive Platform', \[0, 1, 2, 3\]\]/);
-  // Every phrase the PDF verifier requires from projects must exist in the source bullets.
-  const projectPhrases = [
+  // The résumé keeps one source for its copy, and every phrase the PDF verifier requires from it exists there.
+  assert.match(exporter, /venture\('logiup', 'Tech Lead and system architect', 'LogiUP - Multi-tenant Logistics SaaS'\)/);
+  assert.match(exporter, /venture\('bonbon', 'Co-founder', 'BonBon Mobility - VETC Mini App & Automotive Platform'\)/);
+  for (const phrase of [
+    'sync success, from 43.7%',
+    '8 developers and 3 QC',
     '4-person engineering team',
-    'Tech Lead and system architect',
-    'Electron desktop',
+    'Electron desktop app',
     'OAuth 2.1/OIDC',
-    '11 days after the spec',
-    'Wash3000',
-    '$500K pre-seed round led by Tasco',
+    'Tasco Foundry Wash3000',
+    '$500K',
     '4.3M users',
-  ];
-  const plainProjects = projects.replace(/<[^>]+>/g, '');
-  for (const phrase of projectPhrases) {
+  ]) {
     assert.ok(pdf.includes(`"${phrase}"`), `PDF verifier requires ${phrase}`);
-    assert.ok(plainProjects.includes(phrase), `projects.ts carries ${phrase}`);
+    assert.ok(resume.includes(phrase), `resume.ts carries ${phrase}`);
   }
   assert.doesNotMatch(pdf, /"Top 3 finalist"|"4\.3M-user app ecosystem"/);
 
