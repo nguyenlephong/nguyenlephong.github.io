@@ -195,7 +195,7 @@ test("keeps article HTML server-rendered and canvas drawing behind a second lazy
   assert.match(content, /const diagram = hasArticleDiagram\(localizedHtml\)/);
   assert.match(
     content,
-    /\(workflow \|\| diagram\) && \(\s*<BlogWorkflowEnhancer locale=\{locale\} workflow=\{workflow\} diagram=\{diagram\} \/>/
+    /\(workflow \|\| diagram \|\| steps\) && \(\s*<BlogWorkflowEnhancer locale=\{locale\} workflow=\{workflow\} diagram=\{diagram\} steps=\{steps\} \/>/
   );
   assert.match(enhancer, /^["']use client["']/m);
   assert.match(
@@ -204,7 +204,7 @@ test("keeps article HTML server-rendered and canvas drawing behind a second lazy
   );
   assert.match(enhancer, /const pathname = usePathname\(\)/);
   assert.match(enhancer, /import\(["']\.\/blog-workflow-canvas["']\)/);
-  assert.match(enhancer, /\}, \[locale, pathname, workflow, diagram\]\)/);
+  assert.match(enhancer, /\}, \[locale, pathname, workflow, diagram, steps\]\)/);
   assert.doesNotMatch(enhancer, /Small pace, real summit/);
   assert.match(canvas, /Small pace, real summit/);
   assert.match(

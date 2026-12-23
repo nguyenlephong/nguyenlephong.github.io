@@ -1530,7 +1530,7 @@
   fill: var(--fg-subtle);
 }
 .dgm-svg .dgm-t-accent {
-  fill: var(--blog-accent);
+  fill: var(--blog-accent-ink);
   font-weight: 700;
 }
 /* C4 figures (scripts/render-c4-diagrams.mjs): a solid paper so label masks match it. */

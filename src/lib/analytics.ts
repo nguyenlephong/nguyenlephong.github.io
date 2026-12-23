@@ -136,6 +136,8 @@ export type AnalyticsEvent =
   | 'blog_diagram_open'
   | 'blog_diagram_select'
   | 'blog_diagram_switch'
+  // Replay button under a drawing whose steps play in order: { diagram }
+  | 'blog_diagram_replay'
   // Byline and author box on blog posts and notes (target: byline | cv | resume | email)
   | 'blog_author_click'
   // Notes articles
