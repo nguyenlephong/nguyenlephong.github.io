@@ -7,17 +7,19 @@ interface BlogWorkflowEnhancerProps {
   locale: string;
   workflow: boolean;
   diagram: boolean;
+  steps: boolean;
 }
 
 /**
- * Mount the optional article runtimes (workflow canvas, diagram viewer) only
+ * Mount the optional article runtimes (workflow canvas, diagram viewer, step player) only
  * for an article that rendered their explicit markers. Each implementation
- * stays behind its own dynamic boundary, so ordinary articles download neither.
+ * stays behind its own dynamic boundary, so ordinary articles download none.
  */
 export default function BlogWorkflowEnhancer({
   locale,
   workflow,
-  diagram
+  diagram,
+  steps
 }: BlogWorkflowEnhancerProps) {
   const pathname = usePathname();
 
@@ -51,11 +53,19 @@ export default function BlogWorkflowEnhancer({
         });
     }
 
+    if (steps) {
+      void import("./blog-diagram-steps")
+        .then(({ mountDiagramSteps }) => (active ? mountDiagramSteps(root, locale).then(keep) : undefined))
+        .catch(() => {
+          // The inline SVG is already the finished drawing.
+        });
+    }
+
     return () => {
       active = false;
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [locale, pathname, workflow, diagram]);
+  }, [locale, pathname, workflow, diagram, steps]);
 
   return null;
 }

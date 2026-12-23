@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fillDiagramFigures, renderC4Figure, roundedPath } from "../scripts/c4/render.mjs";
 import { C4_SPECS } from "../scripts/c4/specs.mjs";
 import { syncC4Posts } from "../scripts/render-c4-diagrams.mjs";
-import { hasArticleDiagram } from "../src/lib/content/article-html.ts";
+import { hasArticleDiagram, hasArticleDiagramSteps } from "../src/lib/content/article-html.ts";
 
 test("C4 figures in blog posts match scripts/c4/specs.mjs", () => {
   assert.deepEqual(syncC4Posts({ check: true }), [], "run node scripts/render-c4-diagrams.mjs");
@@ -51,4 +51,22 @@ test("the diagram viewer loads only for articles with a diagram figure and track
     assert.match(readFileSync("src/lib/analytics.ts", "utf8"), new RegExp(`\\| '${event}'`));
   }
   assert.match(viewer, /prefers-reduced-motion: reduce/);
+});
+
+test("the step player loads only for drawings that ask for it, and the drawing is complete without it", () => {
+  assert.equal(hasArticleDiagramSteps('<figure class="blog-figure" data-dgm-play="cache-race"><svg></svg></figure>'), true);
+  assert.equal(hasArticleDiagramSteps('<figure class="blog-figure" data-blog-diagram="x"><svg></svg></figure>'), false);
+  assert.match(readFileSync("src/components/blog/BlogWorkflowEnhancer.tsx", "utf8"), /if \(steps\) \{\s*void import\("\.\/blog-diagram-steps"\)/);
+  assert.match(readFileSync("src/components/blog/blog-diagram-steps.ts", "utf8"), /matchMedia\(MOTION_OK\)\.matches\) return/);
+  const posts = ["content/blog-data/posts", "content/blog-data/vi/posts"].flatMap((dir) =>
+    readdirSync(dir).filter((file) => file.endsWith(".json")).map((file) => `${dir}/${file}`)
+  );
+  for (const path of posts) {
+    const { html } = JSON.parse(readFileSync(path, "utf8"));
+    for (const [figure] of html.matchAll(/<figure[^>]*\bdata-dgm-play[^>]*>[\s\S]*?<\/figure>/g)) {
+      assert.match(figure, /data-dgm-play="[a-z0-9-]+"/, `${path}: the figure needs an id for analytics`);
+      assert.ok((figure.match(/<g data-step="\d+"/g) ?? []).length >= 3, `${path}: a played drawing needs at least 3 steps`);
+      assert.doesNotMatch(figure, /<(?:animate|script|style)\b|\bopacity="0"/, `${path}: the drawing must be finished without script`);
+    }
+  }
 });
