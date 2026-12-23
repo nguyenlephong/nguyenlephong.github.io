@@ -1894,11 +1894,11 @@
     {
       "slug": "reducing-hallucinations-in-llms",
       "category": "ai",
-      "title": "How to Reduce LLM Hallucinations, Cheapest Layer First",
-      "summary": "Six ways to reduce LLM hallucinations, ordered by effort, with a citation check in Python you can run and what each layer still lets through.",
+      "title": "How to Reduce LLM Hallucinations: Fix the Kind You Have",
+      "summary": "How to reduce LLM hallucinations by the kind of wrong answer: gap filling, misreading, mixed or invented sources, stale pages. With a citation check to run.",
       "date": "2026-09-13",
       "updated": "2026-12-23",
-      "readingMinutes": 8,
+      "readingMinutes": 9,
       "tags": [
         "AI",
         "LLM",
@@ -2181,10 +2181,10 @@
       "slug": "retrieval-augmented-generation-rag-basics",
       "category": "ai",
       "title": "What Is RAG? How It Works and Why It Gets Answers Wrong",
-      "summary": "What RAG is and how it works, a retrieval example you can compute by hand, and a two-step check that shows whether the search or the answer failed.",
+      "summary": "What RAG is, shown on one question: the page, chunks, scores and prompt. Then five ways to break it and a script that tells search faults from model faults.",
       "date": "2026-07-29",
       "updated": "2026-12-23",
-      "readingMinutes": 8,
+      "readingMinutes": 9,
       "tags": [
         "AI",
         "RAG",
@@ -3039,11 +3039,11 @@
     {
       "slug": "se-to-technical-manager",
       "category": "culture",
-      "title": "From software engineer to engineering manager: what changes",
-      "summary": "What changes from software engineer to engineering manager: how you count a good day, how you hand off a task (with a message to copy) and how you see code.",
+      "title": "Software engineer to engineering manager: your new week",
+      "summary": "Moving from software engineer to engineering manager: a sample week before and after, what to stop, what to tell former peers, a handoff message and the way back.",
       "date": "2026-06-16",
       "updated": "2026-12-23",
-      "readingMinutes": 8,
+      "readingMinutes": 9,
       "tags": [
         "Engineering Culture",
         "Engineering Management",
@@ -3459,11 +3459,11 @@
     {
       "slug": "micro-frontends-when-why-and-cost",
       "category": "architecture",
-      "title": "When Should You Use Micro-Frontends? A Yes/No Rule and the Costs",
-      "summary": "When should you use micro-frontends? A yes/no rule based on how your teams release, a measure for each cost, and where the tools stand in December 2026.",
+      "title": "When to Use Micro-Frontends: Three Questions and the Bill",
+      "summary": "When should you use micro-frontends? Three yes/no questions, what a slow remote does to your page, a worked bill in hours and KB, and a decision record.",
       "date": "2026-06-01",
       "updated": "2026-12-23",
-      "readingMinutes": 14,
+      "readingMinutes": 15,
       "tags": [
         "Software Architecture",
         "Micro-Frontends",
@@ -3622,11 +3622,11 @@
     {
       "slug": "mentoring-engineers",
       "category": "culture",
-      "title": "How to mentor a junior developer: hand the work over in five steps",
-      "summary": "How to mentor a junior developer without doing their work: a five-step handover ladder, with what you say and what you stop doing at each step.",
+      "title": "How to mentor a junior developer: five steps on one task",
+      "summary": "How to mentor a junior developer from Monday: one made-up CSV export followed through five handover steps, with the dialogue, the code and the plan.",
       "date": "2026-05-29",
       "updated": "2026-12-23",
-      "readingMinutes": 14,
+      "readingMinutes": 15,
       "tags": [
         "Engineering Culture",
         "Mentorship",
