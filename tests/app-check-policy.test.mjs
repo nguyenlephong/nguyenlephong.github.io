@@ -157,7 +157,7 @@ test('Firebase adapter and documentation enforce the required-mode boundary', as
     readFile('src/lib/engagement/firebase-repository.ts', 'utf8'),
     readFile('src/lib/engagement/repository.ts', 'utf8'),
     readFile('src/lib/firebase/postStats.ts', 'utf8'),
-    readFile('src/components/blog/usePostEngagement.ts', 'utf8'),
+    readFile('src/components/article/usePostEngagement.ts', 'utf8'),
     readFile('.env.example', 'utf8'),
     readFile('docs/technical-specification.md', 'utf8'),
     readFile('specs/engagement-provider-boundary.md', 'utf8'),

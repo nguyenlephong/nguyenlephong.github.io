@@ -10,7 +10,7 @@ import {
   type BlogSearchIndex,
   type NotesSearchIndex,
 } from '@/lib/content/search-index'
-import ContinueReading from '@/components/blog/ContinueReading'
+import ContinueReading from '@/components/article/ContinueReading'
 import { pickMostRead, type MostReadItem } from './most-read'
 
 const MostReadList = dynamic(() => import('./MostReadList'), { ssr: false })

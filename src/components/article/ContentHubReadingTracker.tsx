@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react'
 import { useContentHubClickTracking } from '@/components/analytics/useContentHubClickTracking'
-import BlogReadingTracker from '@/components/blog/BlogReadingTracker'
+import BlogReadingTracker from '@/components/article/BlogReadingTracker'
 
 /** Combine article reading and hierarchy-click analytics in one boundary. */
 export default function ContentHubReadingTracker(

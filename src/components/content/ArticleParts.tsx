@@ -1,4 +1,4 @@
-import BlogReactions from '@/components/blog/BlogReactions'
+import BlogReactions from '@/components/article/BlogReactions'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import type { ArticleTagLink } from '@/lib/blog/article-header'
 import { localizeArticleHtmlLinks } from '@/lib/content/article-html'

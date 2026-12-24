@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { textFragment } from "../src/components/blog/text-fragment.ts";
+import { textFragment } from "../src/lib/content/text-fragment.ts";
 
 test("a selected passage becomes a text fragment the browser can find", () => {
   assert.equal(textFragment("too short", "x"), null, "tiny selections are not worth a link");

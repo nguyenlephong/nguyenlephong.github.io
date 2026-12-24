@@ -306,7 +306,7 @@ test('archive routes and explorers keep pagination crawlable and search progress
     readFile('src/app/[locale]/(site)/notes/page/[page]/page.tsx', 'utf8'),
     readFile('src/components/blog/BlogCollectionPage.tsx', 'utf8'),
     readFile('src/components/notes/NotesCollectionPage.tsx', 'utf8'),
-    readFile('src/components/blog/BlogPagination.tsx', 'utf8'),
+    readFile('src/components/explorer/BlogPagination.tsx', 'utf8'),
     readFile('src/components/blog/BlogExplorer.tsx', 'utf8'),
     readFile('src/components/notes/NotesExplorer.tsx', 'utf8'),
     readFile('src/app/[locale]/(site)/search/blog.json/route.ts', 'utf8'),

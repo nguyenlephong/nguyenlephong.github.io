@@ -8,7 +8,7 @@ import {
 } from "../src/lib/content/article-outline.ts";
 import { enhanceArticleTables } from "../src/lib/content/article-html.ts";
 import { renderRssFeed, uniqueFeedCategories } from "../src/lib/seo/feed.ts";
-import { subscribeWindowScroll } from "../src/components/blog/windowScroll.ts";
+import { subscribeWindowScroll } from "../src/components/article/windowScroll.ts";
 
 test("article outline is built on the server and keeps authored ids (MEP-37)", () => {
   const { html, items } = buildArticleOutline(

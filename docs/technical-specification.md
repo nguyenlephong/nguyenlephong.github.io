@@ -96,12 +96,17 @@ It must either be built ahead of time or handled by client-side JavaScript.
 |------------------------|---------------------------------------------------------------------------------------------|
 | `src/app`              | Next.js App Router pages, layouts, metadata, sitemap, robots, OpenGraph image routes.       |
 | `src/app/[locale]`     | Main localized route tree. Every public route except `/` lives here.                        |
-| `src/components`       | Reusable UI components, analytics widgets, reader tools, blog/notes widgets, CV sections.   |
-| `src/content`          | Profile, experience, project, gallery, and media data used by CV-style pages.               |
+| `src/components`       | One folder per surface or shared concern. Only what one surface uses goes in its folder.    |
+| `components/article`   | Article page parts used by blog and notes: reader tools, share, reactions, reading progress. |
+| `components/explorer`  | Archive search, filters and pagination used by blog and notes.                              |
+| `components/content`   | Server-rendered sections shared by blog and notes: cards, hubs, FAQ, tags, prev/next.       |
+| `components/blog`      | Blog index, categories and series only. Notes-only parts live in `components/notes`.        |
+| `src/content`          | Profile, experience, project, gallery, and English practice data written in TypeScript.     |
 | `src/i18n`             | `next-intl` routing, navigation helpers, request-time message loading.                      |
-| `src/lib/blog`         | Blog data loading, schema validation, SEO helpers, related-post logic.                      |
+| `src/lib/blog`         | Blog data loading, schema validation, article header and related-post logic.                |
 | `src/lib/notes`        | Notes data loading, schema validation, topic URL helpers.                                   |
-| `src/lib/content`      | Shared JSON IO, Zod validation wrapper, locale overlay helpers, search helpers.             |
+| `src/lib/content`      | What blog and notes share: JSON IO, validation, locale overlays, hub routes, search helpers. |
+| `src/lib/seo`          | Canonical and hreflang rules, article and listing head tags, JSON-LD builders.              |
 | `src/lib/engagement`   | Provider-neutral counter domain, repository port, id bounding, and Firebase adapter.        |
 | `src/lib/firebase`     | Lazy compatibility facade, client-only Firebase initialization, and App Check bootstrap.    |
 | `src/lib/og`           | OpenGraph image cache and build-target filtering.                                           |

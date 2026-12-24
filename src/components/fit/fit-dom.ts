@@ -2,7 +2,7 @@
 // is in the reader's locale. Client only: every function here touches the document.
 import { APP_ROUTE } from '@/app/app.const'
 import { social } from '@/content/social'
-import { textFragment } from '@/components/blog/text-fragment'
+import { textFragment } from '@/lib/content/text-fragment'
 import { buildBrief, firstSentence, joinFragments } from './brief'
 import type { FitWords } from './fit-words'
 

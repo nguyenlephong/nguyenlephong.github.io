@@ -5,7 +5,7 @@ import {
   upsertEntry,
   latestResumable,
   minutesLeft
-} from "../src/components/blog/reading-progress.ts";
+} from "../src/components/article/reading-progress.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 const entry = (path, progress, at, kind = "notes") => ({ path, title: path, kind, minutes: 10, progress, at });
