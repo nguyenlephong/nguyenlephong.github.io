@@ -1699,7 +1699,7 @@
       "title": "Saga pattern là gì: gỡ lại một lượt checkout hỏng giữa chừng",
       "summary": "Saga chia một giao dịch qua nhiều service thành các bước commit riêng, bước nào cũng có đường lui. Vì sao 2PC không hợp, đặt pivot ở đâu, điều phối kiểu nào.",
       "date": "2026-08-04",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 14,
       "tags": [
         "Software Architecture",
