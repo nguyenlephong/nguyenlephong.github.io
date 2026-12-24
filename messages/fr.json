@@ -330,7 +330,7 @@
     "fitCheck": "Comparer avec une offre d'emploi",
     "copyBrief": "Copier un résumé à transmettre",
     "briefCopied": "Résumé copié",
-    "briefFailed": "Votre navigateur a bloqué la copie."
+    "briefFailed": "La copie a échoué. Réessayez."
   },
   "About": {
     "title": "J'écris encore les parties difficiles, et j'organise l'équipe pour que les décisions ne m'attendent pas.",

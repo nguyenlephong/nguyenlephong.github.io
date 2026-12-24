@@ -362,7 +362,7 @@
     "fitCheck": "Check the fit with your role",
     "copyBrief": "Copy a brief to forward",
     "briefCopied": "Brief copied",
-    "briefFailed": "Your browser blocked copying."
+    "briefFailed": "Couldn't copy it. Try again."
   },
   "SEO": {
     "home": {

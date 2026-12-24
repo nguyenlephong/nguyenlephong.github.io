@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl'
 import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 
+const loadBrief = () => Promise.all([import('./fit-dom'), import('./fit-words')])
 const FitDialog = dynamic(() => import('./FitDialog').catch(missingChunk), { ssr: false })
 
 interface FitButtonProps {
@@ -41,10 +42,22 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  // Safari only lets a click copy when nothing slow comes first, so the code loads as the reader reaches the button.
+  const brief = useRef<Awaited<ReturnType<typeof loadBrief>> | null>(null)
+  const preload = () => {
+    loadBrief().then(
+      (loaded) => (brief.current = loaded),
+      () => {}, // The click tries again and says so if it fails.
+    )
+  }
+
   const copy = async () => {
-    const [dom, { fitWords }] = await Promise.all([import('./fit-dom'), import('./fit-words')])
-    const brief = dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS)
-    const result = await dom.sendBrief(brief, false)
+    const loaded = brief.current ?? (await loadBrief().catch(() => null))
+    let result = 'failed'
+    if (loaded) {
+      const [dom, { fitWords }] = loaded
+      result = await dom.sendBrief(dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS), false)
+    }
     track('cv_brief_copy', { source: 'contact', method: 'copy', result })
     const next = result === 'copied' ? 'copied' : 'failed'
     window.clearTimeout(timer.current)
@@ -54,7 +67,7 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
 
   const shown = { idle: label, copied, failed }[state]
   return (
-    <button type="button" className={className} onClick={copy}>
+    <button type="button" className={className} onPointerEnter={preload} onFocus={preload} onClick={copy}>
       <span aria-live="polite">{shown}</span>
     </button>
   )

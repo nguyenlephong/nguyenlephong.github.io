@@ -330,7 +330,7 @@
     "fitCheck": "对照职位描述看匹配度",
     "copyBrief": "复制可转发的简介",
     "briefCopied": "简介已复制",
-    "briefFailed": "浏览器阻止了复制。"
+    "briefFailed": "没有复制成功，请再试一次。"
   },
   "About": {
     "title": "最难的部分我仍然亲自写，同时把团队搭好，让决策不必等我。",
