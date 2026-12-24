@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { track } from '@/lib/analytics'
 import { fill, type PlayId, type PlayLocale } from './figure'
 import { FIGURES } from './figures'
-import { saveGuess } from './guesses'
+import { missOf, saveGuess, sideOf } from './guesses'
 import text from './play-text.json'
 import SendButton from './SendButton'
 import './play.css'
@@ -73,9 +73,8 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
   const { min, max, step, show } = figure.guess
   const at = (value: number) => ((value - min) / (max - min)) * 100
   const answer = figure.run(figure.start).answer
-  const near = Math.abs(answer - guess) <= Math.max(step, (max - min) * 0.03)
-  const missed = answer > guess ? 'low' : 'high'
-  const gap = near ? 'close' : missed
+  const side = sideOf(missOf(guess, answer, figure.guess))
+  const gap = side === 'near' ? 'close' : side
 
   const change = (key: string, value: number) => {
     setValues((current) => ({ ...current, [key]: value }))
