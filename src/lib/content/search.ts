@@ -138,6 +138,12 @@ const VIETNAMESE_FOR: ReadonlyMap<string, string> = new Map([
   ['testing', 'kiểm thử'],
 ])
 
+/** Other ways readers in any language type a word from a title or a tag. */
+const ALSO_TYPED: ReadonlyMap<string, string> = new Map([
+  ['burnout', 'burn out'],
+  ['tdd', 'unit test'],
+])
+
 /** What the archive explorers and the header dialog search in a post, so their counts agree. */
 export function postSearchFields(
   section: string,
@@ -146,8 +152,8 @@ export function postSearchFields(
   locale: string,
 ): SearchFields {
   const meta = [section, ...post.tags, post.slug]
-  if (locale === 'vi') {
-    for (const word of new Set(splitRaw([post.title, ...post.tags].join(' ')))) meta.push(VIETNAMESE_FOR.get(word) ?? '')
+  for (const word of new Set(splitRaw([post.title, ...post.tags].join(' ')))) {
+    meta.push(ALSO_TYPED.get(word) ?? '', (locale === 'vi' && VIETNAMESE_FOR.get(word)) || '')
   }
   return { title: post.title, meta: meta.join(' '), summary }
 }

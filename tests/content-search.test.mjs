@@ -169,6 +169,14 @@ test('a Vietnamese reader finds posts filed under English words, an English read
   assert.equal(find('bao mat', 'en'), false)
 })
 
+test('"burn out" and "unit test" find the posts that say burnout and TDD', () => {
+  const find = (query, title) =>
+    scoreSearch(indexSearchFields(postSearchFields('', { title, tags: ['Testing'], slug: 'x' }, '', 'en')), parseSearchQuery(query, 'en')) > 0
+  assert.equal(find('burn out', 'Catch Burnout Early'), true)
+  assert.equal(find('unit testing', 'Is TDD Worth It?'), true)
+  assert.equal(find('unit testing', 'Testing in Production'), false)
+})
+
 test('a Vietnamese query lights the English word it found', () => {
   const lit = (query, text, locale = 'vi') =>
     highlightParts(text, highlightTerms(parseSearchQuery(query, locale), locale)).filter(([, hit]) => hit).map(([run]) => run)
