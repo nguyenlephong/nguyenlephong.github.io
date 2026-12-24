@@ -13,7 +13,7 @@ export function mountCodeBlocks(root: HTMLElement, locale: string): () => void {
   const watch = new ResizeObserver((entries) => {
     for (const { target } of entries) {
       const scrolls = target.scrollWidth > target.clientWidth;
-      for (const [name, value] of [["tabindex", "0"], ["role", "region"], ["aria-label", copy.code]] as const) {
+      for (const [name, value] of [["tabindex", "0"], ["role", "group"], ["aria-label", copy.code]] as const) {
         if (scrolls) target.setAttribute(name, value);
         else target.removeAttribute(name);
       }
@@ -27,8 +27,12 @@ export function mountCodeBlocks(root: HTMLElement, locale: string): () => void {
     button.type = "button";
     button.className = "code-block__copy";
     button.setAttribute("aria-label", copy.copy);
+    // Read out by screen readers, which skip a changed label on the button they are on.
+    const status = document.createElement("span");
+    status.className = "code-block__status";
+    status.setAttribute("role", "status");
     pre.replaceWith(box);
-    box.append(pre, button);
+    box.append(pre, button, status);
     watch.observe(pre);
 
     let timer = 0;
@@ -42,10 +46,12 @@ export function mountCodeBlocks(root: HTMLElement, locale: string): () => void {
       }
       button.setAttribute("aria-label", copy[result]);
       button.dataset["done"] = "";
+      status.textContent = copy[result];
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         button.setAttribute("aria-label", copy.copy);
         delete button.dataset["done"];
+        status.textContent = "";
       }, 2500);
       track("code_copy", { result });
     });

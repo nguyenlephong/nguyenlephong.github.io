@@ -2462,6 +2462,12 @@
   outline-offset: -4px;
 }
 
+@media (scripting: none) {
+  .blog-times {
+    display: none;
+  }
+}
+
 /* ---- filter palette ---- */
 .blog-command__palette {
   position: absolute;
