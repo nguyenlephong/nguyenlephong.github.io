@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
-import { getAnalyticsPathname, track } from "@/lib/analytics";
+import { getAnalyticsPathname, registerLocale, track } from "@/lib/analytics";
 import type { WebVitalAnalyticsPayload } from "@/lib/analytics";
 import { resolveWebVitalSurface } from "./web-vitals-context";
 
@@ -20,6 +20,8 @@ export default function WebVitalsReporter({ locale }: WebVitalsReporterProps) {
   useEffect(() => {
     contextRef.current = { locale, pathname };
   }, [locale, pathname]);
+
+  useEffect(() => registerLocale(locale), [locale]);
 
   const reportWebVitals = useCallback<ReportWebVitalsCallback>((metric) => {
     const context = contextRef.current;
