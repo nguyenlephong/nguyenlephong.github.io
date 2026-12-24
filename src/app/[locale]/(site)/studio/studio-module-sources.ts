@@ -35,10 +35,10 @@ function checklistStepMarkdown(step: StudioChecklistStep, depth = 0): string {
   return `${indent}- [ ] ${step.label}${detail}${children}`;
 }
 
-export function checklistMarkdown(checklist: StudioWorkflowChecklist, useWhenLabel: string): string {
+export function checklistMarkdown(checklist: StudioWorkflowChecklist): string {
   return [
     `# ${checklist.title}`, "", checklist.summary, "",
-    `${useWhenLabel}: ${checklist.whenToUse}`, "",
+    checklist.whenToUse, "",
     ...checklist.sections.flatMap((section) => [
       `## ${section.title}`, section.detail, "",
       ...section.steps.map((step) => checklistStepMarkdown(step)), ""

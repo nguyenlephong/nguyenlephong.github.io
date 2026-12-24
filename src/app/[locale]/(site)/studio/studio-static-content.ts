@@ -37,7 +37,6 @@ type StudioUiLabels = {
   checklistMeta: string;
   stepCount: string;
   checklistStages: Record<string, string>;
-  useWhen: string;
   mapMeta: string;
   mapLabel: string;
   wholeMap: string;
@@ -100,7 +99,6 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
         "senior-engineer-reflex": "looks simple",
         "ai-assisted-feature-workflow": "with AI"
       },
-      useWhen: "Use when",
       mapMeta: "{zones} zones · {nodes} components · pick a zone to zoom in",
       mapLabel: "System blueprint",
       wholeMap: "Whole map",
@@ -185,7 +183,6 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
         "senior-engineer-reflex": "tưởng đơn giản",
         "ai-assisted-feature-workflow": "làm cùng AI"
       },
-      useWhen: "Dùng khi",
       mapMeta: "{zones} vùng · {nodes} thành phần · chọn một vùng để zoom",
       mapLabel: "Blueprint hệ thống",
       wholeMap: "Toàn bộ",
