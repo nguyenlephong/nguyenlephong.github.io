@@ -8,6 +8,7 @@ import { projects } from '@/content/projects'
 import Hero from '@/components/cv/Hero'
 import Section from '@/components/cv/Section'
 import Summary from '@/components/cv/Summary'
+import { capabilityReads } from '@/components/cv/capability-reads'
 import Experience from '@/components/cv/Experience'
 import CvMotion from '@/components/cv/CvMotion'
 import Projects from '@/components/cv/Projects'
@@ -78,7 +79,7 @@ export default async function MainPage({ params }: Props) {
           <Hero />
 
           <Section id="about" title={t('aboutTitle')}>
-            <Summary />
+            <Summary reads={capabilityReads(locale)} />
           </Section>
 
           <Section id="experience" title={t('experienceTitle')}>

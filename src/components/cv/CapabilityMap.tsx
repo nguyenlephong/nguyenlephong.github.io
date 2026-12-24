@@ -19,6 +19,7 @@ import CapabilityMapDiagram, {
 import { LuArrowDown, LuPause, LuPlay } from "react-icons/lu";
 import { SHOW_PROJECT_DETAIL } from "@/content/project-detail";
 import { caseFileId, openCaseFile, type CaseFileKey } from "./CaseFile";
+import type { CapabilityReads } from "./capability-reads";
 
 // Zones with a case file in Projects: the panel links down to it while the project detail is published.
 const CASE_FILE_BY_ZONE: Partial<Record<CapabilityKey, CaseFileKey>> = {
@@ -82,7 +83,7 @@ function useCamera(
   }, [svgRef, target.x, target.y, target.w, target.h, instant]);
 }
 
-export default function CapabilityMap() {
+export default function CapabilityMap({ reads }: Readonly<{ reads: CapabilityReads }>) {
   const t = useTranslations("Summary.pillars");
   const caseLabels = useTranslations("Projects.labels");
   const summary = useTranslations("Summary");
@@ -192,6 +193,7 @@ export default function CapabilityMap() {
     capabilityKeys.map((k) => [k, t(`${k}.figure`)])
   ) as Record<CapabilityKey, string>;
   const caseFile = CASE_FILE_BY_ZONE[active];
+  const read = reads[active];
 
   return (
     <div
@@ -284,6 +286,20 @@ export default function CapabilityMap() {
               <strong>{t(`${active}.figure`)}</strong>{" "}
               {t(`${active}.figureLabel`)}
             </p>
+            {read && (
+              // Inline spacing: the home CSS sits at its budget.
+              <p style={{ margin: "0.75rem 0 0", fontSize: "var(--text-sm)", color: "var(--fg-muted)" }}>
+                {summary("mapRead")}{" "}
+                <a
+                  className="writing-link"
+                  href={read.href}
+                  data-cross-link
+                  data-source="home_map"
+                >
+                  {read.title}
+                </a>
+              </p>
+            )}
             {SHOW_PROJECT_DETAIL && caseFile && (
               <a
                 className="cm-case-link"
