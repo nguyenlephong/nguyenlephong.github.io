@@ -40,6 +40,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Verify concurrent development first hits
+        run: npm run verify:dev-concurrency
+
   firestore-rules:
     name: Firestore security rules
     runs-on: ubuntu-latest
@@ -89,9 +92,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Verify concurrent development first hits
-        run: npm run verify:dev-concurrency
 
       - name: Build complete static export
         run: npm run build
