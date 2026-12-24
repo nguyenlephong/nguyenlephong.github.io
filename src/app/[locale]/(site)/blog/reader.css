@@ -591,6 +591,16 @@ html[data-reading-background='night'] {
   color: var(--fg-muted);
 }
 
+/* A phone on its side: the bar would cover a fifth of the text, so it scrolls away. */
+@media (max-height: 32rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+  .app-nav {
+    position: absolute;
+  }
+}
+
 /* Two columns fit a phone and wrap; more columns scroll sideways.
    Lives here because only article pages have tables. */
 .blog-content table:has(tr > :nth-child(3)) {
