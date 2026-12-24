@@ -646,7 +646,7 @@
   font-weight: 600;
 }
 .blog-content pre .str {
-  color: color-mix(in srgb, #0a9396 72%, var(--fg));
+  color: color-mix(in oklab, #0a9396 62%, var(--fg));
 }
 
 /* ---- figures / diagrams ---- */

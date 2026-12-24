@@ -34,6 +34,16 @@ test('every reader material keeps meta text at 4.5:1 on its own backgrounds', ()
   }
 })
 
+test('strings in code stay at 4.5:1 on the code box of every reader material', () => {
+  const rule = blogCss.match(/pre \.str \{\s*color: color-mix\(in oklab, (#[0-9a-f]{6}) (\d+)%, var\(--fg\)\)/)
+  assert.ok(rule, '.str mixes a fixed colour into --fg')
+  for (const { selector, tokens } of tokenBlocks(readerCss, ['reader-bg-muted', 'reader-fg'])) {
+    const color = mixOklab(parseColor(rule[1]), Number(rule[2]) / 100, parseColor(tokens['reader-fg']))
+    const ratio = contrastRatio(color, parseColor(tokens['reader-bg-muted']))
+    assert.ok(ratio >= 4.5, `${selector}: .str is ${ratio.toFixed(2)}`)
+  }
+})
+
 test('notes archive palette keeps faint and gilt text at 4.5:1 on paper', () => {
   const palettes = tokenBlocks(notesCss, ['paper', 'paper-2', 'ink-faint', 'gilt'])
   assert.ok(palettes.length >= 2)
