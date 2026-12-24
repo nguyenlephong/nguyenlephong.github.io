@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-25',
     title: 'Mở bài nhanh hơn, tìm kiếm hiểu tiếng Việt và xem ảnh dễ hơn trên điện thoại',
-    pulls: [145, 145],
+    pulls: [145, 146],
     changes: {
       feature: [
         'Link trong bài, trong danh sách và ở trang chủ mở ngay, không còn tải lại cả trang.',
@@ -31,8 +31,13 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Cuối bài chỉ gợi ý những bài chưa được nhắc trong bài đó.',
         'Trang blog bằng tiếng Pháp, Nhật, Hàn, Trung có sáu bài nên đọc trước.',
         'Bản đồ hệ thống trong Studio đọc được và kéo được trên điện thoại.',
+        'Mục lục bài viết có luôn phần câu hỏi thường gặp.',
+        'Bài trong series: đọc xong là thấy ngay phần tiếp theo.',
+        'Tìm "senior là gì" hay "what is a pull request" ra đúng bài. "burn out", "unit test", "nhảy việc" không còn ra trắng.',
       ],
       content: [
+        'Trả lời thẳng những câu người đọc hay tìm trên Google: event-driven là gì, khác event streaming ở đâu, vì sao event dồn trong queue, pull request là gì, senior engineer là gì, mid-level mất bao nhiêu năm.',
+        'Code mẫu bài saga không còn huỷ đơn đã trả tiền khi gửi email lỗi.',
         'CV tiếng Pháp, Nhật, Hàn, Trung khớp số liệu với bản tiếng Anh và tiếng Việt.',
         'Viết lại câu chữ ở trang trống, trang mất mạng và trang 404 để biết bước tiếp theo.',
       ],
@@ -47,10 +52,17 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Code đủ rõ trên cả bảy nền đọc.',
         'Trang Ảnh trả lại bộ nhớ khi rời đi.',
         'Dùng bàn phím không còn mất chỗ sau khi lọc, chuyển trang hoặc bấm link tới một mục.',
+        'Phím Tab tới được nút công cụ đọc ở cuối bài, và nút tròn không còn méo thành vuông.',
+        'Chỗ đang đọc dở vẫn được nhớ khi vừa cuộn xong đã bấm link.',
+        'Thanh trích dẫn không còn tràn ra ngoài màn hình điện thoại.',
+        'Bấm vào một dự án trên CV ở điện thoại, tiêu đề không còn bị menu che.',
+        'Phần so CV với tin tuyển dụng trích đúng câu làm bằng chứng.',
+        'Chân trang tiếng Việt ghi tên có dấu.',
       ],
       base: [
         'Trang danh sách và trang bài nhẹ hơn khoảng 3,4 KB CSS mỗi trang.',
         'Mọi ghi chép đều bắt buộc có tên tác giả.',
+        'Mỗi lần sửa code đều có trình duyệt tự bấm thử tám việc người đọc hay làm.',
       ],
     },
   },
