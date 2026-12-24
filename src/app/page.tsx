@@ -12,6 +12,9 @@ import { SITE_SECTIONS, sectionUrl } from '@/lib/seo/site-sections'
 
 const DEFAULT = `/${routing.defaultLocale}`
 
+// A language the reader chose here before (next-intl's cookie) wins over English.
+const OPEN_HOME = `window.location.replace("/"+((document.cookie.match(/NEXT_LOCALE=(${routing.locales.join('|')})\\b/)||[])[1]||"${routing.defaultLocale}")+location.search+location.hash);`
+
 // Read from the same messages SEO.home as /en, so the stub and the page it hands
 // off to never disagree about what the site is called (MEP-61).
 const SEO_TITLE = enMessages.SEO.home.title
@@ -55,9 +58,10 @@ export default function RootPage() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        {/* Send humans to the localized homepage. Crawlers read the
-            Metadata-injected og:* / twitter:* tags before following this. */}
-        <meta httpEquiv="refresh" content={`0;url=${DEFAULT}`} />
+        {/* Without JavaScript. Crawlers read the Metadata-injected og:* / twitter:* tags before following this. */}
+        <noscript>
+          <meta httpEquiv="refresh" content={`0;url=${DEFAULT}`} />
+        </noscript>
       </head>
       <body>
         <script
@@ -68,11 +72,7 @@ export default function RootPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(navigationSchema) }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.location.replace(${JSON.stringify(DEFAULT)}+location.search+location.hash);`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: OPEN_HOME }} />
         <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem' }}>
           <h1>Nguyen Le Phong</h1>
           <p>
