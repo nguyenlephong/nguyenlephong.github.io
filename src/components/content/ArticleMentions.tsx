@@ -17,8 +17,6 @@ export default function ArticleMentions({ heading, items }: Readonly<{ heading: 
               href={item.href}
               prefetch={false}
               data-related-link="mention"
-              data-related-target-category={item.category}
-              data-related-target-slug={item.slug}
             >
               {item.title}
             </Link>

@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function neighborLink({ slug, title }: NoteMeta) {
-  return { href: `/notes/${slug}`, title, category: "notes", slug };
+  return { href: `/notes/${slug}`, title };
 }
 
 export default async function NotePage({ params }: Props) {
@@ -189,8 +189,7 @@ export default async function NotePage({ params }: Props) {
     kicker:
       (related.topic && getTopic(related.topic, locale)?.label) || t("title"),
     meta: t("readingTime", { minutes: related.readingMinutes }),
-    slug: related.slug,
-    category: "notes"
+    slug: related.slug
   }));
   const topicColor = topic?.color ?? FALLBACK_TOPIC_COLOR;
   const tagLinks = articleTagLinks(note.tags, topic ? [topic.label] : [], "/notes");

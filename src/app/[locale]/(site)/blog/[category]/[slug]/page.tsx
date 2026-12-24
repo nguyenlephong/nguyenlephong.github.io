@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function neighborLink({ category, slug, title }: BlogPostMeta) {
-  return { href: `/blog/${category}/${slug}`, title, category, slug }
+  return { href: `/blog/${category}/${slug}`, title }
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -208,7 +208,6 @@ export default async function BlogPostPage({ params }: Props) {
       getCategory(relatedPost.category, locale)?.title ?? relatedPost.category,
     meta: t('readingTime', { minutes: relatedPost.readingMinutes }),
     slug: relatedPost.slug,
-    category: relatedPost.category,
   }))
 
   const articleLd = {

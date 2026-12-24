@@ -18,7 +18,6 @@ export default function ArticlePathNav({ slug, locale }: Readonly<{ slug: string
           href={`${READING_PATHS_PATH}#${id}`}
           className="blog-series-nav__link"
           data-related-link="path"
-          data-related-target-slug={id}
         >
           <span className="blog-series-nav__dir">{fillCopy(copy.position, { part: index + 1, total: stops.length })}</span>
           <span className="blog-series-nav__title">{sentence}</span>
@@ -27,8 +26,6 @@ export default function ArticlePathNav({ slug, locale }: Readonly<{ slug: string
           href={next?.href ?? READING_PATHS_PATH}
           className="blog-series-nav__link blog-series-nav__link--next"
           data-related-link="path_next"
-          data-related-target-category={next?.category}
-          data-related-target-slug={next?.slug ?? 'paths'}
         >
           <span className="blog-series-nav__dir">{next ? copy.next : copy.done} →</span>
           <span className="blog-series-nav__title">{next?.title ?? copy.others}</span>

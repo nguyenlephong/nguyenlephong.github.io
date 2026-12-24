@@ -6,7 +6,6 @@ import { listNotes, loadNote } from '@/lib/notes/data'
 
 export interface Mention extends MentionText {
   slug: string
-  category: string
   /** Locale-less path of the article that mentions this one. */
   href: string
   title: string
@@ -31,8 +30,8 @@ function mentionsByTarget(locale: ContentHubLocale): Map<string, Mention[]> {
     if (!article || !html) continue
     for (const [target, text] of findMentions(html)) {
       if (target === slug) continue
-      const { category, href, title } = article
-      targets.set(target, [...(targets.get(target) ?? []), { slug, category, href, title, ...text }])
+      const { href, title } = article
+      targets.set(target, [...(targets.get(target) ?? []), { slug, href, title, ...text }])
     }
   }
   cache.set(locale, targets)
