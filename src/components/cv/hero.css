@@ -28,9 +28,6 @@
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.75; transform: scale(0.9); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .status-dot { animation: none; }
-}
 /* Display cut of Inter is pinned to the text optical size, so tighten it by hand. */
 .hero-name {
   margin: 1.5rem 0 1rem;

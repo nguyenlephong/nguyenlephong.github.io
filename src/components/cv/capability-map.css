@@ -235,8 +235,3 @@
   .cm-zone.is-active .cm-tenant,
   .cm-zone.is-active .cm-tile { fill: color-mix(in oklab, var(--accent) 80%, var(--bg)); }
 }
-
-/* Paper has no tabs: every part of the map prints at full strength. */
-@media print {
-  .cm-zone { opacity: 1; }
-}

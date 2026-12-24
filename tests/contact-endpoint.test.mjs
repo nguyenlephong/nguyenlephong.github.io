@@ -6,11 +6,12 @@ const locales = ["en", "vi", "zh", "ja", "ko", "fr"];
 const read = (relativePath) => readFile(relativePath, "utf8");
 
 test("contact endpoint tracks email copy and keeps existing contact events", async () => {
-  const [contact, copyEmail, analytics, css] = await Promise.all([
+  const [contact, copyEmail, analytics, css, globals] = await Promise.all([
     read("src/components/cv/ContactCTA.tsx"),
     read("src/components/useCopyEmail.ts"),
     read("src/lib/analytics.ts"),
-    read("src/components/cv/contact.css")
+    read("src/components/cv/contact.css"),
+    read("src/app/globals.css")
   ]);
 
   assert.match(analytics, /\| ['"]cv_email_copy['"]/);
@@ -49,7 +50,11 @@ test("contact endpoint tracks email copy and keeps existing contact events", asy
   );
   assert.doesNotMatch(contact, /eyebrow/);
   assert.doesNotMatch(css, /cta-eyebrow|cta-inner|36px 36px/);
-  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(
+    globals,
+    /prefers-reduced-motion: reduce\)[\s\S]*?\*::after \{[^}]*animation-duration: 0ms !important;[^}]*transition-duration: 0ms !important/,
+    "one global rule stills every transition, the contact block included"
+  );
 });
 
 test("contact copy exists in every locale without eyebrow, urgency, or a reply promise", async () => {

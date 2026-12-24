@@ -97,6 +97,7 @@
 .xp-list b, .xp-list strong { color: var(--fg); font-weight: 600; }
 
 .xp-evidence {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.2em;
@@ -106,10 +107,9 @@
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   text-underline-offset: 0.22em;
-  transition: text-decoration-color var(--d-fast, 150ms) var(--ease);
+  transition: text-decoration-color var(--d-fast) var(--ease);
 }
 /* 44px tap target without changing the line box. */
-.xp-evidence { position: relative; }
 .xp-evidence::after { content: ''; position: absolute; inset: -11px -4px; }
 .xp-evidence:hover { text-decoration-color: currentColor; }
 .xp-evidence:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
@@ -132,7 +132,7 @@
   list-style: none;
   cursor: pointer;
   border-radius: 4px;
-  transition: color var(--d-fast, 150ms) var(--ease);
+  transition: color var(--d-fast) var(--ease);
 }
 .xp-more > summary::after { content: ''; position: absolute; inset: -7px -6px; }
 .xp-more > summary::-webkit-details-marker { display: none; }

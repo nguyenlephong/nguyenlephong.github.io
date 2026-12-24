@@ -302,7 +302,7 @@ export default function CapabilityMap({ reads }: Readonly<{ reads: CapabilityRea
             )}
             {SHOW_PROJECT_DETAIL && caseFile && (
               <a
-                className="cm-case-link"
+                className="writing-link"
                 href={`#${caseFileId(caseFile)}`}
                 onClick={() => openCaseFile(caseFile, "map")}
               >
