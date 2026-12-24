@@ -187,7 +187,7 @@ function PhotoCard({
           category,
           target: href,
           is_external: external,
-          alt: photo.alt,
+          item_id: photo.id,
           position: index + 1,
           variant: index === 0 ? 'lead' : 'compact',
           ...(lightbox && { action: 'lightbox_open' }),

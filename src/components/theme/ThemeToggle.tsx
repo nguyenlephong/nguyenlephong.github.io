@@ -15,10 +15,14 @@ import {
 /** The choice of this page while storage is blocked or full. */
 let unsaved: ThemeSetting | null = null
 
-function applyTheme(setting: ThemeSetting): void {
+function showTheme(setting: ThemeSetting): boolean {
   const prefersDark = window.matchMedia(THEME_MEDIA_QUERY).matches
-  const resolved = resolveTheme(setting, prefersDark)
-  document.documentElement.setAttribute('data-theme', resolved)
+  document.documentElement.setAttribute('data-theme', resolveTheme(setting, prefersDark))
+  return prefersDark
+}
+
+function applyTheme(setting: ThemeSetting): void {
+  const prefersDark = showTheme(setting)
   try {
     localStorage.setItem(
       THEME_STORAGE_KEY,
@@ -44,11 +48,16 @@ const toggles = new Set<() => void>()
 const settingBeforeHydration = () => null
 
 function subscribe(onChange: () => void): () => void {
+  // A choice made in another tab. /admin has no ThemeSync, so the page itself is updated here too.
+  const onStorage = (): void => {
+    showTheme(currentSetting())
+    onChange()
+  }
   toggles.add(onChange)
-  window.addEventListener('storage', onChange)
+  window.addEventListener('storage', onStorage)
   return () => {
     toggles.delete(onChange)
-    window.removeEventListener('storage', onChange)
+    window.removeEventListener('storage', onStorage)
   }
 }
 
