@@ -29,7 +29,9 @@ export function mountFigureZoom(root: HTMLElement, locale: string): () => void {
     button.setAttribute("aria-label", button.title);
     const handle = (source: "button" | "figure") => () => void open(figure, source).catch(() => undefined);
     button.addEventListener("click", handle("button"), { signal: listeners.signal });
-    picture.addEventListener("click", handle("figure"), { signal: listeners.signal });
+    // A linked picture keeps its link; the button still enlarges it.
+    const linked = picture.closest("a") !== null;
+    if (!linked) picture.addEventListener("click", handle("figure"), { signal: listeners.signal });
     figure.dataset["zoom"] = "";
     figure.append(button);
     return [button];

@@ -59,6 +59,10 @@ const ZOOM_STEP = 1.4;
 const TAP_SLOP = 6;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+/** What a drawing is called: its title, or the label on drawings written without one. */
+const nameOf = (svg: SVGSVGElement): string =>
+  svg.querySelector("title")?.textContent ?? svg.getAttribute("aria-label") ?? "";
+
 const reducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -124,10 +128,9 @@ function cloneForStage(source: SVGSVGElement): SVGSVGElement {
   const clone = source.cloneNode(true) as SVGSVGElement;
   // A drawing caught while its steps play opens finished.
   clone.querySelectorAll("[data-step], [data-step] .dgm-flow").forEach((node) => node.removeAttribute("style"));
-  const title = source.querySelector("title")?.textContent ?? "";
   clone.removeAttribute("aria-labelledby");
   clone.setAttribute("role", "group");
-  clone.setAttribute("aria-label", title);
+  clone.setAttribute("aria-label", nameOf(source));
   clone.querySelectorAll("title[id], desc[id]").forEach((node) => node.removeAttribute("id"));
   clone.querySelectorAll("marker[id]").forEach((marker) => {
     const id = marker.id;
@@ -141,8 +144,9 @@ function cloneForStage(source: SVGSVGElement): SVGSVGElement {
     node.setAttribute("role", "button");
     node.setAttribute("aria-label", node.dataset["c4Name"] ?? "");
   });
-  clone.removeAttribute("class");
-  clone.classList.add("dgm-svg", "bdv-svg");
+  // Some drawings carry their size in the article (max-width: 360px); here they fill the stage.
+  for (const property of ["width", "max-width", "height", "margin"]) clone.style.removeProperty(property);
+  clone.setAttribute("class", source.classList.contains("dgm-svg") ? "dgm-svg bdv-svg" : "bdv-svg");
   return clone;
 }
 
@@ -164,6 +168,8 @@ function drawingOf(figure: HTMLElement): SVGSVGElement | null {
   svg.append(title, image);
   return svg;
 }
+
+let viewers = 0;
 
 export class DiagramViewer {
   private readonly copy: ViewerCopy;
@@ -189,11 +195,14 @@ export class DiagramViewer {
   constructor(locale: string, host: HTMLElement) {
     this.copy = COPY[locale === "vi" ? "vi" : "en"];
     this.dialog = el("dialog", "bdv");
-    this.dialog.setAttribute("aria-labelledby", "bdv-heading");
+    // An article with both kinds of figure has two viewers, so their ids must differ.
+    const headingId = `bdv-heading-${++viewers}`;
+    const hintId = `bdv-hint-${viewers}`;
+    this.dialog.setAttribute("aria-labelledby", headingId);
 
     const bar = el("header", "bdv-bar");
     this.heading = el("h2", "bdv-heading");
-    this.heading.id = "bdv-heading";
+    this.heading.id = headingId;
     this.tabs = el("div", "bdv-tabs");
     this.tabs.setAttribute("role", "group");
     this.tabs.setAttribute("aria-label", this.copy.levels);
@@ -212,11 +221,11 @@ export class DiagramViewer {
     this.stage = el("div", "bdv-stage");
     this.stage.tabIndex = 0;
     this.stage.setAttribute("role", "group");
-    this.stage.setAttribute("aria-describedby", "bdv-hint");
+    this.stage.setAttribute("aria-describedby", hintId);
     this.panel = el("aside", "bdv-panel");
     this.panel.setAttribute("aria-live", "polite");
     const hint = el("p", "bdv-hint", this.copy.hint);
-    hint.id = "bdv-hint";
+    hint.id = hintId;
 
     const body = el("div", "bdv-body");
     body.append(this.stage, this.panel);
@@ -254,7 +263,9 @@ export class DiagramViewer {
     if (!this.dialog.open) this.dialog.showModal();
     this.show(figure);
     if (nodeId) this.select(nodeId, "open");
-    track("blog_diagram_open", { diagram: figure.dataset["blogDiagram"] ?? figure.querySelector("img")?.src.split("/").pop() ?? "", source });
+    const { blogDiagram, dgmPlay } = figure.dataset;
+    const file = figure.querySelector("img")?.src.split("/").pop();
+    track("blog_diagram_open", { diagram: blogDiagram ?? dgmPlay ?? file ?? this.heading.textContent, source });
   }
 
   private show(figure: HTMLElement): void {
@@ -264,7 +275,7 @@ export class DiagramViewer {
     this.drawing = parseViewBox(source);
     this.svg = cloneForStage(source);
     this.stage.replaceChildren(this.svg);
-    const name = source.querySelector("title")?.textContent ?? "";
+    const name = nameOf(source);
     const caption = figure.querySelector("figcaption")?.textContent ?? "";
     // The side panel explains boxes. Without any, the caption is the heading and the picture gets the room.
     const pickable = this.svg.querySelector("[data-c4-node]") !== null;

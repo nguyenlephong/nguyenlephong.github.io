@@ -36,17 +36,20 @@ html[data-reading-font='be-vietnam'] .notes-reading {
   --notes-emphasis: italic;
 }
 
-[data-theme='dark'] .notes-archive,
-[data-theme='dark'] .notes-reading {
-  --paper: oklch(17.5% 0.012 60);
-  --paper-2: oklch(20.5% 0.015 62);
-  --paper-3: oklch(23.5% 0.018 64);
-  --ink: oklch(92% 0.016 82);
-  --ink-soft: oklch(74% 0.018 76);
-  --ink-faint: oklch(61% 0.016 70);
-  --rule: oklch(34% 0.016 66);
-  --rule-strong: oklch(44% 0.02 68);
-  --gilt: oklch(74% 0.085 80);
+/* Screen only: paper prints with the light palette (see document.css). */
+@media screen {
+  [data-theme='dark'] .notes-archive,
+  [data-theme='dark'] .notes-reading {
+    --paper: oklch(17.5% 0.012 60);
+    --paper-2: oklch(20.5% 0.015 62);
+    --paper-3: oklch(23.5% 0.018 64);
+    --ink: oklch(92% 0.016 82);
+    --ink-soft: oklch(74% 0.018 76);
+    --ink-faint: oklch(61% 0.016 70);
+    --rule: oklch(34% 0.016 66);
+    --rule-strong: oklch(44% 0.02 68);
+    --gilt: oklch(74% 0.085 80);
+  }
 }
 
 html[data-reading-background] .notes-reading {
