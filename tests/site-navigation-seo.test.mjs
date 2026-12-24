@@ -272,6 +272,8 @@ test("mobile menu is opaque, traps focus, closes on Escape and speaks the page l
   assert.match(css, /\.brand-text \{[^}]*clip-path: inset\(50%\);/);
   // GSAP measuring the page cut a page-wide smooth scroll short: /en#projects stopped 1,000px and more away.
   assert.doesNotMatch(css, /scroll-behavior: smooth/);
+  // iPhone Safari turned the CV's date ranges into phone links, which also broke hydration.
+  assert.match(read("src/app/[locale]/layout.tsx"), /formatDetection: \{ telephone: false/);
 
   const toggle = read("src/components/theme/ThemeToggle.tsx");
   assert.match(toggle, /tabIndex=\{setting === opt\.value \? 0 : -1\}/);
