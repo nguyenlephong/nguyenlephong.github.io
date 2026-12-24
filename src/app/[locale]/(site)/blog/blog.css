@@ -1411,7 +1411,7 @@
   font-weight: 600;
 }
 .blog-content pre .str {
-  color: #0a9396;
+  color: color-mix(in srgb, #0a9396 72%, var(--fg));
 }
 
 /* ---- figures / diagrams ---- */
