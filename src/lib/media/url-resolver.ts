@@ -248,25 +248,3 @@ export function rewriteOwnedLegacyMediaUrls(
   assertPublicAuthoredMediaUrls(value);
   return value.replace(OWNED_LEGACY_MEDIA_URL_PATTERN, (url) => resolver.resolve(url));
 }
-
-/** Applies the owned-media rewrite at the JSON content boundary. */
-export function rewriteOwnedLegacyMediaValues<T>(
-  value: T,
-  resolver: MediaUrlResolver = mediaUrlResolver,
-): T {
-  if (typeof value === "string") {
-    return rewriteOwnedLegacyMediaUrls(value, resolver) as T;
-  }
-  if (Array.isArray(value)) {
-    return value.map((item) => rewriteOwnedLegacyMediaValues(item, resolver)) as T;
-  }
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [
-        key,
-        rewriteOwnedLegacyMediaValues(item, resolver),
-      ]),
-    ) as T;
-  }
-  return value;
-}

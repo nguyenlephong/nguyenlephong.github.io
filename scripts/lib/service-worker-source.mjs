@@ -254,14 +254,8 @@ self.addEventListener('fetch', (event) => {
       return;
     }
     if (!cacheKey) return;
-    if (isContentData(url.pathname)) {
-      event.respondWith(staleWhileRevalidate(request, CONTENT_CACHE, cacheKey, [SHELL_CACHE]));
-      return;
-    }
     event.respondWith(cacheFirst(request, CONTENT_CACHE, cacheKey, [SHELL_CACHE]));
-    return;
   }
-
 });
 
 const assertManifestVersion = ${assertManifestVersion.toString()};
@@ -504,16 +498,13 @@ async function handleNavigation(request, url) {
     // those navigations entirely to their own origin response/error handling.
     return fetch(request);
   }
-  // Build-scoped stale-while-revalidate: a hit is this build's exact HTML
-  // (keys carry the page hash), so serve it at once. The browser's update check
-  // after every navigation installs a newer worker when a deploy lands, so a
-  // stale view lasts at most one navigation.
+  // A hit is this build's exact HTML (keys carry the page hash), so serve it at
+  // once. The browser's update check after every navigation installs a newer
+  // worker when a deploy lands, so a stale view lasts at most one navigation.
   const cachedPage = await matchNavigationCache(manifest, url.pathname);
   if (cachedPage) return cachedPage;
   try {
-    const version = pageVersionForUrl(manifest, url.pathname);
-    const requestUrl = navigationCacheKey(url.pathname + url.search, version);
-    const fresh = await fetchWithTimeout(requestUrl, { cache: 'reload' });
+    const fresh = await fetchWithTimeout(url.pathname + url.search, { cache: 'reload' });
     if (fresh?.ok) {
       try {
         if (await isCurrentBuildPage(fresh, manifest)) {
@@ -624,34 +615,6 @@ async function networkFirst(request, cacheName, cacheKey = request) {
   const cached = await matchRuntimeCache(cacheName, cacheKey);
   if (cached) return cached;
   throw new Error('network unavailable');
-}
-
-async function staleWhileRevalidate(request, cacheName, cacheKey = request, fallbackCacheNames = []) {
-  const cached = await matchNamedCaches(cacheName, cacheKey, fallbackCacheNames);
-  const refresh = fetch(request)
-    .then(async (response) => {
-      if (response?.ok) {
-        await putRuntimeResponse(cacheName, cacheKey, response);
-      }
-      return response;
-    })
-    .catch(() => null);
-
-  if (cached) {
-    refresh.catch(() => null);
-    return cached;
-  }
-
-  const fresh = await refresh;
-  if (fresh) return fresh;
-  throw new Error('network unavailable');
-}
-
-function isContentData(pathname) {
-  return (
-    pathname.endsWith('.txt') ||
-    pathname.endsWith('.json')
-  );
 }
 
 function emptyStats() {

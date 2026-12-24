@@ -43,15 +43,12 @@ function localContentAssetToIcdn(
   path: string,
   resolver: MediaUrlResolver = mediaUrlResolver,
 ): string {
-  if (/^https?:\/\//i.test(path)) return resolver.resolve(path);
-
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const mapping = CONTENT_ASSET_MAPPINGS.find(({ from }) =>
-    normalizedPath.startsWith(from)
+    path.startsWith(from)
   );
   if (!mapping) return path;
 
-  const semanticPath = toWebp(`${mapping.to}${normalizedPath.slice(mapping.from.length)}`);
+  const semanticPath = toWebp(`${mapping.to}${path.slice(mapping.from.length)}`);
 
   return icdnAssetUrl(semanticPath, resolver);
 }

@@ -38,7 +38,6 @@ async function generateServiceWorkerFixture(t) {
     fs.writeFile(path.join(outDir, "apple-icon.png"), "icon"),
     fs.writeFile(path.join(outDir, "manifest.webmanifest"), "{}"),
     fs.writeFile(path.join(outDir, "_next/static/app.js"), "app"),
-    fs.writeFile(path.join(outDir, "_next/static/data.json"), "{}"),
     ...LOCALES.flatMap((locale) => [
       fs.writeFile(path.join(outDir, `${locale}.html`), html(locale)),
       fs.writeFile(
@@ -170,10 +169,6 @@ test("runtime cache operations are best-effort without hiding valid network resp
       request: new Request(MUTABLE_REMOTE_ASSET)
     },
     {
-      name: "staleWhileRevalidate",
-      request: new Request(`${ORIGIN}/_next/static/data.json`)
-    },
-    {
       name: "navigation",
       request: {
         destination: "document",
@@ -204,8 +199,7 @@ test("runtime strategies still fail closed when network and cache both miss", as
 
   const strategyRequests = [
     new Request(`${ORIGIN}/_next/static/app.js`),
-    new Request(MUTABLE_REMOTE_ASSET),
-    new Request(`${ORIGIN}/_next/static/data.json`)
+    new Request(MUTABLE_REMOTE_ASSET)
   ];
 
   for (const request of strategyRequests) {

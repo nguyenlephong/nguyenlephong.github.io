@@ -11,7 +11,7 @@ const {
   createMediaUrlResolver,
   hasPrivateOrSignedMediaQuery,
   normalizeMediaKey,
-  rewriteOwnedLegacyMediaValues,
+  rewriteOwnedLegacyMediaUrls,
 } = await import(new URL("../src/lib/media/url-resolver.ts", import.meta.url));
 const {
   extractResolvedRemoteMediaAssets,
@@ -25,6 +25,11 @@ const { hasPrivateOrSignedQuery } = await import(
 const { toBlogSearchItem } = await import(
   new URL("../src/lib/content/search-index.ts", import.meta.url)
 );
+
+const rewriteMedia = (value, resolver) =>
+  JSON.parse(JSON.stringify(value), (_key, item) =>
+    typeof item === "string" ? rewriteOwnedLegacyMediaUrls(item, resolver) : item,
+  );
 
 function readJsonCorpus(directory) {
   const values = [];
@@ -125,7 +130,7 @@ test("authored content rejects signed/private absolute URLs from every provider"
       url,
     );
     assert.throws(
-      () => rewriteOwnedLegacyMediaValues({ html: authored }, resolver),
+      () => rewriteMedia({ html: authored }, resolver),
       /Signed or private absolute URL is not allowed/,
       url,
     );
@@ -134,7 +139,7 @@ test("authored content rejects signed/private absolute URLs from every provider"
   const publicExternal = "https://images.example.net/public.webp?width=800&format=webp";
   assert.doesNotThrow(() => assertPublicAuthoredMediaUrls(publicExternal));
   assert.equal(
-    rewriteOwnedLegacyMediaValues(publicExternal, resolver),
+    rewriteMedia(publicExternal, resolver),
     publicExternal,
   );
 });
@@ -188,7 +193,7 @@ test("content, static search metadata, and OG use the configured media domain", 
     },
   };
 
-  const normalized = rewriteOwnedLegacyMediaValues(fixture, resolver);
+  const normalized = rewriteMedia(fixture, resolver);
   const searchItem = toBlogSearchItem(normalized.post);
   const generated = JSON.stringify({
     renderedHtml: normalized.html,
@@ -222,7 +227,7 @@ test("the current authored corpus migrates through one configured media base", (
   assert.match(raw, /https:\/\/kind\.engineering\//);
 
   const resolver = createMediaUrlResolver("https://media.r2.example.com/public");
-  const migrated = JSON.stringify(rewriteOwnedLegacyMediaValues(corpus, resolver));
+  const migrated = JSON.stringify(rewriteMedia(corpus, resolver));
   const migratedCount = migrated.match(
     /https:\/\/media\.r2\.example\.com\/public\//g,
   )?.length ?? 0;
