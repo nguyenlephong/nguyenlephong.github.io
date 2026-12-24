@@ -197,6 +197,10 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
           key={photo.id}
           ref={imgRef}
           src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="min(100vw - 2rem, 1400px)"
+          // The small copy the grid already loaded fills the frame until the large one arrives.
+          style={photo.srcSet ? { backgroundImage: `url("${photo.srcSet.split(' ')[0]}")` } : undefined}
           alt={photo.alt}
           width={photo.width}
           height={photo.height}

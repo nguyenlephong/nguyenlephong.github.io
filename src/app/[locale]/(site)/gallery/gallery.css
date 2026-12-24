@@ -329,10 +329,11 @@
   margin-inline: auto;
   object-fit: cover;
   border-radius: var(--radius-md, 0.5rem);
-  background: color-mix(in oklab, #fff 8%, transparent);
+  background: color-mix(in oklab, #fff 8%, transparent) center / cover no-repeat;
 }
 .gallery-lb-img[data-fit='contain'] {
   object-fit: contain;
+  background-size: contain;
 }
 .gallery-lb-bar {
   display: grid;
