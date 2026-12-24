@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { SITE, SITE_URL } from '@/app/seo.config'
-import { routing, type Locale } from '@/i18n/routing'
-import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
+import { SITE_URL } from '@/app/seo.config'
+import { routing } from '@/i18n/routing'
+import { canonicalFor } from '@/lib/seo/locale'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
-import { collectionPagePath, isPagedArchivePath, paginate } from '@/lib/content/pagination'
+import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { isContentHubLocale } from '@/lib/content/route-contract'
 import { toNoteSearchItem } from '@/lib/content/search-index'
 import {
   createSearchIndex,
@@ -27,6 +29,7 @@ import { noteOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/blog/ContinueReading'
+import HubCatalog from '@/components/content/HubCatalog'
 import MostRead from '@/components/most-read/MostRead'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
@@ -67,40 +70,22 @@ export async function notesCollectionMetadata(
           page,
           total: pageData.totalPages,
         })
-  const canonical = canonicalFor(archiveLocale, path)
+  // Canonical consolidation is the indexing signal for fallback landings: they stay indexable,
+  // because combining it with noindex can prevent Google from consolidating links.
+  const metadata = buildListingMetadata({
+    locale: archiveLocale,
+    path,
+    locales: listNotesArchiveLocales(page),
+    title,
+    description,
+    images: sectionOgImages('/[locale]/(site)/notes', { locale }, seoT('title')),
+  })
 
   return {
+    ...metadata,
     title: page === 1 ? { absolute: title } : title,
-    description,
-    alternates: {
-      canonical,
-      ...(isPagedArchivePath(path)
-        ? {}
-        : { languages: localeAlternates(path, listNotesArchiveLocales(page)) }),
-    },
-    openGraph: {
-      type: 'website',
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[archiveLocale as Locale] ?? OG_LOCALE_MAP.en,
-      images: sectionOgImages('/[locale]/(site)/notes', { locale }, seoT('title')),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-    },
-    robots: {
-      // Canonical consolidation is the indexing signal for fallback landings.
-      // Combining it with noindex can prevent Google from consolidating links.
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-    },
+    // The only listing that declares no og:locale:alternate.
+    openGraph: { ...metadata.openGraph, alternateLocale: undefined },
   }
 }
 
@@ -120,7 +105,7 @@ export default async function NotesCollectionPage({
   const archiveLocale = notesArchiveLocale(locale)
   const notes = listNotes(archiveLocale)
   const topics = listTopics(archiveLocale)
-  const hasCuratedHubs = locale === 'en' || locale === 'vi'
+  const hasCuratedHubs = isContentHubLocale(locale)
   const hubCatalog = hasCuratedHubs ? listNoteHubs(archiveLocale) : []
   const hubTopicIds = new Set(listNoteHubs(archiveLocale).map((hub) => hub.topic))
   const pageData = paginate(notes, page)
@@ -249,31 +234,18 @@ export default async function NotesCollectionPage({
       )}
 
       {page === 1 && hubCatalog.length > 0 && (
-        <section
-          className="blog-home__section"
-          aria-labelledby="notes-hubs-heading"
-        >
-          <h2 id="notes-hubs-heading" className="blog-home__section-title">
-            {t('hubs.heading')}
-          </h2>
-          <div className="content-hub-catalog">
-            {hubCatalog.map((hub) => (
-              <a
-                key={hub.topic}
-                href={`/${archiveLocale}/notes/topics/${hub.topic}`}
-                className="content-hub-catalog__link"
-                data-content-hub-action="catalog"
-                data-content-hub-kind="notes_topic"
-                data-content-hub-id={hub.topic}
-                data-content-hub-page="1"
-                data-source="notes_index"
-              >
-                <h3 className="content-hub-catalog__title">{hub.title}</h3>
-                <p className="content-hub-catalog__intro">{hub.intro}</p>
-              </a>
-            ))}
-          </div>
-        </section>
+        <HubCatalog
+          heading={t('hubs.heading')}
+          headingId="notes-hubs-heading"
+          kind="notes_topic"
+          source="notes_index"
+          items={hubCatalog.map(({ topic, title, intro }) => ({
+            id: topic,
+            href: `/${archiveLocale}/notes/topics/${topic}`,
+            title,
+            intro,
+          }))}
+        />
       )}
 
       {page === 1 && hasCuratedHubs && (

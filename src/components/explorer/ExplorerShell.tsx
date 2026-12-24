@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
 import BlogPagination from '@/components/blog/BlogPagination'
-import { track } from '@/lib/analytics'
+import { track, type AnalyticsEvent } from '@/lib/analytics'
 import type { ExplorerApi, ExplorerFilterOption } from './useExplorer'
 
 /** Pre-resolved control strings (shared keys, per-surface namespace). */
@@ -91,7 +91,7 @@ export function ExplorerShell<T>({
     chooseTag,
   } = explorer
 
-  const trackExplorer = (event: string, props?: Record<string, unknown>) => {
+  const trackExplorer = (event: AnalyticsEvent, props?: Record<string, unknown>) => {
     if (!trackingSurface) return
     track(event, {
       surface: trackingSurface,

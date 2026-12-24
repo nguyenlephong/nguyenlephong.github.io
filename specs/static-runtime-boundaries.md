@@ -70,7 +70,7 @@ route group to give public pages and Studio different runtime boundaries.
   current rendered-document policy. Static HTML headings, landmarks, canonical
   metadata, JSON-LD, locale behavior, and analytics wiring must remain stable
   while CSS is extracted. Shared selectors such as `eyebrow`, `eyebrow-dot`,
-  `page-back`, and the base `tech-chip` stay global so extracting an owner cannot
+  and `page-back` stay global so extracting an owner cannot
   silently break another route.
 - Static parameters, metadata routes, analytics event names, and static export
   behavior remain unchanged by CSS extraction. Canonical, `hreflang`, locale

@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import { collectionPagePath } from '@/lib/content/pagination'
+import type { ContentHubLocale } from '@/lib/content/route-contract'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import { formatContentDate } from '@/lib/content/format-date'
 
-type HubKind = 'blog_series' | 'notes_topic'
+export type HubKind = 'blog_series' | 'notes_topic'
 
 interface HubCard {
   slug: string
@@ -22,7 +23,7 @@ interface HubCard {
 
 interface ContentHubPageProps {
   kind: HubKind
-  locale: 'en' | 'vi'
+  locale: ContentHubLocale
   hubId: string
   title: string
   intro: string
@@ -55,7 +56,7 @@ function localizedHref(locale: string, path: string): string {
 }
 
 function paginationLink(
-  locale: 'en' | 'vi',
+  locale: ContentHubLocale,
   kind: HubKind,
   hubId: string,
   currentPage: number,

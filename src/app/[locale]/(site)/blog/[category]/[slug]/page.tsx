@@ -3,17 +3,16 @@ import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { LOCALE_LABELS, routing, type Locale } from '@/i18n/routing'
-import { PROFILE_URL, SITE, SITE_URL } from '@/app/seo.config'
-import { htmlToPlainText } from '@/lib/seo/html-text'
+import { LOCALE_LABELS, routing } from '@/i18n/routing'
+import { PROFILE_URL, SITE_URL } from '@/app/seo.config'
 import { buildArticleDescription } from '@/lib/seo/article-description'
 import {
-  OG_LOCALE_MAP,
-  canonicalFor,
-  localeAlternates,
-  preferredContentLocale,
-} from '@/lib/seo/locale'
-import { serializeJsonLd } from '@/lib/seo/json-ld'
+  breadcrumbLd,
+  buildArticleMetadata,
+  faqLd,
+  reviewedPageLd,
+} from '@/lib/seo/article-seo'
+import { canonicalFor, resolveContentLocale } from '@/lib/seo/locale'
 import {
   getCategory,
   getBlogSeries,
@@ -27,11 +26,11 @@ import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
 import { getRelatedPosts } from '@/lib/blog/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
+import type { BlogPostMeta } from '@/lib/blog/types'
 import {
   articleDek,
   articleTagLinks,
 } from '@/lib/blog/article-header'
-import { localizeArticleHtmlLinks } from '@/lib/content/article-html'
 import { buildArticleOutline, MIN_OUTLINE_ITEMS } from '@/lib/content/article-outline'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
 import { blogPostOgImageUrl } from '@/lib/og/static-images'
@@ -44,10 +43,16 @@ import ContentHubReadingTracker from '@/components/blog/ContentHubReadingTracker
 import { EngagementProvider } from '@/components/blog/EngagementProvider'
 import BlogViewCount from '@/components/blog/BlogViewCount'
 import BlogShareDock from '@/components/blog/BlogShareDock'
-import BlogReactions from '@/components/blog/BlogReactions'
 import ArticleRelatedLinks from '@/components/content/ArticleRelatedLinks'
 import { ArticleAuthorBox, ArticleByline } from '@/components/content/ArticleAuthor'
+import {
+  ArticleFaq,
+  ArticlePrevNext,
+  ArticleReactions,
+  ArticleTags,
+} from '@/components/content/ArticleParts'
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
+import JsonLd from '@/components/seo/JsonLd'
 import '../../blog.css'
 import { formatContentDate } from '@/lib/content/format-date'
 
@@ -63,53 +68,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, category, slug } = await params
   const contentLocales = getPostContentLocales(slug)
-  const hasLocalizedContent = contentLocales.includes(locale as Locale)
-  const canonicalLocale = hasLocalizedContent
-    ? (locale as Locale)
-    : preferredContentLocale(contentLocales)
+  const { canonicalLocale, hasLocalizedContent } = resolveContentLocale(locale, contentLocales)
   const post = loadPost(slug, canonicalLocale)
   if (!post || post.category !== category) return { title: 'Post not found' }
 
-  const title = post.seoTitle ?? post.title
-  const description = post.seoDescription ??
-    buildArticleDescription(post.summary || post.html)
-  const canonical = canonicalFor(canonicalLocale, `/blog/${category}/${slug}`)
-  const imageUrl = blogPostOgImageUrl(slug)
-  const languages = localeAlternates(`/blog/${category}/${slug}`, contentLocales)
   const legacyFallback = getLegacyBlogLocaleFallback(locale, category, slug)
 
   return {
-    title: { absolute: title },
-    description,
-    keywords: post.tags,
-    alternates: {
-      canonical,
-      ...(hasLocalizedContent ? { languages } : {}),
-    },
-    openGraph: {
-      type: 'article',
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[canonicalLocale as Locale] ?? OG_LOCALE_MAP.en,
-      alternateLocale: contentLocales
-        .filter((l) => l !== canonicalLocale)
-        .map((l) => OG_LOCALE_MAP[l as Locale]),
-      publishedTime: post.date,
-      ...(post.updated ? { modifiedTime: post.updated } : {}),
+    ...buildArticleMetadata({
+      article: post,
+      path: `/blog/${category}/${slug}`,
+      canonicalLocale,
+      contentLocales,
+      hasLocalizedContent,
+      imageUrl: blogPostOgImageUrl(slug),
       authors: [SITE_URL],
-      tags: post.tags,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-      images: [imageUrl],
-    },
+    }),
     // Only meta-refresh redirects are noindex. Other fallbacks, including hidden
     // translations (MEP-91), consolidate through the canonical to the authored URL.
     ...(legacyFallback
@@ -124,17 +98,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+function neighborLink({ category, slug, title }: BlogPostMeta) {
+  return { href: `/blog/${category}/${slug}`, title, category, slug }
+}
+
 export default async function BlogPostPage({ params }: Props) {
   const { locale, category, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
   const contentLocales = getPostContentLocales(slug)
-  const requestedLocale = locale as Locale
-  const hasLocalizedContent = contentLocales.includes(requestedLocale)
-  const canonicalLocale = hasLocalizedContent
-    ? requestedLocale
-    : preferredContentLocale(contentLocales)
+  const { canonicalLocale, hasLocalizedContent } = resolveContentLocale(locale, contentLocales)
   const post = loadPost(slug, canonicalLocale)
   if (!post || post.category !== category) notFound()
 
@@ -155,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
           locale: contentLocale,
         }))}
         className={`blog-article blog-article--${accent}`}
-        requestedLocale={requestedLocale}
+        requestedLocale={locale}
         redirectHref={redirectHref}
         slug={slug}
         surface="blog"
@@ -253,9 +227,8 @@ export default async function BlogPostPage({ params }: Props) {
       '@type': 'BlogPosting',
       headline: relatedPost.title,
       url: canonicalFor(
-        getPostContentLocales(relatedPost.slug).includes(canonicalLocale)
-          ? canonicalLocale
-          : preferredContentLocale(getPostContentLocales(relatedPost.slug)),
+        resolveContentLocale(canonicalLocale, getPostContentLocales(relatedPost.slug))
+          .canonicalLocale,
         `/blog/${relatedPost.category}/${relatedPost.slug}`,
       ),
       image: blogPostOgImageUrl(relatedPost.slug),
@@ -302,73 +275,19 @@ export default async function BlogPostPage({ params }: Props) {
     },
   }
 
-  const reviewedPageLd = post.reviewedAt
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        '@id': `${canonical}#webpage`,
-        url: canonical,
-        name: post.seoTitle ?? post.title,
-        description,
-        inLanguage: canonicalLocale,
-        lastReviewed: post.reviewedAt,
-        mainEntity: { '@id': `${canonical}#article` },
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-      }
-    : null
-
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: t('title'),
-        item: canonicalFor(canonicalLocale, '/blog'),
-      },
-      ...(seriesMeta && seriesHubLocale
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: seriesMeta.title,
-              item: canonicalFor(
-                seriesHubLocale,
-                `/blog/series/${seriesMeta.id}`,
-              ),
-            },
-          ]
-        : [
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: cat?.title ?? category,
-              item: canonicalFor(canonicalLocale, `/blog/${category}`),
-            },
-          ]),
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.title,
-        item: canonical,
-      },
-    ],
-  }
-
-  const faqLd =
-    post.faqs && post.faqs.length > 0
+  const breadcrumbs = [
+    { name: t('title'), item: canonicalFor(canonicalLocale, '/blog') },
+    seriesMeta && seriesHubLocale
       ? {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          '@id': canonical + '#faq',
-          mainEntity: post.faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: htmlToPlainText(f.a) },
-          })),
+          name: seriesMeta.title,
+          item: canonicalFor(seriesHubLocale, `/blog/series/${seriesMeta.id}`),
         }
-      : null
+      : {
+          name: cat?.title ?? category,
+          item: canonicalFor(canonicalLocale, `/blog/${category}`),
+        },
+    { name: post.title, item: canonical },
+  ]
 
   return (
     <EngagementProvider category={category} slug={slug}>
@@ -379,26 +298,12 @@ export default async function BlogPostPage({ params }: Props) {
         data-content-locales={contentLocales.join(' ')}
         data-content-locale-fallback="/blog"
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleLd) }}
+        <JsonLd data={articleLd} />
+        <JsonLd
+          data={reviewedPageLd({ article: post, canonical, description, locale: canonicalLocale })}
         />
-        {reviewedPageLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewedPageLd) }}
-          />
-        )}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
-        />
-        {faqLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
-          />
-        )}
+        <JsonLd data={breadcrumbLd(breadcrumbs)} />
+        <JsonLd data={faqLd(post.faqs, canonical)} />
 
         {seriesMeta && seriesHubLocale ? (
           <ContentHubReadingTracker
@@ -493,51 +398,16 @@ export default async function BlogPostPage({ params }: Props) {
 
               <BlogContent html={outline.html} locale={locale} />
 
-              {tagLinks.length > 0 && (
-                <ul className="blog-article__tags blog-article__tags--links">
-                  {tagLinks.map(({ tag, href }) => (
-                    <li key={tag}>
-                      <a href={`/${locale}${href}`} data-tag-link={tag}>
-                        {tag}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ArticleTags locale={locale} links={tagLinks} />
 
-              <BlogReactions
-                prompt={t('engagement.reactionsPrompt')}
-                surface="blog"
-                category={category}
-                slug={slug}
-                reactionLabels={{
-                  like: t('engagement.reactions.like'),
-                  love: t('engagement.reactions.love'),
-                  insightful: t('engagement.reactions.insightful'),
-                  clap: t('engagement.reactions.clap'),
-                }}
+              <ArticleReactions t={t} surface="blog" category={category} slug={slug} />
+
+              <ArticleFaq
+                headingId="blog-faq-heading"
+                heading={t('faqHeading')}
+                faqs={post.faqs}
+                locale={locale}
               />
-
-              {post.faqs && post.faqs.length > 0 && (
-                <section className="blog-faq" aria-labelledby="blog-faq-heading">
-                  <h2 id="blog-faq-heading" className="blog-faq__heading">
-                    {t('faqHeading')}
-                  </h2>
-                  <dl className="blog-faq__list">
-                    {post.faqs.map((f, i) => (
-                      <div className="blog-faq__item" key={i}>
-                        <dt className="blog-faq__q">{f.q}</dt>
-                        <dd
-                          className="blog-faq__a"
-                          dangerouslySetInnerHTML={{
-                            __html: localizeArticleHtmlLinks(f.a, locale),
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
 
               {isSiteOwner && (
                 <ArticleAuthorBox locale={locale} name={post.author} feed="blog" />
@@ -551,49 +421,13 @@ export default async function BlogPostPage({ params }: Props) {
             items={relatedItems}
           />
 
-          {(neighbors.prev || neighbors.next) && (
-            <nav
-              className="blog-series-nav"
-              aria-label={seriesLabel ?? cat?.title ?? category}
-            >
-              {neighbors.prev ? (
-                <IntentPrefetchLink
-                  href={`/blog/${neighbors.prev.category}/${neighbors.prev.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--prev"
-                  data-related-link="prev"
-                  data-related-target-category={neighbors.prev.category}
-                  data-related-target-slug={neighbors.prev.slug}
-                >
-                  <span className="blog-series-nav__dir">
-                    ← {t('previously')}
-                  </span>
-                  <span className="blog-series-nav__title">
-                    {neighbors.prev.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-              {neighbors.next ? (
-                <IntentPrefetchLink
-                  href={`/blog/${neighbors.next.category}/${neighbors.next.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--next"
-                  data-related-link="next"
-                  data-related-target-category={neighbors.next.category}
-                  data-related-target-slug={neighbors.next.slug}
-                >
-                  <span className="blog-series-nav__dir">
-                    {t('nextUp')} →
-                  </span>
-                  <span className="blog-series-nav__title">
-                    {neighbors.next.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
+          <ArticlePrevNext
+            label={seriesLabel ?? cat?.title ?? category}
+            previousLabel={t('previously')}
+            nextLabel={t('nextUp')}
+            prev={neighbors.prev && neighborLink(neighbors.prev)}
+            next={neighbors.next && neighborLink(neighbors.next)}
+          />
 
           <footer className="blog-article__footer">
             <IntentPrefetchLink href={`/blog/${category}`} className="blog-back">

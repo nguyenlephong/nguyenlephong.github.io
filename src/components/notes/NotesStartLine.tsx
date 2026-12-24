@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
+import type { ContentHubLocale } from '@/lib/content/route-contract'
 import {
   fetchVersionedSearchIndex,
   isNotesSearchIndex,
@@ -26,7 +27,7 @@ export interface StartLine {
 
 interface NotesStartLineProps {
   initial: StartLine
-  archiveLocale: 'en' | 'vi'
+  archiveLocale: ContentHubLocale
   searchIndexUrl: string
   labels: {
     heading: string
@@ -60,7 +61,7 @@ function writeSeen(locale: string, seen: string[]): void {
   }
 }
 
-async function loadDeck(archiveLocale: 'en' | 'vi', searchIndexUrl: string): Promise<StartLine[]> {
+async function loadDeck(archiveLocale: ContentHubLocale, searchIndexUrl: string): Promise<StartLine[]> {
   const [{ default: lines }, index] = await Promise.all([
     import('@/content/notes-start-lines.json'),
     fetchVersionedSearchIndex<NotesSearchIndex>(searchIndexUrl, isNotesSearchIndex),

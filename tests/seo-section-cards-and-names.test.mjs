@@ -25,6 +25,7 @@ const { fillMetadataSegment } = require("next/dist/lib/metadata/get-metadata-rou
 const { segmentOgImagePath, sectionOgImages } = await import("../src/lib/seo/section-og-image.ts");
 const { displayName } = await import("../src/app/seo.config.ts");
 const { isPagedArchivePath } = await import("../src/lib/content/pagination.ts");
+const { buildListingMetadata } = await import("../src/lib/seo/listing-metadata.ts");
 
 const locales = ["en", "vi", "fr", "ja", "ko", "zh"];
 const read = (path) => readFileSync(path, "utf8");
@@ -85,14 +86,33 @@ test("collection pages and hubs drop hreflang from page 2 on (MEP-65)", () => {
   assert.equal(isPagedArchivePath("/blog/page/2"), true);
   assert.equal(isPagedArchivePath("/blog/series/foundations/page/12"), true);
   assert.equal(isPagedArchivePath("/notes/topics/page"), false);
+  assert.match(read("src/app/sitemap.ts"), /isPagedArchivePath\(/);
   for (const file of [
     "src/components/blog/BlogCollectionPage.tsx",
     "src/components/notes/NotesCollectionPage.tsx",
-    "src/lib/content/hub-page.ts",
-    "src/app/sitemap.ts"
+    "src/lib/content/hub-page.ts"
   ]) {
-    assert.match(read(file), /isPagedArchivePath\(/, file);
+    assert.match(read(file), /buildListingMetadata\(/, file);
+    assert.doesNotMatch(read(file), /localeAlternates\(/, file);
   }
+
+  const listing = (options) =>
+    buildListingMetadata({ locale: "vi", locales: ["en", "vi"], title: "T", description: "D", images: [], ...options });
+  const first = listing({ path: "/blog" });
+  assert.equal(first.alternates.canonical, "https://nguyenlephong.github.io/vi/blog");
+  assert.deepEqual(Object.keys(first.alternates.languages), ["en", "vi", "x-default"]);
+  assert.equal(first.openGraph.locale, "vi_VN");
+  assert.deepEqual(first.openGraph.alternateLocale, ["en_US"]);
+  assert.equal(first.robots.index, true);
+
+  const paged = listing({ path: "/blog/page/2" });
+  assert.deepEqual(paged.alternates, { canonical: "https://nguyenlephong.github.io/vi/blog/page/2" });
+  assert.deepEqual(paged.openGraph.alternateLocale, []);
+
+  const hidden = listing({ path: "/blog", indexable: false });
+  assert.equal("languages" in hidden.alternates, false);
+  assert.equal(hidden.robots.index, false);
+  assert.equal(hidden.robots.googleBot.index, false);
 });
 
 test("blog and notes read one localized SEO source with snippet-sized descriptions (MEP-61)", () => {

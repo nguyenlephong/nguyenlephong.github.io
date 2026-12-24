@@ -9,7 +9,8 @@ import {
   useExplorer,
   type ExplorerFilterOption,
 } from '@/components/explorer/useExplorer'
-import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/ExplorerShell'
+import { ExplorerShell } from '@/components/explorer/ExplorerShell'
+import { explorerLabels } from '@/components/explorer/explorer-labels'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import type { BlogAccent } from '@/lib/blog/types'
@@ -42,8 +43,6 @@ interface BlogExplorerProps {
   totalPages: number
   totalItems: number
   searchIndexUrl: string
-  /** Threshold below which the view badge is hidden (default 100). */
-  viewThreshold?: number
   /** Unfiltered-only content above the list (Start here, list heading). */
   lead?: ReactNode
   /** Draw the article star map above the search box (page 1 only); it loads from the search index. */
@@ -63,7 +62,6 @@ export default function BlogExplorer({
   totalPages,
   totalItems,
   searchIndexUrl,
-  viewThreshold = 100,
   lead,
   constellation = false,
 }: BlogExplorerProps) {
@@ -133,7 +131,7 @@ export default function BlogExplorer({
     signalBrowsingIntent,
     status: postStatsStatus,
     viewCounts,
-  } = useDeferredPostStats(visibleStatsIds, viewThreshold)
+  } = useDeferredPostStats(visibleStatsIds)
 
   // A bookmarked query/filter is explicit browsing intent, so restore both
   // progressive enhancements without affecting an ordinary archive visit.
@@ -152,25 +150,6 @@ export default function BlogExplorer({
     [explorer.isStaticBrowsing, explorer.filtered],
   )
 
-  const labels: ExplorerLabels = {
-    searchPlaceholder: t('controls.searchPlaceholder'),
-    searchLabel: t('controls.searchLabel'),
-    clearSearch: t('controls.clearSearch'),
-    filtersLabel: t('controls.filtersLabel'),
-    clear: t('controls.clear'),
-    allFilters: t('controls.allCategories'),
-    popularTags: t('controls.popularTags'),
-    noResults: t('controls.noResults'),
-    results: (count) => t('controls.results', { count }),
-    searching: t('controls.searching'),
-    pagination: {
-      label: t('controls.pagination.label'),
-      prev: t('controls.pagination.prev'),
-      next: t('controls.pagination.next'),
-      goToPage: t('controls.pagination.goToPage', { page: '{page}' }),
-    },
-  }
-
   return (
     <>
     {constellation && (
@@ -180,7 +159,7 @@ export default function BlogExplorer({
       explorer={explorer}
       filters={filters}
       popularTags={popularTags}
-      labels={labels}
+      labels={explorerLabels(t, t('controls.allCategories'))}
       paletteId="blog-command-palette"
       trackingSurface="blog"
       searchStatus={searchStatus}

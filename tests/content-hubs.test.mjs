@@ -4,6 +4,7 @@ import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 // The newest publish date, so every article is live whatever day the tests run.
 const articles = ["blog", "notes"].flatMap((surface) =>
@@ -64,6 +65,7 @@ const [
   quality,
   notesAuthorship,
   hubPage,
+  articleSeo,
   sitemapModule
 ] = await Promise.all([
   import(new URL("../src/lib/blog/data.ts", import.meta.url)),
@@ -75,6 +77,7 @@ const [
   import(new URL("../src/lib/notes/content-quality.ts", import.meta.url)),
   import(new URL("../src/lib/notes/authorship.ts", import.meta.url)),
   import(new URL("../src/lib/content/hub-page.ts", import.meta.url)),
+  import(new URL("../src/lib/seo/article-seo.ts", import.meta.url)),
   import(new URL("../src/app/sitemap.ts", import.meta.url))
 ]);
 
@@ -108,6 +111,8 @@ test("curated hub catalogs are exact, explicitly ordered, localized, and fall ba
   assert.deepEqual(routeContract.BLOG_SERIES_IDS, BLOG_IDS);
   assert.deepEqual(routeContract.NOTE_HUB_TOPIC_IDS, NOTE_HUB_IDS);
   assert.deepEqual(routeContract.CONTENT_HUB_LOCALES, ["en", "vi"]);
+  assert.equal(routeContract.isContentHubLocale("vi"), true);
+  assert.equal(routeContract.isContentHubLocale("fr"), false);
 
   const enSeries = blogData.listBlogSeries("en");
   const viSeries = blogData.listBlogSeries("vi");
@@ -696,13 +701,18 @@ test("hub implementation stays static-first and reviewedAt never becomes dateMod
   assert.match(collectionSources, /listNoteHubPageLocales/);
   assert.doesNotMatch(collectionSources, /localeAlternates\(/);
 
-  for (const file of [
-    "../src/app/[locale]/(site)/blog/[category]/[slug]/page.tsx",
-    "../src/app/[locale]/(site)/notes/[slug]/page.tsx"
-  ]) {
-    const source = readFileSync(new URL(file, import.meta.url), "utf8");
-    assert.match(source, /lastReviewed:\s*(?:post|note)\.reviewedAt/);
+  for (const surface of ["blog", "notes"]) {
+    const source = readArticleSource(surface);
+    assert.match(source, /reviewedPageLd\(\{ article: (?:post|note),/);
     assert.match(source, /dateModified:\s*(?:post|note)\.updated/);
-    assert.doesNotMatch(source, /dateModified:\s*(?:post|note)\.reviewedAt/);
+    assert.doesNotMatch(source, /dateModified:[^,\n]*reviewedAt/);
   }
+  const reviewed = articleSeo.reviewedPageLd({
+    article: { title: "Title", reviewedAt: "2026-01-02" },
+    canonical: "https://example.com/a",
+    description: "",
+    locale: "en"
+  });
+  assert.equal(reviewed.lastReviewed, "2026-01-02");
+  assert.equal("dateModified" in reviewed, false);
 });

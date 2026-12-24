@@ -4,6 +4,7 @@ import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
 const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
 
@@ -290,10 +291,7 @@ test("all three pages use the shared policy for metadata and route-owned JSON-LD
 test("Gallery has no explicit preload and only its first photo is eager and high priority", () => {
   const source = readFileSync("src/components/gallery/GalleryGrid.tsx", "utf8");
   const page = readFileSync("src/app/[locale]/(site)/gallery/page.tsx", "utf8");
-  const runtimeVerifier = readFileSync(
-    "scripts/verify-runtime-boundaries.mjs",
-    "utf8"
-  );
+  const runtimeVerifier = readRuntimeBoundarySource();
 
   for (const file of [source, page]) {
     assert.doesNotMatch(file, /rel="preload"/);

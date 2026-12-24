@@ -7,6 +7,7 @@ import {
   hasArticleWorkflowCanvas,
   localizeArticleHtmlLinks
 } from "../src/lib/content/article-html.ts";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 test("localizes only repository-authored article links for the active locale", () => {
   const html = [
@@ -212,13 +213,18 @@ test("keeps article HTML server-rendered and canvas drawing behind a second lazy
     /<BlogContent html=\{outline\.html\} locale=\{locale\} \/>/
   );
   assert.match(blogPage, /const outline = buildArticleOutline\(post\.html\)/);
-  assert.match(blogPage, /__html:\s*localizeArticleHtmlLinks\(f\.a, locale\)/);
+  assert.match(blogPage, /<ArticleFaq\s[^>]*faqs=\{post\.faqs\}/);
+  assert.match(readArticleSource("blog"), /__html:\s*localizeArticleHtmlLinks\(f\.a, locale\)/);
   assert.match(
     notesPage,
     /<BlogContent html=\{outline\.html\} locale=\{locale\} \/>/
   );
   assert.match(notesPage, /const outline = buildArticleOutline\(note\.html\)/);
-  assert.match(notesPage, /__html:\s*localizeArticleHtmlLinks\(f\.a, locale\)/);
+  assert.match(notesPage, /<ArticleFaq\s[^>]*faqs=\{note\.faqs\}/);
+  assert.match(readArticleSource("notes"), /__html:\s*localizeArticleHtmlLinks\(f\.a, locale\)/);
+  for (const surface of ["blog", "notes"]) {
+    assert.doesNotMatch(readArticleSource(surface), /^["']use client["']/m, surface);
+  }
 });
 
 test("extracts external links from the references section as citations", () => {

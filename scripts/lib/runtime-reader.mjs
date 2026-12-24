@@ -1,0 +1,366 @@
+// Runtime boundary gate: article reading font, reader tools, page controls and the optional workflow canvas.
+import assert from "node:assert/strict";
+
+import { createArtifactIndex } from "./artifact-index.mjs";
+import { OUT_DIR, installExternalRuntimeStubs, localRequestPath } from "./runtime-shared.mjs";
+
+const PUBLIC_ARTICLE = "/en/blog/culture/how-to-be-a-kind-engineer";
+const SECOND_ARTICLE = "/en/blog/culture/how-to-review-code-kindly";
+const WORKFLOW_RUNTIME_MARKERS = Object.freeze(["Small pace, real summit"]);
+
+export async function findWorkflowRuntimeChunks() {
+  const index = await createArtifactIndex(OUT_DIR);
+  const workflowChunks = new Set();
+  for (const file of index.files()) {
+    if (!file.endsWith(".js")) continue;
+    const source = await index.readText(file);
+    if (WORKFLOW_RUNTIME_MARKERS.some((marker) => source.includes(marker))) {
+      workflowChunks.add(file);
+    }
+  }
+  assert.ok(
+    workflowChunks.size > 0,
+    "static artifact exposes no identifiable workflow-canvas runtime chunk"
+  );
+  return workflowChunks;
+}
+
+export async function verifyPersistedReadingFont(browser, origin) {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const persistedFont = "lora";
+  const storageKey = "reading_font_preference";
+
+  try {
+    await installExternalRuntimeStubs(context);
+    await context.addInitScript(
+      ({ font, key }) => {
+        localStorage.setItem(key, font);
+        globalThis.__initialReadingFontFrames = [];
+        let remainingFrames = 8;
+        const capture = () => {
+          const publicRoot = document.querySelector("main, .app-nav");
+          const publicRect = publicRoot?.getBoundingClientRect();
+          if (document.body && publicRect?.width > 0 && publicRect?.height > 0) {
+            globalThis.__initialReadingFontFrames.push({
+              attribute: document.documentElement.getAttribute("data-reading-font"),
+              fontFamily: getComputedStyle(document.body).fontFamily
+            });
+            remainingFrames -= 1;
+          }
+          if (remainingFrames > 0) requestAnimationFrame(capture);
+        };
+        requestAnimationFrame(capture);
+      },
+      { font: persistedFont, key: storageKey }
+    );
+
+    const snapshot = async (page) => {
+      await page.waitForFunction(
+        () => globalThis.__initialReadingFontFrames?.length > 0
+      );
+      return page.evaluate(() => ({
+        attribute: document.documentElement.getAttribute("data-reading-font"),
+        fontFamily: getComputedStyle(document.body).fontFamily,
+        initialFrames: globalThis.__initialReadingFontFrames
+      }));
+    };
+    const assertStableInitialFrames = (label, state, expectedFont) => {
+      assert.equal(state.attribute, persistedFont, `${label} lost persisted font`);
+      assert.ok(state.initialFrames.length > 0, `${label} captured no pre-paint frame`);
+      for (const frame of state.initialFrames) {
+        assert.equal(frame.attribute, persistedFont, `${label} flashed the default font attribute`);
+        assert.equal(frame.fontFamily, expectedFont, `${label} flashed a different computed font`);
+      }
+    };
+
+    const directHomePage = await context.newPage();
+    const homeResponse = await directHomePage.goto(`${origin}/en`, {
+      waitUntil: "networkidle"
+    });
+    assert.equal(homeResponse?.status(), 200);
+    const directHome = await snapshot(directHomePage);
+
+    const articlePage = await context.newPage();
+    const articleResponse = await articlePage.goto(`${origin}${PUBLIC_ARTICLE}`, {
+      waitUntil: "networkidle"
+    });
+    assert.equal(articleResponse?.status(), 200);
+    const directArticle = await snapshot(articlePage);
+
+    await articlePage.evaluate(() => {
+      globalThis.__navigationReadingFontFrames = [];
+      let remainingFrames = 24;
+      const capture = () => {
+        globalThis.__navigationReadingFontFrames.push(
+          getComputedStyle(document.body).fontFamily
+        );
+        remainingFrames -= 1;
+        if (remainingFrames > 0) requestAnimationFrame(capture);
+      };
+      requestAnimationFrame(capture);
+    });
+    await Promise.all([
+      articlePage.waitForURL(`${origin}/en`),
+      articlePage.locator("a.brand").click()
+    ]);
+    await articlePage.waitForLoadState("networkidle");
+    await articlePage.waitForFunction(
+      () => globalThis.__navigationReadingFontFrames?.length >= 2
+    );
+    const clientHome = await articlePage.evaluate(() => ({
+      attribute: document.documentElement.getAttribute("data-reading-font"),
+      fontFamily: getComputedStyle(document.body).fontFamily,
+      navigationFrames: globalThis.__navigationReadingFontFrames
+    }));
+
+    await articlePage.reload({ waitUntil: "networkidle" });
+    const reloadedHome = await snapshot(articlePage);
+
+    assertStableInitialFrames("direct Home", directHome, directHome.fontFamily);
+    assertStableInitialFrames("direct article", directArticle, directHome.fontFamily);
+    assertStableInitialFrames("reloaded Home", reloadedHome, directHome.fontFamily);
+    assert.equal(directArticle.fontFamily, directHome.fontFamily);
+    assert.equal(clientHome.attribute, persistedFont);
+    assert.equal(clientHome.fontFamily, directHome.fontFamily);
+    assert.ok(clientHome.navigationFrames.length > 0);
+    assert.ok(
+      clientHome.navigationFrames.every((fontFamily) => fontFamily === directHome.fontFamily),
+      "Article to Home navigation flashed a different computed font"
+    );
+    assert.equal(reloadedHome.fontFamily, directHome.fontFamily);
+
+    await directHomePage.close();
+    await articlePage.close();
+    return {
+      font: persistedFont,
+      fontFamily: directHome.fontFamily,
+      initialFrameSamples:
+        directHome.initialFrames.length +
+        directArticle.initialFrames.length +
+        reloadedHome.initialFrames.length,
+      navigationFrameSamples: clientHome.navigationFrames.length
+    };
+  } finally {
+    await context.close();
+  }
+}
+
+export async function verifyReaderPathnameRemount(browser, origin) {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const pageErrors = [];
+  try {
+    await installExternalRuntimeStubs(context);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    const response = await page.goto(`${origin}${PUBLIC_ARTICLE}`, {
+      waitUntil: "domcontentloaded"
+    });
+    assert.equal(response?.status(), 200);
+    await page.evaluate(() => {
+      window.__readerDocumentMarker = "reader-document";
+      window.scrollTo(0, 900);
+    });
+
+    const trigger = page.locator(".blog-reader-tools__trigger");
+    await trigger.waitFor({ state: "visible" });
+    await trigger.click();
+    assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+    assert.equal(await page.locator("#blog-reader-tools-panel").count(), 1);
+
+    await page.evaluate((pathname) => {
+      window.history.pushState(null, "", pathname);
+    }, SECOND_ARTICLE);
+    await page.waitForURL(`**${SECOND_ARTICLE}`);
+    const markerAfterArticleB = await page.evaluate(
+      () => window.__readerDocumentMarker
+    );
+    assert.equal(
+      markerAfterArticleB,
+      "reader-document",
+      "article A to B should stay inside the same document"
+    );
+    // The URL changes at once; React closes the panel a render later.
+    await page
+      .locator('.blog-reader-tools__trigger[aria-expanded="false"]')
+      .waitFor({ timeout: 5000 });
+
+    await page.evaluate((pathname) => {
+      window.history.pushState(null, "", pathname);
+    }, PUBLIC_ARTICLE);
+    await page.waitForURL(`**${PUBLIC_ARTICLE}`);
+    assert.equal(
+      await page.evaluate(() => window.__readerDocumentMarker),
+      "reader-document",
+      "article B to A should stay inside the same document"
+    );
+    assert.equal(
+      await page
+        .locator(".blog-reader-tools__trigger")
+        .getAttribute("aria-expanded"),
+      "false"
+    );
+    assert.equal(await page.locator("#blog-reader-tools-panel").count(), 0);
+    assert.deepEqual(pageErrors, []);
+
+    return { articleA: PUBLIC_ARTICLE, articleB: SECOND_ARTICLE };
+  } finally {
+    await context.close();
+  }
+}
+
+export async function verifyOptionalArticleWorkflowBoundary(
+  browser,
+  origin,
+  workflowChunks
+) {
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const pageErrors = [];
+  const requestedWorkflowChunks = [];
+  try {
+    await installExternalRuntimeStubs(context);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("request", (request) => {
+      const localPath = localRequestPath(request.url(), origin);
+      if (localPath && workflowChunks.has(localPath)) {
+        requestedWorkflowChunks.push(localPath);
+      }
+    });
+
+    const response = await page.goto(`${origin}${PUBLIC_ARTICLE}`, {
+      waitUntil: "networkidle"
+    });
+    assert.equal(response?.status(), 200);
+    assert.equal(await page.locator("canvas[data-blog-workflow]").count(), 0);
+    assert.deepEqual(
+      requestedWorkflowChunks,
+      [],
+      "ordinary article downloaded the optional workflow-canvas runtime"
+    );
+    assert.deepEqual(pageErrors, []);
+
+    return {
+      article: PUBLIC_ARTICLE,
+      emittedRuntimeChunks: workflowChunks.size,
+      requestedRuntimeChunks: requestedWorkflowChunks.length
+    };
+  } finally {
+    await context.close();
+  }
+}
+
+export async function verifyReaderControls(browser, origin) {
+  const inPage = async (route, options, run) => {
+    const context = await browser.newContext({ serviceWorkers: "block", ...options });
+    try {
+      await installExternalRuntimeStubs(context);
+      await context.addInitScript(() => {
+        window.__events = [];
+        window.posthog = {
+          __SV: 1,
+          init() {},
+          capture: (event, properties) => window.__events.push({ event, properties }),
+          identify() {},
+          register() {},
+          unregister() {},
+          register_once() {},
+          set_config() {}
+        };
+      });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
+      assert.equal(response?.status(), 200);
+      // On a slow machine "networkidle" can fire before the HTML is parsed; the shortcut hint renders after hydration.
+      await page.waitForLoadState("load");
+      await page.locator(".nav-search-kbd").first().waitFor({ state: "attached" });
+      await run(page, context);
+      assert.deepEqual(errors, [], `${route} raised page errors`);
+    } finally {
+      await context.close();
+    }
+  };
+
+  const checks = {
+    async "publish dates match west of UTC"() {
+      await inPage("/en/blog", { timezoneId: "America/Los_Angeles" }, async (page) => {
+        const dates = await page.$$eval("time[datetime]", (times) =>
+          times.map((time) => ({ iso: time.dateTime, shown: time.textContent }))
+        );
+        assert.ok(dates.length > 0);
+        const wrong = dates.filter(
+          ({ iso, shown }) => !new RegExp(`\\b${Number(iso.slice(8, 10))}, `).test(shown)
+        );
+        assert.deepEqual(wrong, []);
+      });
+    },
+    async "Back from an in-page anchor leaves the progress bar idle"() {
+      await inPage(PUBLIC_ARTICLE, {}, async (page) => {
+        await page.evaluate(() => {
+          window.location.hash = document.querySelector("h2[id]").id;
+        });
+        await page.goBack();
+        await page.waitForTimeout(500);
+        assert.equal(await page.locator(".route-progress--loading").count(), 0);
+      });
+    },
+    async "a chosen theme survives a system theme change"() {
+      await inPage("/en", { colorScheme: "light" }, async (page) => {
+        await page.locator('button[aria-label="Dark theme"]:visible').first().click();
+        await page.emulateMedia({ colorScheme: "dark" });
+        await page.waitForTimeout(300);
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.waitForTimeout(300);
+        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+      });
+    },
+    async "search loads again after a failed first open"() {
+      await inPage("/en", {}, async (page, context) => {
+        const isIndex = (url) => url.origin === origin && url.pathname.endsWith(".json");
+        const block = (route) => route.abort();
+        await context.route(isIndex, block);
+        const input = page.locator("dialog[open] input");
+        await page.keyboard.press("Control+k");
+        await input.fill("caching");
+        await page.getByText("Search could not load").first().waitFor({ timeout: 8000 });
+        await page.keyboard.press("Escape");
+        await input.waitFor({ state: "hidden" });
+        // The close event reaches React just after the dialog hides; a shortcut before that is ignored.
+        await page.waitForTimeout(300);
+        await context.unroute(isIndex, block);
+        await page.keyboard.press("Control+k");
+        await page.locator('dialog[open] [role="option"]').first().waitFor({ timeout: 8000 });
+      });
+    },
+    async "Space presses the focused button in the English app"() {
+      await inPage("/en/apps/english", {}, async (page) => {
+        const button = await page.locator('button[aria-pressed="false"]').first().elementHandle();
+        await button.focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(200);
+        assert.equal(await button.getAttribute("aria-pressed"), "true");
+      });
+    },
+    async "read time keeps what was read before a tab switch"() {
+      await inPage(PUBLIC_ARTICLE, {}, async (page) => {
+        await page.waitForTimeout(1000);
+        const visibleMs = await page.evaluate(() => {
+          Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+          document.dispatchEvent(new Event("visibilitychange"));
+          return window.__events.find(({ event }) => event === "blog_read_time")?.properties.visible_ms;
+        });
+        assert.ok(visibleMs >= 1000, `visible_ms was ${visibleMs}`);
+      });
+    }
+  };
+
+  const failed = [];
+  await Promise.all(
+    Object.entries(checks).map(([name, check]) =>
+      check().catch((error) => failed.push(`${name}: ${error.message}`))
+    )
+  );
+  assert.equal(failed.length, 0, failed.join("\n"));
+  return Object.keys(checks);
+}

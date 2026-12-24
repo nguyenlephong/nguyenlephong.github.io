@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
 const LOCALES = ["en", "vi", "fr", "ja", "ko", "zh"];
@@ -107,7 +108,8 @@ test("article tag clicks are tracked once as blog_tag_click", () => {
   assert.ok(tagAt > 0 && tagAt < relatedAt, "tag branch runs before related");
   assert.match(hook.slice(tagAt, relatedAt), /track\('blog_tag_click'[\s\S]*return/);
   const post = read("src/app/[locale]/(site)/blog/[category]/[slug]/page.tsx");
-  assert.match(post, /data-tag-link=\{tag\}/);
+  assert.match(post, /<ArticleTags locale=\{locale\} links=\{tagLinks\} \/>/);
+  assert.match(readArticleSource("blog"), /data-tag-link=\{tag\}/);
   assert.match(post, /articleDek\(post\.summary\)/);
 });
 
