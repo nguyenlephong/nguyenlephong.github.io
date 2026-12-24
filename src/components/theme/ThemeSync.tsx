@@ -38,6 +38,7 @@ function applyStoredChoice(attribute: string, key: string, allowed: readonly str
 /**
  * Re-applies the reader's theme, font and background after a locale or route
  * change: switching language renders a new <html> without those attributes.
+ * A choice made in another tab arrives as a storage event and applies here too.
  */
 export default function ThemeSync() {
   const locale = useLocale()
@@ -46,6 +47,11 @@ export default function ThemeSync() {
   useEffect(() => {
     applyStoredPreferences()
   }, [locale, pathname])
+
+  useEffect(() => {
+    window.addEventListener('storage', applyStoredPreferences)
+    return () => window.removeEventListener('storage', applyStoredPreferences)
+  }, [])
 
   return null
 }

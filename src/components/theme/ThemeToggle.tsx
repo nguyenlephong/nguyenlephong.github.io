@@ -45,8 +45,10 @@ const settingBeforeHydration = () => null
 
 function subscribe(onChange: () => void): () => void {
   toggles.add(onChange)
+  window.addEventListener('storage', onChange)
   return () => {
     toggles.delete(onChange)
+    window.removeEventListener('storage', onChange)
   }
 }
 
