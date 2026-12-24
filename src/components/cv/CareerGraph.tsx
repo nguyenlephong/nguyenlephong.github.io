@@ -154,16 +154,12 @@ export default function CareerGraph({ listRef, forkNote, mergeNote }: Props) {
               continue;
             reached.add(node);
             if (pop)
-              gsap.fromTo(
-                node,
-                { scale: 0.3 },
-                {
-                  scale: 1,
-                  duration: 0.45,
-                  ease: "back.out(2.5)",
-                  transformOrigin: "50% 50%"
-                }
-              );
+              // The radius, not `scale`: GSAP's SVG origin left each node 0.7r off its line.
+              gsap.from(node, {
+                attr: { r: 2 },
+                duration: 0.45,
+                ease: "back.out(2.5)"
+              });
           }
         };
         const tween = gsap.fromTo(
