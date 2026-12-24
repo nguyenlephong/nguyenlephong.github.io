@@ -8,7 +8,7 @@ title C4 Component - Analytics and Engagement
 Person(reader, "Reader", "Reads pages, scrolls articles, shares posts, and reacts to content.")
 
 Container_Boundary(browser, "Visitor Browser") {
-  Component(layout_scripts, "Layout Scripts", "src/app/[locale]/layout.tsx", "Loads PostHog, Google Analytics, AdSense, and global page context lazily.")
+  Component(layout_scripts, "Layout Scripts", "src/app/[locale]/layout.tsx and (site)/layout.tsx", "Locale layout loads PostHog; site layout mounts Google Analytics and AdSense only when GOOGLE_THIRD_PARTY=on.")
   Component(track_helper, "Analytics Helper", "src/lib/analytics.ts", "Adds path/timestamp context, respects Do-Not-Track, and fails silently.")
   Component(page_tracker, "PageTracker", "src/components/analytics/PageTracker.tsx", "Tracks page view, scroll depth, visibility, and time on page.")
   Component(reading_tracker, "BlogReadingTracker", "src/components/article/BlogReadingTracker.tsx", "Tracks article view, scroll depth, read complete, and visible reading time.")

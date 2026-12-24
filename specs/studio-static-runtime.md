@@ -1,5 +1,9 @@
 # Studio static runtime and crawlable overview
 
+> **Superseded (2026-11-14).** The shadow-DOM shell, client router, XYFlow
+> canvas and locale loaders described here were removed. Current contract:
+> [static-runtime-boundaries.md](./static-runtime-boundaries.md), AC-SRB-024.
+
 ## Context
 
 Studio is a static-exported public route, but its UI is mounted into a Shadow

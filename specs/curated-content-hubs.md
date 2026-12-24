@@ -8,6 +8,8 @@ want to follow one subject. Curated hubs add small, indexable collections on
 top of the existing static corpus. They do not add a CMS, runtime search
 service, database, or backend dependency.
 
+Counts below are the 2026-07-19 snapshot, not current totals; current assertions are in `tests/content-hubs.test.mjs`.
+
 This specification is pinned to `CONTENT_BUILD_DATE=2026-07-19`. Counts in this
 document describe that reproducible publication snapshot. Later content can
 legitimately change page and sitemap totals, but the catalog decision and the

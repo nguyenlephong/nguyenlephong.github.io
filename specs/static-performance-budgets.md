@@ -51,7 +51,7 @@ route-oriented measurements.
   RSC ceiling.
 - Keep the locale root server-only for translations. Client Components receive
   messages through fail-closed, surface-scoped providers: shared site chrome,
-  home, Blog, Notes, Gallery, and the currently dormant Thoughts surface each
+  home, Blog, Notes, and Gallery each
   have an explicit namespace allowlist.
 - Keep authored article HTML in a Server Component and localize its internal
   Blog, Notes, and Thoughts links during static rendering, including authored
@@ -86,30 +86,15 @@ route-oriented measurements.
   scope. Every valid non-empty message structure must match exactly one declared
   scope, and each route must contain exactly one instance of every required
   scope with no extras or duplicates.
-- Keep ReactFlow and Firebase/Firestore
-  markers out of the initial Studio scripts. Require the Shadow host marker in
-  the direct scripts and require Studio route analytics/module markers in the
-  reachable chunk graph, so valid route splitting cannot look like a missing
-  runtime and an accidental empty or unrelated bundle cannot pass.
+- Keep the markers listed in `studioInitialRuntime.forbiddenMarkers` (removed
+  shadow shell, flow canvas, Firebase/Firestore) out of the Studio scripts.
 - Require a deferred-stats marker in the Blog and Notes direct scripts, and
   reject stable Firebase configuration and Firestore loader markers from those
   same initial graphs. This source-independent artifact check complements the
   Brotli ceilings: a provider can regress eagerly without first exceeding a
   byte budget.
-- Enforce the Studio direct-script ceiling at 149,504 bytes Brotli (excluding `<script nomodule>`), a narrow
-  allowance over the 2026-07-19 measured 169,964-byte entry. Parse emitted
-  Turbopack `Promise.all` loader groups as atomic downloads, including every
-  sibling chunk needed by the selected locale and Welcome route. Hard-gate the
-  resulting default-route total at 204,800 bytes Brotli over its measured
-  199,659-byte baseline. Continue to report the complete reachable asynchronous
-  and combined totals as observability signals because feature growth and
-  entry-route latency are separate concerns.
-- Require representative lazy markers for AI Skills, Delivery Checklists, and
-  ReactFlow in reachable async chunks, and reject any of them from the
-  default-route loader path. Locate all
-  six locale loaders with stable, locale-specific sentinels, require an isolated
-  Turbopack loader group for each one, and reject cross-locale copy from the
-  selected English entry/default set.
+- Gate Studio initial JavaScript at 162,816 Brotli bytes (index) and 164,864
+  (module pages), and initial document CSS at 8,832 Brotli bytes.
 - Allow only the documented analytics and advertising origins in Studio
   preconnect or DNS-prefetch markup. This is an allowlist, not a requirement to
   keep every current provider; later runtime work may remove an origin and
@@ -201,6 +186,10 @@ Gallery Brotli gate moved from 8,192 to 8,448 after the P1 audit work measured
 8,184 bytes. The wave-3 Blog "Start here" list (MEP-36) moved the Blog archive
 CSS Gzip gate from 16,640 to 17,152 (measured 16,648) and its HTML Gzip gate
 from 19,456 to 20,352 (measured 19,644). Wave 4 adds a per-page CSP meta (about 430 B gzip) and the article TOC: Blog archive HTML gate 21,120 (measured 20,413), Notes article HTML gate 22,528 (measured 21,781). The 2026-11-21 About revamp (scope figure, fit figures, endpoint plate and their motion) moved the About CSS gates from 8,576 to 10,752 Gzip (measured 10,253) and from 7,424 to 9,344 Brotli (measured 8,916); the Apps demo stages were re-measured in the same export and stay under their gates. The 2026-12-14 home "writing" section (two title-link rules; the rest reuses existing classes) moved the Home CSS Brotli gate from 12,288 to 12,416 (measured 12,313). Hard limits retain a narrow deterministic-build allowance:
+
+The three tables below are dated measurements. Current limits live only in
+`config/static-artifact-budgets.json` (`publicInitialCss`, `searchJson` and
+`htmlTransfer` under `performance`).
 
 | Route            | Stylesheets | Measured raw | Measured Gzip | Gzip limit | Measured Brotli | Brotli limit |
 | ---------------- | ----------: | -----------: | ------------: | ---------: | --------------: | -----------: |
@@ -298,19 +287,14 @@ KiB Gzip and 231.0 KiB Brotli snapshot.
   declared surface provider, and Studio transitive dependencies cannot reach a
   scoped provider, provider-dependent hook consumer, or locale-navigation
   runtime through an intermediate local module.
-- **AC-SPB-017:** The direct English Studio entry is strictly smaller than 250
-  KiB Brotli, while the Studio verifier reports async-reachable and combined
-  JavaScript totals from the same emitted chunk graph.
-- **AC-SPB-018:** Representative Studio features remain reachable but absent
-  from direct scripts; Vietnamese core copy is emitted but absent from the
-  English direct, Welcome, and default-locale chunks.
-- **AC-SPB-019:** The Studio default-route budget includes every sibling in the
-  selected Turbopack locale and Welcome loader groups, remains at or below
-  204,800 bytes Brotli, and cannot preload any representative non-default route.
-- **AC-SPB-020:** English, Vietnamese, Chinese, Japanese, Korean, and French
-  each expose a distinct reachable locale sentinel through an isolated loader
-  group; the selected English route path contains no sentinel from another
-  locale.
+- **AC-SPB-017:** The direct English Studio entry stays within its configured
+  Brotli ceiling, which itself must be strictly smaller than 250 KiB.
+- **AC-SPB-018:** Retired by the 2026-11-14 Studio redesign, which removed the
+  lazy feature and locale loaders. See AC-SRB-024.
+- **AC-SPB-019:** Retired by the 2026-11-14 Studio redesign, which removed the
+  lazy feature and locale loaders. See AC-SRB-024.
+- **AC-SPB-020:** Retired by the 2026-11-14 Studio redesign, which removed the
+  lazy feature and locale loaders. See AC-SRB-024.
 - **AC-SPB-021:** Raw route-asset verification includes the nested Blog series
   page two and Notes `thoughts` page five artifacts without increasing an
   existing ceiling for the 52-route expansion.
