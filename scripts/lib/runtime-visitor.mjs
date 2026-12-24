@@ -16,7 +16,16 @@ export async function verifyVisitorActions(browser, origin) {
     await inPage("/en/about", CLIPBOARD, async (page) => {
       await page.locator(".about-copy").click();
       await page.locator('.about-copy[data-state="copied"]').waitFor();
-      assert.match(await clipboard(page), /^[^@\s]+@[^@\s]+$/, "the email button copied something else");
+      const email = await clipboard(page);
+      assert.match(email, /^[^@\s]+@[^@\s]+$/, "the email button copied something else");
+      await page.locator('.about-copy[data-state="idle"]').waitFor();
+      // No clipboard (http, an old in-app browser): the address is selected so it can be copied by hand.
+      await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("denied")); });
+      await page.locator(".about-copy").click();
+      await page.locator('.about-copy[data-state="failed"]').waitFor();
+      assert.equal(await page.evaluate(() => getSelection().toString().trim()), email);
+      const results = await page.evaluate(() => window.__events.filter(({ event }) => event === "cv_email_copy").map(({ properties }) => properties.result));
+      assert.deepEqual(results, ["copied", "failed"]);
     });
     await inPage("/en", CLIPBOARD, async (page) => {
       await page.getByRole("button", { name: "Copy a brief to forward" }).click();
@@ -36,8 +45,11 @@ export async function verifyVisitorActions(browser, origin) {
           window.scrollTo(0, document.documentElement.scrollHeight * 0.45);
           return window.scrollY;
         });
-        await page.waitForFunction(() => Object.values(localStorage).some((value) => value.includes("how-to-be-a-kind-engineer")));
-        await page.goto("about:blank");
+        // Leaves by a link: the article is unmounted when the next page is already in the address bar.
+        await page.waitForTimeout(100);
+        await page.locator('.nav-links a[href="/en/blog"]').first().click();
+        await page.waitForURL("**/en/blog");
+        await page.waitForTimeout(300);
         await page.goto(`${origin}${ARTICLE}`);
         await page.locator(".resume-pill__action").click();
         await page.waitForFunction((y) => Math.abs(window.scrollY - y) < window.innerHeight, left);
