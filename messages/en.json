@@ -564,7 +564,7 @@
         "popularTags": "Popular tags",
         "clear": "Clear filters",
         "results": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
-        "noResults": "No articles match your search.",
+        "noResults": "No articles match. Try a shorter word, or clear a filter.",
         "searchUnavailable": "Search is temporarily unavailable. You can continue browsing the pages below.",
         "searching": "Searching…",
         "pagination": {
@@ -602,7 +602,7 @@
       "previously": "Previously",
       "mentionsHeading": "Where else this comes up",
       "relatedHeading": "Related reading",
-      "relatedIntro": "A few nearby pieces to keep following the same thread with more context.",
+      "relatedIntro": "A few pieces close to this topic.",
       "faqHeading": "Frequently asked questions",
       "seriesNames": {
         "foundations": "Foundations of Software Architecture",

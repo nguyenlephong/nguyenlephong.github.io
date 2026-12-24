@@ -20,7 +20,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     eyebrow: "Page not found",
     title: "This page doesn’t exist",
     descriptions: {
-      blog: "This article may not be available in the language you chose. The blog archive is a quiet place to continue browsing.",
+      blog: "This article may not be available in the language you chose. The blog lists everything that is.",
       notes:
         "This note may not be available in the language you chose. You can return to the notes archive and continue from there.",
       other:
@@ -37,7 +37,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     },
     languageTitle: "Choose another language",
     languageDescription:
-      "Each language link returns to a stable home page, so you can continue without another broken path."
+      "Each link opens the home page in that language."
   },
   vi: {
     metaTitle: "Không tìm thấy trang | Nguyễn Lê Phong",
@@ -46,7 +46,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     descriptions: {
       blog: "Bài viết này có thể chưa có ở ngôn ngữ bạn đã chọn. Bạn có thể quay lại trang blog để tiếp tục đọc.",
       notes:
-        "Ghi chú này có thể chưa có ở ngôn ngữ bạn đã chọn. Trang notes sẽ giúp bạn tiếp tục từ một đường dẫn ổn định.",
+        "Bài ghi chép này có thể chưa có ở ngôn ngữ bạn đã chọn. Bạn có thể quay lại trang Ghi chép để đọc tiếp.",
       other:
         "Địa chỉ này có thể đã cũ, chưa đầy đủ hoặc không còn thuộc website. Những liên kết bên dưới sẽ đưa bạn về nơi phù hợp."
     },
@@ -55,13 +55,13 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     actions: {
       home: "Về trang chủ",
       blog: "Xem các bài blog",
-      notes: "Xem các ghi chú",
+      notes: "Xem các bài ghi chép",
       resume: "Tải CV (PDF)",
       contact: "Liên hệ"
     },
     languageTitle: "Chọn ngôn ngữ khác",
     languageDescription:
-      "Mỗi lựa chọn sẽ đưa bạn về một trang chủ ổn định để tránh gặp thêm đường dẫn hỏng."
+      "Chọn một ngôn ngữ để về trang chủ của ngôn ngữ đó."
   },
   zh: {
     metaTitle: "找不到页面 | Nguyen Le Phong",
@@ -70,7 +70,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     descriptions: {
       blog: "这篇文章可能还没有你所选择的语言版本。你可以回到博客归档，继续浏览其他内容。",
       notes:
-        "这篇笔记可能还没有你所选择的语言版本。你可以回到笔记归档，从稳定的页面继续。",
+        "这篇笔记可能还没有你所选择的语言版本。你可以回到笔记列表继续阅读。",
       other:
         "这个地址可能已经过期、不完整，或不再属于本站。下面的链接可以带你回到可用的页面。"
     },
@@ -85,7 +85,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     },
     languageTitle: "选择其他语言",
     languageDescription:
-      "每个语言链接都会返回稳定的首页，避免再次进入失效地址。"
+      "选择语言后会打开该语言的首页。"
   },
   ja: {
     metaTitle: "ページが見つかりません | Nguyen Le Phong",
@@ -94,7 +94,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     descriptions: {
       blog: "この記事は、選択した言語ではまだ公開されていない可能性があります。ブログ一覧から、ほかの記事を落ち着いて探せます。",
       notes:
-        "このノートは、選択した言語ではまだ公開されていない可能性があります。ノート一覧の安定したページから続けられます。",
+        "このノートは、選択した言語ではまだ公開されていない可能性があります。ノート一覧から続けられます。",
       other:
         "このアドレスは古い、不完全、または現在のサイトに存在しない可能性があります。下のリンクから利用できるページへ戻れます。"
     },
@@ -109,7 +109,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     },
     languageTitle: "別の言語を選ぶ",
     languageDescription:
-      "各言語のリンクは安定したホームページへ戻るため、別の壊れたリンクを避けられます。"
+      "言語を選ぶと、その言語のホームページが開きます。"
   },
   ko: {
     metaTitle: "페이지를 찾을 수 없습니다 | Nguyen Le Phong",
@@ -133,7 +133,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     },
     languageTitle: "다른 언어 선택",
     languageDescription:
-      "각 언어 링크는 안정적인 홈으로 연결되어 또 다른 잘못된 경로를 피할 수 있습니다."
+      "언어를 선택하면 해당 언어의 홈페이지가 열립니다."
   },
   fr: {
     metaTitle: "Page introuvable | Nguyen Le Phong",
@@ -157,7 +157,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
     },
     languageTitle: "Choisir une autre langue",
     languageDescription:
-      "Chaque langue renvoie vers une page d’accueil stable afin d’éviter un autre lien incomplet."
+      "Chaque lien ouvre la page d’accueil dans cette langue."
   }
 };
 
