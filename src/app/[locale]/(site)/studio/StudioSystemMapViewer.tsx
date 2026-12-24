@@ -186,14 +186,11 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
               data-dim={inView(node.id) ? undefined : "true"}
               data-active={selection.nodeId === node.id ? "true" : undefined}
             >
-              <button
-                type="button"
-                tabIndex={-1}
-                onClick={() => select(viewForZone(node.zoneId)?.id ?? null, node.id, "map")}
-              >
+              {/* Pointer shortcut only: the picture is one image to assistive tech, the part list has the buttons. */}
+              <div onClick={() => select(viewForZone(node.zoneId)?.id ?? null, node.id, "map")}>
                 <span className="studio-map__badge">{node.badge}</span>
                 <span className="studio-map__title">{node.title}</span>
-              </button>
+              </div>
             </foreignObject>
           ))}
         </svg>
