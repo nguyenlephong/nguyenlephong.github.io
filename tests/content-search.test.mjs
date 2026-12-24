@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
+  highlightParts,
+  highlightTerms,
   indexSearchFields,
   postSearchFields,
   parseSearchQuery,
@@ -154,4 +156,12 @@ test('a Vietnamese reader finds posts filed under English words, an English read
   assert.equal(find('nghe nghiep', 'vi'), true)
   assert.equal(find('kiệt sức', 'vi'), false)
   assert.equal(find('bao mat', 'en'), false)
+})
+
+test('a Vietnamese query lights the English word it found', () => {
+  const lit = (query, text, locale = 'vi') =>
+    highlightParts(text, highlightTerms(parseSearchQuery(query, locale), locale)).filter(([, hit]) => hit).map(([run]) => run)
+  assert.deepEqual(lit('bảo mật', 'Security và bảo mật'), ['Security', 'bảo', 'mật'])
+  assert.deepEqual(lit('bảo hiểm', 'Security'), [])
+  assert.deepEqual(lit('bảo mật', 'Security', 'en'), [])
 })

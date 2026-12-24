@@ -18,6 +18,7 @@ import { useRouter } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
   highlightParts,
+  highlightTerms,
   parseSearchQuery,
   scoreSearch,
   topMatches,
@@ -113,6 +114,7 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
   }, [open])
 
   const terms = useMemo(() => parseSearchQuery(query, config.locale), [config.locale, query])
+  const lit = useMemo(() => highlightTerms(terms, config.locale), [config.locale, terms])
   const groups = useMemo(() => {
     const ranked = (['blog', 'notes'] as const).map((surface: Surface) => {
       const all =
@@ -280,18 +282,18 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
                         }}
                       >
                         <span className="gsearch__title">
-                          <Highlight text={entry.title} terms={terms} />
+                          <Highlight text={entry.title} terms={lit} />
                         </span>
                         {entry.summary && (
                           <span className="gsearch__summary">
-                            <Highlight text={entry.summary} terms={terms} />
+                            <Highlight text={entry.summary} terms={lit} />
                           </span>
                         )}
                         <span className="gsearch__section">
                           {[
                             entry.section,
                             // Says why a post with no visible match is here.
-                            matchedTag(entry, terms),
+                            matchedTag(entry, lit),
                             t('minutes', { count: entry.minutes }),
                           ]
                             .filter(Boolean)

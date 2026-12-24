@@ -304,6 +304,16 @@ export function highlightParts(text: string, terms: SearchTerm[]): [string, bool
   return parts
 }
 
+/** The terms to light up: a Vietnamese query also lights the English word it found ("bảo mật" lights "Security"). */
+export function highlightTerms(terms: SearchTerm[], locale: string): SearchTerm[] {
+  if (locale !== 'vi' || !terms.length) return terms
+  const words = [...VIETNAMESE_FOR].filter(([, meaning]) => {
+    const field = indexField(meaning, false)
+    return terms.every((term) => fieldMatch(field, term))
+  })
+  return [...terms, ...words.flatMap(([word]) => parseSearchQuery(word))]
+}
+
 /** The `limit` best entries for the terms, best first; ties keep input order. */
 export function topMatches<T extends { index: SearchFieldIndex }>(
   entries: readonly T[],
