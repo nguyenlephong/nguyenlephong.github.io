@@ -749,7 +749,7 @@
   font-size: var(--text-sm);
   color: var(--fg-subtle);
 }
-/* Set by ReadMarks on cards of articles this reader has finished. */
+/* Set by ReadMarks on cards of articles this reader has finished, or that are new to them. */
 .blog-card__meta::after {
   color: var(--blog-accent-ink);
   font-weight: 600;
