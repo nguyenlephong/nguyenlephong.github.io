@@ -170,7 +170,6 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
         id="mobile-nav"
         className={`nav-mobile-panel${menuOpen ? " is-open" : ""}`}
         aria-label={t("mainNav")}
-        aria-hidden={!menuOpen}
       >
         <div className="nav-mobile-inner">
           {navItems.map((item) => (

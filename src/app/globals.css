@@ -454,6 +454,13 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   .nav-mobile-backdrop { display: none; }
 }
 
+/* Without JavaScript the toggle can do nothing, so the links sit in the page under the header. */
+@media (scripting: none) and (max-width: 1023px) {
+  .nav-mobile-panel { position: relative; margin-bottom: 1.5rem; transform: none; opacity: 1; visibility: visible; }
+  .nav-mobile-inner { flex-flow: row wrap; }
+  .nav-mobile-toggle, .nav-mobile-footer { display: none; }
+}
+
 /* =========================================================
    Offline mode
    ========================================================= */
