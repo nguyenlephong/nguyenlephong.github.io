@@ -614,7 +614,8 @@ test("category, series, topic hub and Studio subpage metadata fit snippet limits
     "src/components/blog/BlogSeriesCollectionPage.tsx",
     "src/components/notes/NotesTopicCollectionPage.tsx",
     "src/components/blog/BlogCollectionPage.tsx",
-    "src/components/notes/NotesCollectionPage.tsx"
+    "src/components/notes/NotesCollectionPage.tsx",
+    "src/lib/seo/listing-metadata.ts"
   ]) {
     assert.doesNotMatch(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), /\$\{[^}]+\} — /, file);
   }

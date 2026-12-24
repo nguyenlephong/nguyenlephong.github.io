@@ -25,7 +25,8 @@ import {
 } from '@/lib/notes/data'
 import { feedLocales, feedPath } from '@/lib/seo/content-feeds'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
-import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
+import { canonicalFor } from '@/lib/seo/locale'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import {
   SITE_INDEX_PATH,
@@ -49,43 +50,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const t = await getTranslations({ locale, namespace: 'SiteIndex' })
   const home = await getTranslations({ locale, namespace: 'SEO.home' })
-  const title = t('metaTitle')
-  const description = t('metaDescription')
-  const canonical = canonicalFor(locale, SITE_INDEX_PATH)
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-      languages: localeAlternates(SITE_INDEX_PATH),
-    },
-    openGraph: {
-      type: 'website',
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[locale as Locale] ?? OG_LOCALE_MAP.en,
-      alternateLocale: routing.locales
-        .filter((candidate) => candidate !== locale)
-        .map((candidate) => OG_LOCALE_MAP[candidate]),
-      // A site-wide page shares the locale's profile card (MEP-64).
-      images: sectionOgImages('/[locale]/(site)', { locale }, home('title')),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-    },
-  }
+  return buildListingMetadata({
+    locale,
+    path: SITE_INDEX_PATH,
+    locales: routing.locales,
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    // A site-wide page shares the locale's profile card (MEP-64).
+    images: sectionOgImages('/[locale]/(site)', { locale }, home('title')),
+  })
 }
 
 interface HubLink {

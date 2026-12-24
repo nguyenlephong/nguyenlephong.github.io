@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { PAGE_SEO, SITE, SITE_URL } from '@/app/seo.config'
-import { routing, type Locale } from '@/i18n/routing'
+import { PAGE_SEO, SITE_URL } from '@/app/seo.config'
+import { routing } from '@/i18n/routing'
 import {
   listBlogArchiveLocales,
   listBlogSeries,
@@ -11,11 +11,12 @@ import {
   listPosts,
   listStartHere,
 } from '@/lib/blog/data'
-import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
+import { canonicalFor } from '@/lib/seo/locale'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
-import { collectionPagePath, isPagedArchivePath, paginate } from '@/lib/content/pagination'
+import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import { blogSearchItems } from '@/lib/content/global-search.server'
 import {
   createSearchIndex,
@@ -68,46 +69,19 @@ export async function blogCollectionMetadata(
           page,
           total: pageData.totalPages,
         })
-  const canonical = canonicalFor(locale, path)
-  const paged = isPagedArchivePath(path)
-  const indexable = !isBlogLocaleHidden(locale)
 
   return {
-    title: page === 1 ? { absolute: title } : title,
-    description,
-    keywords: [...seo.keywords],
-    alternates: {
-      canonical,
-      ...(paged || !indexable
-        ? {}
-        : { languages: localeAlternates(path, listBlogArchiveLocales(page)) }),
-    },
-    openGraph: {
-      type: 'website',
-      url: canonical,
+    ...buildListingMetadata({
+      locale,
+      path,
+      locales: listBlogArchiveLocales(page),
       title,
       description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[locale as Locale] ?? OG_LOCALE_MAP.en,
-      alternateLocale: paged
-        ? []
-        : listBlogArchiveLocales(page)
-            .filter((candidate) => candidate !== locale)
-            .map((candidate) => OG_LOCALE_MAP[candidate]),
       images: sectionOgImages('/[locale]/(site)/blog', { locale }, seoT('title')),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-    },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: { index: indexable, follow: true, 'max-image-preview': 'large' },
-    },
+      indexable: !isBlogLocaleHidden(locale),
+    }),
+    title: page === 1 ? { absolute: title } : title,
+    keywords: [...seo.keywords],
   }
 }
 

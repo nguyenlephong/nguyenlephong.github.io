@@ -3,10 +3,11 @@ import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { routing, type Locale } from '@/i18n/routing'
+import { routing } from '@/i18n/routing'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
-import { SITE, SITE_URL } from '@/app/seo.config'
-import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
+import { SITE_URL } from '@/app/seo.config'
+import { canonicalFor } from '@/lib/seo/locale'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import {
   getCategory,
@@ -38,47 +39,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return { title: 'Category not found' }
 
   const t = await getTranslations({ locale, namespace: 'Pages.blog' })
-  const title = `${cat.title} | ${t('title')}`
-  const description = cat.description
-  const canonical = canonicalFor(locale, `/blog/${category}`)
   const indexable = !isBlogLocaleHidden(locale)
-  const languages = localeAlternates(`/blog/${category}`, BLOG_CONTENT_LOCALES)
 
-  return {
-    title,
-    description,
-    alternates: { canonical, ...(indexable ? { languages } : {}) },
-    openGraph: {
-      type: 'website',
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[locale as Locale] ?? OG_LOCALE_MAP.en,
-      alternateLocale: BLOG_CONTENT_LOCALES
-        .filter((l) => l !== locale)
-        .map((l) => OG_LOCALE_MAP[l]),
-      // The category card with a localized alt; the file route's own alt is English (MEP-64).
-      // A hidden locale's own card would count zero articles; reuse the English card.
-      images: sectionOgImages(
-        '/[locale]/(site)/blog/[category]',
-        { locale: indexable ? locale : routing.defaultLocale, category },
-        cat.title,
-      ),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-    },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: { index: indexable, follow: true, 'max-image-preview': 'large' },
-    },
-  }
+  return buildListingMetadata({
+    locale,
+    path: `/blog/${category}`,
+    locales: BLOG_CONTENT_LOCALES,
+    title: `${cat.title} | ${t('title')}`,
+    description: cat.description,
+    // The category card with a localized alt; the file route's own alt is English (MEP-64).
+    // A hidden locale's own card would count zero articles; reuse the English card.
+    images: sectionOgImages(
+      '/[locale]/(site)/blog/[category]',
+      { locale: indexable ? locale : routing.defaultLocale, category },
+      cat.title,
+    ),
+    indexable,
+  })
 }
 
 export default async function BlogCategoryPage({ params }: Props) {

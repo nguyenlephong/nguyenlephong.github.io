@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { SITE, SITE_URL } from '@/app/seo.config'
-import { isPagedArchivePath, pageCount } from '@/lib/content/pagination'
+import { SITE_URL } from '@/app/seo.config'
+import type { Locale } from '@/i18n/routing'
+import { pageCount } from '@/lib/content/pagination'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
-import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 
 export interface ContentHubRoute<Locale extends string, HubId extends string> {
@@ -136,8 +137,8 @@ const HUB_OG_SEGMENT = {
   notes: '/[locale]/(site)/notes',
 } as const
 
-interface ContentHubMetadataOptions<Locale extends keyof typeof OG_LOCALE_MAP> {
-  locale: Locale
+interface ContentHubMetadataOptions {
+  locale: string
   availableLocales: readonly Locale[]
   path: string
   title: string
@@ -145,54 +146,22 @@ interface ContentHubMetadataOptions<Locale extends keyof typeof OG_LOCALE_MAP> {
   section: keyof typeof HUB_OG_SEGMENT
 }
 
-export function buildContentHubMetadata<
-  Locale extends keyof typeof OG_LOCALE_MAP,
->({
+export function buildContentHubMetadata({
   locale,
   availableLocales,
   path,
   title,
   description,
   section,
-}: ContentHubMetadataOptions<Locale>): Metadata {
-  const canonical = canonicalFor(locale, path)
-  const images = sectionOgImages(HUB_OG_SEGMENT[section], { locale }, title)
-  const paged = isPagedArchivePath(path)
-
-  return {
+}: ContentHubMetadataOptions): Metadata {
+  return buildListingMetadata({
+    locale,
+    path,
+    locales: availableLocales,
     title,
     description,
-    alternates: {
-      canonical,
-      ...(paged ? {} : { languages: localeAlternates(path, availableLocales) }),
-    },
-    openGraph: {
-      type: 'website',
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[locale],
-      alternateLocale: paged
-        ? []
-        : availableLocales
-            .filter((candidate) => candidate !== locale)
-            .map((candidate) => OG_LOCALE_MAP[candidate]),
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-    },
-  }
+    images: sectionOgImages(HUB_OG_SEGMENT[section], { locale }, title),
+  })
 }
 
 interface ContentHubSchemaItem {

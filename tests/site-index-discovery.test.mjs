@@ -152,7 +152,7 @@ test('site index is wired into sitemap, footer, analytics and feeds', async () =
   assert.match(tracker, /'sitemap'/)
   assert.match(tracker, /'sitemap_view'/)
   assert.match(page, /PageTracker page="sitemap" eventName="sitemap_view"/)
-  assert.match(page, /localeAlternates\(SITE_INDEX_PATH\)/)
+  assert.match(page, /path: SITE_INDEX_PATH,\s+locales: routing\.locales/)
   assert.match(blogPage, /feedAlternateTypes\('blog', locale\)/)
   assert.match(notesPage, /feedAlternateTypes\('notes', locale\)/)
 
