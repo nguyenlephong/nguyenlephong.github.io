@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { FaYoutube } from 'react-icons/fa'
 import { SiLeetcode } from 'react-icons/si'
 import { APP_ROUTE } from '@/app/app.const'
+import { displayName } from '@/app/seo.config'
 import { email, social as c } from '@/content/social'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
@@ -35,7 +36,7 @@ export default function AppFooter() {
     <footer className="app-footer">
       <div className="app-footer-inner">
         <div className="footer-meta">
-          <p className="footer-name">Nguyen Le Phong</p>
+          <p className="footer-name">{displayName(locale)}</p>
           <p className="footer-tag">
             {/* Each role stays whole; a wrap lands after the separator, never before it. */}
             {t('tag')
