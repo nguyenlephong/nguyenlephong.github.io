@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 async function readSources(paths) {
   return (await Promise.all(paths.map((path) => readFile(path, "utf8")))).join(
@@ -646,9 +647,13 @@ test("content hub hierarchy links reuse existing client boundaries without eager
   assert.match(noteArticle, /data-source="notes_article_breadcrumb"/);
   assert.equal((noteArticle.match(/prefetch=\{false\}/g) ?? []).length, 1);
   assert.doesNotMatch(
-    [hubPage, blogCollection, noteCollection, blogArticle, noteArticle].join(
-      "\n"
-    ),
+    [
+      hubPage,
+      blogCollection,
+      noteCollection,
+      readArticleSource("blog"),
+      readArticleSource("notes")
+    ].join("\n"),
     /<ContentHubClickTracker/
   );
 });

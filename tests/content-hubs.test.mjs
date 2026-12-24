@@ -4,6 +4,7 @@ import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 // The newest publish date, so every article is live whatever day the tests run.
 const articles = ["blog", "notes"].flatMap((surface) =>
@@ -696,13 +697,10 @@ test("hub implementation stays static-first and reviewedAt never becomes dateMod
   assert.match(collectionSources, /listNoteHubPageLocales/);
   assert.doesNotMatch(collectionSources, /localeAlternates\(/);
 
-  for (const file of [
-    "../src/app/[locale]/(site)/blog/[category]/[slug]/page.tsx",
-    "../src/app/[locale]/(site)/notes/[slug]/page.tsx"
-  ]) {
-    const source = readFileSync(new URL(file, import.meta.url), "utf8");
+  for (const surface of ["blog", "notes"]) {
+    const source = readArticleSource(surface);
     assert.match(source, /lastReviewed:\s*(?:post|note)\.reviewedAt/);
     assert.match(source, /dateModified:\s*(?:post|note)\.updated/);
-    assert.doesNotMatch(source, /dateModified:\s*(?:post|note)\.reviewedAt/);
+    assert.doesNotMatch(source, /dateModified:[^,\n]*reviewedAt/);
   }
 });

@@ -4,6 +4,7 @@ import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
 
@@ -476,7 +477,7 @@ test("notes expose one canonical slug set across English and Vietnamese", () => 
   assert.match(notePage, /inLanguage:\s*canonicalLocale/);
   assert.match(notePage, /LocalizedArticleFallback/);
   assert.match(notePage, /hasLocalizedContent/);
-  assert.doesNotMatch(notePage, /robots:\s*\{/);
+  assert.doesNotMatch(readArticleSource("notes"), /robots:\s*\{/);
   assert.match(blogPostPage, /getPostContentLocales/);
   assert.match(blogPostPage, /canonicalLocale/);
   assert.match(blogPostPage, /inLanguage:\s*canonicalLocale/);
