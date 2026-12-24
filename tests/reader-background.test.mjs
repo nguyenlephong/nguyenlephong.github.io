@@ -61,11 +61,9 @@ test("reader background preferences are available from the floating tools", () =
 
 test("reader background inherits active theme until the reader chooses a material", () => {
   const script = read("src/components/reading/ReadingBackgroundScript.tsx");
-  const switcher = read("src/components/reading/ReadingBackgroundSwitcher.tsx");
 
   assert.match(script, /removeAttribute\('data-reading-background'\)/);
   assert.doesNotMatch(script, /value = allowed\.indexOf\(stored\) >= 0 \? stored : 'plain'/);
-  assert.match(switcher, /removeAttribute\('data-reading-background'\)/);
 });
 
 test("reader background labels exist for blog and notes in every locale", () => {

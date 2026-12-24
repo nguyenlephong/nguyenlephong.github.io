@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuType, LuCheck } from 'react-icons/lu'
 import { FONT_STORAGE_KEY, READING_FONTS, type ReadingFont } from './FontScript'
@@ -70,36 +70,22 @@ function applyFont(font: ReadingFont) {
   }
 }
 
-interface FontSwitcherProps {
-  /** Direction the menu opens. Use 'up' in the footer. */
-  placement?: 'down' | 'up'
+/** Safe as an initial state: the reader sheet mounts this only after a tap, never on the server. */
+function storedFont(): ReadingFont {
+  try {
+    const stored = localStorage.getItem(FONT_STORAGE_KEY)
+    return READING_FONTS.find((font) => font === stored) ?? 'inter'
+  } catch {
+    return 'inter'
+  }
 }
 
-export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) {
+export default function FontSwitcher() {
   const t = useTranslations('Nav.font')
-  const [mounted, setMounted] = useState(false)
-  const [current, setCurrent] = useState<ReadingFont>('inter')
+  const [current, setCurrent] = useState(storedFont)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
   const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
-
-  useEffect(() => {
-    let cancelled = false
-    const frame = window.requestAnimationFrame(() => {
-      if (cancelled) return
-      setMounted(true)
-      try {
-        const stored = localStorage.getItem(FONT_STORAGE_KEY) as ReadingFont | null
-        if (stored && READING_FONTS.includes(stored)) setCurrent(stored)
-      } catch {
-        // ignore
-      }
-    })
-    return () => {
-      cancelled = true
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
 
   const handlePick = (font: ReadingFont) => {
     setCurrent(font)
@@ -114,7 +100,7 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
 
   return (
     <div
-      className={`font-switcher font-switcher--${placement}`}
+      className="font-switcher"
       ref={ref}
     >
       <button
@@ -127,9 +113,6 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
         onClick={() => setOpen((v) => !v)}
       >
         <LuType size={16} aria-hidden="true" />
-        <span className="font-switcher__current" aria-hidden="true">
-          {mounted ? currentMeta.label : 'Aa'}
-        </span>
       </button>
 
       {open && (

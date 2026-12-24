@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuCheck, LuPalette } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
@@ -11,12 +11,6 @@ import {
   type ReadingBackground,
 } from './ReadingBackgroundScript'
 
-interface BackgroundMeta {
-  id: ReadingBackground
-}
-
-const BACKGROUNDS: BackgroundMeta[] = READING_BACKGROUNDS.map((id) => ({ id }))
-
 function applyBackground(background: ReadingBackground) {
   document.documentElement.setAttribute('data-reading-background', background)
   try {
@@ -26,44 +20,22 @@ function applyBackground(background: ReadingBackground) {
   }
 }
 
-interface ReadingBackgroundSwitcherProps {
-  placement?: 'down' | 'up'
+/** Safe as an initial state: the reader sheet mounts this only after a tap, never on the server. */
+function storedBackground(): ReadingBackground {
+  try {
+    const stored = localStorage.getItem(READING_BACKGROUND_STORAGE_KEY)
+    return READING_BACKGROUNDS.find((background) => background === stored) ?? 'plain'
+  } catch {
+    return 'plain'
+  }
 }
 
-export default function ReadingBackgroundSwitcher({
-  placement = 'down',
-}: ReadingBackgroundSwitcherProps) {
+export default function ReadingBackgroundSwitcher() {
   const t = useTranslations('Nav.background')
-  const [mounted, setMounted] = useState(false)
-  const [current, setCurrent] = useState<ReadingBackground>('plain')
+  const [current, setCurrent] = useState(storedBackground)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
   const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
-
-  useEffect(() => {
-    let cancelled = false
-    const frame = window.requestAnimationFrame(() => {
-      if (cancelled) return
-      setMounted(true)
-      try {
-        const stored = localStorage.getItem(
-          READING_BACKGROUND_STORAGE_KEY,
-        ) as ReadingBackground | null
-        if (stored && READING_BACKGROUNDS.includes(stored)) {
-          setCurrent(stored)
-        } else {
-          document.documentElement.removeAttribute('data-reading-background')
-        }
-      } catch {
-        document.documentElement.removeAttribute('data-reading-background')
-      }
-    })
-
-    return () => {
-      cancelled = true
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
 
   const handlePick = (background: ReadingBackground) => {
     setCurrent(background)
@@ -73,12 +45,11 @@ export default function ReadingBackgroundSwitcher({
     track('reading_background_change', { background })
   }
 
-  const currentLabel = t(current)
-  const ariaLabel = `${t('label')}: ${mounted ? currentLabel : t('plain')}`
+  const ariaLabel = `${t('label')}: ${t(current)}`
 
   return (
     <div
-      className={`reading-background-switcher reading-background-switcher--${placement}`}
+      className="reading-background-switcher"
       ref={ref}
     >
       <button
@@ -91,16 +62,13 @@ export default function ReadingBackgroundSwitcher({
         onClick={() => setOpen((v) => !v)}
       >
         <LuPalette size={16} aria-hidden="true" />
-        <span className="reading-background-switcher__current" aria-hidden="true">
-          {mounted ? currentLabel : t('plain')}
-        </span>
       </button>
 
       {open && (
         <div role="menu" className="reading-background-switcher__menu">
           <p className="reading-background-switcher__title">{t('label')}</p>
           <ul className="reading-background-switcher__list">
-            {BACKGROUNDS.map(({ id }) => {
+            {READING_BACKGROUNDS.map((id) => {
               const active = id === current
               return (
                 <li key={id}>

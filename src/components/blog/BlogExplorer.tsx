@@ -44,7 +44,7 @@ interface BlogExplorerProps {
   totalPages: number
   totalItems: number
   searchIndexUrl: string
-  /** Unfiltered-only content above the list (Start here, list heading). */
+  /** Unfiltered-only content above the list (Start here). */
   lead?: ReactNode
   listHeading?: ReactNode
   /** Draw the article star map (page 1 only); it loads from the search index. */

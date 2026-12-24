@@ -67,13 +67,19 @@ function readContents(): { label: string; items: ArticleOutlineItem[] } {
 /** Phones have no outline beside the text, so the sheet brings it to wherever the reader is. */
 function ContentsGroup({ surface, onDone }: Readonly<{ surface: 'blog' | 'notes'; onDone: () => void }>) {
   const [{ label, items }] = useState(readContents)
+  const ref = useRef<HTMLElement>(null)
+  // Deep in a long article the current section would open below the visible part of the list.
+  useEffect(() => {
+    const active = ref.current?.querySelector<HTMLElement>('.is-active')
+    if (ref.current && active) ref.current.scrollTop = active.offsetTop - ref.current.clientHeight / 3
+  }, [])
   if (items.length === 0) return null
   // The section being read: the last heading above the upper third of the screen.
   const current = items.findLast(
     ({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight / 3,
   )
   return (
-    <nav className="blog-reader-tools__group blog-reader-tools__contents blog-toc" aria-label={label}>
+    <nav ref={ref} className="blog-reader-tools__group blog-reader-tools__contents blog-toc" aria-label={label}>
       <p className="blog-reader-tools__heading" aria-hidden="true">
         {label}
       </p>
@@ -318,10 +324,10 @@ function ReaderTools({ labels, share }: BlogReaderToolsProps) {
             </p>
             <div className="blog-reader-tools__row">
               <div className="blog-reader-tools__item" title={labels.font}>
-                <FontSwitcher placement="up" />
+                <FontSwitcher />
               </div>
               <div className="blog-reader-tools__item" title={labels.background}>
-                <ReadingBackgroundSwitcher placement="up" />
+                <ReadingBackgroundSwitcher />
               </div>
               <div className="blog-reader-tools__item" title={labels.language}>
                 <LocaleSwitcher placement="up" compact />
