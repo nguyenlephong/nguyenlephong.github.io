@@ -16,6 +16,11 @@ export async function verifyVisitorActions(browser, origin) {
     await inPage("/en/about", CLIPBOARD, async (page) => {
       await page.locator(".about-copy").click();
       await page.locator('.about-copy[data-state="copied"]').waitFor();
+      // A second press starts the message over: the first timer must not cut it short.
+      await page.waitForTimeout(1200);
+      await page.locator(".about-copy").click();
+      await page.waitForTimeout(1200);
+      assert.equal(await page.locator(".about-copy").getAttribute("data-state"), "copied");
       const email = await clipboard(page);
       assert.match(email, /^[^@\s]+@[^@\s]+$/, "the email button copied something else");
       await page.locator('.about-copy[data-state="idle"]').waitFor();
@@ -23,9 +28,12 @@ export async function verifyVisitorActions(browser, origin) {
       await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("denied")); });
       await page.locator(".about-copy").click();
       await page.locator('.about-copy[data-state="failed"]').waitFor();
+      const failedAt = Date.now();
       assert.equal(await page.evaluate(() => getSelection().toString().trim()), email);
       const results = await page.evaluate(() => window.__events.filter(({ event }) => event === "cv_email_copy").map(({ properties }) => properties.result));
-      assert.deepEqual(results, ["copied", "failed"]);
+      assert.deepEqual(results, ["copied", "copied", "failed"]);
+      await page.locator('.about-copy[data-state="idle"]').waitFor();
+      assert.ok(Date.now() - failedAt >= 3000, "the hint to copy by hand went away too soon to read");
     });
     await inPage("/en", CLIPBOARD, async (page) => {
       await page.getByRole("button", { name: "Copy a brief to forward" }).click();
@@ -40,20 +48,25 @@ export async function verifyVisitorActions(browser, origin) {
     "copy buttons fill the clipboard": copies,
 
     async "a reader who comes back is offered the place they left"() {
-      await inPage(ARTICLE, {}, async (page) => {
+      const leaveByLink = async (page) => {
+        // The article is unmounted when the next page is already in the address bar.
+        await page.locator('.nav-links a[href="/en/blog"]').first().click();
+        await page.waitForURL("**/en/blog");
+        await page.waitForTimeout(300);
+      };
+      const leaveTheSite = (page) => page.goto("about:blank");
+      const comeBack = (leave) => inPage(ARTICLE, {}, async (page) => {
         const left = await page.evaluate(() => {
           window.scrollTo(0, document.documentElement.scrollHeight * 0.45);
           return window.scrollY;
         });
-        // Leaves by a link: the article is unmounted when the next page is already in the address bar.
         await page.waitForTimeout(100);
-        await page.locator('.nav-links a[href="/en/blog"]').first().click();
-        await page.waitForURL("**/en/blog");
-        await page.waitForTimeout(300);
+        await leave(page);
         await page.goto(`${origin}${ARTICLE}`);
         await page.locator(".resume-pill__action").click();
         await page.waitForFunction((y) => Math.abs(window.scrollY - y) < window.innerHeight, left);
       });
+      await Promise.all([comeBack(leaveByLink), comeBack(leaveTheSite)]);
     },
 
     async "a reaction shows as chosen, and a second press takes it back"() {
