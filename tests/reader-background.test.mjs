@@ -10,9 +10,9 @@ function read(path) {
 
 test("reader background preferences are available from the floating tools", () => {
   const script = read("src/components/reading/ReadingBackgroundScript.tsx");
-  const tools = read("src/components/blog/BlogReaderTools.tsx");
+  const tools = read("src/components/article/BlogReaderTools.tsx");
   const siteLayout = read("src/app/[locale]/(site)/layout.tsx");
-  const articleTools = read("src/components/blog/ArticleReaderTools.tsx");
+  const articleTools = read("src/components/article/ArticleReaderTools.tsx");
   const blogArticleLayout = read(
     "src/app/[locale]/(site)/blog/[category]/[slug]/layout.tsx"
   );

@@ -1,7 +1,7 @@
 'use client'
 
 import { type RefObject, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { useDebouncedValue } from '@/components/blog/useDebouncedValue'
+import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import type { Locale } from '@/i18n/routing'
 import {
   indexSearchFields,

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuArrowRight, LuSearch, LuX } from 'react-icons/lu'
-import { useDebouncedValue } from '@/components/blog/useDebouncedValue'
+import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { useRouter } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'

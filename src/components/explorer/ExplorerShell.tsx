@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
-import BlogPagination from '@/components/blog/BlogPagination'
+import BlogPagination from '@/components/explorer/BlogPagination'
 import { track, type AnalyticsEvent } from '@/lib/analytics'
 import type { ExplorerApi, ExplorerFilterOption } from './useExplorer'
 

@@ -95,7 +95,7 @@ test('a committed session view is idempotent across sequential and concurrent in
 
 test('a pending view mutation never blocks the initial stats read', async () => {
   const hook = await readFile(
-    'src/components/blog/usePostEngagement.ts',
+    'src/components/article/usePostEngagement.ts',
     'utf8',
   )
   assert.match(hook, /void recordSessionView\(\{/)

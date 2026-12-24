@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
-import { textFragment } from './text-fragment'
+import { textFragment } from '@/lib/content/text-fragment'
 import type { QuoteBarLabels, QuoteSelection } from './QuoteShareBar'
 
 const QuoteShareBar = dynamic(() => import('./QuoteShareBar'), { ssr: false })

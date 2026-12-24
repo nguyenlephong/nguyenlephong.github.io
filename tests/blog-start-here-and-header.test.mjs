@@ -114,7 +114,7 @@ test("article tag clicks are tracked once as blog_tag_click", () => {
 });
 
 test("back to top is one tap and floating controls step aside at the footer", () => {
-  const tools = read("src/components/blog/BlogReaderTools.tsx");
+  const tools = read("src/components/article/BlogReaderTools.tsx");
   const panelAt = tools.indexOf('id="blog-reader-tools-panel"');
   const topAt = tools.indexOf('className="blog-reader-tools__top"');
   assert.ok(topAt > 0 && topAt < panelAt, "top button lives outside the collapsed panel");
@@ -137,8 +137,8 @@ test("back to top is one tap and floating controls step aside at the footer", ()
 });
 
 test("one reader cluster below 1280px: the share rail never floats (MEP-38)", () => {
-  const tools = read("src/components/blog/BlogReaderTools.tsx");
-  const dock = read("src/components/blog/BlogShareDock.tsx");
+  const tools = read("src/components/article/BlogReaderTools.tsx");
+  const dock = read("src/components/article/BlogShareDock.tsx");
   const readerCss = read("src/app/[locale]/(site)/blog/reader.css");
   const blogCss = read("src/app/[locale]/(site)/blog/blog.css");
 
@@ -161,7 +161,7 @@ test("one reader cluster below 1280px: the share rail never floats (MEP-38)", ()
 
   // One shared window scroll listener for every article widget.
   for (const file of ["BlogReaderTools.tsx", "BlogShareDock.tsx", "BlogReadingTracker.tsx"]) {
-    const source = read(`src/components/blog/${file}`);
+    const source = read(`src/components/article/${file}`);
     assert.match(source, /subscribeWindowScroll/);
     assert.doesNotMatch(source, /addEventListener\('scroll'/);
   }

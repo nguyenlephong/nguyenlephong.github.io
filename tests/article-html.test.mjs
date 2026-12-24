@@ -172,13 +172,13 @@ test("detects workflow canvases without treating unrelated canvas markup as inte
 });
 
 test("keeps article HTML server-rendered and canvas drawing behind a second lazy boundary", () => {
-  const content = readFileSync("src/components/blog/BlogContent.tsx", "utf8");
+  const content = readFileSync("src/components/article/BlogContent.tsx", "utf8");
   const enhancer = readFileSync(
-    "src/components/blog/BlogWorkflowEnhancer.tsx",
+    "src/components/article/BlogWorkflowEnhancer.tsx",
     "utf8"
   );
   const canvas = readFileSync(
-    "src/components/blog/blog-workflow-canvas.ts",
+    "src/components/article/blog-workflow-canvas.ts",
     "utf8"
   );
   const blogPage = readFileSync(

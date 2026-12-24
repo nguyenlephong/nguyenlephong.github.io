@@ -26,7 +26,7 @@ import {
 import { blogPostOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
-import ContinueReading from '@/components/blog/ContinueReading'
+import ContinueReading from '@/components/article/ContinueReading'
 import MostRead from '@/components/most-read/MostRead'
 import PageTracker from '@/components/analytics/PageTracker'
 import BlogCategoryCard from '@/components/blog/BlogCategoryCard'
