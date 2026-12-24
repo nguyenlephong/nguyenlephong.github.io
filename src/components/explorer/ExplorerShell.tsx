@@ -1,6 +1,7 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import { Suspense, useEffect, type CSSProperties, type ReactNode } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
 import BlogPagination from '@/components/explorer/BlogPagination'
 import { track, type AnalyticsEvent } from '@/lib/analytics'
@@ -48,6 +49,16 @@ interface ExplorerShellProps<T> {
   listHeading?: ReactNode
 }
 
+/** Renders nothing. On its own so that only this part, not the article list, waits for the browser's address. */
+function AddressFollower({ onChange }: { onChange: () => void }) {
+  const search = useSearchParams().toString()
+  useEffect(() => {
+    onChange()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search])
+  return null
+}
+
 function accentStyle(color?: string): CSSProperties | undefined {
   return color ? ({ '--blog-accent': color } as CSSProperties) : undefined
 }
@@ -89,6 +100,7 @@ export function ExplorerShell<T>({
     activeColor,
     isStaticBrowsing,
     staticPagination,
+    followUrl,
     onSearch,
     closePalette,
     togglePaletteVisibility,
@@ -124,6 +136,9 @@ export function ExplorerShell<T>({
       data-search-status={searchStatus}
       data-filtered={hasFilters || undefined}
     >
+      <Suspense fallback={null}>
+        <AddressFollower onChange={followUrl} />
+      </Suspense>
       <div className="blog-explorer__controls">
         <div
           className={`blog-command is-${palettePlacement}${paletteOpen ? ' is-open' : ''}`}
