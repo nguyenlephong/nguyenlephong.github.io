@@ -31,10 +31,7 @@ function prefersReducedData(): boolean {
  * Loads best-effort archive counters only after deliberate browsing activity.
  * Article engagement keeps using the facade directly and is unaffected.
  */
-export function useDeferredPostStats(
-  ids: readonly string[],
-  viewThreshold: number,
-): DeferredPostStatsResult {
+export function useDeferredPostStats(ids: readonly string[]): DeferredPostStatsResult {
   const boundedKey = boundPostStatsIds(ids, CONTENT_PAGE_SIZE).join('\u0000')
   const boundedIds = useMemo(
     () => (boundedKey ? boundedKey.split('\u0000') : []),
@@ -99,9 +96,7 @@ export function useDeferredPostStats(
   const viewCounts: Record<string, number> = {}
   for (const id of boundedIds) {
     const views = store.get(id)
-    if (views !== undefined && views !== null && views >= viewThreshold) {
-      viewCounts[id] = views
-    }
+    if (views !== undefined && views !== null) viewCounts[id] = views
   }
   const status: DeferredPostStatsStatus = saveData
     ? 'skipped'

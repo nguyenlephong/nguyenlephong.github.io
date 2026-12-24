@@ -43,8 +43,6 @@ interface BlogExplorerProps {
   totalPages: number
   totalItems: number
   searchIndexUrl: string
-  /** Threshold below which the view badge is hidden (default 100). */
-  viewThreshold?: number
   /** Unfiltered-only content above the list (Start here, list heading). */
   lead?: ReactNode
   /** Draw the article star map above the search box (page 1 only); it loads from the search index. */
@@ -64,7 +62,6 @@ export default function BlogExplorer({
   totalPages,
   totalItems,
   searchIndexUrl,
-  viewThreshold = 100,
   lead,
   constellation = false,
 }: BlogExplorerProps) {
@@ -134,7 +131,7 @@ export default function BlogExplorer({
     signalBrowsingIntent,
     status: postStatsStatus,
     viewCounts,
-  } = useDeferredPostStats(visibleStatsIds, viewThreshold)
+  } = useDeferredPostStats(visibleStatsIds)
 
   // A bookmarked query/filter is explicit browsing intent, so restore both
   // progressive enhancements without affecting an ordinary archive visit.

@@ -45,8 +45,6 @@ interface NotesExplorerProps {
   totalItems: number
   searchIndexUrl: string
   fallbackTopicColor: string
-  /** Threshold below which the view badge is hidden (default 100). */
-  viewThreshold?: number
 }
 
 /**
@@ -64,7 +62,6 @@ export default function NotesExplorer({
   totalItems,
   searchIndexUrl,
   fallbackTopicColor,
-  viewThreshold = 100,
 }: NotesExplorerProps) {
   const t = useTranslations('Pages.notes')
   const filters: ExplorerFilterOption[] = useMemo(
@@ -128,7 +125,7 @@ export default function NotesExplorer({
     signalBrowsingIntent,
     status: postStatsStatus,
     viewCounts,
-  } = useDeferredPostStats(visibleStatsIds, viewThreshold)
+  } = useDeferredPostStats(visibleStatsIds)
 
   useEffect(() => {
     if (!explorer.initialSearchIntent) return
