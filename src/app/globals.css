@@ -2,7 +2,6 @@
    Public site base
    ========================================================= */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
 body {
@@ -144,7 +143,6 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0ms !important;
     animation-iteration-count: 1 !important;

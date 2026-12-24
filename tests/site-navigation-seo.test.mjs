@@ -270,6 +270,8 @@ test("mobile menu is opaque, traps focus, closes on Escape and speaks the page l
   // The brand name is the link's accessible name at phone width, so it is clipped, never display:none.
   assert.doesNotMatch(css, /\.brand-text \{ display: none; \}/);
   assert.match(css, /\.brand-text \{[^}]*clip-path: inset\(50%\);/);
+  // GSAP measuring the page cut a page-wide smooth scroll short: /en#projects stopped 1,000px and more away.
+  assert.doesNotMatch(css, /scroll-behavior: smooth/);
 
   const toggle = read("src/components/theme/ThemeToggle.tsx");
   assert.match(toggle, /tabIndex=\{setting === opt\.value \? 0 : -1\}/);
