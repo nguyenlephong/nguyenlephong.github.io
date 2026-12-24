@@ -52,6 +52,7 @@
       "related": "こちらもおすすめ",
       "topics": "トピック",
       "surprise": "ランダムに1本読む",
+      "paths": "何を検索するか迷ったら、今の状況から選ぶ",
       "seeAll": "{surface}の{count}件をすべて見る",
       "minutes": "{count}分で読めます"
     }

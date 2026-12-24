@@ -52,6 +52,7 @@
       "related": "이런 글은 어떠세요",
       "topics": "주제",
       "surprise": "아무 글이나 읽기",
+      "paths": "무엇을 검색할지 모르겠다면 지금 상황부터 골라 보세요",
       "seeAll": "{surface} 결과 {count}개 모두 보기",
       "minutes": "{count}분 읽기"
     }

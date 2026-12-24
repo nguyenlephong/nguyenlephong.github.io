@@ -159,6 +159,7 @@ html:has(.gsearch[open]) { overflow: hidden; }
 
 /* Before the first letter, and when nothing matched. */
 .gsearch__start { display: grid; gap: 1rem; padding-top: 0.25rem; }
+.gsearch__start > .gsearch__see-all { justify-self: start; margin-inline: 0.5rem; }
 .gsearch__block { display: grid; gap: 0.25rem; }
 .gsearch__block h2 { margin: 0; }
 .gsearch__block-head { display: flex; align-items: center; justify-content: space-between; padding-right: 0.25rem; }

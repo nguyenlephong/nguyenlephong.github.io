@@ -32,6 +32,7 @@
       "related": "You might like",
       "topics": "Topics",
       "surprise": "Read something at random",
+      "paths": "Not sure what to type? Pick the situation you're in",
       "seeAll": "See all {count} in {surface}",
       "minutes": "{count} min read"
     },

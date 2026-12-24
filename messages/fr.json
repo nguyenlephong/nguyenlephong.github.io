@@ -52,6 +52,7 @@
       "related": "Vous aimerez peut-être",
       "topics": "Thèmes",
       "surprise": "Lire un article au hasard",
+      "paths": "Vous ne savez pas quoi chercher ? Partez de votre situation",
       "seeAll": "Voir les {count} résultats dans {surface}",
       "minutes": "{count} min de lecture"
     }

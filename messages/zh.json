@@ -52,6 +52,7 @@
       "related": "你可能会喜欢",
       "topics": "主题",
       "surprise": "随机读一篇",
+      "paths": "不知道搜什么？从你的处境开始选",
       "seeAll": "查看{surface}中的全部 {count} 条结果",
       "minutes": "阅读约 {count} 分钟"
     }
