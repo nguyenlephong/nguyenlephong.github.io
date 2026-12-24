@@ -1505,12 +1505,10 @@ async function verifyReaderPathnameRemount(browser, origin) {
       "reader-document",
       "article A to B should stay inside the same document"
     );
-    assert.equal(
-      await page
-        .locator(".blog-reader-tools__trigger")
-        .getAttribute("aria-expanded"),
-      "false"
-    );
+    // The URL changes at once; React closes the panel a render later.
+    await page
+      .locator('.blog-reader-tools__trigger[aria-expanded="false"]')
+      .waitFor({ timeout: 5000 });
 
     await page.evaluate((pathname) => {
       window.history.pushState(null, "", pathname);
