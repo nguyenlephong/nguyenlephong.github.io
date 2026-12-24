@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type TouchEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuX } from 'react-icons/lu'
 import type { GalleryPhoto } from '@/content/gallery'
@@ -129,7 +129,7 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
     else finish()
   }
 
-  const go = (step: 1 | -1, via: 'button' | 'key') => {
+  const go = (step: 1 | -1, via: 'button' | 'key' | 'swipe') => {
     if (closing.current || items.length < 2) return
     const next = (index + step + items.length) % items.length
     direction.current = step
@@ -147,6 +147,22 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
     else if (event.key === 'ArrowRight') go(1, 'key')
     else return
     event.preventDefault()
+  }
+
+  // One finger, mostly sideways, and not while the photo is pinched larger: then a drag moves around it.
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = ({ touches }: TouchEvent<HTMLDialogElement>) => {
+    const finger = touches[0]
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1.01
+    touch.current = finger && touches.length === 1 && !zoomed ? { x: finger.clientX, y: finger.clientY } : null
+  }
+  const onTouchEnd = ({ changedTouches }: TouchEvent<HTMLDialogElement>) => {
+    const from = touch.current
+    const finger = changedTouches[0]
+    touch.current = null
+    if (!from || !finger) return
+    const x = finger.clientX - from.x
+    if (Math.abs(x) > 48 && Math.abs(x) > 2 * Math.abs(finger.clientY - from.y)) go(x < 0 ? 1 : -1, 'swipe')
   }
 
   // Anything that is not the photo, the bar or the close button counts as the backdrop.
@@ -167,6 +183,8 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
       }}
       onClick={onBackdropClick}
       onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <div ref={scrimRef} className="gallery-lb-scrim" aria-hidden="true" />
       <button ref={closeRef} type="button" className="gallery-lb-close" aria-label={t('lightboxClose')} onClick={close}>
