@@ -30,7 +30,6 @@ import {
   notesIndexSchema,
   noteSchema
 } from "./schema";
-import { UNRESOLVED_NOTE_AUTHOR_SLUGS } from "./content-quality";
 import type {
   Note,
   NoteHubMeta,
@@ -152,13 +151,6 @@ function buildBaseCatalog(): NotesCatalog {
       body as unknown as Record<string, unknown>,
       bodyPath,
       NOTE_METADATA_FIELDS
-    );
-  }
-  if (hasCuratedTopic) {
-    assertExactIdentifierSet(
-      "Unresolved Notes author allowlist",
-      UNRESOLVED_NOTE_AUTHOR_SLUGS,
-      rawIndex.posts.filter((entry) => !entry.author).map((entry) => entry.slug)
     );
   }
 

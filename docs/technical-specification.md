@@ -271,10 +271,8 @@ used as `dateModified`. The existing `updated` field remains the source for
 `dateModified`. These fields stay optional and are added only after an
 individual editorial review.
 
-The Notes author-quality contract backfills 24 confirmed canonical authors and
-keeps `chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet` as the one exact unresolved
-slug. Index and body author values must agree; the unresolved value must not be
-inferred from neighboring content.
+Every note names its author: the index schema requires one, and index and body
+values must agree.
 
 ### Trusted HTML Boundary
 
