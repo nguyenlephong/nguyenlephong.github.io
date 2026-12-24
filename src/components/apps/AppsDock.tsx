@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import type { AppShowcaseItem } from '@/content/apps'
+import type { AppShowcaseItem } from '@/app/[locale]/(site)/apps/apps.data'
 import { HOVER_OK, loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
 import { track } from '@/lib/analytics'
 import { flyIntoDock, launchApp, makeIconsDraggable, openStagesFromIcons } from './appsMotion'

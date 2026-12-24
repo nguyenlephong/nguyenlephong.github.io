@@ -62,7 +62,7 @@ test("gallery_tab_click filter ids are 'all' plus the group ids in page order", 
 
 test("/apps lists shipped apps only, with localized copy and no console controls", async () => {
   const { apps, appsPageCopy, appsCopyLocale } = await import(
-    "../src/content/apps.ts"
+    "../src/app/[locale]/(site)/apps/apps.data.ts"
   );
   assert.deepEqual(apps.map((a) => a.id), ["an-gi", "wishjar", "glance"]);
   // The dish reel's CTA (UTM-tagged, see the demo test) is the way into Ăn Gì; no second site link.
@@ -76,7 +76,7 @@ test("/apps lists shipped apps only, with localized copy and no console controls
   const vi = JSON.stringify([appsPageCopy.vi, apps.map((a) => a.copy.vi)]);
   assert.doesNotMatch(en, vietnamese);
   assert.match(vi, vietnamese);
-  assert.doesNotMatch(read("src/content/apps.ts"), /—/);
+  assert.doesNotMatch(read("src/app/[locale]/(site)/apps/apps.data.ts"), /—/);
 
   const list = read("src/components/apps/AppsConsole.tsx");
   assert.doesNotMatch(list, /setInterval|type="search"|apps_filter_click|apps\.inspect/);
@@ -87,7 +87,7 @@ test("/apps lists shipped apps only, with localized copy and no console controls
 
 test("/apps demos land on live Ăn Gì dish pages and track every play", async () => {
   const { apps, appsPageCopy, anGiDishUrl } = await import(
-    "../src/content/apps.ts"
+    "../src/app/[locale]/(site)/apps/apps.data.ts"
   );
   const anGi = apps.find((a) => a.id === "an-gi");
   assert.ok(anGi.dishes.length >= 2, "the reel needs at least two dishes to spin");
@@ -123,7 +123,7 @@ test("/apps demos land on live Ăn Gì dish pages and track every play", async (
 
 test("/apps Wishjar demo uses real library lines and deep-links to the same wish", async () => {
   const { apps, appsPageCopy, wishjarUrl, personalizeWish } = await import(
-    "../src/content/apps.ts"
+    "../src/app/[locale]/(site)/apps/apps.data.ts"
   );
   const wishjar = apps.find((a) => a.id === "wishjar");
   assert.equal(wishjar.links.site, undefined, "the demo CTA is the way into Wishjar");

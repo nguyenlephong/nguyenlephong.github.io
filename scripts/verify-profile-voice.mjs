@@ -40,7 +40,7 @@ export const SOURCE_SURFACES = {
   'src/content/faq.ts': ALL_LOCALE_RULES,
   'scripts/export-resume-data.mjs': ALL_LOCALE_RULES,
   'scripts/generate-resume-pdf.py': ALL_LOCALE_RULES,
-  'src/content/apps.ts': ALL_LOCALE_RULES,
+  'src/app/[locale]/(site)/apps/apps.data.ts': ALL_LOCALE_RULES,
   // Non-profile page alts here still use em dashes, so only the claim rules apply.
   'src/app/seo.config.ts': CLAIM_RULES,
 }

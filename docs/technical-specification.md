@@ -154,7 +154,7 @@ layout, turning that flag on would mount them on Studio too.
 | `/{locale}`                        | `src/app/[locale]/(site)/page.tsx`                        | Main CV/profile page, built from `src/content/*` and translated section labels.             |
 | `/{locale}/about`                  | `src/app/[locale]/(site)/about/page.tsx`                  | Translated about sections from `messages`.                                                |
 | `/{locale}/gallery`                | `src/app/[locale]/(site)/gallery/page.tsx`                | Gallery from `src/content/gallery.ts`, with ImageGallery JSON-LD.                            |
-| `/{locale}/apps`                   | `src/app/[locale]/(site)/apps/page.tsx`                   | Static app showcase from `src/content/apps.ts`.                                               |
+| `/{locale}/apps`                   | `src/app/[locale]/(site)/apps/page.tsx`                   | Static app showcase from `apps.data.ts`.                                                  |
 | `/{locale}/apps/english`           | `src/app/[locale]/(site)/apps/english/page.tsx`           | Private/noindex E-Slang practice app.                                                     |
 | `/{locale}/blog`                   | `src/app/[locale]/(site)/blog/page.tsx`                   | Blog index with categories, quick filters, and Blog JSON-LD.                              |
 | `/{locale}/blog/page/{page}`                 | `src/app/[locale]/(site)/blog/page/[page]/page.tsx`                 | Static Blog archive pagination; page one remains at `/blog`.                              |

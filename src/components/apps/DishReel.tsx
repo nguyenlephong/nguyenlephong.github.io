@@ -6,7 +6,7 @@ import {
   anGiDishUrl,
   type AppsCopyLocale,
   type DishDemo,
-} from '@/content/apps'
+} from '@/app/[locale]/(site)/apps/apps.data'
 import { track } from '@/lib/analytics'
 
 interface DishReelProps {

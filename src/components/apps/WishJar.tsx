@@ -7,7 +7,7 @@ import {
   wishjarUrl,
   type AppsCopyLocale,
   type WishDemo,
-} from '@/content/apps'
+} from '@/app/[locale]/(site)/apps/apps.data'
 import { track } from '@/lib/analytics'
 
 interface WishJarProps {

@@ -1,6 +1,6 @@
 import { cachedOgCard } from '@/app/_og/cached-card'
 import { PAGE_SEO } from '@/app/seo.config'
-import { apps } from '@/content/apps'
+import { apps } from '@/app/[locale]/(site)/apps/apps.data'
 
 export const alt = PAGE_SEO.apps.ogAlt
 export { contentType, generateStaticParams, size } from '@/app/_og/cached-card'
