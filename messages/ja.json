@@ -667,7 +667,7 @@
     "cvLink": "経歴と履歴書を見る",
     "followBlog": "新しい記事をフォロー:",
     "followNotes": "新しいノートをフォロー:",
-    "updated": "<date></date> 更新"
+    "updated": "{date} 更新"
   },
   "ArticleRelated": {
     "mentionsHeading": "この記事に触れている記事",

@@ -724,7 +724,7 @@
     "cvLink": "Xem kinh nghiệm và CV",
     "followBlog": "Theo dõi bài mới:",
     "followNotes": "Theo dõi ghi chép mới:",
-    "updated": "cập nhật <date></date>"
+    "updated": "cập nhật {date}"
   },
   "ArticleRelated": {
     "mentionsHeading": "Bài khác có nhắc tới bài này",

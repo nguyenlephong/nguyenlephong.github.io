@@ -667,7 +667,7 @@
     "cvLink": "Voir mon parcours et mon CV",
     "followBlog": "Suivre les nouveaux articles :",
     "followNotes": "Suivre les nouvelles notes :",
-    "updated": "mis à jour le <date></date>"
+    "updated": "mis à jour le {date}"
   },
   "ArticleRelated": {
     "mentionsHeading": "Articles qui citent celui-ci",

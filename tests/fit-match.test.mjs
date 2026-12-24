@@ -35,7 +35,8 @@ test("wording every job ad has is not read as a skill", () => {
     "Our interview process has three rounds. The first interview is a phone screen. We value swift decisions.",
     "Annual performance review, social security, bank holidays off, regardless of gender identity.",
     "Quy trình phỏng vấn gồm 2 vòng. Được đào tạo, thưởng hiệu suất, lương chuyển qua ngân hàng, môi trường ổn định.",
-    "Interview at our office in Hanoi or via Google Meet. We pay salary into your bank account. Có đào tạo khi vào làm."
+    "Interview at our office in Hanoi or via Google Meet. We pay salary into your bank account. Có đào tạo khi vào làm.",
+    "We design our interview process with care. Please attend the interview via Google Meet. Có đào tạo và hướng dẫn."
   ]) {
     const { matched, gaps } = matchJob(line);
     assert.deepEqual(ids([...matched, ...gaps]).filter((id) => id !== "process"), [], line);
@@ -47,7 +48,12 @@ test("wording every job ad has is not read as a skill", () => {
   assert.deepEqual(ids(matchJob("Experience with React to build web apps").matched), ["react"]);
   assert.deepEqual(ids(matchJob("Lead the interview process for engineers").matched), ["hiring"]);
   assert.deepEqual(ids(matchJob("Run technical interviews via HackerRank").matched), ["hiring"]);
-  assert.deepEqual(ids(matchJob("Có hướng dẫn junior trong team").matched), ["mentoring"]);
+  for (const duty of ["Lead coding interviews via Zoom", "Take part in interviews on a regular basis", "Improve our interview process"]) {
+    assert.deepEqual(ids(matchJob(duty).matched), ["hiring"], duty);
+  }
+  for (const duty of ["Có hướng dẫn junior trong team", "Có hướng dẫn cho các bạn junior"]) {
+    assert.deepEqual(ids(matchJob(duty).matched), ["mentoring"], duty);
+  }
 });
 
 test("every ref uses the grammar the dialog resolves, and presets name real terms", () => {

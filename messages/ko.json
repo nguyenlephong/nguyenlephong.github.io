@@ -667,7 +667,7 @@
     "cvLink": "경력과 이력서 보기",
     "followBlog": "새 글 구독:",
     "followNotes": "새 노트 구독:",
-    "updated": "<date></date> 업데이트"
+    "updated": "{date} 업데이트"
   },
   "ArticleRelated": {
     "mentionsHeading": "이 글을 언급한 글",

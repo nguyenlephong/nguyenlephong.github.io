@@ -21,12 +21,8 @@ export default async function ArticleDates({ locale, date, updated }: Readonly<A
   return (
     <>
       <time dateTime={date}>{formatContentDate(date, locale, 'long')}</time>
-      {reworked && (
-        <>
-          <span aria-hidden="true">·</span>
-          <span>{t.rich('updated', { date: () => <time dateTime={updated}>{day(updated)}</time> })}</span>
-        </>
-      )}
+      {/* One plain span: the date is in the JSON-LD too, and the notes page is close to its size limit. */}
+      {reworked && <span>{`· ${t('updated', { date: day(updated) })}`}</span>}
     </>
   )
 }

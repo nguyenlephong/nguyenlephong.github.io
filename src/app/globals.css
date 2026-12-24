@@ -354,7 +354,6 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   height: 1.5px;
   background: var(--fg);
   border-radius: 2px;
-  transform-origin: center;
   transition: transform 0.25s var(--ease), opacity 0.15s;
 }
 .hamburger.is-open span:nth-child(1) {
@@ -388,10 +387,10 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   transition: transform 0.25s var(--ease), opacity 0.2s var(--ease), visibility 0s 0.25s;
 }
 .nav-mobile-panel.is-open {
-  transform: translateY(0);
+  transform: none;
   opacity: 1;
   visibility: visible;
-  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease), visibility 0s 0s;
+  transition-delay: 0s;
 }
 
 .nav-mobile-inner {
@@ -843,9 +842,7 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   opacity: 0;
   /* Hidden, not just transparent: closed options must leave the tab order and the a11y tree. */
   visibility: hidden;
-  transform: translateY(6px) scale(0.97);
-  transform-origin: bottom right;
-  pointer-events: none;
+  transform: translateY(6px);
   transition:
     opacity var(--d-fast),
     transform var(--d-fast),
@@ -855,18 +852,13 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 .locale-menu--down .locale-menu-list {
   top: calc(100% + 0.5rem);
   bottom: auto;
-  transform: translateY(-6px) scale(0.97);
-  transform-origin: top right;
+  transform: translateY(-6px);
 }
 .locale-menu.is-open .locale-menu-list {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-  transition:
-    opacity var(--d-fast),
-    transform var(--d-fast),
-    visibility 0s;
+  transform: none;
+  transition-delay: 0s;
 }
 
 .locale-menu-item {
@@ -918,15 +910,10 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 @media (max-width: 720px) {
   .locale-menu-list {
     right: 50%;
-    transform-origin: bottom center;
-    transform: translate(50%, 6px) scale(0.97);
-  }
-  .locale-menu--down .locale-menu-list {
-    transform-origin: top center;
-    transform: translate(50%, -6px) scale(0.97);
+    transform: translate(50%, 6px);
   }
   .locale-menu.is-open .locale-menu-list {
-    transform: translate(50%, 0) scale(1);
+    transform: translate(50%);
   }
 }
 
