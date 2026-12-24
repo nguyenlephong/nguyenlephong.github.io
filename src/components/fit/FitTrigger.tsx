@@ -42,24 +42,18 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // Safari only lets a click copy when nothing slow comes first, so the code loads as the reader reaches the button.
-  const brief = useRef<Awaited<ReturnType<typeof loadBrief>> | null>(null)
-  const preload = () => {
-    loadBrief().then(
-      (loaded) => (brief.current = loaded),
-      () => {}, // The click tries again and says so if it fails.
-    )
-  }
-
   const copy = async () => {
-    const loaded = brief.current ?? (await loadBrief().catch(() => null))
-    let result = 'failed'
-    if (loaded) {
-      const [dom, { fitWords }] = loaded
-      result = await dom.sendBrief(dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS), false)
+    let next: 'copied' | 'failed' = 'copied'
+    try {
+      // The write starts inside the click and waits for the text: Safari refuses one that starts after a download.
+      const text = loadBrief().then(
+        ([dom, { fitWords }]) => new Blob([dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS)], { type: 'text/plain' }),
+      )
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })])
+    } catch {
+      next = 'failed'
     }
-    track('cv_brief_copy', { source: 'contact', method: 'copy', result })
-    const next = result === 'copied' ? 'copied' : 'failed'
+    track('cv_brief_copy', { source: 'contact', method: 'copy', result: next })
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setState('idle'), next === 'copied' ? 2000 : 4000)
     setState(next)
@@ -67,7 +61,7 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
 
   const shown = { idle: label, copied, failed }[state]
   return (
-    <button type="button" className={className} onPointerEnter={preload} onFocus={preload} onClick={copy}>
+    <button type="button" className={className} onClick={copy}>
       <span aria-live="polite">{shown}</span>
     </button>
   )

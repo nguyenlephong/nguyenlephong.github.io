@@ -284,7 +284,9 @@ export function useExplorer<T>(
   const followUrl = () => {
     if (!urlStateRestored || window.location.search === writtenSearch.current) return
     writtenSearch.current = window.location.search
-    setView(viewFromUrl())
+    const next = viewFromUrl()
+    setView(next)
+    if (next.query || next.filter || next.tag || next.time) setInitialSearchIntent(true)
   }
   const onSearch = (value: string) => setView((v) => ({ ...v, query: value, page: 1 }))
   const closePalette = () => setPaletteOpen(false)

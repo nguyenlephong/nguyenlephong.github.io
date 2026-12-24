@@ -179,11 +179,12 @@ export function usePostEngagement(
       const stats = await getPostStats(id)
       if (cancelled) return
 
-      updateState(() => ({
+      updateState((current) => ({
         views: stats?.views ?? 0,
         shares: stats?.shares ?? 0,
         reactions: stats ? stats.reactions : emptyReactions(),
-        myReaction: mine,
+        // Not `mine`: another tab may have changed it while the numbers loaded.
+        myReaction: current.myReaction,
         ready: true,
       }))
     }

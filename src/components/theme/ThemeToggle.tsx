@@ -76,10 +76,8 @@ export function ThemeToggleControl({ labels }: { labels: ThemeToggleLabels }) {
   useEffect(() => {
     if (setting !== 'system') return
     const mq = window.matchMedia(THEME_MEDIA_QUERY)
-    const handler = () => {
-      // Another tab may have stored a choice since.
-      if (currentSetting() === 'system') applyTheme('system')
-    }
+    // Another tab may have stored a choice since: then this page and its toggles take that one.
+    const handler = () => choose(currentSetting())
     mq.addEventListener('change', handler)
     return () => mq.removeEventListener('change', handler)
   }, [setting])

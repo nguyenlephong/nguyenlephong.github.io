@@ -43,6 +43,9 @@ test("wording every job ad has is not read as a skill", () => {
   assert.deepEqual(ids(matchJob("React and Express, GraphQL and REST, Spring, web performance").matched), ["react", "node", "api", "java", "performance"]);
   assert.deepEqual(ids(matchJob("Conduct technical interviews. Identity and access management.").matched), ["hiring", "auth"]);
   assert.deepEqual(ids(matchJob("Swift and Kotlin").gaps), ["swift"]);
+  assert.deepEqual(ids(matchJob("Experience with React to build web apps").matched), ["react"]);
+  assert.deepEqual(ids(matchJob("Lead the interview process for engineers").matched), ["hiring"]);
+  assert.deepEqual(ids(matchJob("Run technical interviews via HackerRank").matched), ["hiring"]);
 });
 
 test("every ref uses the grammar the dialog resolves, and presets name real terms", () => {
