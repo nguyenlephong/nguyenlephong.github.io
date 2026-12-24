@@ -68,14 +68,11 @@ test('Pages workflow configures Pages without rewriting the composed Next config
 
 test('Pages workflow verifies the built out tree before uploading it', () => {
   const buildIndex = workflow.indexOf('run: npm run build')
-  const publicationReadinessIndex = workflow.indexOf(
-    'run: npm run verify:og-publication:live -- --include-scheduled',
-  )
+  const publicationReadinessIndex = workflow.indexOf('run: npm run verify:og-publication:live')
   const verifyIndex = workflow.indexOf('run: npm run verify:artifact')
   const performanceIndex = workflow.indexOf('run: npm run verify:performance-artifact')
   const studioIndex = workflow.indexOf('run: npm run verify:studio-artifact')
   const runtimeBoundaryIndex = workflow.indexOf('run: npm run verify:runtime-boundaries')
-  const publicationLiveIndex = workflow.lastIndexOf('run: npm run verify:og-publication:live')
   const offlineIndex = workflow.indexOf('run: npm run verify:offline')
   const uploadIndex = workflow.indexOf('uses: actions/upload-pages-artifact@')
 
@@ -85,8 +82,7 @@ test('Pages workflow verifies the built out tree before uploading it', () => {
       buildIndex < verifyIndex &&
       verifyIndex < performanceIndex &&
       performanceIndex < studioIndex &&
-      studioIndex < publicationLiveIndex &&
-      publicationLiveIndex < runtimeBoundaryIndex &&
+      studioIndex < runtimeBoundaryIndex &&
       runtimeBoundaryIndex < offlineIndex &&
       offlineIndex < uploadIndex,
   )
@@ -98,20 +94,15 @@ test('Pages workflow verifies the built out tree before uploading it', () => {
   assert.match(workflow, /cancel-in-progress: false/)
 })
 
-test('PR and Pages use live scheduled readiness before build and released-only live defense after', () => {
+test('PR CI checks scheduled article images; Pages checks released ones once, before the build', () => {
   assert.equal(pkg.scripts['verify:og-publication'], 'node scripts/verify-og-publication.mjs')
   assert.equal(
     pkg.scripts['verify:og-publication:live'],
     'node scripts/verify-og-publication.mjs --live',
   )
   const readinessCommand = 'run: npm run verify:og-publication:live -- --include-scheduled'
-  assert.match(workflow, new RegExp(readinessCommand))
+  assert.doesNotMatch(workflow, new RegExp(readinessCommand))
   assert.match(ciWorkflow, new RegExp(readinessCommand))
-  assert.match(workflow, /run: npm run verify:og-publication:live\s*$/m)
-  assert.equal(
-    workflow.match(/run: npm run verify:og-publication:live -- --include-scheduled\s*$/gm)?.length,
-    1,
-  )
   assert.equal(
     workflow.match(/run: npm run verify:og-publication:live\s*$/gm)?.length,
     1,
@@ -126,6 +117,11 @@ test('PR and Pages use live scheduled readiness before build and released-only l
   assert.doesNotMatch(ciWorkflow, /OG_PUBLICATION_GITHUB_TOKEN|github\.token/)
   assert.doesNotMatch(ciWorkflow, /publish-og-assets|og:publish/)
   assert.doesNotMatch(workflow, /publish-og-assets|og:publish/)
+})
+
+test('IndexNow runs on the daily schedule or by hand, not on every push', () => {
+  const job = workflow.slice(workflow.indexOf('  indexnow:'))
+  assert.match(job, /if: .*needs\.deploy\.result == 'success' && github\.event_name != 'push'/)
 })
 
 test('Pages workflow refuses manual or deploy jobs outside refs/heads/main', () => {
