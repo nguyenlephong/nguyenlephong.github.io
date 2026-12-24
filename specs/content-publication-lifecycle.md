@@ -51,7 +51,7 @@ metadata link exists before release. Authors can generate the ignored local
 PNG source against the effective future date, publish the JPEG through the
 reviewed cross-repository flow, and then open the content PR. The CI and Pages
 checks request bytes zero through three from the public media URL. In the
-supported Node 22+ runtime they use a BYOB reader to retain and inspect at most
+supported Node 24+ runtime they use a BYOB reader to retain and inspect at most
 four decoded body bytes, then cancel the stream. This does not guarantee that
 only four bytes cross the network when a CDN ignores `Range` and returns
 `200`; socket or Undici buffers may receive more before cancellation. A

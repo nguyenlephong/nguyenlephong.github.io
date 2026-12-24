@@ -128,6 +128,6 @@ phone target in the CrUX field-data monitor; missing field data remains
   module page, and mutation cases for
   indexing, content language, keywords, metadata parity, `hreflang`, and
   sitemap leakage.
-- A fresh Node 22 static export is checked by the artifact, performance,
+- A fresh Node 24 static export is checked by the artifact, performance,
   runtime, pagination, and offline gates before browser-level desktop/mobile
   verification.

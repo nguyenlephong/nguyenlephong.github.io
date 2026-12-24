@@ -116,7 +116,7 @@ before the static build. This reservation makes the JPEG publicly reachable at
 its guessable CDN key before the article is linked or exported. The trade-off is
 intentional: it prevents the daily release build from failing after the content
 date becomes current. The verifier requests bytes zero through three and uses
-a BYOB reader in the supported Node 22+ runtime to retain and inspect no more
+a BYOB reader in the supported Node 24+ runtime to retain and inspect no more
 than four decoded body bytes before cancelling the stream. This is not a
 four-byte network-transfer guarantee: when a CDN ignores `Range` and returns
 `200`, additional bytes can reach the socket or Undici buffers before

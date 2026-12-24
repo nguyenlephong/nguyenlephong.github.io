@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.12.0"
   },
   "scripts": {
     "dev": "next dev -p 10505",
@@ -62,7 +62,7 @@
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
     "@next/env": "16.5.3",
-    "@types/node": "22",
+    "@types/node": "24",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "eslint": "9",
