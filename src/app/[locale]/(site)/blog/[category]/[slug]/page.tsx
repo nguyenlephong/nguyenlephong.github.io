@@ -161,6 +161,8 @@ export default async function BlogPostPage({ params }: Props) {
   const tReader = await getTranslations({ locale, namespace: 'ReaderTools' })
   const tSite = await getTranslations({ locale, namespace: 'SiteIndex' })
   const outline = buildArticleOutline(post.html)
+  // The FAQ renders after the body, so the contents list has to be told about it.
+  if (post.faqs?.length) outline.items.push({ id: 'blog-faq-heading', text: t('faqHeading'), level: 2 })
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS
   const seriesLabel = series
     ? seriesMeta?.title ?? t(`seriesNames.${series.series}`)
