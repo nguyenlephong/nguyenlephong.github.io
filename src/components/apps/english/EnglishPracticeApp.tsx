@@ -371,7 +371,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       </div>
 
       <div className="english-workbench">
-        <aside className="english-rail" aria-label="Slang index">
+        <section className="english-rail" aria-label="Slang index">
           <div className="english-panel-head">
             <span>Bộ thẻ</span>
             <strong>{englishSlangDeck.length} thẻ slang</strong>
@@ -409,7 +409,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               )
             })}
           </div>
-        </aside>
+        </section>
 
         <article className="english-study-card" aria-labelledby="english-active-term">
           <div className="english-card-topline">
@@ -493,7 +493,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </div>
         </article>
 
-        <aside className="english-practice" aria-label="Practice panel">
+        <section className="english-practice" aria-label="Practice panel">
           <div className="english-mode-grid" role="tablist" aria-label="Practice modes">
             {modeItems.map((item) => {
               const Icon = item.icon
@@ -609,7 +609,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               </p>
             </div>
           </div>
-        </aside>
+        </section>
       </div>
     </section>
   )

@@ -144,7 +144,7 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
         <svg
           className="studio-map__svg"
           viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
-          role="img"
+          role="group"
           aria-label={labels.map}
           data-zoomed={box.width < map.bounds.width * 0.75 ? "true" : undefined}
         >

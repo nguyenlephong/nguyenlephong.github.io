@@ -6,26 +6,17 @@ import { usePathname } from 'next/navigation'
 import { LuX } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
 
-type OfflinePhase = 'idle' | 'syncing' | 'reading' | 'extended'
+/** How much of this language the worker has saved; unknown until it reports. */
 type OfflineCompleteness = 'unknown' | 'complete' | 'partial'
-type OfflineState = {
-  phase: OfflinePhase
-  completeness: OfflineCompleteness
-}
 type OfflineStatusBannerInnerProps = {
   locale: string
   pathname: string | null
 }
 
 const STORAGE_PREFIX = 'offline-locale-state:v2:'
-const LEGACY_STORAGE_PREFIX = 'offline-locale-phase:v1:'
 const DISMISS_STORAGE_PREFIX = 'offline-banner-dismissed:v1:'
 const SERVICE_WORKER_VERSION_META = 'offline-manifest-version'
 const FALLBACK_APP_VERSION = process.env['NEXT_PUBLIC_APP_VERSION'] ?? 'dev'
-const SSR_OFFLINE_STATE = {
-  phase: 'idle',
-  completeness: 'unknown',
-} satisfies OfflineState
 
 function serviceWorkerUrl(): string {
   const version =
@@ -39,57 +30,29 @@ function serviceWorkerUrl(): string {
   return `/sw.js?v=${encodeURIComponent(version)}`
 }
 
-function readStoredState(locale: string): OfflineState {
-  if (typeof window === 'undefined') {
-    return { phase: 'idle', completeness: 'unknown' }
-  }
-  try {
-    const stored = window.localStorage.getItem(`${STORAGE_PREFIX}${locale}`)
-    if (stored) {
-      const parsed = JSON.parse(stored) as Partial<OfflineState>
-      const phase =
-        parsed.phase === 'reading' || parsed.phase === 'extended'
-          ? parsed.phase
-          : parsed.phase === 'syncing'
-            ? 'syncing'
-            : 'idle'
-      const completeness =
-        parsed.completeness === 'partial' || parsed.completeness === 'complete'
-          ? parsed.completeness
-          : 'unknown'
-      return { phase, completeness }
-    }
-  } catch {
-    // Ignore storage failures in private mode.
-  }
-
-  try {
-    const legacy = window.localStorage.getItem(`${LEGACY_STORAGE_PREFIX}${locale}`)
-    if (legacy === 'reading' || legacy === 'extended') {
-      return { phase: legacy, completeness: 'complete' }
-    }
-  } catch {
-    // Ignore storage failures in private mode.
-  }
-
-  return { phase: 'idle', completeness: 'unknown' }
+function toCompleteness(value: unknown): OfflineCompleteness {
+  return value === 'complete' || value === 'partial' ? value : 'unknown'
 }
 
-function persistState(locale: string, state: OfflineState): void {
-  if (typeof window === 'undefined') return
+function readCompleteness(locale: string): OfflineCompleteness {
   try {
-    if (state.phase !== 'reading' && state.phase !== 'extended') {
-      window.localStorage.removeItem(`${STORAGE_PREFIX}${locale}`)
-      return
-    }
-    window.localStorage.setItem(`${STORAGE_PREFIX}${locale}`, JSON.stringify(state))
+    const stored = window.localStorage.getItem(`${STORAGE_PREFIX}${locale}`)
+    return toCompleteness(stored && JSON.parse(stored).completeness)
   } catch {
-    // Ignore storage failures in private mode.
+    // Storage may be blocked in private mode.
+    return 'unknown'
+  }
+}
+
+function persistCompleteness(locale: string, completeness: OfflineCompleteness): void {
+  try {
+    window.localStorage.setItem(`${STORAGE_PREFIX}${locale}`, JSON.stringify({ completeness }))
+  } catch {
+    // Storage may be blocked in private mode.
   }
 }
 
 function readDismissed(locale: string): boolean {
-  if (typeof window === 'undefined') return false
   try {
     return window.localStorage.getItem(`${DISMISS_STORAGE_PREFIX}${locale}`) === 'true'
   } catch {
@@ -98,7 +61,6 @@ function readDismissed(locale: string): boolean {
 }
 
 function persistDismissed(locale: string, dismissed: boolean): void {
-  if (typeof window === 'undefined') return
   try {
     if (dismissed) {
       window.localStorage.setItem(`${DISMISS_STORAGE_PREFIX}${locale}`, 'true')
@@ -134,12 +96,11 @@ function OfflineStatusBannerInner({
   pathname,
 }: OfflineStatusBannerInnerProps) {
   const t = useTranslations('Offline.banner')
-  const [offlineState, setOfflineState] = useState<OfflineState>(SSR_OFFLINE_STATE)
+  const [completeness, setCompleteness] = useState<OfflineCompleteness>('unknown')
   const [isDismissed, setIsDismissed] = useState(false)
   const [isOnline, setIsOnline] = useState(true)
   const [updateReady, setUpdateReady] = useState(false)
   const lastTrackedStatusRef = useRef<string | null>(null)
-  const completeness = offlineState.completeness
 
   useEffect(() => {
     const report = (nextOnline: boolean) => {
@@ -169,7 +130,7 @@ function OfflineStatusBannerInner({
 
     const initialOnline = window.navigator.onLine
     lastTrackedStatusRef.current = initialOnline ? 'online' : 'offline'
-    setOfflineState(readStoredState(locale))
+    setCompleteness(readCompleteness(locale))
     setIsOnline(initialOnline)
     if (initialOnline) {
       setIsDismissed(false)
@@ -194,9 +155,8 @@ function OfflineStatusBannerInner({
         | {
             type?: string
             locale?: string
-            phase?: OfflinePhase
             version?: string
-            completeness?: OfflineCompleteness
+            completeness?: string
             requested?: number
             fulfilled?: number
             failed?: number
@@ -204,27 +164,11 @@ function OfflineStatusBannerInner({
         | undefined
       if (!data || data.type !== 'OFFLINE_CACHE_READY' || data.locale !== locale) return
 
-      const nextPhase =
-        data.phase === 'extended'
-          ? 'extended'
-          : data.phase === 'reading'
-            ? 'reading'
-            : null
-      if (!nextPhase) return
-      const nextCompleteness =
-        data.completeness === 'partial' || data.completeness === 'complete'
-          ? data.completeness
-          : 'unknown'
-      const nextState = {
-        phase: nextPhase,
-        completeness: nextCompleteness,
-      } satisfies OfflineState
-
-      persistState(locale, nextState)
-      setOfflineState(nextState)
+      const nextCompleteness = toCompleteness(data.completeness)
+      persistCompleteness(locale, nextCompleteness)
+      setCompleteness(nextCompleteness)
       track('offline_mode_ready', {
         locale,
-        phase: nextPhase,
         completeness: nextCompleteness,
         requested: data.requested ?? null,
         fulfilled: data.fulfilled ?? null,
@@ -335,7 +279,6 @@ function OfflineStatusBannerInner({
     persistDismissed(locale, true)
     track('offline_banner_dismiss', {
       locale,
-      phase: offlineState.phase,
       completeness,
       tone,
     })

@@ -162,6 +162,9 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (!hasResults) return
+    // Japanese, Chinese and Korean input uses Enter and the arrows to pick a word. Vietnamese
+    // Telex also counts as composing, but there Enter means "open".
+    if (event.nativeEvent.isComposing && config.locale !== 'vi') return
     const last = options.length - 1
     const move = (index: number) => {
       event.preventDefault()

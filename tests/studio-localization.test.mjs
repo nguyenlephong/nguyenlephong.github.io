@@ -77,6 +77,7 @@ test("Studio English and Vietnamese content preserve structure and contextual me
 test("Vietnamese system blueprint keeps its structure and technical labels and localizes explanations", () => {
   const vietnameseDemo = localizedDemos.localizeStudioBlueprint(englishDemo);
   const ids = (items) => items.map((item) => item.id);
+  assert.deepEqual([englishDemo.nodes.length, englishDemo.edges.length, englishDemo.views.length], [50, 38, 4]);
   assert.deepEqual(ids(vietnameseDemo.views), ids(englishDemo.views));
   assert.deepEqual(ids(vietnameseDemo.nodes), ids(englishDemo.nodes));
   assert.deepEqual(ids(vietnameseDemo.edges), ids(englishDemo.edges));

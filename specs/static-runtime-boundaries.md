@@ -191,9 +191,9 @@ existing IDs must not be renamed or renumbered.
   browser signals emit no duplicate.
 - **AC-SRB-023:** Runtime service-worker cache reads and writes are best-effort.
   A `caches.open`, `cache.match`, or `cache.put` failure cannot replace a valid
-  network response in navigation, cache-first, network-first, or
-  stale-while-revalidate. Required install-shell population remains fail-closed,
-  and executable generated-worker tests cover all four runtime strategies.
+  network response in navigation, cache-first, or network-first. Required
+  install-shell population remains fail-closed, and executable generated-worker
+  tests cover all three runtime strategies.
 - **AC-SRB-024:** Studio's index and three module pages live under `(site)`,
   render the site header and footer, export exactly one H1 and their JSON-LD,
   and contain no shadow host, shadow stylesheet, or reachable React Flow

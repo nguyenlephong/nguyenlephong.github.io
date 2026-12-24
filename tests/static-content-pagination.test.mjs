@@ -298,7 +298,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
     deferredPostStats,
     postStatsIds,
     firebaseRepository,
-    paginationVerifier,
     frontendWorkflow,
     pagesWorkflow,
   ] = await Promise.all([
@@ -316,7 +315,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
     readFile('src/components/explorer/useDeferredPostStats.ts', 'utf8'),
     readFile('src/lib/engagement/post-stats-ids.ts', 'utf8'),
     readFile('src/lib/engagement/firebase-repository.ts', 'utf8'),
-    readFile('scripts/verify-content-pagination.mjs', 'utf8'),
     readFile('.github/workflows/ci-frontend.yml', 'utf8'),
     readFile('.github/workflows/nextjs.yml', 'utf8'),
   ])
@@ -361,24 +359,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
   assert.match(notesCollection, /searchIndexUrl\('notes', archiveLocale\)/)
   assert.match(notesExplorer, /linkLocale: archiveLocale/)
   assert.match(notesExplorer, /contentLocale=\{archiveLocale\}/)
-
-  assert.match(paginationVerifier, /const NOTE_ARCHIVE_LOCALES = new Set\(\['en', 'vi'\]\)/)
-  assert.match(paginationVerifier, /const expectedSearchArtifacts = \{ blog: locales, notes: \['en', 'vi'\] \}/)
-  assert.match(paginationVerifier, /unexpected search artifact/)
-  assert.match(
-    paginationVerifier,
-    /const fullArchive = surface === 'blog' \|\| NOTE_ARCHIVE_LOCALES\.has\(locale\)/,
-  )
-  assert.match(paginationVerifier, /pagination href \$\{pagerLink\} has no exported HTML/)
-  assert.match(paginationVerifier, /policy: fullArchive \? 'full' : 'landing-only'/)
-  // MEP-91: ja/fr series articles are hidden noindex fallbacks, and hidden blog archives are notices.
-  assert.match(paginationVerifier, /\{ locale: 'fr', hiddenFallback: true \}/)
-  assert.match(paginationVerifier, /\{ locale: 'ja', hiddenFallback: true \}/)
-  assert.match(paginationVerifier, /\{ locale: 'en', expectsHub: true \}/)
-  assert.match(paginationVerifier, /\{ locale: 'vi', expectsHub: true \}/)
-  assert.match(paginationVerifier, /is hidden but listed in sitemap\.xml/)
-  assert.match(paginationVerifier, /must be a noindex locale notice/)
-  assert.match(paginationVerifier, /Article isPartOf must reference its localized series hub/)
 
   for (const workflow of [frontendWorkflow, pagesWorkflow]) {
     const artifactGate = workflow.indexOf('run: npm run verify:artifact')

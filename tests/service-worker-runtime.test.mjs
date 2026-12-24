@@ -33,6 +33,8 @@ async function buildFixture(t) {
     files[`${locale}/about.html`] = `<main>${locale} about</main>`
   }
   files['resume.pdf'] = 'pdf'
+  files['en/gallery.html'] =
+    `<img src="${ORIGIN}/dom-pub/icdn/a.webp"><img src="${ORIGIN}/dom-pub/icdn/b.webp?X-Amz-Signature=1">`
   for (const [relativePath, body] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(outDir, relativePath)), { recursive: true })
     await fs.writeFile(path.join(outDir, relativePath), body)
@@ -259,4 +261,31 @@ test('a navigation is cached only when the page carries this build manifest vers
   await current.dispatch('activate', {})
   await current.dispatch('fetch', navigate('/en/about.html'))
   assert.ok(cachedAboutKeys(current.store).length > 0, 'a page from this build is cached')
+})
+
+test('the worker answers only for files of this build and public gallery pictures', async (t) => {
+  const { outDir, source } = await buildFixture(t)
+  // Even a broken manifest that lists a signed address must not get it stored.
+  const signed = '/dom-pub/icdn/b.webp?X-Amz-Signature=1'
+  const list = 'const OWNED_REMOTE_URLS = new Set(['
+  assert.ok(source.includes(list) && !source.includes('X-Amz-Signature'))
+  const { dispatch } = createWorker({
+    source: source.replace(list, `${list}${JSON.stringify(ORIGIN + signed)},`),
+    outDir,
+  })
+  // dispatch returns null when the worker leaves the request to the browser.
+  const claims = async (pathname, mode = 'no-cors', method = 'GET') => {
+    const answer = dispatch('fetch', { request: { method, mode, url: `${ORIGIN}${pathname}` } })
+    return (await answer) !== null
+  }
+
+  assert.equal(await claims('/icon.png'), true)
+  assert.equal(await claims('/dom-pub/icdn/a.webp'), true, 'a gallery picture works offline')
+  assert.equal(await claims('/en/about', 'navigate'), true)
+
+  assert.equal(await claims('/dom-pub/icdn/other.webp'), false, 'a sibling project keeps its own files')
+  assert.equal(await claims('/dom-pub/', 'navigate'), false, 'a sibling project keeps its own pages')
+  assert.equal(await claims(signed), false, 'a signed address is never stored')
+  assert.equal(await claims('/icon.png?random=1'), false, 'query variants do not fill the cache')
+  assert.equal(await claims('/icon.png', 'no-cors', 'POST'), false)
 })

@@ -11,20 +11,6 @@ import {
 
 const read = (path) => readFile(path, "utf8");
 
-async function collectNonCssSources(directory, collected = {}) {
-  const entries = await readdir(directory, { withFileTypes: true });
-  for (const entry of entries) {
-    const absolutePath = path.join(directory, entry.name);
-    if (entry.isDirectory()) {
-      await collectNonCssSources(absolutePath, collected);
-      continue;
-    }
-    if (!entry.isFile() || entry.name.endsWith(".css")) continue;
-    collected[absolutePath] = await readFile(absolutePath, "utf8");
-  }
-  return collected;
-}
-
 async function collectCssSources(directory, collected = {}) {
   const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries) {
@@ -381,41 +367,12 @@ test("Apps preview and English workspace responsive rules keep their real owner"
   assert.doesNotMatch(appsCss, /\.english-workbench\s*\{/);
 });
 
-test("obsolete Notes chambers and unconsumed shared selectors stay removed", async () => {
-  const [globals, notesCss, englishCss, englishApp, allCss, sourceGroups] =
-    await Promise.all([
-      read("src/app/globals.css"),
-      read("src/app/[locale]/(site)/notes/notes.css"),
-      read("src/app/[locale]/(site)/apps/english/english.css"),
-      read("src/components/apps/english/EnglishPracticeApp.tsx"),
-      collectCssSources("src"),
-      Promise.all(
-        ["src", "content", "scripts", "tests"].map((directory) =>
-          collectNonCssSources(directory)
-        )
-      )
-    ]);
-  const obsoleteTokens = [
-    `notes-${"chambers"}`,
-    `chamber${"__"}`,
-    `chamber-${"nav"}`,
-    `entry${"__"}`,
-    `section-${"container"}`,
-    `grid-item_${"wrapper"}`
-  ];
-  const consumers = Object.assign({}, ...sourceGroups);
-  delete consumers[path.resolve("tests/route-css-ownership.test.mjs")];
-
-  for (const token of obsoleteTokens) {
-    for (const [file, source] of Object.entries(allCss)) {
-      assert.equal(source.includes(token), false, `${file} defines ${token}`);
-    }
-    for (const [file, source] of Object.entries(consumers)) {
-      assert.equal(source.includes(token), false, `${file} consumes ${token}`);
-    }
-  }
-  assert.doesNotMatch(notesCss, /\.chamber\s*\{/);
-  assert.doesNotMatch(notesCss, /\.entry(?=[:\s.{])/);
+test("the resume button and the English result states keep one owner", async () => {
+  const [globals, englishCss, englishApp] = await Promise.all([
+    read("src/app/globals.css"),
+    read("src/app/[locale]/(site)/apps/english/english.css"),
+    read("src/components/apps/english/EnglishPracticeApp.tsx")
+  ]);
   assert.equal((globals.match(/\.nav-resume-btn\s*\{/g) ?? []).length, 1);
 
   assert.match(englishApp, /english-result--\$\{blankResult\}/);

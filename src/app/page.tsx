@@ -70,7 +70,7 @@ export default function RootPage() {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.location.replace(${JSON.stringify(DEFAULT)});`,
+            __html: `window.location.replace(${JSON.stringify(DEFAULT)}+location.search+location.hash);`,
           }}
         />
         <main style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem' }}>

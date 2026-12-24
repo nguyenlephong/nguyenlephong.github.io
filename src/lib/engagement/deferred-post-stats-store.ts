@@ -1,3 +1,5 @@
+import { boundPostStatsIds } from './post-stats-ids.ts'
+
 interface DeferredPostStatsValue {
   views: number
 }
@@ -42,9 +44,6 @@ export function createDeferredPostStatsStore(
   let activeBatch: ActiveBatch | null = null
   let latestVisibleIds: readonly string[] = []
   let queuedIds: readonly string[] = []
-
-  const boundedUniqueIds = (ids: readonly string[]) =>
-    [...new Set(ids.filter(Boolean))].slice(0, batchSize)
 
   const prune = () => {
     const protectedIds = new Set(latestVisibleIds)
@@ -94,7 +93,7 @@ export function createDeferredPostStatsStore(
   }
 
   const request = (ids: readonly string[]) => {
-    latestVisibleIds = boundedUniqueIds(ids)
+    latestVisibleIds = boundPostStatsIds(ids, batchSize)
     const activeIds = new Set(activeBatch?.ids ?? [])
     queuedIds = latestVisibleIds.filter((id) => !resolved.has(id) && !activeIds.has(id))
     startNextBatch()
@@ -115,7 +114,7 @@ export function createDeferredPostStatsStore(
     },
     missingIds: (ids: readonly string[]) => {
       const outstanding = new Set(outstandingIds())
-      return boundedUniqueIds(ids).filter((id) => !resolved.has(id) && !outstanding.has(id))
+      return boundPostStatsIds(ids, batchSize).filter((id) => !resolved.has(id) && !outstanding.has(id))
     },
     outstandingIds,
     pendingIds: () => [...(activeBatch?.ids ?? [])],

@@ -80,7 +80,7 @@ test('PostHog lazyOnload source is hashed from the RSC payload, not only from <s
   const notFound = runtimeInlineScripts(index.get('global-not-found.html'))[0].source
   const studio = runtimeInlineScripts(index.get('studio.html'))[0].source
   assert.notEqual(hashSource(notFound), hashSource(studio))
-  assert.ok(policyOf(index.get('root-redirect.html')).includes(hashSource('window.location.replace("/en");')))
+  assert.ok(policyOf(index.get('root-redirect.html')).includes(hashSource('window.location.replace("/en"+location.search+location.hash);')))
 })
 
 test('JSON-LD data blocks are not hashed and adjacent RSC scripts merge without changing the payload', async () => {

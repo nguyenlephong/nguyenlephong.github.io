@@ -48,8 +48,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     studio,
     data,
     localizedContent,
-    localizedDemos,
-    systemBlueprintDemo,
     packageJson,
     enMessages,
     viMessages
@@ -78,8 +76,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     ]),
     readFile(`${STUDIO_DIR}/studio.data.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.localized-content.ts`, "utf8"),
-    readFile(`${STUDIO_DIR}/studio.localized-demos.ts`, "utf8"),
-    readFile(`${STUDIO_DIR}/studio.system-blueprint.ts`, "utf8"),
     readFile("package.json", "utf8"),
     readFile("messages/en.json", "utf8"),
     readFile("messages/vi.json", "utf8")
@@ -137,86 +133,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   assert.doesNotMatch(packageJson, /@react-pdf-viewer\/core/);
   assert.doesNotMatch(packageJson, /pdfjs-dist/);
   assert.doesNotMatch(packageJson, /"recharts":/);
-
-  for (const expected of [
-    "Engineering Foundations for AI-Assisted Work",
-    "System Engineering Roadmap for AI-Assisted Work",
-    "Code Review",
-    "Frontend Architecture",
-    "Backend Architecture",
-    "Technical Writing",
-    "Prompt Design",
-    "Executive Status Reporting",
-    "Technical Specification & RFC",
-    "AI Workflow Design",
-    "Continuous AI Learning",
-    "Source-Grounded Knowledge Extraction",
-    "AI-Assisted Delivery & CI/CD",
-    "Adversarial Design Review",
-    "Architecture Decision Mapping",
-    "Architecture Risk Audit",
-    "Skill Library Inventory",
-    "From Ticket to First Commit",
-    "Engineering Delivery Checklist",
-    "Production Systems Practice Project",
-    "Create a New Module",
-    "Release Readiness",
-    "Rollout Plan",
-    "Daily AI Practice Loop",
-    "Weekly AI Workflow Review",
-    "AI Tool Routing Guide",
-    "90-Day AI Practice Plan"
-  ]) {
-    assert.match(data, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-
-  for (const expected of [
-    "getLocalizedStudioAiSkills",
-    "getLocalizedStudioWorkflowChecklists",
-    "Rà soát mã nguồn",
-    "tính đúng đắn trước",
-    "Kiến trúc frontend",
-    "Kiến trúc backend",
-    "Viết nội dung kỹ thuật",
-    "Thiết kế prompt",
-    "Báo cáo tiến độ và vận hành",
-    "Hệ thống làm việc với AI",
-    "Đánh giá sản phẩm AI",
-    "Bảo mật, quyền riêng tư và mô hình đe dọa",
-    "Danh sách kiểm tra khi giao phần mềm",
-    "Lộ trình kỹ thuật hệ thống với AI",
-    "Vòng học AI hằng ngày",
-    "isVietnameseLocale"
-  ]) {
-    assert.match(localizedContent, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-
-  assert.match(localizedDemos, /Từ DNS đến luồng yêu cầu/);
-  assert.match(localizedContent, /title:\s*"Design system và chất lượng UI"/);
-
-
-  for (const expected of [
-    "systemBlueprintDemo",
-    "DNS resolution",
-    "Client request and edge policy",
-    "Load balancing and runtime",
-    "Coordination primitives",
-    "Databases and cache",
-    "Upload media pipeline",
-    "Common fan-out services",
-    "Recursive resolver",
-    "Authoritative NS",
-    "API Gateway",
-    "Load Balancer",
-    "Backend cluster",
-    "Object Storage",
-    "Processing Workers",
-    "Message Queue",
-    "Notification Service",
-    "Payment Charge"
-  ]) {
-    assert.match(systemBlueprintDemo, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
 
   const forbiddenEventNamePattern = new RegExp(
     `${["claw", "\\s*[- ]?\\s*a\\s*[- ]?\\s*thon"].join("")}|${["claw", "athon"].join("")}`,

@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
 import type { AdminPostRow } from '@/lib/admin/insights'
 import { categoryStyle } from './admin-format'
 import { Rich, slot } from './AdminRich'
@@ -111,9 +111,9 @@ export default function AdminReadsChart({ posts, categoryTitles, onPick, asOf: t
   const bands = BANDS.map((band) => ({ ...band, count: dated.filter((p) => p.views >= band.min && p.views <= band.max).length }))
   const bandMax = Math.max(1, ...bands.map((band) => band.count))
 
-  const nearest = (event: PointerEvent<SVGRectElement>) => {
+  const nearest = (event: MouseEvent<SVGRectElement>) => {
     const box = event.currentTarget.ownerSVGElement?.getBoundingClientRect()
-    if (!box) return
+    if (!box) return null
     const px = event.clientX - box.left
     const py = event.clientY - box.top
     let best = -1
@@ -125,7 +125,7 @@ export default function AdminReadsChart({ posts, categoryTitles, onPick, asOf: t
         best = index
       }
     })
-    setActive(best >= 0 ? best : null)
+    return best >= 0 ? best : null
   }
 
   const onKeyDown = (event: KeyboardEvent<SVGSVGElement>) => {
@@ -192,10 +192,12 @@ export default function AdminReadsChart({ posts, categoryTitles, onPick, asOf: t
                 y={0}
                 width={plotW + HIT_RADIUS}
                 height={HEIGHT - MARGIN.bottom + HIT_RADIUS / 2}
-                onPointerMove={nearest}
+                onPointerMove={(event) => setActive(nearest(event))}
                 onPointerLeave={() => setActive(null)}
-                onClick={() => {
-                  if (focus) onPick(focus.post.id)
+                onClick={(event) => {
+                  // A tap sends no pointermove, so look the dot up again.
+                  const index = nearest(event)
+                  if (index !== null) onPick(points[index]!.post.id)
                 }}
                 style={{ cursor: focus ? 'pointer' : 'default' }}
               />

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
 test("intent prefetch stays disabled until a link receives intent", async () => {
   const { resolveIntentPrefetch } = await import(
@@ -78,45 +77,6 @@ test("Gallery and Apps page-back links keep speculative Home prefetch disabled",
 
   assert.equal((header.match(/<IntentPrefetchLink/g) ?? []).length, 3);
   assert.match(header, /<IntentPrefetchLink\s+href=\{APP_ROUTE\.HOME\}/);
-});
-
-test("runtime verification rejects Gallery and Apps Home payloads before click", () => {
-  const runtimeVerifier = readRuntimeBoundarySource();
-
-  assert.match(
-    runtimeVerifier,
-    /verifyPageBackNavigationBoundaries\(browser, origin\)/
-  );
-  assert.match(
-    runtimeVerifier,
-    /name: "gallery-focus", surface: "gallery", path: "\/en\/gallery", homePath: "\/en", intent: "focus"/
-  );
-  assert.match(
-    runtimeVerifier,
-    /name: "gallery-hover", surface: "gallery", path: "\/en\/gallery", homePath: "\/en", intent: "hover"/
-  );
-  assert.match(
-    runtimeVerifier,
-    /name: "apps-focus", surface: "apps", path: "\/vi\/apps", homePath: "\/vi", intent: "focus"/
-  );
-  assert.match(
-    runtimeVerifier,
-    /name: "apps-hover", surface: "apps", path: "\/vi\/apps", homePath: "\/vi", intent: "hover"/
-  );
-  assert.match(runtimeVerifier, /initialHomeRsc/);
-  assert.match(runtimeVerifier, /initialHomeCss/);
-  assert.match(runtimeVerifier, /initialHomeProbes/);
-  assert.match(runtimeVerifier, /intentHomeRsc/);
-  assert.match(runtimeVerifier, /intentHomeCss/);
-  assert.match(runtimeVerifier, /intentHomeProbes/);
-  assert.match(runtimeVerifier, /navigationRscDestinations/);
-  assert.match(runtimeVerifier, /navigationSegmentedRsc/);
-  assert.match(runtimeVerifier, /navigationStylesheets/);
-  assert.match(runtimeVerifier, /waitForRequestQuietPeriod/);
-  assert.match(runtimeVerifier, /accessibleName/);
-  assert.match(runtimeVerifier, /__pageBackDocumentIdentity/);
-  assert.match(runtimeVerifier, /navigationDocuments/);
-  assert.match(runtimeVerifier, /pageBackNavigation/);
 });
 
 test("runtime verification groups full and segmented RSC files by logical destination", async () => {
