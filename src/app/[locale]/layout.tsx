@@ -54,7 +54,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     applicationName: SITE.name,
     // iPhone Safari reads "08/2025 – 03/2026" as a phone number and rewrites the HTML before React hydrates it.
-    formatDetection: { telephone: false, date: false, email: false, address: false },
+    formatDetection: { telephone: false },
     authors: [{ name: 'Nguyen Le Phong', url: PROFILE_URL }],
     creator: 'Nguyen Le Phong',
     publisher: 'Nguyen Le Phong',
