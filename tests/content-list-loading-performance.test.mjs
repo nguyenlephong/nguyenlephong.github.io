@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
+import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
 async function importTypeScriptModule(path) {
   const source = await readFile(path, "utf8");
@@ -96,11 +97,8 @@ test("Gallery and Apps page-back links keep speculative Home prefetch disabled",
   assert.match(header, /<IntentPrefetchLink\s+href=\{APP_ROUTE\.HOME\}/);
 });
 
-test("runtime verification rejects Gallery and Apps Home payloads before click", async () => {
-  const runtimeVerifier = await readFile(
-    "scripts/verify-runtime-boundaries.mjs",
-    "utf8"
-  );
+test("runtime verification rejects Gallery and Apps Home payloads before click", () => {
+  const runtimeVerifier = readRuntimeBoundarySource();
 
   assert.match(
     runtimeVerifier,

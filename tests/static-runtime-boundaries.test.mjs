@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
+import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
 const localeRoot = "src/app/[locale]";
 const expectedRoutes = [
@@ -81,10 +82,7 @@ test("fallback Notes search reuses the canonical English index", () => {
     "src/components/notes/NotesCollectionPage.tsx",
     "utf8"
   );
-  const runtimeVerifier = readFileSync(
-    "scripts/verify-runtime-boundaries.mjs",
-    "utf8"
-  );
+  const runtimeVerifier = readRuntimeBoundarySource();
 
   assert.match(route, /NOTE_CONTENT_LOCALES\.map/);
   assert.match(collection, /versionedSearchIndexUrl\(\s*archiveLocale,\s*'notes'/);
