@@ -253,10 +253,7 @@ export default async function BlogCollectionPage({
               }
               listHeading={
                 <h2 className="blog-home__section-title blog-home__latest-title">
-                  {t('latestHeading')}
-                  {page > 1 && (
-                    <span className="content-page-label"> · {pageLabel}</span>
-                  )}
+                  {page > 1 ? pageLabel : t('latestHeading')}
                 </h2>
               }
             />

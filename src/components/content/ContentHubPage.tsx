@@ -142,7 +142,7 @@ export default function ContentHubPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
-      <nav className="content-hub__breadcrumb" aria-label="Breadcrumb">
+      <nav className="content-hub__breadcrumb" aria-label={locale === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}>
         <a
           href={localizedHref(locale, backHref)}
           data-content-hub-action="archive"

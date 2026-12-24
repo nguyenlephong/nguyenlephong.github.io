@@ -156,6 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
       : null
   const t = await getTranslations({ locale, namespace: 'Pages.blog' })
   const tReader = await getTranslations({ locale, namespace: 'ReaderTools' })
+  const tSite = await getTranslations({ locale, namespace: 'SiteIndex' })
   const outline = buildArticleOutline(post.html)
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS
   const seriesLabel = series
@@ -330,7 +331,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="blog-article__reader">
             <BlogShareDock {...share} />
             <div className="blog-article__reader-content">
-              <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+              <nav className="blog-breadcrumb" aria-label={tSite('breadcrumbLabel')}>
                 <IntentPrefetchLink href="/blog">{t('title')}</IntentPrefetchLink>
                 <span aria-hidden="true">/</span>
                 {seriesMeta && seriesHubLocale ? (

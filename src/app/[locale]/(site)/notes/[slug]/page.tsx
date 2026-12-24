@@ -136,6 +136,7 @@ export default async function NotePage({ params }: Props) {
 
   const t = await getTranslations({ locale, namespace: "Pages.notes" });
   const tReader = await getTranslations({ locale, namespace: "ReaderTools" });
+  const tSite = await getTranslations({ locale, namespace: "SiteIndex" });
   const canonical = canonicalFor(canonicalLocale, `/notes/${slug}`);
   const outline = buildArticleOutline(note.html);
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS;
@@ -353,7 +354,7 @@ export default async function NotePage({ params }: Props) {
           <div className="blog-article__reader">
             <BlogShareDock {...share} />
             <div className="blog-article__reader-content">
-              <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+              <nav className="blog-breadcrumb" aria-label={tSite("breadcrumbLabel")}>
                 <IntentPrefetchLink href="/notes">{t("title")}</IntentPrefetchLink>
                 {topic && (
                   <>
