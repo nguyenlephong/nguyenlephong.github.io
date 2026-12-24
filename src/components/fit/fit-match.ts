@@ -142,7 +142,7 @@ const NOT_SKILLS = new RegExp(
     'container of',
     'we (?:design|improve|build|run|keep) our interview process|(?<!(?:lead|leading|run|running|own|owning|design|improve|build|shape) (?:the |our |an? )?)interview (?:process|steps?|stages?|rounds?)|our (?:hiring|recruitment|recruiting) (?:process|team)',
     '(?:first|second|final|phone|online|onsite) interview',
-    'interviews? (?:is|are|will|takes?)|(?<=(?:^|\\.) |attend (?:the |an )?|your )interviews? (?:via|on|at)',
+    'interviews? (?:is|are|will|takes?)|(?<!(?:run|running|conduct|conducting|lead|leading|part in|participate in|participating in) (?:[a-z]+ )?)interviews? (?:via|on|at)',
     '(?:quy trinh|dia diem|lich|vong|hinh thuc|thoi gian|buoi) phong van',
     'phong van (?:online|truc tiep|vong|tai)',
     '(?:duoc|chuong trinh|co) (?:dao tao|huong dan)(?: va huong dan)?(?! (?:(?:cho|cac|ban) )*(?:junior|fresher|intern|thanh vien|team|dev))',

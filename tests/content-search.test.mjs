@@ -162,6 +162,8 @@ test('a Vietnamese query lights the English word it found', () => {
   const lit = (query, text, locale = 'vi') =>
     highlightParts(text, highlightTerms(parseSearchQuery(query, locale), locale)).filter(([, hit]) => hit).map(([run]) => run)
   assert.deepEqual(lit('bảo mật', 'Security và bảo mật'), ['Security', 'bảo', 'mật'])
+  assert.deepEqual(lit('bảo mật api', 'Security'), ['Security'])
+  assert.deepEqual(lit('sự cố', 'Incident, Career'), ['Incident'])
   assert.deepEqual(lit('bảo hiểm', 'Security'), [])
   assert.deepEqual(lit('bảo mật', 'Security', 'en'), [])
 })

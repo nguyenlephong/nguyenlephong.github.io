@@ -25,7 +25,7 @@ import {
 } from '@/lib/blog/data'
 import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
-import { findMentions } from '@/lib/content/mention-text'
+import { linkedSlugs } from '@/lib/content/mention-text'
 import { listMentions } from '@/lib/content/mentions'
 import { rankRelated } from '@/lib/content/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
@@ -198,7 +198,7 @@ export default async function BlogPostPage({ params }: Props) {
   const mentions = isContentHubLocale(locale) ? listMentions(slug, locale, adjacentSlugs) : []
   const relatedPosts = rankRelated(post, localePosts, {
     // The body's own links count too: a suggestion at the end should be one the reader has not met.
-    exclude: new Set([...adjacentSlugs, ...mentions.map((mention) => mention.slug), ...findMentions(post.html).keys()]),
+    exclude: new Set([...adjacentSlugs, ...mentions.map((mention) => mention.slug), ...linkedSlugs(post.html)]),
   })
   const tagLinks = articleTagLinks(
     post.tags,

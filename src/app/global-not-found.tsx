@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Addresses that can be repaired are retried before the app starts:
 // - //vi/blog (a base URL glued to a path) reads as another host, so the app's own history call would throw;
-// - /blog or /about, typed without a language, opens in the reader's language.
+// - /blog or /about, typed without a language, opens in the reader's language (/notes is another site on this host).
 const REPAIR_ADDRESS = `(function(p){var q=p.replace(/\\/+/g,"/");if(/^\\/(about|apps|blog|gallery|guess|paths|sitemap|studio)(\\/|$)/.test(q))q="/"+${READER_LOCALE_JS}+q;if(q!==p)location.replace(q+location.search+location.hash)})(location.pathname)`;
 
 export default function GlobalNotFound() {

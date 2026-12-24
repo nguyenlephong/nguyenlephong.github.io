@@ -34,7 +34,7 @@ import {
   FALLBACK_TOPIC_COLOR
 } from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
-import { findMentions } from "@/lib/content/mention-text";
+import { linkedSlugs } from "@/lib/content/mention-text";
 import { listMentions } from "@/lib/content/mentions";
 import { rankRelated } from "@/lib/content/related";
 import { isContentHubLocale } from "@/lib/content/route-contract";
@@ -184,7 +184,7 @@ export default async function NotePage({ params }: Props) {
         exclude: new Set([
           ...adjacentSlugs,
           ...mentions.map((mention) => mention.slug),
-          ...findMentions(note.html).keys()
+          ...linkedSlugs(note.html)
         ])
       })
     : [];

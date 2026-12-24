@@ -304,12 +304,15 @@ export function highlightParts(text: string, terms: SearchTerm[]): [string, bool
   return parts
 }
 
-/** The terms to light up: a Vietnamese query also lights the English word it found ("bảo mật" lights "Security"). */
+/**
+ * The terms to light up: a Vietnamese query also lights the English word it found ("bảo mật api" lights "Security").
+ * One syllable of a longer query is not enough: "sự cố" is no "career" ("sự nghiệp").
+ */
 export function highlightTerms(terms: SearchTerm[], locale: string): SearchTerm[] {
   if (locale !== 'vi' || !terms.length) return terms
   const words = [...VIETNAMESE_FOR].filter(([, meaning]) => {
     const field = indexField(meaning, false)
-    return terms.every((term) => fieldMatch(field, term))
+    return terms.filter((term) => fieldMatch(field, term)).length >= Math.min(2, terms.length)
   })
   return [...terms, ...words.flatMap(([word]) => parseSearchQuery(word))]
 }

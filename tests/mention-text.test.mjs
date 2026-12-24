@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findMentions } from "../src/lib/content/mention-text.ts";
+import { findMentions, linkedSlugs } from "../src/lib/content/mention-text.ts";
 
 const link = (slug, text) => `<a href="/blog/culture/${slug}">${text}</a>`;
 
@@ -26,5 +26,6 @@ test("neighbouring blocks stay out, long sides are cut between words, and only t
 test("bare lists of links and links outside the articles say nothing", () => {
   const html = `<ul><li>${link("a", "A long title of an article")}</li></ul><p>All of this is on <a href="/en/blog/culture">the culture page</a> today.</p>`;
   assert.equal(findMentions(html).size, 0);
+  assert.deepEqual(linkedSlugs(html), ["a"]);
   assert.equal(findMentions(`<p>We wrote more about it in <a href="/vi/notes/b#part">this note</a>.</p>`).size, 1);
 });
