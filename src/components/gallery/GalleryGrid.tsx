@@ -1,10 +1,11 @@
 'use client'
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { LuArrowUpRight, LuExternalLink } from 'react-icons/lu'
 import { explorerUrl } from '@/components/explorer/explorer-url'
 import AddressFollower from '@/components/navigation/AddressFollower'
+import { isPlainClick } from '@/components/navigation/plain-link'
 import type { GalleryPhoto } from '@/content/gallery'
 import { track } from '@/lib/analytics'
 import GalleryLightbox, { type LightboxItem } from './GalleryLightbox'
@@ -146,8 +147,6 @@ export default function GalleryGrid({ categories }: Props) {
   )
 }
 
-const isPlainClick = (event: MouseEvent): boolean =>
-  event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 
 function PhotoCard({
   photo,
