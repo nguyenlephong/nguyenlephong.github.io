@@ -95,3 +95,8 @@ test("a brief quotes one claim per proof and links one highlight for all of them
   });
   assert.equal(brief, "N\nLead @ Zalo PC · Co-founder @ BonBon\nWhere: HCMC\n\nFit: 3 of 4\n- One.\n\nProof: https://x/en#:~:text=One\nCV: https://x/cv.pdf\nLinkedIn: https://l");
 });
+
+test("a skill with proof still has some when the project detail is hidden", () => {
+  const hidden = FIT_TERMS.filter(({ refs }) => refs.length && refs.every((ref) => /^(case|pm):/.test(ref)));
+  assert.deepEqual(ids(hidden), []);
+});
