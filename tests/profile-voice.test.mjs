@@ -7,7 +7,8 @@ import {
   findViolations,
   loadProfileOgCards,
   loadSourceSurfaces,
-  LOCALES
+  LOCALES,
+  PROFILE_NAMESPACES
 } from "../scripts/verify-profile-voice.mjs";
 
 // Locks the profile-voice skill (AI/skills/profile-voice/SKILL.md). Fix the copy, never this test.
@@ -25,6 +26,17 @@ test("profile copy has no AI tells, em dashes or locale format slips", async () 
     violations.map((v) => `${v.locale} ${v.key} [${v.rule}] ${v.match}`),
     []
   );
+});
+
+test("every guarded namespace exists in every locale", async () => {
+  // The guard skips a missing namespace, so a rename would leave that copy unchecked.
+  for (const locale of LOCALES) {
+    const messages = JSON.parse(await readFile(`messages/${locale}.json`, "utf8"));
+    for (const namespace of PROFILE_NAMESPACES) {
+      const copy = namespace.split(".").reduce((node, key) => node?.[key], messages);
+      assert.ok(copy, `${locale} ${namespace}`);
+    }
+  }
 });
 
 test("guard catches the patterns it promises to catch", () => {

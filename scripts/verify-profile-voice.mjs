@@ -9,7 +9,7 @@ import path from 'node:path'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // Dotted entries reach a nested namespace, e.g. the gallery copy under Pages.
-const PROFILE_NAMESPACES = ['Hero', 'Sections', 'Summary', 'Experience', 'Projects', 'CTA', 'About', 'SEO', 'Author', 'Footer', 'Pages.gallery']
+export const PROFILE_NAMESPACES = ['Hero', 'Sections', 'Summary', 'Experience', 'Projects', 'CTA', 'About', 'SEO', 'Author', 'Footer', 'Pages.gallery']
 export const LOCALES = ['en', 'vi', 'fr', 'ja', 'ko', 'zh']
 
 const EM_DASH_RULE = { id: 'em-dash', re: /—/, why: 'no em dashes anywhere' }

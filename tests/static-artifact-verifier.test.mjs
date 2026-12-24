@@ -1907,3 +1907,10 @@ test('rejects an indexable, shareable or listed /admin page', async (t) => {
   )
   assert.ok((await failures()).includes('admin.html is listed in sitemap.xml but marked noindex'))
 })
+
+test('refuses a budget config with a missing limit or no route samples', async (t) => {
+  const { rootDir: noLimit } = createFixture(t, { limits: { maxRouteCssBytes: undefined } })
+  await assert.rejects(() => verifyStaticArtifact({ rootDir: noLimit, configPath: 'budgets.json' }), /missing limits: maxRouteCssBytes/)
+  const { rootDir: noSamples } = createFixture(t, { config: { routeAssetSamples: [] } })
+  await assert.rejects(() => verifyStaticArtifact({ rootDir: noSamples, configPath: 'budgets.json' }), /no routeAssetSamples/)
+})

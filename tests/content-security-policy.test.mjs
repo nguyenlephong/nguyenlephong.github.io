@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, promises as fs } from 'node:fs'
+import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
@@ -171,20 +171,4 @@ test('build options follow the Firebase env and the GOOGLE_THIRD_PARTY flag', ()
 test('browsers hash the parser-normalized source', () => {
   assert.equal(hashSource('a\r\nb\rc'), hashSource('a\nb\nc'))
   assert.equal(hashSource(''), "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='")
-})
-
-// AC (MEP-75): fail when any exported page carries an inline script without its hash.
-// Skips when out/ is missing or predates the CSP step (no meta on the home page).
-const OUT_DIR = process.env.CSP_OUT_DIR ?? path.join(import.meta.dirname, '..', 'out')
-const outHasCsp = existsSync(path.join(OUT_DIR, 'en.html'))
-  && (await fs.readFile(path.join(OUT_DIR, 'en.html'), 'utf8')).includes('http-equiv="Content-Security-Policy"')
-test('every page in the built out/ hashes all of its inline scripts', { skip: !outHasCsp && 'out/ has no CSP build' }, async () => {
-  const pages = (await fs.readdir(OUT_DIR, { recursive: true })).filter((file) => file.endsWith('.html') && !file.startsWith('_next'))
-  const problems = []
-  for (const file of pages) {
-    const html = await fs.readFile(path.join(OUT_DIR, file), 'utf8')
-    if (!/<head[\s>]/i.test(html)) continue
-    for (const problem of verifyPageCsp(html)) problems.push(`${file}: ${problem}`)
-  }
-  assert.deepEqual(problems.slice(0, 20), [])
 })

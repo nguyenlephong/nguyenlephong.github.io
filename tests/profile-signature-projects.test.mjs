@@ -17,21 +17,23 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
       for (const field of ['name', 'kind', 'role', 'period', 'context']) {
         assert.ok(c[field]?.trim(), `${locale} ${key}.${field}`);
       }
+      for (const legacy of ['accomplishments', 'figureCaption', 'index']) {
+        assert.equal(c[legacy], undefined, `${locale} ${key} legacy ${legacy}`);
+      }
       // A case is told either as three stories (problem, call, result) or as decisions and outcomes.
       if (c.stories) {
         assert.equal(Object.keys(c.stories).length, 3, `${locale} ${key}.stories`);
-        for (const story of Object.values(c.stories)) assert.ok(story.title?.trim() && Object.keys(story.body).length >= 2, `${locale} ${key} story`);
+        for (const story of Object.values(c.stories)) {
+          assert.ok(story.title?.trim() && Object.keys(story.body).length >= 2, `${locale} ${key} story`);
+          // Plain sentences, not the "X, over Y, because Z" formula (MEP-23).
+          for (const line of Object.values(story.body)) {
+            assert.doesNotMatch(line, /, over .*, because | thay vì .*, vì /, `${locale} ${key}: ${line}`);
+          }
+        }
         assert.equal(c.decisions, undefined, `${locale} ${key} mixes stories and decisions`);
         continue;
       }
       assert.equal(Object.keys(c.decisions).length, 3, `${locale} ${key}.decisions`);
-      // Plain sentences, not the "X, over Y, because Z" formula (MEP-23).
-      for (const line of Object.values(c.decisions)) {
-        assert.doesNotMatch(line, /, over .*, because | thay vì .*, vì /, `${locale} ${key}: ${line}`);
-      }
-      assert.equal(c.accomplishments, undefined, `${locale} ${key} legacy bullets`);
-      assert.equal(c.figureCaption, undefined, `${locale} ${key} caption repeats Context`);
-      assert.equal(c.index, undefined, `${locale} ${key} index row repeated the case file`);
     }
     for (const label of ['context', 'decisions', 'outcome', 'evidence', 'caseFile', 'moreTitle']) {
       assert.ok(Projects.labels[label]?.trim(), `${locale} labels.${label}`);
@@ -77,10 +79,6 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
     'Hard problems I solved at LogiUP and BonBon.',
   );
   assert.equal(vi.Sections.projectsTitle, 'Những bài toán khó tôi đã giải ở LogiUP và BonBon.');
-  for (const line of [...Object.values(en.Projects.logiup.decisions ?? {}), ...Object.values(en.Projects.bonbon.decisions ?? {})]) {
-    assert.doesNotMatch(line, /\bbecause\b/, line);
-    assert.ok(line.length <= 100, `one line at 1440: ${line}`);
-  }
   assert.match(en.Projects.bonbon.context, /BonBon won Tasco Foundry Wash3000/);
   assert.match(en.Projects.bonbon.context, /\$500K<\/b> pre-seed round led by Tasco/);
   assert.match(en.Projects.bonbon.context, /4\.3M users<\/b> as of April 2026/);

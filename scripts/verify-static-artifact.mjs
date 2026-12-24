@@ -126,10 +126,29 @@ function inspectHtml({ absolutePath, html, outDir, siteOrigin, limits, failures 
   return { path: relativePath, routeJavaScriptBytes, routeCssBytes }
 }
 
+const LIMIT_KEYS = [
+  'totalBytes',
+  'fileCount',
+  'maxHtmlBytes',
+  'maxJavaScriptBytes',
+  'maxCssBytes',
+  'maxRouteJavaScriptBytes',
+  'maxRouteCssBytes',
+]
+
 function loadConfig(rootDir, configPath) {
   const absoluteConfigPath = path.resolve(rootDir, configPath)
   const config = JSON.parse(readFileSync(absoluteConfigPath, 'utf8'))
   if (config.schemaVersion !== 1) throw new Error(`Unsupported artifact budget schema: ${config.schemaVersion}`)
+  if (config.outputDirectory !== DEFAULT_OUTPUT_DIRECTORY) {
+    throw new Error(
+      `Artifact budget config must verify ${DEFAULT_OUTPUT_DIRECTORY}; received ${config.outputDirectory}`,
+    )
+  }
+  // A missing budget would compare against undefined and always pass.
+  const missing = LIMIT_KEYS.filter((key) => !Number.isInteger(config.limits?.[key]))
+  if (missing.length) throw new Error(`Artifact budget config is missing limits: ${missing.join(', ')}`)
+  if (!config.routeAssetSamples?.length) throw new Error('Artifact budget config has no routeAssetSamples')
   return config
 }
 
@@ -138,11 +157,6 @@ export async function verifyStaticArtifact({
   configPath = DEFAULT_CONFIG,
 } = {}) {
   const config = loadConfig(rootDir, configPath)
-  if (config.outputDirectory !== DEFAULT_OUTPUT_DIRECTORY) {
-    throw new Error(
-      `Artifact budget config must verify ${DEFAULT_OUTPUT_DIRECTORY}; received ${config.outputDirectory}`,
-    )
-  }
   const outDir = path.resolve(rootDir, DEFAULT_OUTPUT_DIRECTORY)
   const siteOrigin = new URL(config.siteOrigin).origin
   const limits = config.limits
@@ -244,7 +258,7 @@ export async function verifyStaticArtifact({
     }
   })
 
-  for (const relativePath of config.routeAssetSamples ?? []) {
+  for (const relativePath of config.routeAssetSamples) {
     const absolutePath = path.join(outDir, relativePath)
     if (!existsSync(absolutePath)) {
       failures.push(`Missing configured route asset sample: ${relativePath}`)
