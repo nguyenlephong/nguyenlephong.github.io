@@ -1,14 +1,9 @@
-// MEP-33, MEP-61, MEP-63, MEP-64, MEP-65: collection SEO copy, the localized name, section social
-// cards with localized alts, and no hreflang on paged archives.
+// MEP-33, MEP-61, MEP-63, MEP-64, MEP-65: collection SEO copy, the localized name and no hreflang on paged archives.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import "./helpers/project-modules.mjs";
 
-const require = createRequire(import.meta.url);
-const { fillMetadataSegment } = require("next/dist/lib/metadata/get-metadata-route");
-const { segmentOgImagePath, sectionOgImages } = await import("../src/lib/seo/section-og-image.ts");
 const { displayName } = await import("../src/app/seo.config.ts");
 const { isPagedArchivePath } = await import("../src/lib/content/pagination.ts");
 const { buildListingMetadata } = await import("../src/lib/seo/listing-metadata.ts");
@@ -18,54 +13,6 @@ const read = (path) => readFileSync(path, "utf8");
 const messages = Object.fromEntries(
   locales.map((locale) => [locale, JSON.parse(read(`messages/${locale}.json`))])
 );
-
-test("section card URLs match the routes Next emits for each opengraph-image", () => {
-  const cases = [
-    ["/[locale]/(site)", { locale: "vi" }],
-    ["/[locale]/(site)/blog", { locale: "en" }],
-    ["/[locale]/(site)/notes", { locale: "vi" }],
-    ["/[locale]/(site)/about", { locale: "fr" }],
-    ["/[locale]/(site)/gallery", { locale: "ja" }],
-    ["/[locale]/(site)/apps", { locale: "en" }],
-    ["/[locale]/(site)/blog/[category]", { locale: "vi", category: "architecture" }],
-    ["/[locale]/(site)/studio", { locale: "ko" }]
-  ];
-  for (const [segment, params] of cases) {
-    assert.equal(
-      segmentOgImagePath(segment, params),
-      fillMetadataSegment(segment, params, "opengraph-image", false),
-      segment
-    );
-  }
-  // The name the last build actually published, so a Next upgrade that renames routes fails here.
-  assert.equal(segmentOgImagePath("/[locale]/(site)/blog", { locale: "en" }), "/en/blog/opengraph-image-sqz7no");
-  assert.throws(() => segmentOgImagePath("/[locale]/(site)/blog/[category]", { locale: "en" }));
-
-  const [image] = sectionOgImages("/[locale]/(site)/notes", { locale: "vi" }, "Ghi chép");
-  assert.match(image.url, /^https:\/\/nguyenlephong\.github\.io\/vi\/notes\/opengraph-image-[a-z0-9]{6}$/);
-  assert.equal(image.alt, "Ghi chép");
-});
-
-test("every segment a page points its card at has an opengraph-image route", () => {
-  const sources = [
-    "src/components/blog/BlogCollectionPage.tsx",
-    "src/components/notes/NotesCollectionPage.tsx",
-    "src/lib/content/hub-page.ts",
-    "src/lib/seo/static-page-localization.ts",
-    "src/app/[locale]/(site)/page.tsx",
-    "src/app/[locale]/(site)/sitemap/page.tsx",
-    "src/app/[locale]/(site)/blog/[category]/page.tsx"
-  ].map(read).join("\n");
-  const segments = new Set(
-    [...sources.matchAll(/'(\/\[locale\][^']*)'/g)]
-      .map((match) => match[1])
-      .filter((segment) => !segment.includes("/page/"))
-  );
-  assert.ok(segments.size >= 8, [...segments].join(", "));
-  for (const segment of segments) {
-    assert.ok(existsSync(`src/app${segment}/opengraph-image.tsx`), segment);
-  }
-});
 
 test("collection pages and hubs drop hreflang from page 2 on (MEP-65)", () => {
   assert.equal(isPagedArchivePath("/blog"), false);

@@ -1,4 +1,7701 @@
 {
   "schemaVersion": 1,
-  "images": {}
+  "images": {
+    "blogs/a-calm-way-to-carry-uncertainty/calm-uncertainty-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-estimating-planning-estimates-are-conversations/planning-poker-gap.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-estimating-planning-estimates-are-conversations/velocity-evidence-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-estimating-planning-estimates-are-conversations/visible-assumptions-replan.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-is-dead-long-live-agile/ceremony-without-learning.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-is-dead-long-live-agile/feedback-loop-learning.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-is-dead-long-live-agile/practical-standup-intent.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-release-planning-value-risk-feedback/early-wallet-partner-slice.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-release-planning-value-risk-feedback/release-cut-line-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-release-planning-value-risk-feedback/value-risk-prioritization-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-scrum-in-practice/flow-feedback-retro.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-scrum-in-practice/planning-poker-estimation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/agile-scrum-in-practice/work-item-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-explained/boring-checkable-office-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-explained/handover-the-outcome.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-explained/human-approval-checkpoint.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-next-frontier/human-review-before-autonomy.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-next-frontier/supervised-agent-workflow.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-agents-next-frontier/tool-permission-boundary-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-for-code-refactoring/legacy-function-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-for-code-refactoring/refactor-seam-mapping.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-for-code-refactoring/verification-by-behavior.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-ideas-bloom-inside-everyday-work/human-judgment-gate.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-ideas-bloom-inside-everyday-work/onboarding-support-guidance.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-ideas-bloom-inside-everyday-work/ops-reconciliation-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-cybersecurity/bounded-ai-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-cybersecurity/incident-response-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-cybersecurity/security-alert-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-qa-automated-test-generation/candidate-test-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-qa-automated-test-generation/generated-test-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-in-qa-automated-test-generation/risk-inventory-board.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-literacy-from-prompts-to-agents/agent-orchestration-system.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-literacy-from-prompts-to-agents/human-approval-guardrails.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-literacy-from-prompts-to-agents/structured-context-collaboration.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-tools-for-reading-a-codebase/ai-assisted-codebase-reading.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-trends-2026-into-value/cafe-value-ladder.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-trends-2026-into-value/judgment-verification-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-trends-2026-into-value/multimodal-team-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-trends-2026-into-value/trend-filter-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-workflows-that-save-hours/office-workflow-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-workflows-that-save-hours/payoff-review-gate.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ai-workflows-that-save-hours/workflow-desk-repeat.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ambition-in-the-age-of-ai/ambition-activated-in-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ambition-in-the-age-of-ai/from-worker-to-builder-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ambition-in-the-age-of-ai/tenx-product-planning-session.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/an-gi-hom-nay-an-gi-o-dau/pick-a-place-and-get-directions.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/an-gi-hom-nay-an-gi-o-dau/regional-specialties-and-contribute.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/anatomy-of-a-healthy-one-on-one/shared-notes-over-tea.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/anatomy-of-a-healthy-one-on-one/small-clarity-after-the-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/anatomy-of-a-healthy-one-on-one/walk-before-lunch.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/api-gateway-patterns/gateway-observability-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/api-gateway-patterns/gateway-routing-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/api-gateway-patterns/profile-request-sprawl.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/architecture-decisions-for-future-teammates/decision-record-context-chain.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/architecture-decisions-for-future-teammates/future-teammate-architecture-decision.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/art-of-meaningful-commit-message/ai-commit-judgment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/art-of-meaningful-commit-message/commit-history-investigation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/art-of-meaningful-commit-message/commit-story-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/asking-ai-to-name-its-assumptions/ai-assumption-cards.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/asking-ai-to-show-its-working-context/ai-working-context-trace.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/async-communication-for-remote-teams/careful-async-handoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/async-communication-for-remote-teams/decision-record-after-call.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/async-communication-for-remote-teams/timezone-context-handoff.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/behavior-driven-development-bdd/behavior-discovery-workshop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/behavior-driven-development-bdd/calm-bdd-alignment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/behavior-driven-development-bdd/shared-scenario-language.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/beyond-the-hype-what-llms-actually-understand/accountability-is-not-in-the-model.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/beyond-the-hype-what-llms-actually-understand/pattern-partner-needs-boundaries.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/beyond-the-hype-what-llms-actually-understand/printer-pause-before-the-answer.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/building-diverse-engineering-teams/hybrid-standup-perspectives.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/building-diverse-engineering-teams/inclusive-team-habits.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/building-diverse-engineering-teams/shared-risk-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/caching-strategies-and-pitfalls/cache-key-and-ttl-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/caching-strategies-and-pitfalls/slow-dashboard-decision.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/caching-strategies-and-pitfalls/stampede-observability-standup.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/calm-script-for-difficult-feedback/calm-feedback-notes.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/celebrating-failure/change-that-stays.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/celebrating-failure/early-signal-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/celebrating-failure/morning-after-incident.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/choosing-boring-boundaries-on-purpose/boring-boundary-map.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/choosing-boundaries-before-choosing-tools/boundary-mapping-workshop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/clarifying-requirements-in-system-design-interviews/clarifying-requirements-before-architecture.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/clean-vs-onion-vs-hexagonal/shared-north-star-workshop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/clean-vs-onion-vs-hexagonal/team-stage-architecture-tradeoffs.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/clean-vs-onion-vs-hexagonal/three-architecture-vocabularies.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/closing-the-loop-before-starting-the-next-one/closing-the-loop-board.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cognitive-debt-ai-assisted-development/green-tests-still-need-understanding.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cognitive-debt-ai-assisted-development/human-checkpoints-make-the-batch-smaller.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cognitive-debt-ai-assisted-development/rebuild-the-mental-model-at-night.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-engineering/choose-what-you-carry-uphill.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-engineering/context-assembly-before-the-demo.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-engineering/raw-materials-on-the-bench.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-window-bottleneck/ai-thread-losing-context.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-window-bottleneck/visible-task-state-note.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/context-window-bottleneck/working-set-cards.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/continuous-integration-vs-continuous-delivery/feature-flags-connect-flow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/continuous-integration-vs-continuous-delivery/merge-queue-pipeline-pressure.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/continuous-integration-vs-continuous-delivery/release-readiness-routine.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cost-of-trusting-a-fluent-ai-answer/claim-to-decision-verification.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cost-of-trusting-a-fluent-ai-answer/evidence-before-trust.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/courage-to-write-the-first-rough-note/rough-note-first-line.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cqrs-command-query-responsibility-segregation/one-desk-two-jobs.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cqrs-command-query-responsibility-segregation/read-model-catches-up.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cqrs-command-query-responsibility-segregation/separate-command-query-lanes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/creating-a-blameless-culture/context-first-timeline-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/creating-a-blameless-culture/honest-debrief-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/creating-a-blameless-culture/incident-review-silence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cross-functional-teams/context-handoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cross-functional-teams/planning-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cross-functional-teams/release-readiness.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/cross-functional-teams/user-journey-one-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-status-report-or-strategy/leave-with-a-clear-next-move.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-status-report-or-strategy/look-at-work-not-people.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-status-report-or-strategy/morning-flow-check.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-that-changes-decisions/quiet-question-at-the-end-of-standup.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-that-changes-decisions/thirty-minutes-of-help-now.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/daily-standup-that-changes-decisions/trade-off-on-the-board.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-in-distributed-systems/compensation-before-confirmation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-in-distributed-systems/service-boundaries-on-the-glass.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-in-distributed-systems/transactional-outbox-walkthrough.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-cash-khong-phai-doanh-thu/cash-breathing-room-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-cash-khong-phai-doanh-thu/cross-functional-cash-literacy.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-cash-khong-phai-doanh-thu/revenue-profit-cash-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-everyone-has-a-number/clear-expectation-courtyard-checkin.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-everyone-has-a-number/clear-standard-public-recognition.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-everyone-has-a-number/self-correct-without-hovering.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-kinh-chan-gio-cho-doanh-nghiep/monday-scorecard-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-kinh-chan-gio-cho-doanh-nghiep/rainy-dashboard-reflection.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-kinh-chan-gio-cho-doanh-nghiep/warehouse-kpi-grounding.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-scorecard-mot-trang-so-de-thay-som-van-de/author-signals-at-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-scorecard-mot-trang-so-de-thay-som-van-de/dispatch-early-warning-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-mastery-scorecard-mot-trang-so-de-thay-som-van-de/weekly-scorecard-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-privacy-in-the-era-of-ai/pause-before-paste.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-privacy-in-the-era-of-ai/privacy-governance-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/data-privacy-in-the-era-of-ai/redaction-before-ai.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/database-sharding-when-and-why/dashboard-timeout-pressure.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/database-sharding-when-and-why/rebalancing-observability-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/database-sharding-when-and-why/shard-key-hotspot-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dealing-with-legacy-code/incremental-migration-path.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dealing-with-legacy-code/legacy-code-investigation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dealing-with-legacy-code/safe-change-and-tests.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/decision-logs-for-busy-teams/decision-log-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/definition-of-done-vs-ready/planning-room-decision-point.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/definition-of-done-vs-ready/prototype-question-timebox.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/definition-of-done-vs-ready/release-trust-handoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/definition-of-done-vs-ready/shared-standard-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-direction-in-plain-language/edges-point-back-to-the-rule.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-direction-in-plain-language/one-rule-too-many-paths.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-direction-in-plain-language/tracing-the-rule-at-the-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-injection-and-ioc/hidden-dependencies-at-the-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-injection-and-ioc/swap-one-module-keep-the-rule.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/dependency-injection-and-ioc/wire-it-once-at-the-edge.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-clear-signals-feedback/coffee-machine-clear-signals.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-clear-signals-feedback/refund-review-clarity.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-clear-signals-feedback/workflow-state-mapping.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-human-error-system-design/careful-screen-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-human-error-system-design/checklist-before-release.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/design-of-everyday-things-human-error-system-design/system-signals-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-defaults-that-fail-safely/safe-defaults-panel.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-for-the-change-you-can-actually-see/visible-change-path.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-idempotent-apis/duplicate-checkout-investigation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-idempotent-apis/external-side-effect-reconciliation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-idempotent-apis/stable-idempotency-key-contract.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-interfaces-that-outlive-implementations/interface-contract-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/designing-with-escape-hatches-not-back-doors/escape-hatch-control-room.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/difference-between-confidence-and-evidence/confidence-meets-evidence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ethical-considerations-in-ai-products/consent-question-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ethical-considerations-in-ai-products/data-boundary-discussion.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ethical-considerations-in-ai-products/human-review-handrail.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/evaluating-llm-performance/messy-eval-dataset.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/evaluating-llm-performance/production-feedback-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/evaluating-llm-performance/rubric-human-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-driven-architecture-and-messaging/fan-out-needs-a-clear-owner.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-driven-architecture-and-messaging/from-call-chain-to-queue-model.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-driven-architecture-and-messaging/trace-before-the-queue-shift.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/append-only-event-stream.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/event-stream-notebook.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/projection-workspace.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/rebuildable-read-model.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/replay-recovery.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/event-sourcing-beginners-guide/safe-projection-replay.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/eventual-consistency-in-the-real-world/consistency-budget-tabletop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/eventual-consistency-in-the-real-world/nightly-reconciliation-before-tickets.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/eventual-consistency-in-the-real-world/order-real-points-pending.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/feature-flags-for-safer-deployments/deploy-now-release-later.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/feature-flags-for-safer-deployments/gradual-rollout-control-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/feature-flags-for-safer-deployments/kill-switch-and-flag-cleanup.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/prompt-contract-four-parts.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/prompt-rag-finetune-decision-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/prompt-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/rag-source-to-answer.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/solution-debate.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fine-tuning-vs-prompting-vs-rag/source-grounding.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fostering-innovation-in-teams/coffee-machine-observation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fostering-innovation-in-teams/technical-quality-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/fostering-innovation-in-teams/user-context-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/from-prototype-demo-to-production-behavior/prototype-to-production-readiness.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/generative-ai-everyday-uses/beyond-the-office.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/generative-ai-everyday-uses/from-prototype-to-practice.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/generative-ai-everyday-uses/work-learning-life-collage.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-and-receiving-feedback/peer-feedback-prototype-demo.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-and-receiving-feedback/public-praise-best-rookie.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-and-receiving-feedback/thesis-review-feedback-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-constructive-feedback/behavior-impact-request.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-constructive-feedback/careful-review-comment.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/giving-constructive-feedback/feedback-follow-up.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/graphql-vs-rest/api-ownership-discussion.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/graphql-vs-rest/graphql-performance-tradeoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/graphql-vs-rest/hybrid-api-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-burnout-before-it-happens/quiet-burnout-signals.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-burnout-before-it-happens/shared-recovery-and-ownership.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-burnout-before-it-happens/workload-visibility-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-toxic-rockstars/after-fix-quiet-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-toxic-rockstars/narrowing-the-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/handling-toxic-rockstars/repair-with-boundaries.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hexagonal-architecture-in-practice/ports-and-adapters-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hexagonal-architecture-in-practice/quiet-core-testing.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hexagonal-architecture-in-practice/refund-feature-before-lunch.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hiring-for-potential-vs-experience/capstone-signals-of-potential.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hiring-for-potential-vs-experience/coaching-in-good-soil.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/hiring-for-potential-vs-experience/interview-notes-pause.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-ai-changes-software-roles/adapting-in-real-terrain.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-ai-changes-software-roles/judgment-shift-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-ai-changes-software-roles/prototype-verification-lab.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-ai-changes-software-roles/roles-moving-through-new-terrain.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-teams-work-big-corp-startup-outsourcing/enterprise-alignment-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-teams-work-big-corp-startup-outsourcing/outsourcing-client-delivery.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-teams-work-big-corp-startup-outsourcing/startup-wide-ownership.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-be-a-kind-engineer/blameless-incident-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-be-a-kind-engineer/honest-feedback-conversation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-be-a-kind-engineer/kind-code-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-review-code-kindly/author-reading-comments.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-review-code-kindly/pair-review-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-review-code-kindly/review-culture-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-write-a-great-pull-request/pr-context.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-write-a-great-pull-request/review-queue.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-to-write-a-great-pull-request/self-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-trust-grows-in-ordinary-follow-through/ordinary-follow-through-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/how-trust-grows-in-ordinary-follow-through/small-commitment-delivered.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/human-feedback-loops-for-ai-work/evidence-review-loop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/kanban-vs-scrum-which-fits-better/cadence-and-flow-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/kanban-vs-scrum-which-fits-better/morning-intake-alignment.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/kanban-vs-scrum-which-fits-better/wip-bottleneck-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/keeping-ai-changes-small-enough-to-review/small-ai-change-review.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/keeping-architecture-decisions-small-enough-to-revisit/small-architecture-decision-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/keeping-checklists-close-to-the-work/checklist-near-work.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/keeping-data-contracts-small-enough-to-trust/small-data-contracts.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/keeping-meeting-notes-close-to-decisions/meeting-notes-decision-trace.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/layered-vs-vertical-slice-architecture/clear-parts-on-the-bench.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/layered-vs-vertical-slice-architecture/one-feature-one-workspace.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/layered-vs-vertical-slice-architecture/shared-only-when-earned.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-ba-planning-stakeholders-elicitation/monday-ba-planning-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-ba-planning-stakeholders-elicitation/stakeholder-priorities-workshop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-ba-planning-stakeholders-elicitation/warehouse-observation-walkthrough.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-business-analysis-value-needs-business-case/business-case-makes-options-visible.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-business-analysis-value-needs-business-case/watch-the-work-before-you-specify.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/lean-business-analysis-value-needs-business-case/what-decision-should-this-dashboard-improve.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-a-new-language-every-year/beginner-evening-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-a-new-language-every-year/communication-notes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-a-new-language-every-year/language-worldviews.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-to-say-no-as-a-developer/end-of-day-scope-request.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-to-say-no-as-a-developer/make-the-cut-line-visible.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/learning-to-say-no-as-a-developer/narrower-safer-plan.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/letting-ai-draft-the-boring-first-pass/ai-boring-first-pass.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/letting-ai-draft-while-humans-keep-the-map/ai-draft-human-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/letting-ai-speed-up-the-search-not-the-judgment/ai-search-human-judgment.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/loneliness-of-the-solo-developer/borrowed-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/loneliness-of-the-solo-developer/shutdown-ritual.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/loneliness-of-the-solo-developer/solitary-workspace.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/making-handoffs-easier-to-receive/handoff-context-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/making-handoffs-honest-about-what-is-unknown/honest-handoff-notes.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/making-interfaces-honest-about-system-limits/honest-system-limits-interface.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/making-interfaces-honest-about-system-limits/honest-ui-system-states.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/making-space-for-the-quiet-reviewer/quiet-reviewer-table.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/managing-dependencies-without-blame/visible-dependencies-no-blame.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/managing-up-communicating-with-non-technical-leadership/customer-impact-decision.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/managing-up-communicating-with-non-technical-leadership/release-board-readiness.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/managing-up-communicating-with-non-technical-leadership/translating-risk-into-options.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-engineers/mentoring-time-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-engineers/stretch-task-prototype-lab.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-engineers/trust-earned-recognition.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-junior-developers-effectively/growing-independence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-junior-developers-effectively/small-pr-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentoring-junior-developers-effectively/task-context-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentorship-vs-sponsorship/advocacy-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentorship-vs-sponsorship/mentorship-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentorship-vs-sponsorship/sponsor-speaks-in-calibration.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/mentorship-vs-sponsorship/sponsorship-evidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/micro-frontends-when-why-and-cost/independent-deploys.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/micro-frontends-when-why-and-cost/runtime-debugging.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/micro-frontends-when-why-and-cost/shared-release-window.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/minimum-viable-product-mvp-traps/operations-trust-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/minimum-viable-product-mvp-traps/overfilled-workshop-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/minimum-viable-product-mvp-traps/too-thin-prototype.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/monolith-to-microservices/distributed-tracing-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/monolith-to-microservices/modular-boundary-workshop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/monolith-to-microservices/premature-microservices-debugging.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/multimodal-ai-text-vision-and-audio/checkout-bug-report-analysis.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/multimodal-ai-text-vision-and-audio/human-review-and-evidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/multimodal-ai-text-vision-and-audio/multimodal-context-workflow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/myth-of-the-10x-developer/incident-path-notebook.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/myth-of-the-10x-developer/prevention-before-heroics.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/myth-of-the-10x-developer/teaching-debug-patterns.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/context-translation-shared-evidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/context-translation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/hidden-incentives-tradeoffs.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/hidden-incentives.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/prealignment-before-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/navigating-office-politics/prealignment-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/noticing-friction-before-it-becomes-blame/friction-before-blame.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/observability-as-a-design-choice/first-trace-thread.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/observability-at-scale/error-budget-before-another-release.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/observability-at-scale/three-screens-one-story.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/observability-at-scale/trace-id-brings-the-room-together.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/okrs-for-engineering-teams/evidence-key-results.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/okrs-for-engineering-teams/output-to-outcome-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/okrs-for-engineering-teams/planning-spreadsheet.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/okrs-for-engineering-teams/quarterly-check-in.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/onboarding-that-actually-helps-new-teammates/buddy-service-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/onboarding-that-actually-helps-new-teammates/first-morning-setup.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/onboarding-that-actually-helps-new-teammates/first-pr-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/over-managed-and-under-led/control-feels-productive.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/over-managed-and-under-led/quiet-horizon-in-the-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/over-managed-and-under-led/small-realignment-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/one-small-maker-test.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/research-circle-next-step.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/research-overload-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/reversible-choice-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/reversible-choice-matrix-v2.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/overcoming-analysis-paralysis/small-experiment-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pair-programming-love-it-or-hate-it/onboarding-pair-session.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pair-programming-love-it-or-hate-it/pairing-edge-case.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pair-programming-love-it-or-hate-it/remote-pairing-structure.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/performance-reviews-that-matter/calibration-evidence-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/performance-reviews-that-matter/follow-through-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/performance-reviews-that-matter/review-evidence-on-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ports-and-adapters/adapter-contract-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ports-and-adapters/before-after-core-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/ports-and-adapters/tangled-checkout-dependencies.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pre-mortem-thinking/pause-before-restarting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pre-mortem-thinking/prototype-failure-paths.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pre-mortem-thinking/quiet-risk-review-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pre-mortem-thinking/risk-review-in-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/ambiguous-request-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/clear-handoff-examples.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/context-intent-constraints-examples.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/feedback-improves-the-next-draft.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/feedback-loop-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/prompt-engineering-is-just-communication/missing-context-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/protecting-attention-in-a-busy-team/protected-team-attention.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-dont-push/commitments-before-chaos.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-dont-push/morning-handoff-courtyard.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-dont-push/see-the-user-first.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-request-that-reviewers-can-trust/explaining-the-safer-pattern.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-request-that-reviewers-can-trust/prototype-evidence-on-the-table.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/pull-request-that-reviewers-can-trust/reviewer-trust-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/01-arrival-road.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/02-team-line-up-slope.webp": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/03-team-on-the-move.webp": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/04-team-selfie-fresh.webp": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/05-midclimb-sweat-grin.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/06-teammate-resting.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/07-view-crescent-bay.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/08-view-ridgelines.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/10-summit-marker-972m.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/11-summit-facing-view.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/12-summit-pole-hero.webp": {
+      "width": 1350,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/13-summit-arms-wide.webp": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/14-summit-two-medals.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/15-summit-medal-closeup.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/17-gondola-reflection.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/18-team-tram-selfie.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/19-looking-up-from-water.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/20-dawn-infinity-pool.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/21-rest-on-sand.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/22-poolside-recline.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/23-night-medal-banquet.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/24-night-squirrel.webp": {
+      "width": 1012,
+      "height": 1800,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/summit-brings-new-energy.webp": {
+      "width": 1800,
+      "height": 1350,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/team-finds-its-pace.webp": {
+      "width": 1800,
+      "height": 1200,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-accumulation-on-the-trail/view-opens-over-nha-trang.webp": {
+      "width": 1800,
+      "height": 1012,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/quiet-skill-of-asking-for-help/help-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/rate-limiting-and-throttling/capacity-pressure-dashboard.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/rate-limiting-and-throttling/graceful-throttle-response.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/rate-limiting-and-throttling/request-flow-buckets.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reading-code-is-harder-than-writing-it/code-archaeology.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reading-code-is-harder-than-writing-it/tests-and-tracing.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reducing-hallucinations-in-llms/evaluation-set.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reducing-hallucinations-in-llms/grounded-answer-evidence-pipeline.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reducing-hallucinations-in-llms/retrieval-evidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reducing-hallucinations-in-llms/source-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/reducing-hallucinations-in-llms/verification-checks.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/refactoring-toward-a-clearer-core/clear-core-before-after.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/refactoring-toward-a-clearer-core/clearer-core-refactor-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-modeling-for-business-analysis/modeling-signals-at-the-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-modeling-for-business-analysis/prototype-bench-interfaces.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-modeling-for-business-analysis/shared-picture-demo.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-quality-traceability-solution-evaluation/pilot-rollout-counter-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-quality-traceability-solution-evaluation/signoff-promise-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/requirements-quality-traceability-solution-evaluation/traceability-matrix-links.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/resilience-in-distributed-systems/resilience-tax-on-the-big-screen.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/resilience-in-distributed-systems/retry-budget-and-idempotency-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/resilience-in-distributed-systems/trace-before-the-page-arrives.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrieval-augmented-generation-rag-basics/chunking-embedding-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrieval-augmented-generation-rag-basics/evaluation-source-freshness-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrieval-augmented-generation-rag-basics/refund-question-before-lunch.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrospectives-that-actually-cause-change/retro-board-after-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrospectives-that-actually-cause-change/single-experiment-owner.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/retrospectives-that-actually-cause-change/visible-follow-through.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/roadmap-meets-real-capacity/capacity-meets-roadmap.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/running-local-llms-for-privacy/internal-llm-team-workflow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/running-local-llms-for-privacy/local-llm-infrastructure-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/running-local-llms-for-privacy/private-prompt-local-workstation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/saga-pattern-for-distributed-transactions/coordination-flow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/saga-pattern-for-distributed-transactions/inconsistent-checkout.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/saga-pattern-for-distributed-transactions/saga-observability.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/scaling-the-database/database-first-bottleneck-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/scaling-the-database/read-replica-lag-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/scaling-the-database/shard-key-before-it-hardens.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sdlc-to-adlc-agentic-development/agent-orchestration-goal-setting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sdlc-to-adlc-agentic-development/human-checkpoint-before-deploy.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sdlc-to-adlc-agentic-development/reviewing-agent-output.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/se-to-technical-manager/code-asset-liability-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/se-to-technical-manager/delegation-safe-zone.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/se-to-technical-manager/multiplying-team-output.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/serverless-trade-offs-and-truths/evening-serverless-deploy.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/serverless-trade-offs-and-truths/serverless-boundary-mapping.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/serverless-trade-offs-and-truths/serverless-observability-cost-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/bounded-mesh-pilot.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/request-path-failure-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/rollout-slice.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/service-map-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/telemetry-evidence-board.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/service-mesh-do-you-need-it/telemetry-signals.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/shift-left-security/early-trust-boundary-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/shift-left-security/late-release-security-finding.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/shift-left-security/secure-defaults-and-guardrails.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/signals-or-messages/monday-direct-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/signals-or-messages/pantry-signal-decoding.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/signals-or-messages/weekend-rumination-cafe.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sitting-with-the-problem/holding-the-problem-open.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sitting-with-the-problem/incident-room-pause.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sitting-with-the-problem/resist-premature-closure.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/sitting-with-the-problem/trace-the-leak-first.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/software-measurement-estimation-practical-approach/metrics-close-to-the-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/software-measurement-estimation-practical-approach/planning-room-with-ranges.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/software-measurement-estimation-practical-approach/signals-before-release-day.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/structuring-code-feature-vs-layer/layer-feature-domain-tradeoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/structuring-code-feature-vs-layer/structure-decision-workshop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/structuring-code-feature-vs-layer/team-architecture-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-bdd-ddd-driven-development/behavior-workshop-alignment.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-bdd-ddd-driven-development/domain-modeling-whiteboard.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-bdd-ddd-driven-development/event-storming-wall.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-bdd-ddd-driven-development/example-mapping-cards.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-bdd-ddd-driven-development/feature-layer-workflow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-is-it-worth-the-time/code-review-tests.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-is-it-worth-the-time/mocking-boundaries.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/tdd-is-it-worth-the-time/refactoring-safety.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-calm-way-to-handle-scope-changes/calm-scope-change-tradeoff-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-culture-hidden-in-small-reviews/kind-review-comment-anatomy.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-culture-hidden-in-small-reviews/small-review-culture.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-first-time-i-broke-production/after-the-alert-goes-quiet.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-first-time-i-broke-production/quiet-desk-before-the-alert.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-first-time-i-broke-production/rollback-room-shared-screen.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-note-you-return-to-later/returned-notebook-note.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/commit-event-gap.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/order-event-gap.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/outbox-operational-signals.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/outbox-operations-dashboard.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/transactional-outbox-flow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-outbox-pattern/transactional-outbox-relay.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-patience-to-let-context-arrive/context-arriving-desk.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-quiet-cost-of-staying-vague/vague-notes-become-clear.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-quiet-discipline-of-finishing-properly/finishing-properly-desk.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-quiet-discipline-of-saying-not-yet/not-yet-release-checks.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-quiet-skill-of-asking-for-help-early/early-help-signal.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-relief-of-a-well-named-problem/well-named-problem-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-reviewer-as-a-future-reader/future-reader-code-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-small-relief-of-a-reversible-decision/reversible-decision-path.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-tech-transition/late-night-learning-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-tech-transition/old-strengths-new-language.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-tech-transition/steady-practice-builds-confidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/the-value-of-a-slower-first-answer/slower-first-answer-reflection.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/treating-ai-suggestions-as-draft-evidence/ai-draft-evidence-board.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/true-cost-of-microservices/event-states-need-repairable-language.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/true-cost-of-microservices/platform-burden-after-sundown.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/true-cost-of-microservices/release-calendar-turns-into-architecture.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/build-health-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/ci-fast-feedback-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/deploy-release-flag-rollout.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/early-merge-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/feature-flag-rollout.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/trunk-based-development/small-merges-to-trunk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/turning-review-evidence-into-team-memory/review-evidence-team-memory.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/turning-unclear-work-into-shared-notes/shared-notes-clarity-workshop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/using-ai-without-outsourcing-judgment/ai-judgment-review-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/value-of-a-boring-tech-stack/maintainability-onboarding-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/value-of-a-boring-tech-stack/midnight-reliability-debug.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/value-of-a-boring-tech-stack/quiet-release-morning.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/chunking-metadata-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/chunks-with-source-metadata.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/retrieval-evaluation-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/retrieval-quality-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/semantic-search-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vector-databases-explained/semantic-vector-space.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vision-without-craft/kickoff-question-reality-check.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vision-without-craft/menu-meets-the-stove.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/vision-without-craft/staying-close-to-the-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/what-ai-cannot-know-from-the-prompt-alone/prompt-context-gap-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/what-calm-ownership-looks-like-in-practice/calm-ownership-handoff.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/what-thirty-days-of-small-notes-can-teach/thirty-days-small-notes.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-an-ai-answer-needs-a-test/ai-claim-before-the-test.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-an-ai-answer-needs-a-test/evidence-lives-at-the-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-an-ai-answer-needs-a-test/shared-knowledge-after-the-demo.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-boundaries-need-examples-more-than-names/boundary-examples-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-progress-feels-like-removing-weight/removing-weight-from-work.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-silence-in-a-team-becomes-a-signal/hesitation-before-speaking.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-silence-in-a-team-becomes-a-signal/silence-as-team-signal.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-to-walk-away-from-a-project/last-honest-repair-attempt.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-to-walk-away-from-a-project/late-office-stale-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/when-to-walk-away-from-a-project/reflection-before-goodbye.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-culture-fit-is-often-a-trap/after-the-interview-terrace.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-culture-fit-is-often-a-trap/evidence-over-vibes-studio.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-culture-fit-is-often-a-trap/question-the-patterns-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-good-teams-make-risk-visible-early/early-risk-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-love-writing-documentation/practical-doc-artifacts.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-love-writing-documentation/release-context-note.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-love-writing-documentation/team-memory-sharing.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-stopped-writing-perfect-code/late-night-overpolish.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-stopped-writing-perfect-code/reviewable-change-pairing.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-i-stopped-writing-perfect-code/shared-logic-conversation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-preparation-often-looks-invisible/crossed-out-lines-before-the-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-preparation-often-looks-invisible/the-outcome-people-remember.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-preparation-often-looks-invisible/workbench-before-the-demo.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-quiet-consistency-compounds/quiet-consistency-compounds.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-side-projects-matter/after-hours-side-project.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-side-projects-matter/end-to-end-quiet-confidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/why-side-projects-matter/personal-itch-prototype-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/wishjar-loi-chuc-hay-cho-moi-dip/library-and-share-card.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/wishjar-loi-chuc-hay-cho-moi-dip/shake-the-jar-and-pick-who-it-is-for.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-big-corp/design-doc-alignment-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-big-corp/planning-hierarchy-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-big-corp/release-readiness-gates.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-startup/ambiguity-into-next-bet.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-startup/small-to-mid-transition.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-a-startup/wide-and-shallow-many-hats.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-outsourcing-software-services/scope-change-request-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-outsourcing-software-services/time-zone-delivery-sync.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/working-in-outsourcing-software-services/trusted-advisor-handover.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/writing-good-acceptance-criteria/edge-case-branch-mapping.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/writing-good-acceptance-criteria/observable-behavior-cards.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/writing-good-acceptance-criteria/review-scope-evidence-check.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/writing-next-steps-that-actually-help/helpful-next-steps-board.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "blogs/writing-status-updates-people-can-act-on/actionable-status-update.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/activities/desk-working.webp": {
+      "width": 5568,
+      "height": 3712,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/best-rookie.webp": {
+      "width": 4000,
+      "height": 6000,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/primedata-award.webp": {
+      "width": 2904,
+      "height": 2178,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/splus-certificate.webp": {
+      "width": 3024,
+      "height": 3024,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/trekking-penang-hill.webp": {
+      "width": 1078,
+      "height": 728,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/uprace-323km-certificate.webp": {
+      "width": 1550,
+      "height": 1031,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/awards/uprace-medals.webp": {
+      "width": 2268,
+      "height": 4032,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/certificates/compliance-refresh-training.webp": {
+      "width": 1772,
+      "height": 928,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/certificates/cybersecurity-refresh-training.webp": {
+      "width": 1772,
+      "height": 928,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/certificates/scoreboard.webp": {
+      "width": 3024,
+      "height": 4032,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/certificates/tester-certificate.webp": {
+      "width": 4032,
+      "height": 3024,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/certificates/very-good-degree.webp": {
+      "width": 1536,
+      "height": 2048,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/ComplianceRefreshTraining.webp": {
+      "width": 1772,
+      "height": 928,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/CybersecurityRefreshTraining.webp": {
+      "width": 1772,
+      "height": 928,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/cert.webp": {
+      "width": 4032,
+      "height": 3024,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/cert_verygood.webp": {
+      "width": 1536,
+      "height": 2048,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/medal_uprace.webp": {
+      "width": 2268,
+      "height": 4032,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/scoreboard.webp": {
+      "width": 3024,
+      "height": 4032,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/trekking_penang_hill.webp": {
+      "width": 1078,
+      "height": 728,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/photos/uprace_cert.webp": {
+      "width": 1550,
+      "height": 1031,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/projects/chess-games.webp": {
+      "width": 993,
+      "height": 764,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/projects/drone-development.webp": {
+      "width": 2752,
+      "height": 2064,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/projects/drone-team.webp": {
+      "width": 4032,
+      "height": 3024,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/projects/essay-group.webp": {
+      "width": 4032,
+      "height": 3024,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "gallery/projects/wat-overview.webp": {
+      "width": 2580,
+      "height": 1394,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/a-reading-system/explaining-the-book.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/a-reading-system/highlight-review-pipeline.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/a-reading-system/library-as-garden.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ai-reduces-the-information-privilege/framing-better-questions.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ai-reduces-the-information-privilege/open-knowledge-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/anchoring-on-tool-capability-limits-the-mind/loose-tools-first-principles.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/anchoring-on-tool-capability-limits-the-mind/mind-bandwidth-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/articulation-skill/gaps-visible-on-page.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/articulation-skill/page-demands-precision.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/atomic-habits-james-clear/environment-makes-the-first-step-easier.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/atomic-habits-james-clear/one-small-vote-at-the-end-of-day.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/atomic-habits-james-clear/running-shoes-at-the-door.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bao-hiem-dung-va-du/making-risks-visible.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bao-hiem-dung-va-du/protection-layers-within-budget.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bao-hiem-dung-va-du/reading-the-policy-carefully.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bat-gioi-sa-tang-bach-long-ma-nhung-vai-tham-lang-trong-team/different-roles-carry-the-road.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bat-gioi-sa-tang-bach-long-ma-nhung-vai-tham-lang-trong-team/infrastructure-carries-the-visible-result.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bat-gioi-sa-tang-bach-long-ma-nhung-vai-tham-lang-trong-team/steady-work-grows-deeper-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh/contract-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh/deposit-pressure.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh/paperwork-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-thoi-quen-hieu-qua-stephen-covey/choosing-priority-over-urgency.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-thoi-quen-hieu-qua-stephen-covey/listening-before-responding.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/bay-thoi-quen-hieu-qua-stephen-covey/renewing-energy-at-dusk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/be-mindful-of-what-you-put-into-your-bucket/clear-water-before-noisy-inputs.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/be-mindful-of-what-you-put-into-your-bucket/daily-bucket-beside-growing-tree.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/binh-phap-nhin-thau-con-nguoi/boundaries-with-dignity.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/binh-phap-nhin-thau-con-nguoi/pause-before-reply.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet/planning-repairs-before-moving.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet/reviewing-loan-and-fees.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet/whole-home-budget-view.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/choice-or-fate/chance-cafe-conversation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/choice-or-fate/next-step-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/choice-or-fate/steady-review-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chon-vi-tri-va-quy-hoach-khi-mua-nha/evening-access-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chon-vi-tri-va-quy-hoach-khi-mua-nha/planning-documents.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chon-vi-tri-va-quy-hoach-khi-mua-nha/rainy-drainage-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chung-cu-vs-nha-dat-va-mua-nha-du-an/apartment-management-rhythm.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chung-cu-vs-nha-dat-va-mua-nha-du-an/landed-house-alley-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/chung-cu-vs-nha-dat-va-mua-nha-du-an/off-plan-legal-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/code-run-on-people/decision-record-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/code-run-on-people/intent-layer-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/completeness-learning-bias/conversation-project-new-route.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/completeness-learning-bias/many-paths-same-truth.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/complexity-is-inevitable-simplicity-is-sustainable/growth-and-clarity-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/complexity-is-inevitable-simplicity-is-sustainable/quiet-life-refactor.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/complexity-is-inevitable-simplicity-is-sustainable/temporary-fix-compound-interest.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/feedback-with-dignity.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/feedback-without-humiliation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/leaving-the-next-conversation-open.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/listening-before-answering.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/listening-before-making-yourself-center.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dac-nhan-tam-dale-carnegie/respect-after-disagreement.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dau-tu-cho-nguoi-moi-bat-dau/financial-foundation-on-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dau-tu-cho-nguoi-moi-bat-dau/regular-contribution-review-rhythm.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dau-tu-cho-nguoi-moi-bat-dau/sorting-money-by-time-horizon.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dealing-with-people-you-dislike/different-ground-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dealing-with-people-you-dislike/quiet-competence-reflection.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dealing-with-people-you-dislike/walk-past-office-noise.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/different-purposes-of-writing/writing-to-attend-window-nook.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/different-purposes-of-writing/writing-to-transfer-cards.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dinh-gia-va-thuong-luong-gia-mua-nha/checking-condition-and-legal-signals.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dinh-gia-va-thuong-luong-gia-mua-nha/comparing-market-evidence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dinh-gia-va-thuong-luong-gia-mua-nha/holding-the-line-in-negotiation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/doc-ban-ve-thiet-ke-nha-danh-gia-chat-luong/floor-plan-reading.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/doc-ban-ve-thiet-ke-nha-danh-gia-chat-luong/rainy-drainage-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/doc-ban-ve-thiet-ke-nha-danh-gia-chat-luong/structural-crack-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dreamers-doers-and-grit/first-step-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dreamers-doers-and-grit/returning-through-the-middle.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dreamers-doers-and-grit/small-habit-before-the-day.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dung-bao-gio-di-an-mot-minh-keith-ferrazzi/follow-up-keeps-the-thread-warm.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dung-bao-gio-di-an-mot-minh-keith-ferrazzi/shared-context-before-the-ask.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/dung-bao-gio-di-an-mot-minh-keith-ferrazzi/showing-up-where-the-work-is-seen.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/duong-tang-giu-vision-va-trao-quyen/direction-and-delegated-routes.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/duong-tang-giu-vision-va-trao-quyen/keep-direction-in-the-roadmap-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/duong-tang-giu-vision-va-trao-quyen/matching-work-to-real-strengths.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/duong-tang-giu-vision-va-trao-quyen/trust-without-hovering-during-incident.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/echology-check/ai-draft-review-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/echology-check/ecosystem-map-on-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/echology-check/quiet-choice-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/feel-the-sensation/naming-the-inner-compass.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/feel-the-sensation/settling-open-loops.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/forgiveness-is-for-you/boundary-without-reopening-the-door.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/forgiveness-is-for-you/setting-down-the-weight.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/forgiveness-is-for-you/small-practice-of-release.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giai-ma-tam-tri-kiem-soat-cam-xuc-david-eagleman/desk-memory-becomes-interface.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giai-ma-tam-tri-kiem-soat-cam-xuc-david-eagleman/new-signal-prototype-feedback.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giai-ma-tam-tri-kiem-soat-cam-xuc-david-eagleman/quiet-reset-after-feedback.webp": {
+      "width": 1672,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giu-tien-trong-tui-cach-de-giau/pause-before-the-upgrade.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giu-tien-trong-tui-cach-de-giau/protect-money-before-daily-negotiation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giu-tien-trong-tui-cach-de-giau/visible-spending-leaks.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi/humane-feedback-needs-clear-standards.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi/structure-carries-the-growing-team.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi/trust-builds-before-the-process.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/half-light-half-shadow/calm-boundary-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/half-light-half-shadow/warmth-and-edge-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/half-light-half-shadow/watchful-presence-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/hanh-phuc-nhan-vien-den-tu-ket-qua/activity-without-progress.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/hanh-phuc-nhan-vien-den-tu-ket-qua/goal-result-progress-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/hanh-phuc-nhan-vien-den-tu-ket-qua/why-before-what.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/healthy-disagreement/question-in-design-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/healthy-disagreement/shared-map-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/how-i-write-notes/connecting-notes-in-vault.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/how-i-write-notes/knowledge-vault-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/how-people-actually-work/defensiveness-after-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/how-people-actually-work/feeling-behind-facts.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/how-people-actually-work/pause-before-reply.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/human-vs-ai-brain-elasticity/flexible-learning-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/human-vs-ai-brain-elasticity/memory-becomes-gesture.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/indecisiveness/pros-cons-stalemate.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/indecisiveness/start-walking-choice.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/inductive-and-deductive-thinking/character-shows-up-in-small-actions.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/inductive-and-deductive-thinking/testing-the-market-in-small-batches.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/inductive-and-deductive-thinking/two-engines-in-one-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/know-your-work-rights/benefits-gap-planning.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/know-your-work-rights/exit-handover.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/know-your-work-rights/salary-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-chu-su-nghiep-bien-cong-viec-thanh-be-phong/career-value-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-chu-su-nghiep-bien-cong-viec-thanh-be-phong/work-becomes-career-evidence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-phat-va-suc-mua/making-costs-visible.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-phat-va-suc-mua/protective-money-layers.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-phat-va-suc-mua/time-and-compounding-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-viec-bang-cai-tam-va-su-chu-dong/frustration-turned-into-learning.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-viec-bang-cai-tam-va-su-chu-dong/moving-unclear-work-forward.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lam-viec-bang-cai-tam-va-su-chu-dong/trust-before-bigger-responsibility.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lap-ngan-sach-lam-chu-dong-tien/monthly-money-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lap-ngan-sach-lam-chu-dong-tien/review-and-adjust-rhythm.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/lap-ngan-sach-lam-chu-dong-tien/separate-money-purposes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/letter-to-my-20s/ordinary-days-reflection.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/letter-to-my-20s/quiet-letter-to-younger-self.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/life-running-digital-engine/first-screen-rule-engine.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/life-running-digital-engine/opportunity-backlog.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/life-running-digital-engine/routine-reflection-cadence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/luu-bi-nhan-tri-noi-cong-so/clear-standards-stay-kind-face-to-face.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/luu-bi-nhan-tri-noi-cong-so/humility-makes-room-for-stronger-voices.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/luu-bi-nhan-tri-noi-cong-so/private-conversation-after-the-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ly-thuyet-tro-choi-tran-phach-ham/mapping-incentives-at-work.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ly-thuyet-tro-choi-tran-phach-ham/marketplace-trust-tradeoffs.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ly-thuyet-tro-choi-tran-phach-ham/repeated-cooperation-trust.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/meaning-is-in-the-living/choosing-the-small-trip.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/meaning-is-in-the-living/dinner-with-work-aside.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/meaning-is-in-the-living/sunset-walk-after-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/modal-thinking/decision-mode-evidence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/modal-thinking/execution-mode-follow-through.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/mua-nha-nhung-dieu-can-biet/first-plan-before-viewing.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/mua-nha-nhung-dieu-can-biet/viewing-the-tradeoffs.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/mua-xe-lan-dau-chi-phi-va-quyet-dinh/fitting-the-car-into-a-normal-month.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/mua-xe-lan-dau-chi-phi-va-quyet-dinh/holding-the-line-in-the-showroom.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/mua-xe-lan-dau-chi-phi-va-quyet-dinh/seeing-the-whole-cost-before-the-keys.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-gia-kim-paulo-coelho/crystal-shop-ordinary-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-gia-kim-paulo-coelho/office-map-restlessness.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-gia-kim-paulo-coelho/returning-with-different-eyes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-khong-doi-chuc-danh/influence-before-title.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-khong-doi-chuc-danh/leading-from-the-middle.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-khong-doi-chuc-danh/morning-influence-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-ngang/best-idea-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-ngang/peer-pressure-map.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-ngang/shared-standard-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-nguoc/options-not-only-problems.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-nguoc/self-leadership-before-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-nguoc/trusted-under-pressure.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-xuoi/rewarding-good-behavior.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-xuoi/seeing-people-closely.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nha-lanh-dao-360-lanh-dao-xuoi/supported-stretch-assignment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nhin-thau-nhan-tinh-su-kho-khan-trong-moi-quan-he-ban-be/boundaries-with-care.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nhin-thau-nhan-tinh-su-kho-khan-trong-moi-quan-he-ban-be/quiet-distance-at-cafe.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nhung-cau-noi-nhat-duoc-tren-duong/collected-lines-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/nhung-cau-noi-nhat-duoc-tren-duong/pause-before-reply.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/perfect-tools-syndrome/make-most-of-existing-tool.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/perfect-tools-syndrome/tool-search-fatigue-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phap-ly-bat-dong-san-nhung-dieu-can-biet/co-owner-notary-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phap-ly-bat-dong-san-nhung-dieu-can-biet/document-check-before-deposit.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phap-ly-bat-dong-san-nhung-dieu-can-biet/mortgage-status-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phong-thuy-mua-nha-tieu-chi-can-biet/entrance-privacy-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phong-thuy-mua-nha-tieu-chi-can-biet/layout-routine-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/phong-thuy-mua-nha-tieu-chi-can-biet/light-air-orientation-check.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/play-the-game/first-touch-on-the-field.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/play-the-game/warm-up-before-the-match.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programmable-self/mindos-components-board.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programmable-self/reflection-reliability-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programmable-self/trusting-the-system-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programming-abstractions/abstraction-bet-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programming-abstractions/comprehension-cost-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programming-beacons/code-cue-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/programming-beacons/quiet-comment-for-next-reader.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/purpose-of-highlights/asterisk-follow-up-cards.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/purpose-of-highlights/resonance-reading-window.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/questions-before-marriage/conversation-map-at-evening-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/questions-before-marriage/home-rules-after-dinner.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/questions-before-marriage/shared-money-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quiet-rules-for-moving-through-the-world/quiet-business-trip-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quiet-rules-for-moving-through-the-world/quiet-rules-at-the-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quiet-rules-for-moving-through-the-world/soft-heart-clear-boundary.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-khan-cap-tu-a-den-z/emergency-buffer-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-khan-cap-tu-a-den-z/monthly-cost-cards.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-khan-cap-tu-a-den-z/separate-emergency-drawer.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-nhan-thay-gi-o-ban/growth-checklist-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-nhan-thay-gi-o-ban/honest-mentor-conversation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-nhan-thay-gi-o-ban/quiet-progress-update.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-trinh-mua-nha-tu-a-den-z/budget-map-before-viewing.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-trinh-mua-nha-tu-a-den-z/contract-handover-checklist.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/quy-trinh-mua-nha-tu-a-den-z/due-diligence-before-deposit.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/reading-is-catching-balls/active-reading-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/reading-is-catching-balls/calibrated-catch-practice.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/recognizable-patterns-of-valuable-thoughts/noticing-the-loop.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/recognizable-patterns-of-valuable-thoughts/thought-becomes-next-step.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/roads-to-c-level/commercial-ownership-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/roads-to-c-level/evidence-before-the-chair.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/roads-to-c-level/trusted-decision-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/salary-is-seed-capital/after-hours-venture-build.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/salary-is-seed-capital/lifestyle-gap-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/salary-is-seed-capital/salary-as-seed-capital-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/same-facts-different-story/higher-floor-city-perspective.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/same-facts-different-story/opposite-chairs-same-table.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/same-facts-different-story/reframing-after-the-bug.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/sense/action-before-sense.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/sense/preverbal-signal-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/seven-laws-of-doing-great-things/earned-trust-roundtable.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/seven-laws-of-doing-great-things/money-as-fuel-for-people.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/seven-laws-of-doing-great-things/quiet-preparation-before-the-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/software-engineer-career-path/career-map-at-the-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/software-engineer-career-path/quiet-growth-cadence.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/software-engineer-career-path/scope-grows-beyond-tasks.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/software-engineering-fatigue/abstraction-blocks-at-night.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/software-engineering-fatigue/lifting-the-layered-block.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/solitude-of-great-minds/chosen-solitude.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/solitude-of-great-minds/open-gate.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/solitude-of-great-minds/steady-boundaries.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/song-nhieu-vai-va-thay-doi-toan-dien/morning-roles-before-coffee.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/song-nhieu-vai-va-thay-doi-toan-dien/quiet-self-check-recovery.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/song-nhieu-vai-va-thay-doi-toan-dien/whole-life-change-cost.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/start-new-behaviors-in-boring-easy-mode/leave-some-want-for-tomorrow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/start-new-behaviors-in-boring-easy-mode/small-quota-evening-practice.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/su-ro-rang-la-mot-dang-noi-luc/calm-clarity-conversation.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/su-ro-rang-la-mot-dang-noi-luc/clear-expectation-courtyard-checkin.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/su-ro-rang-la-mot-dang-noi-luc/small-clarity-after-the-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tai-chinh-theo-do-tuoi/forties-retirement-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tai-chinh-theo-do-tuoi/thirties-family-cash-flow.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tai-chinh-theo-do-tuoi/twenties-foundation-plan.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-hanh-vi-katy-milkman/better-routines-feel-normal-together.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-hanh-vi-katy-milkman/fresh-start-routine-reset.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-hanh-vi-katy-milkman/habit-can-travel-beyond-one-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-hanh-vi-katy-milkman/small-cues-ready-before-the-moment.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-toi-pham-phac-thao-chan-dung-ke-pham-toi-diep-hong-vu/careful-judgment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-toi-pham-phac-thao-chan-dung-ke-pham-toi-diep-hong-vu/early-environment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-hoc-toi-pham-phac-thao-chan-dung-ke-pham-toi-diep-hong-vu/small-clues-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-mua-nha-tranh-bay-nguoi-ban/overnight-evidence-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-mua-nha-tranh-bay-nguoi-ban/sales-pressure-pause.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tam-ly-mua-nha-tranh-bay-nguoi-ban/structured-decision-before-viewing.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/evidence-and-open-risk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/evidence-before-the-big-promise.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/small-promise-kept.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/small-promises-progress-note.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/tradeoffs-left-visible.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-niem-tin-khong-phai-tao-ao-giac/visible-trade-offs-roundtable.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/clear-rules-lighten-decisions.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/clear-rules-lighten-the-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/clear-standards-and-feedback-checklist.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/human-check-in-after-the-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/matching-roles-and-logistics.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/operations-handoff-and-flow.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tao-thao-phap-tri-trong-van-phong/when-monitoring-overrides-trust.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tay-du-ky-nhu-mot-project-team-di-qua-81-kiep-nan/quiet-operating-base-keeps-the-road-moving.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tay-du-ky-nhu-mot-project-team-di-qua-81-kiep-nan/rest-and-reset-through-the-hard-stretch.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tay-du-ky-nhu-mot-project-team-di-qua-81-kiep-nan/shared-mission-needs-different-strengths.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai/clean-congratulations-in-a-bigger-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai/stronger-companions-raise-the-room.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thay-nguoi-khac-thanh-cong-ma-long-minh-khong-hep-lai/turn-comparison-into-study.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-48-laws-of-power-robert-greene/quiet-timing-and-options.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-48-laws-of-power-robert-greene/reading-the-room-before-speaking.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-48-laws-of-power-robert-greene/trust-without-blindness.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-approval-race/fifteen-quiet-minutes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-approval-race/private-progress-routine.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-approval-race/quiet-desk-after-the-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-cost-of-delayed-action/delayed-task-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-cost-of-delayed-action/token-action-start.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-foundation-comes-first/foundation-built-bottom-up.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-foundation-comes-first/hard-feedback-becomes-skill.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-foundation-comes-first/quiet-runway-after-hours.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-heuristics-for-what-to-do-now/listening-for-the-next-signal.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-heuristics-for-what-to-do-now/quiet-dream-map.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-master-who-plays-the-fool/cards-in-reserve.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-master-who-plays-the-fool/half-beat-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-master-who-plays-the-fool/open-door-optionality.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-monkey-eight-hours-and-unquestioned-rules/ai-workload-after-hours.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-monkey-eight-hours-and-unquestioned-rules/inherited-rules-at-the-shelf.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-monkey-eight-hours-and-unquestioned-rules/returned-time-after-work.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-old-man-who-lost-his-horse/ordinary-presence-at-the-table.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-old-man-who-lost-his-horse/pause-before-the-verdict.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-old-man-who-lost-his-horse/returning-horses-at-the-gate.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-physics-laws-of-life/first-push-inertia.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-physics-laws-of-life/goldilocks-challenge-reach.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-physics-laws-of-life/maintenance-against-entropy.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-art-of-letting-go/different-pace-conversation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-art-of-letting-go/open-hand-keepsakes.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-art-of-letting-go/quiet-desk-after-meeting.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-engineering-behind-bonbons-500k-round/bonbon-500k-pre-seed-key-visual.webp": {
+      "width": 1536,
+      "height": 864,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-engineering-behind-bonbons-500k-round/bonbon-founding-team.webp": {
+      "width": 1420,
+      "height": 941,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-engineering-behind-bonbons-500k-round/tasco-foundry-wash3000-demo-day.webp": {
+      "width": 2048,
+      "height": 1368,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-quiet-engineering-behind-bonbons-500k-round/tasco-mobility-ecosystem.webp": {
+      "width": 2048,
+      "height": 1365,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-space-between-feeling-and-doing/composure-in-the-meeting-room.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-space-between-feeling-and-doing/desk-pause-before-reply.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-space-between-feeling-and-doing/widening-the-space-by-the-window.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-trap-of-information-consumption/consumption-loop-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-trap-of-information-consumption/productive-procrastination-desk.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-trap-of-information-consumption/small-practice-start.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-visual-mba-jason-barron/business-system-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-visual-mba-jason-barron/feedback-loop-operations.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-visual-mba-jason-barron/unit-economics-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-world-is-flat-thomas-friedman/global-work-crosses-borders.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-world-is-flat-thomas-friedman/language-and-infrastructure-foundation.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/the-world-is-flat-thomas-friedman/quiet-preparation-for-wider-opportunity.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/things-no-one-teaches-you/boundary-conversation-pause.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/things-no-one-teaches-you/observe-before-speaking.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/things-no-one-teaches-you/quiet-patterns-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinh-vuong-tai-chinh-de-tien-lam-viec-cho-ban/money-map-on-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinh-vuong-tai-chinh-de-tien-lam-viec-cho-ban/patient-compounding-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/think-and-grow-rich-napoleon-hill/plan-before-request.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/think-and-grow-rich-napoleon-hill/self-audit-evening.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/think-and-grow-rich-napoleon-hill/written-plan-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-and-doing-rhythm/action-feedback-loop.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-and-doing-rhythm/thoughts-ahead-of-hands.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-excuses/reality-tests-the-idea.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-excuses/thinking-as-diligence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-fast-and-slow-tu-duy-nhanh-va-cham/checklist-outside-view.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-fast-and-slow-tu-duy-nhanh-va-cham/independent-notes-before-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thinking-fast-and-slow-tu-duy-nhanh-va-cham/second-pass-code-review.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thoat-no-thong-minh/debt-inventory-on-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thoat-no-thong-minh/post-debt-review-rhythm.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thoat-no-thong-minh/repayment-paths-cafe.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thu-chap-pha-hoc-ma-khong-mac-ket/beliefs-in-context.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thu-chap-pha-hoc-ma-khong-mac-ket/practice-over-inputs.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/thu-chap-pha-hoc-ma-khong-mac-ket/process-decrypt-ai-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tien-bac-trong-gia-dinh/calm-budget-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tien-bac-trong-gia-dinh/shared-and-personal-funds.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tien-bac-trong-gia-dinh/teaching-money-by-example.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-ngo-khong-nhan-tai-10x-va-vong-kim-co/boundaries-keep-talent-usable.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-ngo-khong-nhan-tai-10x-va-vong-kim-co/incident-room-turns-to-one-engineer.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-ngo-khong-nhan-tai-10x-va-vong-kim-co/talent-with-guardrails.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-ngo-khong-nhan-tai-10x-va-vong-kim-co/turning-expertise-into-team-capability.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-trong-nguoi-khac-soi-lai-minh-truoc-khi-phan-xet/feedback-with-respect.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-trong-nguoi-khac-soi-lai-minh-truoc-khi-phan-xet/pause-before-conclusion.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/ton-trong-nguoi-khac-soi-lai-minh-truoc-khi-phan-xet/self-check-after-meeting.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tranh-bay-lua-dao-dau-tu/evidence-before-more-money.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tranh-bay-lua-dao-dau-tu/risk-review-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tranh-bay-lua-dao-dau-tu/trusted-referral-pause.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tri-tue-can-duc-hanh/measured-workstation-perspective.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tri-tue-can-duc-hanh/pause-before-a-sharp-comment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tri-tue-can-duc-hanh/reading-signals-with-restraint.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/truoc-khi-cham-chi-hon-hay-chon-huong-co-don-bay/building-reusable-skill-assets.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/truoc-khi-cham-chi-hon-hay-chon-huong-co-don-bay/late-workday-direction-check.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/truoc-khi-cham-chi-hon-hay-chon-huong-co-don-bay/optionality-learning-and-experiments.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/trust/boundary-before-decision.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/trust/stable-basis-for-trust.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/causal-loop-real-bottleneck.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/delayed-feedback-buffer.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/delayed-feedback-builds-under-the-surface.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/mapping-the-real-bottleneck.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/small-leverage-changes-behavior.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/tu-duy-he-thong-trong-cong-viec-steven-schuster/small-leverage-feedback-loop-v2.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/vay-ngan-hang-mua-nha-don-bay-thong-minh/comparing-loan-terms-carefully.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/vay-ngan-hang-mua-nha-don-bay-thong-minh/real-budget-before-the-loan.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/vay-ngan-hang-mua-nha-don-bay-thong-minh/stress-test-before-commitment.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/vocabulary-as-api-for-second-brain/precise-terms-thinking-dimensions.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/vocabulary-as-api-for-second-brain/vocabulary-wiring-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/wedding-prep-for-grooms/family-meeting-offering-table.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/wedding-prep-for-grooms/wedding-budget-planning-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/wedding-prep-for-grooms/wedding-day-logistics-check.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/what-if-i-found-a-startup/builder-first-project-review.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/what-if-i-found-a-startup/glory-list-communication-rhythm.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/what-if-i-found-a-startup/mission-culture-table.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/why-taking-notes/forgotten-note-clutter.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/why-taking-notes/future-self-handoff.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/work-messages-aggressive-bias/pause-before-reply.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/work-messages-aggressive-bias/tone-without-context.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/work-messages-aggressive-bias/tone-without-voice.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/write-to-attend/processing-fleeting-notes.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/write-to-attend/writing-as-presence.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/write-to-understand-and-transfer/future-self-transfer.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/write-to-understand-and-transfer/gaps-on-the-page.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/you-are-not-a-machine/protected-white-space-evening.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/you-are-not-a-machine/real-rest-phone-away.webp": {
+      "width": 1440,
+      "height": 960,
+      "widths": [
+        480,
+        800
+      ]
+    },
+    "notes/you-are-not-a-machine/unscheduled-hour-at-desk.webp": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        480,
+        800
+      ]
+    }
+  }
 }

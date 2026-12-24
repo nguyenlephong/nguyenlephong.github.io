@@ -6,37 +6,29 @@ import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs
 
 const localeRoot = "src/app/[locale]";
 const expectedRoutes = [
-  "about/opengraph-image.tsx",
   "about/page.tsx",
   "apps/english/page.tsx",
-  "apps/opengraph-image.tsx",
   "apps/page.tsx",
   "blog/[category]/[slug]/page.tsx",
-  "blog/[category]/opengraph-image.tsx",
   "blog/[category]/page.tsx",
   "blog/feed.xml/route.ts",
-  "blog/opengraph-image.tsx",
   "blog/page.tsx",
   "blog/page/[page]/page.tsx",
   "blog/series/[series]/page.tsx",
   "blog/series/[series]/page/[page]/page.tsx",
-  "gallery/opengraph-image.tsx",
   "gallery/page.tsx",
   "notes/[slug]/page.tsx",
   "notes/feed.xml/route.ts",
-  "notes/opengraph-image.tsx",
   "notes/page.tsx",
   "notes/page/[page]/page.tsx",
   "notes/topics/[topic]/page.tsx",
   "notes/topics/[topic]/page/[page]/page.tsx",
   "offline/page.tsx",
-  "opengraph-image.tsx",
   "page.tsx",
   "search/blog.json/route.ts",
   "search/notes.json/route.ts",
   "sitemap/page.tsx",
   "studio/[module]/page.tsx",
-  "studio/opengraph-image.tsx",
   "studio/page.tsx"
 ].sort();
 
@@ -61,7 +53,7 @@ function routePath(path) {
 test("localized route groups preserve the complete unique URL inventory", () => {
   const sourceEntries = walk(localeRoot)
     .map(localPath)
-    .filter((path) => /(?:page|route|opengraph-image)\.(?:ts|tsx)$/.test(path));
+    .filter((path) => /(?:page|route)\.(?:ts|tsx)$/.test(path));
   const normalizedRoutes = sourceEntries.map(routePath).sort();
 
   assert.deepEqual(normalizedRoutes, expectedRoutes);

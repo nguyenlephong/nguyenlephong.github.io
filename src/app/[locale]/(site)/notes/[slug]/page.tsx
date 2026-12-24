@@ -33,10 +33,10 @@ import {
   FALLBACK_TOPIC_COLOR
 } from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
-import { getRelatedNotes } from "@/lib/notes/related";
+import { rankRelated } from "@/lib/content/related";
 import type { NoteMeta } from "@/lib/notes/types";
 import { resolveNoteAuthorIdentity } from "@/lib/notes/authorship";
-import { noteOgImageUrl } from "@/lib/og/static-images";
+import { noteCoverUrl } from "@/lib/og/article-cover";
 import BlogContent from "@/components/article/BlogContent";
 import BlogToc from "@/components/article/BlogToc";
 import ArticleReaderTools from "@/components/article/ArticleReaderTools";
@@ -84,7 +84,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     canonicalLocale,
     contentLocales,
     hasLocalizedContent,
-    imageUrl: noteOgImageUrl(slug),
     authors: profileUrl ? [profileUrl] : undefined
   });
 }
@@ -134,7 +133,6 @@ export default async function NotePage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "Pages.notes" });
   const tReader = await getTranslations({ locale, namespace: "ReaderTools" });
   const canonical = canonicalFor(canonicalLocale, `/notes/${slug}`);
-  const imageUrl = noteOgImageUrl(slug);
   const outline = buildArticleOutline(note.html);
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS;
   const share = {
@@ -171,7 +169,7 @@ export default async function NotePage({ params }: Props) {
     )
   );
   const relatedNotes = currentMeta
-    ? getRelatedNotes(currentMeta, visibleNotes, 5, adjacentSlugs)
+    ? rankRelated(currentMeta, visibleNotes, { exclude: adjacentSlugs })
     : [];
   const relatedItems = relatedNotes.map((related) => ({
     href: `/notes/${related.slug}`,
@@ -243,7 +241,7 @@ export default async function NotePage({ params }: Props) {
     description,
     inLanguage: canonicalLocale,
     url: canonical,
-    image: imageUrl,
+    image: noteCoverUrl(slug),
     mainEntityOfPage: canonical,
     datePublished: note.date,
     dateModified: note.updated ?? note.date,

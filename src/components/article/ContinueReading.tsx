@@ -2,10 +2,11 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
+import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 import { latestResumable, loadEntries, minutesLeft, type ReadingEntry } from './reading-progress'
 
-const ResumePill = dynamic(() => import('./ResumePill'), { ssr: false })
+const ResumePill = dynamic(() => import('./ResumePill').catch(missingChunk), { ssr: false })
 
 // On /blog and /notes: if the reader left an article of this kind halfway, offer it back once per visit.
 // The link carries ?resume=1, so the article opens at the spot they stopped.

@@ -21,15 +21,16 @@ test("Studio pages render inside the site layout, with no shadow host or own lay
     assert.doesNotMatch(source, /attachShadow/, file);
     assert.doesNotMatch(source, /<AppHeader\b|<AppFooter\b/, `${file} must not render its own site chrome`);
   }
-  // The index and module pages each own one <main>, right after the site header.
-  assert.match(read("StudioStaticOverview.tsx"), /<main\s+id="main-content"/);
-  assert.match(read("StudioModuleArticle.tsx"), /<main\s+id="main-content"/);
+  // The index and module pages each own one <main>; the site layout owns the skip-link target before it.
+  for (const file of ["StudioStaticOverview.tsx", "StudioModuleArticle.tsx"]) {
+    assert.match(read(file), /<main\s/, file);
+    assert.doesNotMatch(read(file), /id="main-content"/, file);
+  }
 });
 
 test("Studio ships an index and exactly three module pages", async () => {
   assert.ok(existsSync(`${STUDIO_DIR}/page.tsx`));
   assert.ok(existsSync(`${STUDIO_DIR}/[module]/page.tsx`));
-  assert.ok(existsSync(`${STUDIO_DIR}/opengraph-image.tsx`));
   const { studioCatalog } = await import(`../${STUDIO_DIR}/studio-route-catalog.ts`);
   assert.deepEqual(
     studioCatalog.publicModules.map((module) => module.slug),

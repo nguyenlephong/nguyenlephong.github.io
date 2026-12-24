@@ -237,7 +237,7 @@ then follows the footer's Studio link and requires a new document navigation,
 the existing `cv_nav_click` event with `sendBeacon`, preserved session storage,
 and a reset in-memory marker. The Studio document must expose zero public Google
 scripts, hints, metadata, data-layer nodes, globals, new Google requests, or
-browser errors. The same check identifies the emitted workflow-canvas runtime
+browser errors. The same check identifies the emitted diagram viewer
 and proves that an ordinary article requests none of its chunks. It also
 verifies that article reader tools remount cleanly across Blog article path
 changes without forcing a document reload, persists Lora before document

@@ -3,34 +3,17 @@ import {
   rewriteOwnedLegacyMediaUrls,
   type MediaUrlResolver,
 } from "@/lib/media/url-resolver";
-import mediaPublication from "../../../config/media-publication-public.json" with { type: "json" };
 import { addResponsiveImageAttributes } from "@/lib/assets/responsive-images";
 
 type ContentAssetMapping = {
   from: string;
   to: string;
-  extension: "webp" | "jpg";
 };
 
-function articleOgAssetMappings(): ContentAssetMapping[] {
-  return Object.values(mediaPublication.articleOg).map((publication) => {
-    if (publication.publicationExtension !== ".jpg") {
-      throw new Error("Article OG publication extension must be .jpg");
-    }
-
-    return {
-      from: `${publication.localPathPrefix}/`,
-      to: `${publication.publicPathPrefix}/`,
-      extension: "jpg"
-    };
-  });
-}
-
 const CONTENT_ASSET_MAPPINGS: ContentAssetMapping[] = [
-  { from: "/assets/blog/", to: "/blogs/", extension: "webp" },
-  { from: "/assets/notes/", to: "/notes/", extension: "webp" },
-  { from: "/assets/photos/", to: "/gallery/photos/", extension: "webp" },
-  ...articleOgAssetMappings()
+  { from: "/assets/blog/", to: "/blogs/" },
+  { from: "/assets/notes/", to: "/notes/" },
+  { from: "/assets/photos/", to: "/gallery/photos/" }
 ];
 
 function splitSuffix(path: string) {
@@ -39,14 +22,14 @@ function splitSuffix(path: string) {
   return { pathname: path.slice(0, index), suffix: path.slice(index) };
 }
 
-function replaceExtension(path: string, extension: string): string {
+function toWebp(path: string): string {
   const { pathname, suffix } = splitSuffix(path);
   const slash = pathname.lastIndexOf("/");
   const dot = pathname.lastIndexOf(".");
   const base =
     dot > slash ? pathname.slice(0, dot) : pathname;
 
-  return `${base}.${extension}${suffix}`;
+  return `${base}.webp${suffix}`;
 }
 
 export function icdnAssetUrl(
@@ -68,10 +51,7 @@ function localContentAssetToIcdn(
   );
   if (!mapping) return path;
 
-  const semanticPath = replaceExtension(
-    `${mapping.to}${normalizedPath.slice(mapping.from.length)}`,
-    mapping.extension
-  );
+  const semanticPath = toWebp(`${mapping.to}${normalizedPath.slice(mapping.from.length)}`);
 
   return icdnAssetUrl(semanticPath, resolver);
 }
@@ -81,7 +61,7 @@ function rewriteContentAssetUrls(
   resolver: MediaUrlResolver = mediaUrlResolver,
 ): string {
   const withMappedLocalAssets = value.replace(
-    /(["'(])\/((?:assets\/(?:blog|notes)|og\/(?:blog|notes))\/[^"')\s<>]+)/g,
+    /(["'(])\/(assets\/(?:blog|notes)\/[^"')\s<>]+)/g,
     (_match, prefix: string, assetPath: string) =>
       `${prefix}${localContentAssetToIcdn(`/${assetPath}`, resolver)}`
   );

@@ -43,7 +43,7 @@ test("the diagram viewer loads only for articles with a diagram figure and track
   assert.equal(hasArticleDiagram('<figure class="blog-figure" data-blog-diagram="c4-angi-context"><svg></svg></figure>'), true);
   assert.equal(hasArticleDiagram('<figure class="blog-figure"><img src="/a.webp" alt=""></figure>'), false);
   assert.equal(hasArticleDiagram('<p>data-blog-diagram="x"</p>'), false);
-  const enhancer = readFileSync("src/components/article/BlogWorkflowEnhancer.tsx", "utf8");
+  const enhancer = readFileSync("src/components/article/ArticleDiagrams.tsx", "utf8");
   assert.match(enhancer, /if \(diagram\) \{\s*void import\("\.\/blog-diagram-viewer"\)/);
   const viewer = readFileSync("src/components/article/blog-diagram-viewer.ts", "utf8");
   for (const event of ["blog_diagram_open", "blog_diagram_select", "blog_diagram_switch"]) {
@@ -56,7 +56,7 @@ test("the diagram viewer loads only for articles with a diagram figure and track
 test("the step player loads only for drawings that ask for it, and the drawing is complete without it", () => {
   assert.equal(hasArticleDiagramSteps('<figure class="blog-figure" data-dgm-play="cache-race"><svg></svg></figure>'), true);
   assert.equal(hasArticleDiagramSteps('<figure class="blog-figure" data-blog-diagram="x"><svg></svg></figure>'), false);
-  assert.match(readFileSync("src/components/article/BlogWorkflowEnhancer.tsx", "utf8"), /if \(steps\) \{\s*void import\("\.\/blog-diagram-steps"\)/);
+  assert.match(readFileSync("src/components/article/ArticleDiagrams.tsx", "utf8"), /if \(steps\) \{\s*void import\("\.\/blog-diagram-steps"\)/);
   assert.match(readFileSync("src/components/article/blog-diagram-steps.ts", "utf8"), /matchMedia\(MOTION_OK\)\.matches\) return/);
   const posts = ["content/blog-data/posts", "content/blog-data/vi/posts"].flatMap((dir) =>
     readdirSync(dir).filter((file) => file.endsWith(".json")).map((file) => `${dir}/${file}`)

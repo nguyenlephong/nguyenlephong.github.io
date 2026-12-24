@@ -128,45 +128,6 @@ test("all unpublished blog posts stay out of every public route and discovery co
   assert.equal(searchIndex.items.length, visiblePosts.length);
 });
 
-test("static OG listing uses the same unpublished corpus boundary", () => {
-  const source = JSON.parse(
-    readFileSync(
-      new URL("../content/blog-data/_index.json", import.meta.url),
-      "utf8"
-    )
-  );
-  const unpublishedSlugs = new Set(
-    source.posts
-      .filter((post) => !isContentPublished(post))
-      .map((post) => post.slug)
-  );
-  const publishedSlugs = source.posts
-    .filter((post) => isContentPublished(post))
-    .map((post) => post.slug)
-    .sort();
-  const output = execFileSync(
-    process.execPath,
-    ["scripts/generate-static-og.mjs", "--surface", "blog", "--list"],
-    {
-      cwd: fileURLToPath(new URL("..", import.meta.url)),
-      encoding: "utf8",
-      env: { ...process.env, CONTENT_BUILD_DATE: getContentBuildDate() }
-    }
-  );
-  const listedSlugs = new Set(
-    output
-      .trim()
-      .split("\n")
-      .filter(Boolean)
-      .map((file) => path.basename(file, path.extname(file)))
-  );
-
-  assert.deepEqual([...listedSlugs].sort(), publishedSlugs);
-  for (const slug of unpublishedSlugs) {
-    assert.equal(listedSlugs.has(slug), false, `${slug} OG source`);
-  }
-});
-
 test("all visible blog and note collection entries satisfy the same contract", () => {
   for (const entry of [...listPosts("en"), ...listNotes("en")]) {
     assert.equal(isContentPublished(entry), true, entry.slug);

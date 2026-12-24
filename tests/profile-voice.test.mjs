@@ -2,10 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
-  findCardViolations,
   findSourceViolations,
   findViolations,
-  loadProfileOgCards,
   loadSourceSurfaces,
   LOCALES,
   PROFILE_NAMESPACES
@@ -75,14 +73,8 @@ test("guard catches the patterns it promises to catch", () => {
   }
 });
 
-test("profile OG cards and source surfaces pass the same guard", async () => {
-  const cards = await loadProfileOgCards();
-  assert.equal(cards.en.badge.value, "18M+ MAU");
-  assert.match(cards.vi.subtitle, /500\.000 USD/);
-  const violations = [
-    ...findCardViolations(cards),
-    ...findSourceViolations(loadSourceSurfaces())
-  ];
+test("profile source surfaces pass the same guard", () => {
+  const violations = findSourceViolations(loadSourceSurfaces());
   assert.deepEqual(
     violations.map((v) => `${v.locale} ${v.key} [${v.rule}] ${v.match}`),
     []
@@ -90,14 +82,14 @@ test("profile OG cards and source surfaces pass the same guard", async () => {
 });
 
 test("guard rejects the contradicted 80M+ MAU claim on every profile surface", () => {
-  const card = findCardViolations({
-    en: { badge: { label: "Zalo", value: "80M+ MAU" } },
-    vi: { subtitle: "Zalo khoảng 80 triệu người dùng — $500,000" }
+  const card = findViolations({
+    en: { SEO: { home: { title: "Lead at Zalo, ~80M users" } }, Hero: { note: "~80M users" } },
+    vi: { SEO: { home: { title: "Zalo khoảng 80 triệu người dùng" } } }
   });
-  const cardRules = new Set(card.map((v) => `${v.locale} ${v.rule}`));
-  for (const r of ["en claim-80m-mau", "en og-80m", "vi og-80m", "vi em-dash", "vi vi-dollar-sign"]) {
-    assert.ok(cardRules.has(r), r);
-  }
+  assert.deepEqual(
+    card.map((v) => `${v.locale} ${v.key} ${v.rule}`),
+    ["en SEO.home.title og-80m", "vi SEO.home.title og-80m"]
+  );
   const source = findSourceViolations({
     "README.md": "Lead @ Zalo PC · 80M+ MAU platform",
     "src/app/seo.config.ts": "badge: 80M MAU"

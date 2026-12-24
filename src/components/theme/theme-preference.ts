@@ -48,13 +48,14 @@ function bootstrapTheme(
   parse: typeof parseThemeSetting,
   resolve: typeof resolveTheme,
 ): void {
+  let stored: string | null = null
   try {
-    const setting = parse(localStorage.getItem(key))
-    const theme = resolve(setting, window.matchMedia(mediaQuery).matches)
-    document.documentElement.setAttribute('data-theme', theme)
+    stored = localStorage.getItem(key)
   } catch {
-    document.documentElement.setAttribute('data-theme', 'dark')
+    // storage is blocked: follow the system
   }
+  const theme = resolve(parse(stored), window.matchMedia(mediaQuery).matches)
+  document.documentElement.setAttribute('data-theme', theme)
 }
 
 /** Builds the pre-hydration script from the same parser and resolver used by React. */

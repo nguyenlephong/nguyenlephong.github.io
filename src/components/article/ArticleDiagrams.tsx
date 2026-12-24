@@ -3,24 +3,21 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-interface BlogWorkflowEnhancerProps {
+interface ArticleDiagramsProps {
   locale: string;
-  workflow: boolean;
   diagram: boolean;
   steps: boolean;
 }
 
 /**
- * Mount the optional article runtimes (workflow canvas, diagram viewer, step player) only
- * for an article that rendered their explicit markers. Each implementation
- * stays behind its own dynamic boundary, so ordinary articles download none.
+ * Mounts the diagram viewer and the step player, and only for an article that has such a drawing.
+ * Each loads on its own, so an ordinary article downloads neither.
  */
-export default function BlogWorkflowEnhancer({
+export default function ArticleDiagrams({
   locale,
-  workflow,
   diagram,
   steps
-}: BlogWorkflowEnhancerProps) {
+}: ArticleDiagramsProps) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -34,15 +31,6 @@ export default function BlogWorkflowEnhancer({
       else cleanup();
     };
 
-    if (workflow) {
-      void import("./blog-workflow-canvas")
-        .then(({ mountBlogWorkflowCanvases }) => {
-          if (active) keep(mountBlogWorkflowCanvases(root, locale));
-        })
-        .catch(() => {
-          // Optional illustration failure must not affect the article.
-        });
-    }
     if (diagram) {
       void import("./blog-diagram-viewer")
         .then(({ mountBlogDiagrams }) => {
@@ -65,7 +53,7 @@ export default function BlogWorkflowEnhancer({
       active = false;
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [locale, pathname, workflow, diagram, steps]);
+  }, [locale, pathname, diagram, steps]);
 
   return null;
 }

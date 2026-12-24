@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { absoluteUrl } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
 import AppsLinkTracker from '@/components/analytics/AppsLinkTracker'
 import EnglishPracticeApp from '@/components/apps/english/EnglishPracticeApp'
+import { shareCard } from '@/lib/og/share-card'
+import { resolveStaticPageLocalization } from '@/lib/seo/static-page-localization'
 import './english.css'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -18,6 +20,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
+  const { contentLocale } = resolveStaticPageLocalization('apps', locale)
+  const appsSeo = await getTranslations({ locale: contentLocale, namespace: 'SEO.apps' })
   return {
     title: 'E-Slang Practice',
     description:
@@ -29,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: 'A private English slang practice console.',
       url: absoluteUrl(`/${locale}/apps/english`),
       type: 'website',
+      images: [shareCard(contentLocale, '/apps', appsSeo('title'))],
     },
     twitter: {
       card: 'summary_large_image',

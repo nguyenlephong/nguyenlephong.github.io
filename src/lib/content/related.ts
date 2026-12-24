@@ -3,7 +3,7 @@
  *
  * Every article should link to a few nearby articles so a crawler can walk
  * from one article to the next. Ranking order: same series, shared meaningful
- * tags, same category/topic, then newest first. When fewer than `minimum`
+ * tags, same category/topic, then newest first. When fewer than three
  * candidates score above zero the list is topped up with the newest remaining
  * articles, so no article is ever left without outgoing related links.
  */
@@ -13,8 +13,9 @@ interface RelatedCandidate {
   /** ISO date (yyyy-mm-dd), used as the newest-first tiebreaker. */
   date: string
   tags: readonly string[]
-  /** Blog category or notes topic. */
-  group?: string
+  /** Blog posts have a category, notes a topic. */
+  category?: string
+  topic?: string
   series?: string
   seriesOrder?: number
   featured?: boolean
@@ -23,11 +24,12 @@ interface RelatedCandidate {
 interface RelatedOptions {
   /** Upper bound of returned items. Defaults to 5. */
   limit?: number
-  /** Lower bound; topped up with newest articles when scores run dry. */
-  minimum?: number
   /** Slugs already linked elsewhere on the page (for example prev/next). */
   exclude?: ReadonlySet<string>
 }
+
+/** Topped up with the newest articles when scores run dry. */
+const MINIMUM = 3
 
 const GENERIC_TAGS = new Set([
   'ai',
@@ -66,6 +68,8 @@ function meaningfulTags(item: RelatedCandidate): Set<string> {
   return set
 }
 
+const groupOf = (item: RelatedCandidate) => item.category ?? item.topic
+
 function seriesDistanceScore(
   current: RelatedCandidate,
   candidate: RelatedCandidate,
@@ -92,7 +96,7 @@ function scoreRelated(
   return (
     seriesDistanceScore(current, candidate) +
     tagOverlap * 4 +
-    (current.group && candidate.group === current.group ? 3 : 0) +
+    (groupOf(current) && groupOf(candidate) === groupOf(current) ? 3 : 0) +
     (candidate.featured ? 0.5 : 0)
   )
 }
@@ -104,7 +108,7 @@ function newestFirst(a: RelatedCandidate, b: RelatedCandidate): number {
 export function rankRelated<T extends RelatedCandidate>(
   current: RelatedCandidate,
   candidates: readonly T[],
-  { limit = 5, minimum = 3, exclude }: RelatedOptions = {},
+  { limit = 5, exclude }: RelatedOptions = {},
 ): T[] {
   const pool = candidates.filter(
     (candidate) =>
@@ -124,12 +128,12 @@ export function rankRelated<T extends RelatedCandidate>(
     .slice(0, limit)
     .map(({ candidate }) => candidate)
 
-  if (picked.length >= minimum) return picked
+  if (picked.length >= MINIMUM) return picked
 
   const taken = new Set(picked.map((item) => item.slug))
   const fill = pool
     .filter((candidate) => !taken.has(candidate.slug))
     .sort(newestFirst)
-    .slice(0, minimum - picked.length)
+    .slice(0, MINIMUM - picked.length)
   return [...picked, ...fill]
 }

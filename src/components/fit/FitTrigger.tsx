@@ -4,9 +4,10 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocale } from 'next-intl'
+import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 
-const FitDialog = dynamic(() => import('./FitDialog'), { ssr: false })
+const FitDialog = dynamic(() => import('./FitDialog').catch(missingChunk), { ssr: false })
 
 interface FitButtonProps {
   source: 'hero' | 'contact'

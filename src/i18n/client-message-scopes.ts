@@ -1,4 +1,5 @@
 import type { AbstractIntlMessages } from "next-intl";
+import { PROJECT_DETAIL_KEYS, SHOW_PROJECT_DETAIL } from "../content/project-detail.ts";
 
 /** Only namespaces consumed by Client Component hooks belong in this map. */
 export const CLIENT_MESSAGE_SCOPE_PATHS = {
@@ -192,7 +193,14 @@ export function selectClientMessages(
     throw new Error(`Unknown client message scope: ${String(scope)}`);
   }
   const paths = CLIENT_MESSAGE_SCOPE_PATHS[scope];
-  return selectMessageNamespaces(messages, paths, scope);
+  const selected = selectMessageNamespaces(messages, paths, scope);
+  if (scope === "home" && !SHOW_PROJECT_DETAIL) {
+    // The selection is a copy, so the catalog keeps the text.
+    for (const project of Object.values(selected["Projects"] ?? {})) {
+      if (isMessageRecord(project)) for (const key of PROJECT_DETAIL_KEYS) delete project[key];
+    }
+  }
+  return selected;
 }
 
 /** React Server Components only accept ordinary objects at the client boundary. */

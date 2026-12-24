@@ -14,8 +14,8 @@ import {
   getPostsByCategory,
   listCategorySlugs,
 } from '@/lib/blog/data'
-import { blogPostOgImageUrl } from '@/lib/og/static-images'
-import { sectionOgImages } from '@/lib/seo/section-og-image'
+import { blogPostCoverUrl } from '@/lib/og/article-cover'
+import { shareCard } from '@/lib/og/share-card'
 import PageTracker from '@/components/analytics/PageTracker'
 import BlogPostCard from '@/components/blog/BlogPostCard'
 import BlogCardClickTracker from '@/components/blog/BlogCardClickTracker'
@@ -47,13 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locales: BLOG_CONTENT_LOCALES,
     title: `${cat.title} | ${t('title')}`,
     description: cat.description,
-    // The category card with a localized alt; the file route's own alt is English (MEP-64).
-    // A hidden locale's own card would count zero articles; reuse the English card.
-    images: sectionOgImages(
-      '/[locale]/(site)/blog/[category]',
-      { locale: indexable ? locale : routing.defaultLocale, category },
-      cat.title,
-    ),
+    images: [shareCard(locale, `/blog/${category}`, cat.title)],
     indexable,
   })
 }
@@ -93,7 +87,7 @@ export default async function BlogCategoryPage({ params }: Props) {
       '@type': 'BlogPosting',
       headline: p.title,
       url: canonicalFor(locale, `/blog/${p.category}/${p.slug}`),
-      image: blogPostOgImageUrl(p.slug),
+      image: blogPostCoverUrl(p.slug),
     })),
   }
 
@@ -128,6 +122,7 @@ export default async function BlogCategoryPage({ params }: Props) {
                 locale={locale}
                 contentLocale={locale}
                 readingLabel={t('readingTime', { minutes: p.readingMinutes })}
+                heading="h2"
                 source="blog_category"
               />
             ))}

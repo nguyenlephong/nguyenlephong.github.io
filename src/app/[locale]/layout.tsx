@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PROFILE_URL, SITE, SITE_URL, displayName } from '@/app/seo.config'
+import { shareCard } from '@/lib/og/share-card'
 import PostHogBootstrap from '@/components/analytics/PostHogBootstrap'
 import WebVitalsReporter from '@/components/analytics/WebVitalsReporter'
 import { routing, type Locale } from '@/i18n/routing'
@@ -95,6 +96,7 @@ export async function generateMetadata({
       description,
       url: `${SITE_URL}/${locale}`,
       locale: LOCALE_OG_MAP[locale as Locale],
+      images: [shareCard(locale, '/', title)],
       type: 'profile',
       firstName: 'Phong',
       lastName: 'Nguyen Le',

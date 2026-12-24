@@ -15,6 +15,7 @@ jobs:
   quality:
     name: Type-check · Strict lint · Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -42,6 +43,7 @@ jobs:
   firestore-rules:
     name: Firestore security rules
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -69,6 +71,7 @@ jobs:
   build:
     name: Build and verify static artifact
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -87,14 +90,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify released and scheduled article OG readiness
-        run: npm run verify:og-publication:live -- --include-scheduled
-
       - name: Verify concurrent development first hits
         run: npm run verify:dev-concurrency
 
       - name: Build complete static export
         run: npm run build
+
+      - name: Verify live share images, scheduled articles included
+        run: npm run cards:check -- --scheduled
 
       - name: Verify architecture and SEO budgets
         run: npm run verify:artifact

@@ -17,7 +17,7 @@ Describe the change in 1-3 concise bullets.
 - [ ] `npm run lint`
 - [ ] `npm test`
 - [ ] `npm run build` (required before artifact verification or deployment)
-- [ ] `npm run build:fast` (optional, non-deployable compile smoke only)
+- [ ] `npm run cards:check` (new article or changed title: `npm run cards` and publish `dom-pub` first)
 - [ ] Manual browser check
 
 ## Screenshots

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareCard } from '@/lib/og/share-card'
 import { routing } from '@/i18n/routing'
 import { SITE, SITE_URL } from '@/app/seo.config'
 import enMessages from '../../messages/en.json'
@@ -20,10 +21,6 @@ const localeLanguages: Record<string, string> = {}
 for (const loc of routing.locales) localeLanguages[loc] = `${SITE_URL}/${loc}`
 localeLanguages['x-default'] = `${SITE_URL}${DEFAULT}`
 
-// Proper Metadata API — Next.js injects og:image from the sibling
-// opengraph-image.tsx automatically. metadataBase fixes the localhost URL
-// that previously slipped into the static export and made crawlers fall
-// back to the favicon/avatar.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SEO_TITLE,
@@ -38,6 +35,7 @@ export const metadata: Metadata = {
     title: SEO_TITLE,
     description: SEO_DESCRIPTION,
     url: `${SITE_URL}${DEFAULT}`,
+    images: [shareCard(routing.defaultLocale, '/', SEO_TITLE)],
     locale: 'en_US',
     alternateLocale: ['vi_VN', 'zh_CN', 'ja_JP', 'ko_KR', 'fr_FR'],
   },

@@ -2,10 +2,11 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
+import { missingChunk } from '@/components/missing-chunk'
 import { textFragment } from '@/lib/content/text-fragment'
 import type { QuoteBarLabels, QuoteSelection } from './QuoteShareBar'
 
-const QuoteShareBar = dynamic(() => import('./QuoteShareBar'), { ssr: false })
+const QuoteShareBar = dynamic(() => import('./QuoteShareBar').catch(missingChunk), { ssr: false })
 
 // When a reader selects a passage in an article, offer a link that opens the article at that passage
 // (a URL text fragment the browser highlights itself). This part only watches the selection;

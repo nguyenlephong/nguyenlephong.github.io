@@ -4,7 +4,7 @@ import test from "node:test";
 
 import {
   extractArticleReferenceCitations,
-  hasArticleWorkflowCanvas,
+  hasArticleDiagram,
   localizeArticleHtmlLinks
 } from "../src/lib/content/article-html.ts";
 import { readArticleSource } from "./helpers/article-sources.mjs";
@@ -97,15 +97,15 @@ test("preserves first-attribute-wins and malformed start-tag semantics", () => {
 
 test("leaves legacy raw-text containers byte-identical", () => {
   const iframe =
-    '<iframe><a href="/blog/not-visible"><canvas data-blog-workflow></canvas></a></iframe>';
+    '<iframe><a href="/blog/not-visible"><figure data-blog-diagram></figure></a></iframe>';
   const pseudoSelfClosingIframe =
-    '<iframe/><a href="/blog/not-visible"><canvas data-blog-workflow></canvas></a></iframe>';
+    '<iframe/><a href="/blog/not-visible"><figure data-blog-diagram></figure></a></iframe>';
   const plaintext =
-    '<plaintext></plaintext><a href="/blog/still-plain"><canvas data-blog-workflow></canvas></a>';
+    '<plaintext></plaintext><a href="/blog/still-plain"><figure data-blog-diagram></figure></a>';
 
   for (const html of [iframe, pseudoSelfClosingIframe, plaintext]) {
     assert.equal(localizeArticleHtmlLinks(html, "vi"), html);
-    assert.equal(hasArticleWorkflowCanvas(html), false);
+    assert.equal(hasArticleDiagram(html), false);
   }
 });
 
@@ -113,7 +113,7 @@ test("resumes article transforms after a slash-delimited raw-text closing tag", 
   const html = [
     '<script>const example = `<a href="/blog/not-runtime">`;</script/>',
     '<a href="/blog/visible">Visible</a>',
-    '<canvas data-blog-workflow="trekking"></canvas>'
+    '<figure data-blog-diagram="x"></figure>'
   ].join("");
 
   assert.equal(
@@ -121,10 +121,10 @@ test("resumes article transforms after a slash-delimited raw-text closing tag", 
     [
       '<script>const example = `<a href="/blog/not-runtime">`;</script/>',
       '<a href="/vi/blog/visible">Visible</a>',
-      '<canvas data-blog-workflow="trekking"></canvas>'
+      '<figure data-blog-diagram="x"></figure>'
     ].join("")
   );
-  assert.equal(hasArticleWorkflowCanvas(html), true);
+  assert.equal(hasArticleDiagram(html), true);
 });
 
 test("rejects a locale that cannot be a safe URL path segment", () => {
@@ -134,51 +134,23 @@ test("rejects a locale that cannot be a safe URL path segment", () => {
   );
 });
 
-test("detects workflow canvases without treating unrelated canvas markup as interactive", () => {
-  assert.equal(
-    hasArticleWorkflowCanvas(
-      '<canvas class="blog-workflow" data-blog-workflow="trekking"></canvas>'
-    ),
-    true
-  );
-  assert.equal(
-    hasArticleWorkflowCanvas(
-      '<canvas data-kind="chart" DATA-BLOG-WORKFLOW = "trekking"></canvas>'
-    ),
-    true
-  );
-  assert.equal(
-    hasArticleWorkflowCanvas('<canvas data-kind="chart"></canvas>'),
-    false
-  );
-  assert.equal(
-    hasArticleWorkflowCanvas(
-      '<canvas data-blog-workflow-disabled="true"></canvas>'
-    ),
-    false
-  );
-  assert.equal(
-    hasArticleWorkflowCanvas(
-      '<canvas title="data-blog-workflow=trekking"></canvas>'
-    ),
-    false
-  );
-  assert.equal(
-    hasArticleWorkflowCanvas(
-      '<code>&lt;canvas data-blog-workflow="trekking"&gt;</code>'
-    ),
-    false
-  );
+test("finds diagram figures by their attribute only", () => {
+  for (const [html, expected] of [
+    ['<figure class="blog-figure" data-blog-diagram="x"></figure>', true],
+    ['<figure class="wide" DATA-BLOG-DIAGRAM = "x"></figure>', true],
+    ['<figure class="blog-figure"></figure>', false],
+    ['<figure data-blog-diagram-disabled="true"></figure>', false],
+    ['<figure title="data-blog-diagram=x"></figure>', false],
+    ['<code>&lt;figure data-blog-diagram="x"&gt;</code>', false]
+  ]) {
+    assert.equal(hasArticleDiagram(html), expected, html);
+  }
 });
 
-test("keeps article HTML server-rendered and canvas drawing behind a second lazy boundary", () => {
+test("keeps article HTML server-rendered and diagram code behind a second lazy boundary", () => {
   const content = readFileSync("src/components/article/BlogContent.tsx", "utf8");
   const enhancer = readFileSync(
-    "src/components/article/BlogWorkflowEnhancer.tsx",
-    "utf8"
-  );
-  const canvas = readFileSync(
-    "src/components/article/blog-workflow-canvas.ts",
+    "src/components/article/ArticleDiagrams.tsx",
     "utf8"
   );
   const blogPage = readFileSync(
@@ -192,11 +164,10 @@ test("keeps article HTML server-rendered and canvas drawing behind a second lazy
 
   assert.doesNotMatch(content, /^["']use client["']/m);
   assert.match(content, /localizeArticleHtmlLinks\(html, locale\)/);
-  assert.match(content, /const workflow = hasArticleWorkflowCanvas\(localizedHtml\)/);
   assert.match(content, /const diagram = hasArticleDiagram\(localizedHtml\)/);
   assert.match(
     content,
-    /\(workflow \|\| diagram \|\| steps\) && \(\s*<BlogWorkflowEnhancer locale=\{locale\} workflow=\{workflow\} diagram=\{diagram\} steps=\{steps\} \/>/
+    /\(diagram \|\| steps\) && \(\s*<ArticleDiagrams locale=\{locale\} diagram=\{diagram\} steps=\{steps\} \/>/
   );
   assert.match(enhancer, /^["']use client["']/m);
   assert.match(
@@ -204,10 +175,7 @@ test("keeps article HTML server-rendered and canvas drawing behind a second lazy
     /import \{ usePathname \} from ["']next\/navigation["']/
   );
   assert.match(enhancer, /const pathname = usePathname\(\)/);
-  assert.match(enhancer, /import\(["']\.\/blog-workflow-canvas["']\)/);
-  assert.match(enhancer, /\}, \[locale, pathname, workflow, diagram, steps\]\)/);
-  assert.doesNotMatch(enhancer, /Small pace, real summit/);
-  assert.match(canvas, /Small pace, real summit/);
+  assert.match(enhancer, /\}, \[locale, pathname, diagram, steps\]\)/);
   assert.match(
     blogPage,
     /<BlogContent html=\{outline\.html\} locale=\{locale\} \/>/

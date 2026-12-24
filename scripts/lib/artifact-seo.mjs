@@ -3,11 +3,6 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import {
-  articleOgPublicationInventory,
-  loadMediaPublicationContract,
-} from './media-publication-contract.mjs'
-import { visitConsumerUrls } from './consumer-url-tokens.mjs'
-import {
   decodeXml,
   attributesFromTag,
   collectTags,
@@ -18,18 +13,8 @@ import {
 } from './artifact-html.mjs'
 import { localeSwitchPath } from '../../src/lib/content/locale-navigation.ts'
 
-export const SOCIAL_IMAGE_CONSUMER_EXTENSIONS = new Set([
-  '.css',
-  '.htm',
-  '.html',
-  '.json',
-  '.rsc',
-  '.txt',
-  '.webmanifest',
-])
-
-const ROUTE_SOCIAL_IMAGE_BASENAME_PATTERN =
-  /^(?:opengraph-image|twitter-image)(?:-[a-z0-9]+)?(?:\.png)?$/i
+// Drawn by scripts/share-cards.mjs, which also checks that each one is live.
+const SHARE_CARD_PATTERN = /^https:\/\/\S+\/og\/cards\/[a-z]{2}\/[a-z0-9-]+-[0-9a-f]{8}\.jpg$/
 
 const LOCALIZED_PAGE_SCHEMA_CONTRACTS = new Map([
   ['about', { fragment: 'aboutpage', schemaTypes: new Set(['AboutPage']) }],
@@ -62,25 +47,6 @@ function isPagedArchiveUrl(value) {
   }
 }
 
-const SOCIAL_IMAGE_SIGNATURES = new Map([
-  ['.png', (bytes) => bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))],
-  ['.jpg', (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff],
-  ['.jpeg', (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff],
-  ['.gif', (bytes) => ['GIF87a', 'GIF89a'].includes(bytes.subarray(0, 6).toString('ascii'))],
-  [
-    '.webp',
-    (bytes) =>
-      bytes.subarray(0, 4).toString('ascii') === 'RIFF' &&
-      bytes.subarray(8, 12).toString('ascii') === 'WEBP',
-  ],
-  [
-    '.avif',
-    (bytes) =>
-      bytes.subarray(4, 8).toString('ascii') === 'ftyp' &&
-      /^(?:avif|avis)$/.test(bytes.subarray(8, 12).toString('ascii')),
-  ],
-])
-
 function htmlPathFromPageUrl(value, siteOrigin, outDir) {
   const routePath = artifactPathFromUrl(value, siteOrigin, outDir)
   if (!routePath) return null
@@ -93,52 +59,6 @@ function htmlPathFromPageUrl(value, siteOrigin, outDir) {
   }
 
   return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]
-}
-
-export function inspectRouteSocialImageTargets(
-  content,
-  extension,
-  relativePath,
-  outDir,
-  siteOrigin,
-  failures,
-) {
-  const seen = new Set()
-
-  visitConsumerUrls(content, extension, (reference) => {
-    const decodedReference = reference.replaceAll('\\/', '/')
-    const absolute = /^https?:\/\//i.test(decodedReference)
-    if (!absolute && (!decodedReference.startsWith('/') || decodedReference.startsWith('//'))) {
-      return
-    }
-    let url
-    try {
-      url = new URL(decodedReference, siteOrigin)
-    } catch {
-      return
-    }
-    let basename
-    try {
-      basename = decodeURIComponent(path.posix.basename(url.pathname)).normalize('NFC')
-    } catch {
-      return
-    }
-    if (
-      url.origin !== siteOrigin ||
-      !ROUTE_SOCIAL_IMAGE_BASENAME_PATTERN.test(basename) ||
-      seen.has(url.pathname)
-    ) {
-      return
-    }
-    seen.add(url.pathname)
-
-    const artifactPath = artifactPathFromUrl(url.href, siteOrigin, outDir)
-    if (!artifactPath || !existsSync(artifactPath) || !statSync(artifactPath).isFile()) {
-      failures.push(
-        `${relativePath} social image consumer references a missing local image: ${url.pathname}`,
-      )
-    }
-  })
 }
 
 export function verifyRobots({ outDir, siteOrigin, failures }) {
@@ -358,7 +278,6 @@ export function collectHtmlMetadata({ absolutePath, html, outDir }) {
     nofollow: findMetaContent(html, 'robots')?.toLowerCase().includes('nofollow') ?? false,
     noindex: findMetaContent(html, 'robots')?.toLowerCase().includes('noindex') ?? false,
     openGraphDescriptions,
-    openGraphImage: openGraphImages[0] ?? '',
     openGraphImages,
     openGraphLocales,
     openGraphTitles,
@@ -366,7 +285,6 @@ export function collectHtmlMetadata({ absolutePath, html, outDir }) {
     title: collectElementTexts(html, 'title')[0] ?? '',
     titles: collectElementTexts(html, 'title'),
     twitterDescriptions,
-    twitterImage: twitterImages[0] ?? '',
     twitterImages,
     twitterTitles,
     keywordMetaCount,
@@ -686,153 +604,34 @@ function verifyLocalizedPageIdentityContracts({
           `${metadata.relativePath} Studio module page must contain exactly one H1; found ${metadata.studioHeadingCount}`,
         )
       }
-      // Studio has its own card (MEP-64); postbuild-og may dedupe it to any locale's copy.
-      for (const [name, value] of [
-        ['og:image', metadata.openGraphImage],
-        ['twitter:image', metadata.twitterImage],
-      ]) {
-        if (!isSectionSocialImage(value, siteOrigin, 'studio')) {
-          failures.push(
-            `${metadata.relativePath} Studio ${name} must resolve to the Studio opengraph-image`,
-          )
-        }
-      }
     }
   }
 
   return focusedStaticPageCount
 }
 
-export async function loadRemoteSocialImageContract(rootDir) {
-  const contractPath = path.join(rootDir, 'config/media-publication.json')
-  if (!existsSync(contractPath)) {
-    return { baseUrl: null, expectedUrls: new Set(), unpublishedContent: [] }
-  }
-
-  const contract = await loadMediaPublicationContract(rootDir)
-  const inventory = await articleOgPublicationInventory({ rootDir, contract })
-  const baseUrl = new URL(contract.liveBaseUrl)
-  const expectedUrls = new Set(
-    inventory.expected.map(({ publicPath }) =>
-      new URL(publicPath.replace(/^\/+/, ''), `${contract.liveBaseUrl}/`).href,
-    ),
-  )
-  return {
-    baseUrl,
-    expectedUrls,
-    unpublishedContent: inventory.known
-      .filter((entry) => !entry.published)
-      .map(({ slug, surface }) => ({
-        slug,
-        surface,
-      })),
-  }
-}
-
-function isWithinRemotePublication(url, baseUrl) {
-  if (!baseUrl || url.origin !== baseUrl.origin) return false
-  const basePath = baseUrl.pathname.replace(/\/+$/, '')
-  return url.pathname === basePath || url.pathname.startsWith(`${basePath}/`)
-}
-
-export function verifyLocalSocialImages({
-  htmlMetadataByPath,
-  outDir,
-  siteOrigin,
-  remotePublication,
-  failures,
-}) {
+/** Every page people can find and share carries one share card, the same for Open Graph and Twitter. */
+export function verifySocialImages({ htmlMetadataByPath, failures }) {
   let verified = 0
-
   for (const metadata of htmlMetadataByPath.values()) {
-    for (const [name, value] of [
-      ...metadata.openGraphImages.map((image) => ['og:image', image]),
-      ...metadata.twitterImages.map((image) => ['twitter:image', image]),
-    ]) {
-      if (!value) continue
-
-      let url
-      try {
-        url = new URL(value, siteOrigin)
-      } catch {
-        failures.push(`${metadata.relativePath} has an invalid ${name} URL`)
-        continue
-      }
-      if (remotePublication.expectedUrls.has(url.href)) continue
-      if (isWithinRemotePublication(url, remotePublication.baseUrl)) {
-        failures.push(
-          `${metadata.relativePath} ${name} is not declared by the media publication contract: ${url.href}`,
-        )
-        continue
-      }
-      if (url.origin !== siteOrigin) {
-        failures.push(
-          `${metadata.relativePath} ${name} remote URL is not declared by the media publication contract: ${url.href}`,
-        )
-        continue
-      }
-
-      const extension = path.extname(url.pathname).toLowerCase()
-      const matchesSignature = SOCIAL_IMAGE_SIGNATURES.get(extension)
-      if (!matchesSignature) {
-        failures.push(
-          `${metadata.relativePath} ${name} must use a supported image extension: ${url.pathname}`,
-        )
-        continue
-      }
-
-      const artifactPath = artifactPathFromUrl(url.href, siteOrigin, outDir)
-      if (!artifactPath || !existsSync(artifactPath) || !statSync(artifactPath).isFile()) {
-        failures.push(`${metadata.relativePath} ${name} references a missing local image: ${url.pathname}`)
-        continue
-      }
-
-      const signature = readFileSync(artifactPath).subarray(0, 32)
-      if (!matchesSignature(signature)) {
-        failures.push(
-          `${metadata.relativePath} ${name} extension does not match its image signature: ${url.pathname}`,
-        )
-        continue
-      }
-      verified += 1
+    const { openGraphImages, twitterImages } = metadata
+    const images = [...openGraphImages, ...twitterImages]
+    if (images.length === 0 && metadata.canonicalUrls.length === 0) continue
+    const [card] = openGraphImages
+    if (
+      openGraphImages.length !== 1 ||
+      twitterImages.length !== 1 ||
+      twitterImages[0] !== card ||
+      !SHARE_CARD_PATTERN.test(card)
+    ) {
+      failures.push(
+        `${metadata.relativePath} must have one share card for og:image and twitter:image; found ${images.join(', ') || 'none'}`,
+      )
+      continue
     }
+    verified += 1
   }
-
   return verified
-}
-
-export function verifyContentHubSocialMetadata({ htmlMetadataByPath, siteOrigin, failures }) {
-  for (const metadata of htmlMetadataByPath.values()) {
-    const pageUrl = pageUrlFromArtifactPath(metadata.relativePath, siteOrigin)
-    if (!pageUrl || !isContentHubPageUrl(pageUrl)) continue
-    // Series hubs share the blog card, topic hubs the notes card (MEP-64).
-    const section = new URL(pageUrl).pathname.split('/').filter(Boolean)[1]
-
-    for (const [name, values] of [
-      ['og:image', metadata.openGraphImages],
-      ['twitter:image', metadata.twitterImages],
-    ]) {
-      if (values.length !== 1 || !isSectionSocialImage(values[0], siteOrigin, section)) {
-        failures.push(
-          `${metadata.relativePath} content hub must emit exactly one ${name} using the ${section} opengraph-image`,
-        )
-      }
-    }
-  }
-}
-
-/** `/<locale>/<section>/opengraph-image[-hash].png` on this site, the card a section's pages share. */
-function isSectionSocialImage(value, siteOrigin, section) {
-  if (!value) return false
-  try {
-    const url = new URL(value, siteOrigin)
-    return (
-      url.origin === siteOrigin &&
-      new RegExp(`^/[a-z]{2}/${section}/opengraph-image(?:-[a-z0-9]+)?\\.png$`).test(url.pathname)
-    )
-  } catch {
-    return false
-  }
 }
 
 function verifyContentHubLanguageContracts({
@@ -926,9 +725,6 @@ export function verifyStudioHtmlContracts({ htmlMetadataByPath, siteOrigin, fail
 
     if (!metadata.hasStudioStaticOverview) {
       failures.push(`${metadata.relativePath} Studio route must export a no-JavaScript static overview`)
-    }
-    if (!metadata.openGraphImage || !metadata.twitterImage) {
-      failures.push(`${metadata.relativePath} Studio route must export Open Graph and Twitter images`)
     }
     if (metadata.studioHeadingCount !== 1) {
       failures.push(

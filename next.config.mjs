@@ -26,34 +26,14 @@ const nextConfig = {
   // chunks and the HMR socket for live phone previews. Pinned to the exact host,
   // never a wildcard. No effect on the static export.
   allowedDevOrigins: process.env.DEV_TUNNEL_HOST ? [process.env.DEV_TUNNEL_HOST] : [],
-  turbopack: {},
   // `next dev` would otherwise write its own sections into AGENTS.md.
   agentRules: false,
-  // Tree-shake icon + animation libraries with deep barrel exports so we
-  // only ship the few we actually use. Saves tens of KB and reduces TBT.
   experimental: {
     agentUpgrade: false,
     // The custom document is required by the exported production artifact.
     // Development uses Next's built-in 404 so a concurrent missing-route
     // compile cannot contend with valid first-route compilation.
     globalNotFound: !isDevelopment,
-    optimizePackageImports: [
-      "react-icons",
-      "react-icons/lu",
-      "react-icons/fa",
-      "react-icons/fa6",
-      "react-icons/si",
-      "react-icons/go",
-      "react-icons/ci",
-      "react-icons/md",
-      "react-icons/io",
-      "react-icons/vsc",
-    ],
-  },
-  webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
-    config.resolve.alias.canvas = false;
-    config.resolve.alias.encoding = false;
-    return config;
   },
   images: {unoptimized: true},
   env: {

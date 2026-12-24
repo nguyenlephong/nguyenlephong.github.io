@@ -168,6 +168,24 @@ test("selects nested client namespaces without serializing siblings", () => {
   );
 });
 
+test("home messages leave out the project detail that is on hold", () => {
+  const stories = { 0: { title: "Held story" } };
+  const catalog = {
+    ...CATALOG,
+    Projects: {
+      labels: { evidence: "Links" },
+      logiup: { name: "LogiUP", context: "Held", stories },
+      sat: { name: "SAT", proof: "Held" }
+    }
+  };
+  assert.deepEqual(JSON.parse(JSON.stringify(selectClientMessages(catalog, "home").Projects)), {
+    labels: { evidence: "Links" },
+    logiup: { name: "LogiUP" },
+    sat: { name: "SAT" }
+  });
+  assert.equal(catalog.Projects.logiup.stories, stories);
+});
+
 test("fails closed for missing, empty, overlapping, and duplicate namespace contracts", () => {
   const missing = structuredClone(CATALOG);
   delete missing.Pages.blog;

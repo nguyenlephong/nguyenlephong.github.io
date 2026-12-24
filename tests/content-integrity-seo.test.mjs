@@ -641,24 +641,9 @@ test("static pages resolve authored identity and Studio uses a published social 
     new URL("../src/app/[locale]/(site)/studio/studio-seo.ts", import.meta.url),
     "utf8"
   );
-  // MEP-64: Studio has its own card, attached by the static-page policy with a localized alt.
-  assert.doesNotMatch(studioSeo, /opengraph-image\.png/);
-  assert.equal(
-    existsSync(new URL("../src/app/[locale]/(site)/studio/opengraph-image.tsx", import.meta.url)),
-    true
-  );
   for (const source of [studio, studioSeo]) {
-    assert.doesNotMatch(source, /blogPostOgImageUrl/);
-    assert.doesNotMatch(source, /\$\{locale\}\/opengraph-image/);
+    assert.doesNotMatch(source, /images:/, "the static-page policy attaches the share card");
   }
-  assert.equal(
-    absoluteUrl("/opengraph-image.png"),
-    "https://nguyenlephong.github.io/opengraph-image.png"
-  );
-  assert.equal(
-    existsSync(new URL("../src/app/opengraph-image.tsx", import.meta.url)),
-    true
-  );
 });
 
 test("article metadata and schema builders emit only what the article declares", () => {

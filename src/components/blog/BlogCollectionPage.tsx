@@ -19,8 +19,8 @@ import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 import { searchIndexUrl } from '@/lib/content/global-search.server'
-import { blogPostOgImageUrl } from '@/lib/og/static-images'
-import { sectionOgImages } from '@/lib/seo/section-og-image'
+import { blogPostCoverUrl } from '@/lib/og/article-cover'
+import { shareCard } from '@/lib/og/share-card'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/article/ContinueReading'
 import MostRead from '@/components/most-read/MostRead'
@@ -75,7 +75,7 @@ export async function blogCollectionMetadata(
       locales: listBlogArchiveLocales(page),
       title,
       description,
-      images: sectionOgImages('/[locale]/(site)/blog', { locale }, seoT('title')),
+      images: [shareCard(locale, path, seoT('title'))],
       indexable: !isBlogLocaleHidden(locale),
     }),
     title: page === 1 ? { absolute: title } : title,
@@ -156,7 +156,7 @@ export default async function BlogCollectionPage({
           '@type': 'BlogPosting',
           headline: post.title,
           url: canonicalFor(locale, `/blog/${post.category}/${post.slug}`),
-          image: blogPostOgImageUrl(post.slug),
+          image: blogPostCoverUrl(post.slug),
           datePublished: post.date,
         },
       })),

@@ -5,6 +5,7 @@ import { LuExternalLink } from 'react-icons/lu'
 import { Link } from '@/i18n/navigation'
 import { useReducedMotion } from '@/components/motion/useReducedMotion'
 import type { ProjectType } from '@/app/app.type'
+import { SHOW_PROJECT_DETAIL } from '@/content/project-detail'
 import { track } from '@/lib/analytics'
 import {
   MultiTenantDrawing,
@@ -19,10 +20,6 @@ export type CaseFileSource = 'map' | 'hero'
 const OPEN_EVENT = 'casefile:open'
 // The BonBon story only exists in English and Vietnamese.
 const BONBON_NOTE = '/notes/the-quiet-engineering-behind-bonbons-500k-round'
-
-// Project detail (context, stories, the smaller entries' proof lines) is on hold until the
-// figures are clearer: the copy stays in messages and shows only under `next dev` for review.
-export const SHOW_PROJECT_DETAIL = process.env.NODE_ENV === 'development'
 
 export const caseFileId = (key: CaseFileKey): string => `case-${key}`
 

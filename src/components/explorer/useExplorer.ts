@@ -1,6 +1,7 @@
 'use client'
 
 import { type RefObject, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { explorerUrl } from '@/components/explorer/explorer-url'
 import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -209,17 +210,12 @@ export function useExplorer<T>(
   // also waits for the debounced value to catch up before replacing history.
   useEffect(() => {
     if (!urlStateRestored || debouncedQuery !== view.query) return
-    const params = new URLSearchParams()
-    if (debouncedQuery.trim()) params.set('q', debouncedQuery.trim())
-    if (view.filter) params.set(filterParam, view.filter)
-    if (view.tag) params.set('tag', view.tag)
-    if (hasFilters && clientSafePage > 1) params.set('page', String(clientSafePage))
-    const qs = params.toString()
-    window.history.replaceState(
-      null,
-      '',
-      qs ? `${window.location.pathname}?${qs}` : window.location.pathname,
-    )
+    window.history.replaceState(null, '', explorerUrl(window.location, {
+      q: debouncedQuery.trim(),
+      [filterParam]: view.filter,
+      tag: view.tag,
+      page: hasFilters && clientSafePage > 1 ? String(clientSafePage) : null,
+    }))
   }, [
     debouncedQuery,
     view.query,

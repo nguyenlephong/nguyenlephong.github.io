@@ -43,7 +43,7 @@ test("topMatches keeps the Vietnamese matcher, ranks title hits first and caps t
 
 test("the header opens a lazily loaded dialog with Cmd K / Ctrl K and tracks the trigger", () => {
   const trigger = read("src/components/search/GlobalSearch.tsx");
-  assert.match(trigger, /dynamic\(\(\) => import\('\.\/GlobalSearchDialog'\), \{\s*ssr: false/);
+  assert.match(trigger, /dynamic\(\(\) => import\('\.\/GlobalSearchDialog'\)\.catch\(missingChunk\), \{\s*ssr: false/);
   assert.doesNotMatch(trigger, /from '\.\/GlobalSearchDialog'/);
   assert.match(trigger, /event\.metaKey \|\| event\.ctrlKey/);
   assert.match(trigger, /track\('global_search_open', \{ trigger \}\)/);

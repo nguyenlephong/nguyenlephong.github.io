@@ -16,10 +16,14 @@ function applyTheme(setting: ThemeSetting): void {
   const prefersDark = window.matchMedia(THEME_MEDIA_QUERY).matches
   const resolved = resolveTheme(setting, prefersDark)
   document.documentElement.setAttribute('data-theme', resolved)
-  localStorage.setItem(
-    THEME_STORAGE_KEY,
-    serializeThemePreference(setting, prefersDark),
-  )
+  try {
+    localStorage.setItem(
+      THEME_STORAGE_KEY,
+      serializeThemePreference(setting, prefersDark),
+    )
+  } catch {
+    // storage is blocked or full: the choice lasts for this page
+  }
 }
 
 function readStoredSetting(): ThemeSetting {

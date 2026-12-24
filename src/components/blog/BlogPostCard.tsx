@@ -19,6 +19,8 @@ interface BlogPostCardProps {
   viewCount?: number
   /** Translated "views" label */
   viewsLabel?: string
+  /** `h2` when the list sits right under the page title. */
+  heading?: 'h2' | 'h3'
   /** Listing surface that produced this card click. */
   source?: string
 }
@@ -36,6 +38,7 @@ export default function BlogPostCard({
   readingLabel,
   viewCount,
   viewsLabel,
+  heading,
   source = 'blog_list',
 }: BlogPostCardProps) {
   return (
@@ -50,6 +53,7 @@ export default function BlogPostCard({
       >
         <CardBody
           kicker={categoryTitle}
+          heading={heading}
           title={post.title}
           summary={post.summary}
           date={post.date}

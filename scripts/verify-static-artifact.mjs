@@ -19,19 +19,16 @@ import {
   forbiddenPublicRouteSegment,
   inspectForbiddenPublicRouteReferences,
   buildUnpublishedContentLookup,
+  loadUnpublishedContent,
   inspectUnpublishedContentReferences,
   inspectSecrets,
   inspectPrivateQueryUrls,
   shouldScanSecrets,
 } from './lib/artifact-privacy.mjs'
 import {
-  SOCIAL_IMAGE_CONSUMER_EXTENSIONS,
-  inspectRouteSocialImageTargets,
   verifyRobots,
   collectHtmlMetadata,
-  loadRemoteSocialImageContract,
-  verifyLocalSocialImages,
-  verifyContentHubSocialMetadata,
+  verifySocialImages,
   verifyStudioHtmlContracts,
   verifyAdminPage,
   verifyLocaleSwitchTargets,
@@ -178,10 +175,7 @@ export async function verifyStaticArtifact({
   ])
   const htmlMetadataByPath = new Map()
   const textFiles = []
-  const remotePublication = await loadRemoteSocialImageContract(rootDir)
-  const unpublishedContentLookup = buildUnpublishedContentLookup(
-    remotePublication.unpublishedContent,
-  )
+  const unpublishedContentLookup = buildUnpublishedContentLookup(loadUnpublishedContent(rootDir))
   let totalBytes = 0
 
   for (const absolutePath of files) {
@@ -236,16 +230,6 @@ export async function verifyStaticArtifact({
         privateQueryUrlMatches,
       )
     }
-    if (SOCIAL_IMAGE_CONSUMER_EXTENSIONS.has(entry.extension)) {
-      inspectRouteSocialImageTargets(
-        content,
-        entry.extension,
-        entry.relativePath,
-        outDir,
-        siteOrigin,
-        failures,
-      )
-    }
     if (entry.extension === '.html' || entry.extension === '.htm') {
       // Plain files such as the Search Console token have no <head> and carry no policy.
       if (/<head[\s>]/i.test(content)) {
@@ -286,21 +270,10 @@ export async function verifyStaticArtifact({
   if (largestCss[0]) addLimitFailure(failures, `Largest CSS (${largestCss[0].path})`, largestCss[0].bytes, limits.maxCssBytes)
 
   verifyRobots({ outDir, siteOrigin, failures })
-  const localSocialImageCount = verifyLocalSocialImages({
-    htmlMetadataByPath,
-    outDir,
-    siteOrigin,
-    remotePublication,
-    failures,
-  })
+  const socialImageCount = verifySocialImages({ htmlMetadataByPath, failures })
   verifyStudioHtmlContracts({ htmlMetadataByPath, siteOrigin, failures })
   verifyAdminPage({ htmlMetadataByPath, failures })
   verifyLocaleSwitchTargets({ htmlMetadataByPath, locales: config.seo?.locales, failures })
-  verifyContentHubSocialMetadata({
-    htmlMetadataByPath,
-    siteOrigin,
-    failures,
-  })
   const seo = verifySitemap({
     outDir,
     siteOrigin,
@@ -323,7 +296,7 @@ export async function verifyStaticArtifact({
       ),
       largestRouteCss: topLargest(routeEntries.map((entry) => ({ path: entry.path, bytes: entry.routeCssBytes }))),
     },
-    seo: { ...seo, localSocialImageCount },
+    seo: { ...seo, socialImageCount },
     secrets: {
       scannedTextFiles: textFiles.length,
       scanConcurrency: secretScanConcurrency,

@@ -9,7 +9,7 @@ import {
   getTopic,
   listNoteHubPageLocales,
 } from '@/lib/notes/data'
-import { noteOgImageUrl } from '@/lib/og/static-images'
+import { noteCoverUrl } from '@/lib/og/article-cover'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import {
@@ -53,7 +53,6 @@ export async function notesTopicMetadata(
     path,
     title,
     description,
-    section: 'notes',
   })
 }
 
@@ -99,7 +98,7 @@ export default async function NotesTopicCollectionPage({
         type: 'Article',
         headline: note.title,
         url: canonicalFor(resolvedLocale, `/notes/${note.slug}`),
-        image: noteOgImageUrl(note.slug),
+        image: noteCoverUrl(note.slug),
         datePublished: note.date,
         position: pageData.startIndex + index + 1,
       })),
