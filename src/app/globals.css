@@ -954,9 +954,9 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 }
 .page-back:hover { color: var(--fg); }
 
-/* On paper: no fixed bars over the text on every sheet, and nothing still waiting for its entrance. */
+/* On paper: no fixed bars over the text on every sheet, no site links alone on a last sheet, and nothing still waiting for its entrance. */
 @media print {
-  :is(.skip-link, .route-progress, .app-nav, .nav-mobile-panel) { display: none !important; }
+  :is(.skip-link, .route-progress, .app-nav, .nav-mobile-panel, .app-footer) { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .cv-line { transform: none !important; }
   :is(h1, h2, h3, h4) { break-after: avoid; break-inside: avoid; }

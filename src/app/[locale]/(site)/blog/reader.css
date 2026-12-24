@@ -602,8 +602,6 @@ html[data-reading-background='night'] {
   @page {
     margin: 16mm 18mm;
   }
-  /* Next keeps this file loaded after the reader moves on, so the footer is hidden for articles only. */
-  body:has(.blog-article) .app-footer,
   :is(.blog-article__toc, .blog-toc-inline, .blog-share-dock, .blog-reader-tools, .blog-reactions),
   :is(.blog-breadcrumb, .blog-related, .blog-series-nav, .blog-article__footer, .blog-article__tags),
   .blog-article button,

@@ -170,3 +170,8 @@
     transition: none;
   }
 }
+
+/* The last section's bottom space alone would open one more, blank sheet. */
+@media print {
+  #contact { padding-bottom: 0; break-inside: avoid; }
+}

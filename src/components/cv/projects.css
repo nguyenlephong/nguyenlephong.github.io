@@ -268,3 +268,10 @@
 /* Home "writing" section (Writing.tsx): linked titles in the project index grammar. */
 .writing-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); }
 .writing-link:hover { text-decoration-color: var(--accent); }
+
+/* Page-break rules do nothing between grid rows, so the case file prints as plain blocks. */
+@media print {
+  .case-files, .case-file { display: block; }
+  .case-head { break-after: avoid; }
+  .case-figure { position: static; margin-block: 1rem; break-inside: avoid; }
+}
