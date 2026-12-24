@@ -6,6 +6,7 @@ import { LuType } from 'react-icons/lu'
 import { FONT_STORAGE_KEY, READING_FONTS, type ReadingFont } from './FontScript'
 import { track } from '@/lib/analytics'
 import ReaderMenu from '@/components/reading/ReaderMenu'
+import { saveChoice, storedChoice } from '@/components/reading/reader-choice'
 
 interface FontMeta {
   label: string
@@ -30,32 +31,14 @@ const FONTS: Record<ReadingFont, FontMeta> = {
   },
 }
 
-function applyFont(font: ReadingFont) {
-  document.documentElement.setAttribute('data-reading-font', font)
-  try {
-    localStorage.setItem(FONT_STORAGE_KEY, font)
-  } catch {
-    // ignore
-  }
-}
-
-/** Safe as an initial state: the reader sheet mounts this only after a tap, never on the server. */
-function storedFont(): ReadingFont {
-  try {
-    const stored = localStorage.getItem(FONT_STORAGE_KEY)
-    return READING_FONTS.find((font) => font === stored) ?? 'inter'
-  } catch {
-    return 'inter'
-  }
-}
-
 export default function FontSwitcher() {
   const t = useTranslations('Nav.font')
-  const [current, setCurrent] = useState(storedFont)
+  // Safe as an initial state: the reader sheet mounts this only after a tap, never on the server.
+  const [current, setCurrent] = useState(() => storedChoice(FONT_STORAGE_KEY, READING_FONTS) ?? 'inter')
 
   const handlePick = (font: ReadingFont) => {
     setCurrent(font)
-    applyFont(font)
+    saveChoice('data-reading-font', FONT_STORAGE_KEY, font)
     track('reading_font_change', { font })
   }
 

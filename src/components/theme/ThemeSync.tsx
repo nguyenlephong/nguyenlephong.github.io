@@ -13,6 +13,7 @@ import {
   READING_BACKGROUND_STORAGE_KEY,
   READING_BACKGROUNDS,
 } from '@/components/reading/ReadingBackgroundScript'
+import { storedChoice } from '@/components/reading/reader-choice'
 
 function applyStoredPreferences(): void {
   try {
@@ -31,8 +32,8 @@ function applyStoredPreferences(): void {
 }
 
 function applyStoredChoice(attribute: string, key: string, allowed: readonly string[]): void {
-  const stored = localStorage.getItem(key)
-  if (stored && allowed.includes(stored)) document.documentElement.setAttribute(attribute, stored)
+  const stored = storedChoice(key, allowed)
+  if (stored) document.documentElement.setAttribute(attribute, stored)
 }
 
 /**
