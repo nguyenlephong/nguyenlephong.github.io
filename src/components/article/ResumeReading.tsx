@@ -24,7 +24,7 @@ const SAVE_AFTER_MS = 800
 const DISMISS_AFTER_PX = 400 // scrolling this far on their own means they chose to read from the top
 
 function measure(): { progress: number; heading?: string } | null {
-  const body = document.querySelector<HTMLElement>('.blog-content')
+  const body = document.querySelector<HTMLElement>('[data-article-content]')
   if (!body) return null
   const line = window.innerHeight * READ_LINE
   const rect = body.getBoundingClientRect()
@@ -39,7 +39,7 @@ function measure(): { progress: number; heading?: string } | null {
 }
 
 function jumpTo(progress: number): void {
-  const body = document.querySelector<HTMLElement>('.blog-content')
+  const body = document.querySelector<HTMLElement>('[data-article-content]')
   if (!body) return
   const rect = body.getBoundingClientRect()
   const top = window.scrollY + rect.top + progress * rect.height - window.innerHeight * READ_LINE

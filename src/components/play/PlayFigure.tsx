@@ -1,0 +1,178 @@
+'use client'
+
+import { useEffect, useId, useRef, useState } from 'react'
+import { track } from '@/lib/analytics'
+import { FIGURES, type PlayId, type PlayLocale } from './figures'
+import text from './play-text.json'
+import './play.css'
+
+interface RangeProps {
+  id: string
+  label: string
+  value: number
+  shown: string
+  min: number
+  max: number
+  step: number
+  onChange: (value: number) => void
+}
+
+function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<RangeProps>) {
+  return (
+    <div className="play__range">
+      <label htmlFor={id}>{label}</label>
+      <span aria-hidden="true">{shown}</span>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        aria-valuetext={shown}
+        style={{ '--p': (value - min) / (max - min) } as React.CSSProperties}
+        onChange={(event) => onChange(event.target.valueAsNumber)}
+      />
+    </div>
+  )
+}
+
+interface PlayFigureProps {
+  id: PlayId
+  locale: PlayLocale
+}
+
+/** A question from the article: guess the answer, see it, then run the same sum on other numbers. */
+export default function PlayFigure({ id, locale }: Readonly<PlayFigureProps>) {
+  const figure = FIGURES[id](locale)
+  const words = text[locale].common
+  const base = useId()
+  const [guess, setGuess] = useState(figure.guess.start)
+  const [values, setValues] = useState(figure.start)
+  const [open, setOpen] = useState(false)
+  const [width, setWidth] = useState(0)
+  const answerRef = useRef<HTMLDivElement>(null)
+  const chartRef = useRef<HTMLDivElement>(null)
+  const played = useRef(false)
+
+  useEffect(() => {
+    const box = chartRef.current
+    if (!open || !box) return
+    // The button the reader pressed is gone, so focus moves to what it opened.
+    answerRef.current?.focus({ preventScroll: true })
+    const watch = new ResizeObserver(() => setWidth(box.clientWidth))
+    watch.observe(box)
+    return () => watch.disconnect()
+  }, [open])
+
+  const { min, max, step, show } = figure.guess
+  const at = (value: number) => ((value - min) / (max - min)) * 100
+  const answer = figure.run(figure.start).answer
+  const near = Math.abs(answer - guess) <= Math.max(step, (max - min) * 0.03)
+  const missed = answer > guess ? 'low' : 'high'
+  const gap = near ? 'close' : missed
+
+  const change = (key: string, value: number) => {
+    setValues((current) => ({ ...current, [key]: value }))
+    if (played.current) return
+    played.current = true
+    track('article_play', { figure: id, action: 'change' })
+  }
+
+  const now = figure.run(values)
+  const { toggle } = figure
+  const changed = Object.entries(figure.start).some(([key, value]) => values[key] !== value)
+
+  return (
+    <section className="play" aria-labelledby={`${base}-q`}>
+      <p className="play__question" id={`${base}-q`}>
+        {figure.question}
+      </p>
+
+      {open ? (
+        <>
+          <div className="play__scale" ref={answerRef} tabIndex={-1}>
+            <p className="play__verdict">{words[gap]}</p>
+            <div className="play__track" aria-hidden="true">
+              <i style={{ left: `${Math.min(at(guess), at(answer))}%`, width: `${Math.abs(at(answer) - at(guess))}%` }} />
+              <b style={{ left: `${at(guess)}%` }} />
+              <b style={{ left: `${at(answer)}%` }} data-answer />
+            </div>
+            <p className="play__legend" data-over={guess > answer || undefined}>
+              <span>
+                {words.guess}: {show(guess)}
+              </span>
+              <span data-answer>
+                {words.answer}: {show(Math.round(answer * 10) / 10)}
+              </span>
+            </p>
+          </div>
+
+          <div className="play__result" aria-live="polite">
+            <p className="play__lead">{now.lead}</p>
+            {now.rest && <p className="play__rest">{now.rest}</p>}
+          </div>
+          <div className="play__canvas" ref={chartRef}>
+            {width > 0 && now.chart(width)}
+          </div>
+
+          <div className="play__controls" role="group" aria-labelledby={`${base}-try`}>
+            <div className="play__try">
+              <p id={`${base}-try`}>{words.try}</p>
+              <button type="button" className="play__reset" disabled={!changed} onClick={() => {
+                // The button hides itself, so focus goes back to the answer.
+                setValues(figure.start)
+                answerRef.current?.focus()
+              }}>
+                {words.reset}
+              </button>
+            </div>
+            {figure.sliders.map(({ key, show: format, ...slider }) => (
+              <Range
+                key={key}
+                id={`${base}-${key}`}
+                {...slider}
+                value={values[key]!}
+                shown={format(values[key]!)}
+                onChange={(value) => change(key, value)}
+              />
+            ))}
+            {toggle && (
+              <label className="play__toggle">
+                <input
+                  type="checkbox"
+                  checked={values[toggle.key] === 1}
+                  onChange={(event) => change(toggle.key, event.target.checked ? 1 : 0)}
+                />
+                {toggle.label}
+              </label>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="play__ask">
+          <Range
+            id={`${base}-guess`}
+            label={words.guess}
+            min={min}
+            max={max}
+            step={step}
+            value={guess}
+            shown={show(guess)}
+            onChange={setGuess}
+          />
+          <button
+            type="button"
+            className="play__show"
+            onClick={() => {
+              setOpen(true)
+              track('article_play', { figure: id, action: 'guess', gap })
+            }}
+          >
+            {words.show}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}

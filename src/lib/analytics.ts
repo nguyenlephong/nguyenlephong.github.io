@@ -159,6 +159,8 @@ export type AnalyticsEvent =
   // A reader copied or shared a link to a selected passage (text fragment); length bucket only, never the text
   | 'quote_link_copy'
   | 'quote_share'
+  // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high)
+  | 'article_play'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

@@ -1,0 +1,152 @@
+{
+  "en": {
+    "common": {
+      "guess": "Your guess",
+      "answer": "Answer",
+      "show": "Check my guess",
+      "close": "Almost exactly right.",
+      "low": "Higher than you guessed.",
+      "high": "Lower than you guessed.",
+      "try": "Now change the numbers",
+      "reset": "Back to the original numbers",
+      "neverLong": "Not even in 100 years. The minimum barely covers the interest, or falls short of it.",
+      "years": "{n} years",
+      "months": "{n} months",
+      "yearTick": "Year {n}",
+      "million": "{n} million VND",
+      "aboutYears": "about {n} years"
+    },
+    "card-minimum": {
+      "question": "A $3,000 card balance at 24% a year. You never use the card again and pay only the minimum each month, 3% of what you owe. How long until it is gone?",
+      "lead": "{time}, and {interest} in interest.",
+      "rest": "Pay the first month's {payment} every month instead: {time2}, {interest2} in interest.",
+      "balance": "Balance",
+      "rate": "Interest per year",
+      "share": "Minimum payment",
+      "lineA": "paying the minimum",
+      "lineB": "paying {payment}",
+      "alt": "Balance over time. Paying the minimum: {time}. Paying a fixed {payment}: {time2}."
+    },
+    "retry-storm": {
+      "question": "One click passes through three layers, and each layer tries up to 3 times. The database is failing every query. How many queries does that one click send it?",
+      "unit": "{n} queries",
+      "lead": "{count} from one click.",
+      "rest": "At 100 clicks a second, a database that is already down gets {load} queries a second.",
+      "restBudget": "With the budget, 100 clicks a second become about {load} queries a second instead of {full}.",
+      "leadBudget": "About {count} per click.",
+      "layers": "Layers that retry",
+      "tries": "Tries per layer",
+      "budget": "Cap retries at 10% of requests in every layer",
+      "click": "1 click",
+      "database": "database",
+      "alt": "One click becomes {count}. Layers that retry: {layers}.",
+      "one": "1 query"
+    },
+    "fund-fee": {
+      "question": "You put 5 million VND a month into a fund for 20 years. It grows 6% a year and charges 1% a year. How much of your gain does the fee take?",
+      "lead": "{share} of the gain, {lost}.",
+      "rest": "You end with {with}. Without the fee it would be {without}.",
+      "fee": "Fee per year",
+      "years": "Years",
+      "return": "Growth before the fee",
+      "lineA": "no fee",
+      "lineB": "after the fee",
+      "lineC": "what you put in",
+      "alt": "Balance over {years} years: {without} without the fee, {with} with it."
+    },
+    "clean-run": {
+      "question": "An AI agent handles 20 cases in a row without a mistake. How high could its real failure rate still be?",
+      "lead": "Up to {bound}, with 95% confidence.",
+      "rest": "At that rate, expect {count} wrong in the next 1,000 cases.",
+      "cases": "Cases checked",
+      "wrong": "Mistakes found",
+      "alt": "1,000 dots, {count} of them marked as possible failures."
+    },
+    "rate-reset": {
+      "question": "You borrow 2 billion VND for 20 years: 6.5% a year for the first 24 months, 12.5% after that. How much does the monthly payment jump in month 25?",
+      "lead": "Up {jump}: from {from} to {after} a month.",
+      "rest": "To keep the payment at 35% of income, the household needs about {income} a month after the reset.",
+      "loan": "Loan",
+      "later": "Rate after month 24",
+      "years": "Term",
+      "interest": "interest",
+      "principal": "paying off the loan",
+      "alt": "Monthly payment over {years}: {before} for 24 months, then {after}."
+    }
+  },
+  "vi": {
+    "common": {
+      "guess": "Bạn đoán",
+      "answer": "Đáp án",
+      "show": "Xem đoán đúng không",
+      "close": "Đoán gần như chính xác.",
+      "low": "Cao hơn bạn đoán.",
+      "high": "Thấp hơn bạn đoán.",
+      "try": "Giờ thử đổi số",
+      "reset": "Về lại số ban đầu",
+      "neverLong": "100 năm vẫn chưa hết. Tiền trả tối thiểu chỉ vừa đủ, hoặc còn không đủ, trả lãi.",
+      "years": "{n} năm",
+      "months": "{n} tháng",
+      "yearTick": "Năm {n}",
+      "million": "{n} triệu",
+      "aboutYears": "khoảng {n} năm"
+    },
+    "card-minimum": {
+      "question": "Thẻ tín dụng đang nợ 30 triệu, lãi 30% một năm. Bạn không quẹt thêm đồng nào, mỗi tháng trả đúng mức tối thiểu là 5% dư nợ. Bao lâu thì hết nợ?",
+      "lead": "{time}, và {interest} tiền lãi.",
+      "rest": "Còn nếu tháng nào cũng trả đúng {payment} như tháng đầu: {time2}, lãi {interest2}.",
+      "balance": "Đang nợ",
+      "rate": "Lãi một năm",
+      "share": "Mức trả tối thiểu",
+      "lineA": "trả tối thiểu",
+      "lineB": "trả đều {payment}",
+      "alt": "Dư nợ theo thời gian. Trả tối thiểu: {time}. Trả đều {payment}: {time2}."
+    },
+    "retry-storm": {
+      "question": "Một cú bấm đi qua ba tầng, tầng nào cũng gọi tối đa 3 lần. Database đang fail mọi query. Cú bấm đó đổ vào database bao nhiêu query?",
+      "unit": "{n} query",
+      "lead": "{count} từ một cú bấm.",
+      "rest": "Mỗi giây có 100 cú bấm thì một database đang sập phải nhận {load} query mỗi giây.",
+      "restBudget": "Có ngân sách retry, 100 cú bấm mỗi giây chỉ thành khoảng {load} query thay vì {full}.",
+      "leadBudget": "Khoảng {count} cho mỗi cú bấm.",
+      "layers": "Số tầng có retry",
+      "tries": "Số lần gọi mỗi tầng",
+      "budget": "Mỗi tầng chỉ được retry tối đa 10% số request",
+      "click": "1 cú bấm",
+      "database": "database",
+      "alt": "Một cú bấm rẽ nhánh qua {layers} tầng thành {count}.",
+      "one": "1 query"
+    },
+    "fund-fee": {
+      "question": "Mỗi tháng bạn góp 5 triệu vào một quỹ, đều đặn 20 năm. Quỹ tăng 6% một năm và thu phí 1% một năm. Phí lấy mất bao nhiêu phần trăm tiền lời?",
+      "lead": "{share} tiền lời, tức {lost}.",
+      "rest": "Cuối cùng bạn có {with}. Nếu không mất phí thì là {without}.",
+      "fee": "Phí một năm",
+      "years": "Số năm góp",
+      "return": "Mức tăng trước phí",
+      "lineA": "không mất phí",
+      "lineB": "sau khi trừ phí",
+      "lineC": "tiền góp vào",
+      "alt": "Số dư sau {years} năm: {without} nếu không mất phí, {with} sau khi trừ phí."
+    },
+    "clean-run": {
+      "question": "Một AI agent xử lý đúng 20 case liên tiếp, không sai cái nào. Tỷ lệ sai thật của nó vẫn có thể cao tới đâu?",
+      "lead": "Tới {bound}, với độ tin cậy 95%.",
+      "rest": "Sai ở mức đó thì cứ 1.000 case tiếp theo có khoảng {count} case hỏng.",
+      "cases": "Số case đã kiểm",
+      "wrong": "Số lần sai",
+      "alt": "1.000 chấm, trong đó {count} chấm là case có thể hỏng."
+    },
+    "rate-reset": {
+      "question": "Bạn vay 2 tỷ trong 20 năm: 24 tháng đầu lãi 6,5% một năm, sau đó 12,5%. Tới tháng 25, số tiền trả mỗi tháng nhảy lên bao nhiêu phần trăm?",
+      "lead": "Tăng {jump}: từ {from} lên {after} mỗi tháng.",
+      "rest": "Muốn tiền trả nợ nằm trong 35% thu nhập, cả nhà cần khoảng {income} mỗi tháng sau khi hết ưu đãi.",
+      "loan": "Số tiền vay",
+      "later": "Lãi sau tháng 24",
+      "years": "Thời hạn vay",
+      "interest": "tiền lãi",
+      "principal": "trả vào gốc",
+      "alt": "Tiền trả mỗi tháng trong {years}: {before} suốt 24 tháng đầu, sau đó {after}."
+    }
+  }
+}
