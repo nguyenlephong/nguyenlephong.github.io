@@ -66,7 +66,7 @@ import {
 } from "@/components/content/ArticleParts";
 import "../notes.css";
 import "../../blog/blog.css";
-import { formatContentDate } from "@/lib/content/format-date";
+import ArticleDates from "@/components/content/ArticleDates";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -394,9 +394,7 @@ export default async function NotePage({ params }: Props) {
                       <span aria-hidden="true">·</span>
                     </>
                   )}
-                  <time dateTime={note.date}>
-                    {formatContentDate(note.date, locale, "long")}
-                  </time>
+                  <ArticleDates locale={locale} date={note.date} updated={note.updated} />
                   <span aria-hidden="true">·</span>
                   <span>
                     {t("readingTime", { minutes: note.readingMinutes })}

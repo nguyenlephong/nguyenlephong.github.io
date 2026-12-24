@@ -58,7 +58,7 @@ import {
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
 import JsonLd from '@/components/seo/JsonLd'
 import '../../blog.css'
-import { formatContentDate } from '@/lib/content/format-date'
+import ArticleDates from '@/components/content/ArticleDates'
 
 type Props = {
   params: Promise<{ locale: string; category: string; slug: string }>
@@ -388,7 +388,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <span>{post.author}</span>
                   )}
                   <span aria-hidden="true">·</span>
-                  <time dateTime={post.date}>{formatContentDate(post.date, locale, 'long')}</time>
+                  <ArticleDates locale={locale} date={post.date} updated={post.updated} />
                   <span aria-hidden="true">·</span>
                   <span>{t('readingTime', { minutes: post.readingMinutes })}</span>
                   <BlogViewCount label={t('engagement.views')} />

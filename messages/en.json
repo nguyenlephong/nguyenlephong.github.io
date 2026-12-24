@@ -723,7 +723,8 @@
     "heading": "About the author",
     "cvLink": "See my work and résumé",
     "followBlog": "Follow new posts:",
-    "followNotes": "Follow new notes:"
+    "followNotes": "Follow new notes:",
+    "updated": "updated <date></date>"
   },
   "ArticleRelated": {
     "mentionsHeading": "Where else this comes up",

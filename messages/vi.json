@@ -723,7 +723,8 @@
     "heading": "Người viết",
     "cvLink": "Xem kinh nghiệm và CV",
     "followBlog": "Theo dõi bài mới:",
-    "followNotes": "Theo dõi ghi chép mới:"
+    "followNotes": "Theo dõi ghi chép mới:",
+    "updated": "cập nhật <date></date>"
   },
   "ArticleRelated": {
     "mentionsHeading": "Bài khác có nhắc tới bài này",
