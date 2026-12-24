@@ -18,11 +18,7 @@ import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import { isContentHubLocale } from '@/lib/content/route-contract'
-import { blogSearchItems } from '@/lib/content/global-search.server'
-import {
-  createSearchIndex,
-  versionedSearchIndexUrl,
-} from '@/lib/content/search-index.server'
+import { searchIndexUrl } from '@/lib/content/global-search.server'
 import { blogPostOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
@@ -110,8 +106,7 @@ export default async function BlogCollectionPage({
   const posts = listPosts(locale)
   const pageData = paginate(posts, page)
   if (!pageData) notFound()
-  // Same items as the blog.json route, start-here ranks included, so the revision matches.
-  const searchRevision = createSearchIndex(blogSearchItems(locale)).revision
+  const indexUrl = searchIndexUrl('blog', locale)
 
   const categoryBySlug = new Map(
     categories.map((category) => [category.slug, category]),
@@ -234,11 +229,7 @@ export default async function BlogCollectionPage({
               currentPage={page}
               totalPages={pageData.totalPages}
               totalItems={pageData.totalItems}
-              searchIndexUrl={versionedSearchIndexUrl(
-                locale,
-                'blog',
-                searchRevision,
-              )}
+              searchIndexUrl={indexUrl}
               constellation={page === 1}
               lead={
                 <>
@@ -266,7 +257,7 @@ export default async function BlogCollectionPage({
         <MostRead
           kind="blog"
           locale={locale}
-          searchIndexUrl={versionedSearchIndexUrl(locale, 'blog', searchRevision)}
+          searchIndexUrl={indexUrl}
         />
       )}
 

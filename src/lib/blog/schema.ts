@@ -1,9 +1,11 @@
 import { z } from 'zod'
 import {
+  bookSchema,
   contentDateSchema,
   contentModeSchema,
   contentPublicationStatusSchema,
   contentSlugSchema,
+  faqSchema,
   readingMinutesSchema,
   reportDuplicateValues,
   seoDescriptionSchema,
@@ -23,19 +25,25 @@ import {
  * and wrong types still fail the build instead of silently leaking into pages.
  */
 
-const accent = z.enum(['ocean', 'gold', 'violet', 'dark', 'light'])
+/** OG theme and UI accent family. */
+export const accentSchema = z.enum(['ocean', 'gold', 'violet', 'dark', 'light'])
 const contentLocale = z.enum(['en', 'vi', 'zh', 'ja', 'ko', 'fr'])
 
-const category = z.object({
+export const categorySchema = z.object({
+  /** URL segment, e.g. "architecture". */
   slug: contentSlugSchema,
   title: z.string(),
+  /** Short one-liner shown under the title. */
   tagline: z.string(),
+  /** Longer paragraph for the category page and its meta description. */
   description: z.string(),
-  accent,
+  accent: accentSchema,
+  /** Lower numbers sort first. */
   order: z.number().int(),
 }).strict()
 
-const series = z.object({
+export const seriesSchema = z.object({
+  /** Stable route and catalog id shared with a post's `series`. */
   id: contentSlugSchema,
   title: z.string().trim().min(1),
   intro: z.string().trim().min(1),
@@ -48,22 +56,29 @@ const postMeta = z.object({
   title: z.string(),
   summary: z.string(),
   date: contentDateSchema,
+  /** Date of the last meaningful update. */
   updated: contentDateSchema.optional(),
+  /** Optional embargo date; defaults to `date`. */
   publishAt: contentDateSchema.optional(),
+  /** Missing means published; drafts never enter a public build. */
   status: contentPublicationStatusSchema.optional(),
   readingMinutes: readingMinutesSchema,
   tags: z.array(z.string()),
   author: z.string(),
   contentMode: contentModeSchema.optional(),
+  /** Search-specific title and description. The page shows `title` and `summary`. */
   seoTitle: seoTitleSchema.optional(),
   seoDescription: seoDescriptionSchema.optional(),
+  /** Date the content was reviewed for accuracy; never an edit timestamp. */
   reviewedAt: contentDateSchema.optional(),
   featured: z.boolean().optional(),
   series: z.string().optional(),
+  /** 1-based position within the series. */
   seriesOrder: z.number().int().positive().optional(),
 }).strict()
 
-const indexedPostMeta = postMeta.extend({
+export const indexedPostMetaSchema = postMeta.extend({
+  /** Locales that contain an authored article body for this slug. */
   locales: z
     .array(contentLocale)
     .min(1)
@@ -71,19 +86,6 @@ const indexedPostMeta = postMeta.extend({
       message: 'Content locales must be unique',
     }),
 })
-
-const book = z.object({
-  title: z.string(),
-  originalTitle: z.string().optional(),
-  authors: z.array(z.string()),
-  contributors: z.array(z.string()).optional(),
-  publisher: z.string().optional(),
-  published: z.string().optional(),
-  isbn: z.string().optional(),
-  note: z.string().optional(),
-}).strict()
-
-const faq = z.object({ q: z.string(), a: z.string() }).strict()
 
 /** Hand-picked "Start here" entry: one post plus a one-line reason, per locale. */
 const startHereEntry = z.object({
@@ -94,9 +96,9 @@ const startHere = z.array(startHereEntry).max(8)
 
 export const blogIndexSchema = z
   .object({
-    series: z.array(series).default([]),
-    categories: z.array(category),
-    posts: z.array(indexedPostMeta),
+    series: z.array(seriesSchema).default([]),
+    categories: z.array(categorySchema),
+    posts: z.array(indexedPostMetaSchema),
     startHere: startHere.default([]),
   })
   .superRefine((index, ctx) => {
@@ -224,16 +226,17 @@ export const blogIndexSchema = z
   })
 
 export const blogPostSchema = postMeta.extend({
+  /** Pre-rendered HTML body, trusted because it is authored in this repo. */
   html: z.string(),
-  book: book.optional(),
-  faqs: z.array(faq).optional(),
+  book: bookSchema.optional(),
+  faqs: z.array(faqSchema).optional(),
 }).strict()
 
-const categoryOverride = category
+const categoryOverride = categorySchema
   .partial()
   .extend({ slug: contentSlugSchema })
   .strict()
-const seriesOverride = series
+const seriesOverride = seriesSchema
   .partial()
   .extend({ id: contentSlugSchema })
   .strict()

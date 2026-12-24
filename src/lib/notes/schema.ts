@@ -1,9 +1,11 @@
 import { z } from 'zod'
 import {
+  bookSchema,
   contentDateSchema,
   contentModeSchema,
   contentPublicationStatusSchema,
   contentSlugSchema,
+  faqSchema,
   readingMinutesSchema,
   reportDuplicateValues,
   seoDescriptionSchema,
@@ -21,45 +23,54 @@ import {
  * or unknown data.
  */
 
-const topic = z.object({
+export const topicSchema = z.object({
   id: contentSlugSchema,
   label: z.string(),
   description: z.string(),
   color: z.string(),
 }).strict()
 
-const hub = z.object({
+export const hubSchema = z.object({
+  /** Topic selected for an indexable static hub. */
   topic: contentSlugSchema,
   title: z.string().trim().min(1),
   intro: z.string().trim().min(1),
+  /** Explicit editorial order; hub membership never depends on note count. */
   order: z.number().int().positive(),
 }).strict()
 
 const contentLocale = z.enum(['en', 'vi'])
 
-const noteMeta = z.object({
+export const noteMetaSchema = z.object({
   slug: contentSlugSchema,
   title: z.string(),
   summary: z.string(),
+  /** One-sentence hook shown on cards in place of `summary`. */
   cardSummary: z.string().optional(),
   date: contentDateSchema,
   updated: contentDateSchema.optional(),
+  /** Optional embargo date; defaults to `date`. */
   publishAt: contentDateSchema.optional(),
+  /** Missing means published; drafts never enter a public build. */
   status: contentPublicationStatusSchema.optional(),
   readingMinutes: readingMinutesSchema,
   tags: z.array(z.string()),
   topic: contentSlugSchema.optional(),
   author: z.string().optional(),
   contentMode: contentModeSchema.optional(),
+  /** Search-specific title and description. The page shows `title` and `summary`. */
   seoTitle: seoTitleSchema.optional(),
   seoDescription: seoDescriptionSchema.optional(),
+  /** Date the content was reviewed for accuracy; never an edit timestamp. */
   reviewedAt: contentDateSchema.optional(),
   featured: z.boolean().optional(),
+  /** Language the canonical note body is authored in. */
   baseLocale: contentLocale.optional(),
+  /** Content locales served for this shared slug. */
   locales: z.array(contentLocale).optional(),
 }).strict()
 
-const indexedNoteMeta = noteMeta.extend({
+const indexedNoteMeta = noteMetaSchema.extend({
   baseLocale: contentLocale,
   locales: z
     .array(contentLocale)
@@ -69,23 +80,10 @@ const indexedNoteMeta = noteMeta.extend({
     }),
 })
 
-const book = z.object({
-  title: z.string(),
-  originalTitle: z.string().optional(),
-  authors: z.array(z.string()),
-  contributors: z.array(z.string()).optional(),
-  publisher: z.string().optional(),
-  published: z.string().optional(),
-  isbn: z.string().optional(),
-  note: z.string().optional(),
-}).strict()
-
-const faq = z.object({ q: z.string(), a: z.string() }).strict()
-
 export const notesIndexSchema = z
   .object({
-    hubs: z.array(hub).default([]),
-    topics: z.array(topic),
+    hubs: z.array(hubSchema).default([]),
+    topics: z.array(topicSchema),
     posts: z.array(indexedNoteMeta),
   })
   .superRefine((index, ctx) => {
@@ -143,21 +141,21 @@ export const notesIndexSchema = z
     })
   })
 
-export const noteSchema = noteMeta.extend({
+export const noteSchema = noteMetaSchema.extend({
   html: z.string(),
-  book: book.optional(),
-  faqs: z.array(faq).optional(),
+  book: bookSchema.optional(),
+  faqs: z.array(faqSchema).optional(),
 }).strict()
 
-const topicOverride = topic
+const topicOverride = topicSchema
   .partial()
   .extend({ id: contentSlugSchema })
   .strict()
-const hubOverride = hub
+const hubOverride = hubSchema
   .partial()
   .extend({ topic: contentSlugSchema })
   .strict()
-const noteMetaOverride = noteMeta
+const noteMetaOverride = noteMetaSchema
   .omit({ baseLocale: true, locales: true })
   .partial()
   .extend({ slug: contentSlugSchema })

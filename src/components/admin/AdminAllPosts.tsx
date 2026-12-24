@@ -2,7 +2,7 @@
 
 import { memo, useDeferredValue, useEffect, useMemo, useRef, type Dispatch } from 'react'
 import { LuChevronLeft, LuChevronRight, LuSearch } from 'react-icons/lu'
-import type { AdminCategoryRow, AdminPostRow } from '@/lib/admin/insights.mjs'
+import type { AdminCategoryRow, AdminPostRow } from '@/lib/admin/insights'
 import {
   PAGE_SIZES,
   filterAndSort,
@@ -11,7 +11,7 @@ import {
   type TableAction,
   type TableSortKey,
   type TableState,
-} from '@/lib/admin/post-table.mjs'
+} from '@/lib/admin/post-table'
 import { PostMeta, PostTitle } from './AdminSections'
 import { categoryStyle } from './admin-format'
 import { useAdminText } from './admin-i18n'

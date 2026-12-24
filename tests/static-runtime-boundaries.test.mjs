@@ -85,7 +85,7 @@ test("fallback Notes search reuses the canonical English index", () => {
   const runtimeVerifier = readRuntimeBoundarySource();
 
   assert.match(route, /NOTE_CONTENT_LOCALES\.map/);
-  assert.match(collection, /versionedSearchIndexUrl\(\s*archiveLocale,\s*'notes'/);
+  assert.match(collection, /searchIndexUrl\('notes', archiveLocale\)/);
   assert.match(runtimeVerifier, /path: "\/fr\/notes"[\s\S]*searchPath: "en\/search\/notes\.json"/);
 });
 
