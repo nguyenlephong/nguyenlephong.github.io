@@ -46,7 +46,8 @@ interface BlogExplorerProps {
   searchIndexUrl: string
   /** Unfiltered-only content above the list (Start here, list heading). */
   lead?: ReactNode
-  /** Draw the article star map above the search box (page 1 only); it loads from the search index. */
+  listHeading?: ReactNode
+  /** Draw the article star map (page 1 only); it loads from the search index. */
   constellation?: boolean
 }
 
@@ -64,6 +65,7 @@ export default function BlogExplorer({
   totalItems,
   searchIndexUrl,
   lead,
+  listHeading,
   constellation = false,
 }: BlogExplorerProps) {
   const t = useTranslations('Pages.blog')
@@ -149,10 +151,6 @@ export default function BlogExplorer({
   )
 
   return (
-    <>
-    {constellation && (
-      <BlogConstellationLazy searchIndexUrl={searchIndexUrl} categories={categories} active={constellationActive} />
-    )}
     <ExplorerShell<CardMeta>
       explorer={explorer}
       filters={filters}
@@ -164,6 +162,12 @@ export default function BlogExplorer({
       postStatsStatus={postStatsStatus}
       searchUnavailableLabel={t('controls.searchUnavailable')}
       lead={lead}
+      map={
+        constellation && (
+          <BlogConstellationLazy searchIndexUrl={searchIndexUrl} categories={categories} active={constellationActive} />
+        )
+      }
+      listHeading={listHeading}
       onSearchIntent={() => {
         signalBrowsingIntent()
         void loadSearchIndex()
@@ -183,6 +187,5 @@ export default function BlogExplorer({
         />
       )}
     />
-    </>
   )
 }

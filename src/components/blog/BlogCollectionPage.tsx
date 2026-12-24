@@ -245,19 +245,19 @@ export default async function BlogCollectionPage({
               searchIndexUrl={indexUrl}
               constellation={page === 1}
               lead={
-                <>
-                  <BlogStartHere
-                    heading={t('startHereHeading')}
-                    items={startHere}
-                    locale={locale}
-                  />
-                  <h2 className="blog-home__section-title blog-home__latest-title">
-                    {t('latestHeading')}
-                    {page > 1 && (
-                      <span className="content-page-label"> · {pageLabel}</span>
-                    )}
-                  </h2>
-                </>
+                <BlogStartHere
+                  heading={t('startHereHeading')}
+                  items={startHere}
+                  locale={locale}
+                />
+              }
+              listHeading={
+                <h2 className="blog-home__section-title blog-home__latest-title">
+                  {t('latestHeading')}
+                  {page > 1 && (
+                    <span className="content-page-label"> · {pageLabel}</span>
+                  )}
+                </h2>
               }
             />
           ) : (

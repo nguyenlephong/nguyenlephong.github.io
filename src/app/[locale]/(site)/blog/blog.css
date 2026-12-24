@@ -2616,6 +2616,14 @@
   outline-offset: 2px;
 }
 
+/* While searching, the results come first and the star map follows them. */
+.blog-explorer[data-filtered] {
+  display: flex;
+  flex-direction: column;
+}
+.blog-explorer[data-filtered] > .blog-constellation {
+  order: 1;
+}
 .blog-explorer__scroll-anchor {
   scroll-margin-top: calc(var(--header-h, 64px) + 1.5rem);
 }
