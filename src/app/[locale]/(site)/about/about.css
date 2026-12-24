@@ -284,7 +284,6 @@
   display: grid;
   grid-template-columns: var(--about-date-col) var(--about-rail-col) minmax(0, 62ch);
   padding-bottom: 3rem;
-  scroll-margin-top: 96px;
 }
 .about-period::before {
   content: '';

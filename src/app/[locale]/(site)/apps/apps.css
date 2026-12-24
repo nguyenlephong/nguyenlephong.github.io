@@ -80,7 +80,6 @@
   color: var(--st-ink);
   background: var(--st-bg);
   border-radius: clamp(20px, 0.75rem + 1.2vw, 32px);
-  scroll-margin-top: 6rem;
 }
 .apps-stage-head { grid-area: head; }
 .apps-stage-play { grid-area: play; min-width: 0; }
