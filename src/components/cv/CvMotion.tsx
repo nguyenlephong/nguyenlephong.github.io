@@ -29,10 +29,19 @@ export default function CvMotion() {
       await document.fonts?.ready
       if (cancelled) return
       const belowFold = (el: HTMLElement) => el.getBoundingClientRect().top > window.innerHeight
+      // Cut into words, a title that only just fits can wrap once more. It would shrink again after the
+      // animation and pull the page up under a reader who jumped to a section below, so it stays still.
+      const keepsHeight = (title: HTMLElement) => {
+        const height = title.offsetHeight
+        const probe = SplitText.create(title, { type: 'lines' })
+        const same = title.offsetHeight === height
+        probe.revert()
+        return same
+      }
       // matchMedia reverts everything if the reader turns on reduced motion mid-visit.
       const mm = gsap.matchMedia(main)
       mm.add(MOTION_OK, () => {
-        for (const title of gsap.utils.toArray<HTMLElement>(TITLES, main).filter(belowFold)) {
+        for (const title of gsap.utils.toArray<HTMLElement>(TITLES, main).filter(belowFold).filter(keepsHeight)) {
           SplitText.create(title, {
             type: 'lines',
             mask: 'lines',
