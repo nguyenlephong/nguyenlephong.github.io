@@ -1928,6 +1928,9 @@ async function verifyReaderControls(browser, origin) {
       page.on("pageerror", (error) => errors.push(error.message));
       const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
       assert.equal(response?.status(), 200);
+      // On a slow machine "networkidle" can fire before the HTML is parsed; the shortcut hint renders after hydration.
+      await page.waitForLoadState("load");
+      await page.locator(".nav-search-kbd").first().waitFor({ state: "attached" });
       await run(page, context);
       assert.deepEqual(errors, [], `${route} raised page errors`);
     } finally {
