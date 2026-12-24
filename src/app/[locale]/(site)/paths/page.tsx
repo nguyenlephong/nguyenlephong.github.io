@@ -1,0 +1,120 @@
+import type { CSSProperties } from 'react'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
+import { SITE_URL } from '@/app/seo.config'
+import PageTracker from '@/components/analytics/PageTracker'
+import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
+import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
+import { listPosts } from '@/lib/blog/data'
+import { fillCopy, listReadingPaths, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
+import { listNotes } from '@/lib/notes/data'
+import { shareCard } from '@/lib/og/share-card'
+import { serializeJsonLd } from '@/lib/seo/json-ld'
+import { buildListingMetadata } from '@/lib/seo/listing-metadata'
+import { canonicalFor } from '@/lib/seo/locale'
+import './paths.css'
+
+type Props = { params: Promise<{ locale: string }> }
+
+export function generateStaticParams() {
+  if (process.env.NODE_ENV === 'development') return []
+  return CONTENT_HUB_LOCALES.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  if (!isContentHubLocale(locale)) notFound()
+  const copy = readingPathCopy(locale)
+  return buildListingMetadata({
+    locale,
+    path: READING_PATHS_PATH,
+    locales: CONTENT_HUB_LOCALES,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    images: [shareCard(locale, READING_PATHS_PATH, copy.title)],
+  })
+}
+
+/** Situations a reader may be in, each with a few articles in order. */
+export default async function ReadingPathsPage({ params }: Props) {
+  const { locale } = await params
+  if (!isContentHubLocale(locale)) notFound()
+  setRequestLocale(locale)
+
+  const copy = readingPathCopy(locale)
+  const paths = listReadingPaths(locale)
+  const canonical = canonicalFor(locale, READING_PATHS_PATH)
+  const pageLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${canonical}#collection`,
+    name: copy.title,
+    description: copy.metaDescription,
+    url: canonical,
+    inLanguage: locale,
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website` },
+    author: { '@type': 'Person', '@id': `${SITE_URL}/#person` },
+  }
+
+  return (
+    <main className="paths" data-content-locales={CONTENT_HUB_LOCALES.join(' ')} data-content-locale-fallback="/blog">
+      <PageTracker page="paths" eventName="paths_view" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(pageLd) }} />
+      <SectionBreadcrumbJsonLd locale={locale} name={copy.title} url={canonical} />
+
+      <header className="paths__head">
+        <h1 className="paths__title">{copy.title}</h1>
+        <p className="paths__intro">
+          {fillCopy(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
+        </p>
+        <nav className="paths__sentence" aria-label={copy.title}>
+          <span className="paths__subject" aria-hidden="true">
+            {copy.subject}
+          </span>
+          <ul>
+            {paths.map(({ id, situation }) => (
+              <li key={id}>
+                <a href={`#${id}`} data-cross-link data-source={`paths_menu_${id}`}>
+                  {situation}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      {paths.map(({ id, situation, stops }) => (
+        <section key={id} id={id} className="paths__path" aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`} className="paths__situation">
+            {copy.subject} {situation}
+          </h2>
+          <p className="paths__total">
+            {fillCopy(copy.total, {
+              count: stops.length,
+              minutes: stops.reduce((sum, stop) => sum + stop.minutes, 0),
+            })}
+          </p>
+          <ol className="paths__stops" style={{ '--stops': stops.length } as CSSProperties}>
+            {stops.map((stop) => (
+              <li key={stop.slug} className="paths__stop">
+                <p className="paths__reason">{stop.reason}</p>
+                <IntentPrefetchLink
+                  href={stop.href}
+                  locale={locale}
+                  className="paths__link"
+                  data-cross-link
+                  data-source={`paths_${id}`}
+                >
+                  {stop.title}
+                </IntentPrefetchLink>
+                <span className="paths__minutes">{fillCopy(copy.minutes, { minutes: stop.minutes })}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </main>
+  )
+}

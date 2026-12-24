@@ -20,6 +20,7 @@ const LOCALIZED_PAGE_SCHEMA_CONTRACTS = new Map([
   ['about', { fragment: 'aboutpage', schemaTypes: new Set(['AboutPage']) }],
   ['apps', { fragment: 'itemlist', schemaTypes: new Set(['ItemList']) }],
   ['gallery', { fragment: 'gallery', schemaTypes: new Set(['ImageGallery']) }],
+  ['paths', { fragment: 'collection', schemaTypes: new Set(['CollectionPage']) }],
   ['studio', { fragment: 'studio', schemaTypes: new Set(['CollectionPage']) }],
   ['studio/checklists', { fragment: 'webpage', schemaTypes: new Set(['WebPage']) }],
   ['studio/system-maps', { fragment: 'webpage', schemaTypes: new Set(['WebPage']) }],

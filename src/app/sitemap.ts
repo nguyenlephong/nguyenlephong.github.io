@@ -23,6 +23,8 @@ import {
   NOTE_CONTENT_LOCALES
 } from "@/lib/notes/data";
 import { collectionPagePath, isPagedArchivePath, paginate } from "@/lib/content/pagination";
+import { READING_PATHS_PATH } from "@/lib/content/reading-paths";
+import { CONTENT_HUB_LOCALES } from "@/lib/content/route-contract";
 import { latestNonFutureDate } from "@/lib/seo/dates";
 import { BLOG_CONTENT_LOCALES } from "@/lib/blog/locale-visibility";
 import { preferredContentLocale } from "@/lib/seo/locale";
@@ -93,6 +95,7 @@ const PATHS: Array<{
           : []
       ])
   },
+  { path: READING_PATHS_PATH, priority: 0.8, freq: "monthly", locales: CONTENT_HUB_LOCALES },
   {
     path: "/notes",
     priority: 0.85,

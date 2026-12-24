@@ -43,6 +43,7 @@ import ContentHubReadingTracker from '@/components/article/ContentHubReadingTrac
 import { EngagementProvider } from '@/components/article/EngagementProvider'
 import BlogViewCount from '@/components/article/BlogViewCount'
 import BlogShareDock from '@/components/article/BlogShareDock'
+import ArticlePathNav from '@/components/content/ArticlePathNav'
 import ArticleRelatedLinks from '@/components/content/ArticleRelatedLinks'
 import { ArticleAuthorBox, ArticleByline } from '@/components/content/ArticleAuthor'
 import {
@@ -415,6 +416,8 @@ export default async function BlogPostPage({ params }: Props) {
               )}
             </div>
           </div>
+
+          <ArticlePathNav slug={slug} locale={locale} />
 
           <ArticleRelatedLinks
             heading={t('relatedHeading')}

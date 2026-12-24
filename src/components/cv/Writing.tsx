@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server'
 import Section from './Section'
 import { listPosts, listStartHere } from '@/lib/blog/data'
 import { listNotes, notesArchiveLocale } from '@/lib/notes/data'
+import { readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { isContentHubLocale } from '@/lib/content/route-contract'
 
 // Home: the bridge from the CV into the writing. The heading is Phong's own stance ("writing is how
 // thinking finishes", owner-voice belief 7); the counts come from the content, and the four picks and
@@ -46,6 +48,13 @@ export default async function Writing({ locale }: Readonly<{ locale: string }>) 
         ))}
       </ul>
       <ul className="case-links" style={{ marginTop: "1.5rem" }}>
+        {isContentHubLocale(locale) && (
+          <li>
+            <a href={`/${locale}${READING_PATHS_PATH}`} data-cross-link data-source="home_writing_paths">
+              {readingPathCopy(locale).invite} →
+            </a>
+          </li>
+        )}
         <li>
           <a href={`/${locale}/blog`} data-cross-link data-source="home_writing_all">
             {t('allPosts')} →

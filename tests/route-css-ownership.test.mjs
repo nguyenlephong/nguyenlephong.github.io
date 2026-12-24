@@ -75,6 +75,9 @@ const expectedImporters = {
     "src/app/[locale]/(site)/notes/topics/[topic]/page.tsx",
     "src/app/[locale]/(site)/notes/topics/[topic]/page/[page]/page.tsx"
   ],
+  "src/app/[locale]/(site)/paths/paths.css": [
+    "src/app/[locale]/(site)/paths/page.tsx"
+  ],
   "src/app/[locale]/(site)/sitemap/sitemap.css": [
     "src/app/[locale]/(site)/sitemap/page.tsx"
   ],

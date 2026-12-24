@@ -1,0 +1,260 @@
+{
+  "copy": {
+    "en": {
+      "metaTitle": "Reading Paths: Start From Where You Are",
+      "metaDescription": "New lead, system design interview, buying a home in Vietnam, leaving a job: eight situations, each with a few posts in the order worth reading them.",
+      "title": "Start from where you are",
+      "intro": "There are {count} posts and notes here, too many to pick from. Finish the sentence below and I'll hand you a few, in the order I'd read them.",
+      "subject": "I",
+      "minutes": "{minutes} min read",
+      "total": "{count} stops, {minutes} minutes in all",
+      "invite": "Not sure where to start? Pick the situation you're in",
+      "position": "Stop {part} of {total}",
+      "next": "Next stop",
+      "done": "Last stop",
+      "others": "See the other paths"
+    },
+    "vi": {
+      "metaTitle": "Lối đọc: bắt đầu từ chuyện của bạn",
+      "metaDescription": "Vừa lên lead, sắp phỏng vấn system design, đang tính mua nhà, sắp nghỉ việc: tám hoàn cảnh, mỗi hoàn cảnh vài bài xếp sẵn theo thứ tự nên đọc.",
+      "title": "Bắt đầu từ chuyện của bạn",
+      "intro": "Ở đây có {count} bài, nhiều quá để tự chọn. Bạn nối tiếp câu dưới đây, mình đưa vài bài theo đúng thứ tự mình sẽ đọc.",
+      "subject": "Tôi",
+      "minutes": "{minutes} phút đọc",
+      "total": "{count} chặng, tổng cộng {minutes} phút",
+      "invite": "Chưa biết đọc gì trước? Chọn hoàn cảnh của bạn",
+      "position": "Chặng {part} trên {total}",
+      "next": "Chặng kế",
+      "done": "Chặng cuối",
+      "others": "Xem các lối khác"
+    }
+  },
+  "paths": [
+    {
+      "id": "new-lead",
+      "en": "just became a lead",
+      "vi": "vừa lên lead",
+      "stops": [
+        {
+          "slug": "se-to-technical-manager",
+          "en": "A sample week before and after, and what to stop doing.",
+          "vi": "Một tuần mẫu trước và sau khi lên, và việc nào nên thôi làm."
+        },
+        {
+          "slug": "over-managed-and-under-led",
+          "en": "The board is green and nobody knows why you're building this. Put direction back into the day.",
+          "vi": "Board xanh hết mà không ai biết đang xây để làm gì. Đưa hướng đi trở lại vào ngày làm việc."
+        },
+        {
+          "slug": "anatomy-of-a-healthy-one-on-one",
+          "en": "Thirty minutes, with questions for the silent one and for the strong one.",
+          "vi": "Ba mươi phút có sẵn câu hỏi, cho cả người đang im lẫn người làm tốt."
+        },
+        {
+          "slug": "calm-script-for-difficult-feedback",
+          "en": "Sooner or later you have to say something hard. Borrow the wording.",
+          "vi": "Sớm muộn cũng phải góp ý chuyện khó. Có sẵn lời để mượn."
+        }
+      ]
+    },
+    {
+      "id": "slow-team",
+      "en": "lead a team that is busy but slow",
+      "vi": "có team bận suốt mà ra hàng chậm",
+      "stops": [
+        {
+          "slug": "roadmap-meets-real-capacity",
+          "en": "Count first: 384 days on paper, 151 for the roadmap.",
+          "vi": "Đếm trước đã: 384 ngày công trên giấy, làm roadmap chỉ được 151."
+        },
+        {
+          "slug": "protecting-attention-in-a-busy-team",
+          "en": "What an interruption really costs, and what changed when one team blocked off time.",
+          "vi": "Bị ngắt quãng thật ra tốn bao nhiêu, và một team giữ giờ yên tĩnh thì khác đi thế nào."
+        },
+        {
+          "slug": "daily-standup-that-changes-decisions",
+          "en": "The same seven-minute standup, run twice. One run only reports, the other decides.",
+          "vi": "Cùng một buổi standup bảy phút, chạy hai kiểu. Một kiểu chỉ báo cáo, một kiểu chốt được việc."
+        },
+        {
+          "slug": "keeping-ai-changes-small-enough-to-review",
+          "en": "Then the review queue: a 904-line diff cut into four pull requests.",
+          "vi": "Rồi tới hàng chờ review: một diff 904 dòng cắt thành bốn PR."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "en": "have a system design interview coming",
+      "vi": "sắp phỏng vấn system design",
+      "stops": [
+        {
+          "slug": "clarifying-requirements-in-system-design-interviews",
+          "en": "What you ask in the first five minutes changes what you draw.",
+          "vi": "Năm phút đầu bạn hỏi gì thì hình bạn vẽ sẽ khác theo."
+        },
+        {
+          "slug": "scaling-the-database",
+          "en": "Symptom by symptom: index, pool, cache, replica, and only then sharding.",
+          "vi": "Đi theo triệu chứng: index, pool, cache, replica, rồi mới tới sharding."
+        },
+        {
+          "slug": "caching-strategies-and-pitfalls",
+          "en": "One Redis key for a whole day, from the first miss to the stampede.",
+          "vi": "Theo một key Redis suốt một ngày, từ lần miss đầu tiên tới cache stampede."
+        },
+        {
+          "slug": "designing-idempotent-apis",
+          "en": "The payment question: how do you never charge twice?",
+          "vi": "Câu hỏi về thanh toán: làm sao để không trừ tiền hai lần?"
+        },
+        {
+          "slug": "rate-limiting-and-throttling",
+          "en": "Three algorithms on one login log, so you can say who each of them refuses.",
+          "vi": "Ba thuật toán chạy trên cùng một log, để bạn nói được mỗi cái chặn ai."
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "en": "want to buy a home in Vietnam",
+      "vi": "đang tính mua nhà",
+      "stops": [
+        {
+          "slug": "mua-nha-nhung-dieu-can-biet",
+          "en": "Buy, or keep renting? Settle that before the first viewing.",
+          "vi": "Mua hay thuê tiếp? Chốt chuyện này trước khi đi xem căn đầu tiên."
+        },
+        {
+          "slug": "chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet",
+          "en": "A 3 billion VND flat needs about 234 million more. Line by line.",
+          "vi": "Căn 3 tỷ cần thêm khoảng 234 triệu. Xem từng khoản một."
+        },
+        {
+          "slug": "vay-ngan-hang-mua-nha-don-bay-thong-minh",
+          "en": "What the monthly payment becomes when the teaser rate ends.",
+          "vi": "Hết lãi suất ưu đãi thì mỗi tháng phải trả bao nhiêu."
+        },
+        {
+          "slug": "phap-ly-bat-dong-san-nhung-dieu-can-biet",
+          "en": "Who can own a home, and how to read the land certificate.",
+          "vi": "Đọc sổ, tra thế chấp và quy hoạch trước khi xuống cọc."
+        },
+        {
+          "slug": "quy-trinh-mua-nha-tu-a-den-z",
+          "en": "Then the steps themselves: the paper you hold, and what you can still undo.",
+          "vi": "Rồi đi từng chặng: đang cầm giấy gì, dừng lại thì mất gì."
+        }
+      ]
+    },
+    {
+      "id": "burnout",
+      "en": "am running on empty at work",
+      "vi": "đang cạn sức vì công việc",
+      "stops": [
+        {
+          "slug": "you-are-not-a-machine",
+          "en": "Seventy hours a week made about as much as fifty-six. Start with that number.",
+          "vi": "Làm 70 giờ mỗi tuần ra gần bằng 56 giờ. Nhìn con số đó trước."
+        },
+        {
+          "slug": "handling-burnout-before-it-happens",
+          "en": "The early signals, some of them already in your on-call calendar.",
+          "vi": "Những tín hiệu sớm, có cái nằm ngay trên lịch on-call."
+        },
+        {
+          "slug": "learning-to-say-no-as-a-developer",
+          "en": "Replies you can copy for the next urgent request.",
+          "vi": "Mấy câu trả lời chép dùng được cho lần bị nhờ gấp tới đây."
+        },
+        {
+          "slug": "protecting-attention-in-a-busy-team",
+          "en": "Then keep the hours you have left from being cut into pieces.",
+          "vi": "Rồi giữ cho những giờ còn lại đừng bị cắt vụn."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "en": "want AI's help without losing my skills",
+      "vi": "muốn dùng AI mà không cùn tay nghề",
+      "stops": [
+        {
+          "slug": "ai-literacy-from-prompts-to-agents",
+          "en": "Find your level, then take one real task a step up.",
+          "vi": "Xem mình đang ở cấp độ nào, rồi đưa một việc thật lên một nấc."
+        },
+        {
+          "slug": "ai-workflows-that-save-hours",
+          "en": "Three workflows to copy, and a way to count the time they really save.",
+          "vi": "Ba workflow chép về dùng, kèm cách tính thời gian thật sự đỡ được."
+        },
+        {
+          "slug": "when-an-ai-answer-needs-a-test",
+          "en": "When checking an answer pays for itself, and when to skip it.",
+          "vi": "Khi nào đáng kiểm lại câu trả lời, khi nào bỏ qua được."
+        },
+        {
+          "slug": "using-ai-without-outsourcing-judgment",
+          "en": "Six studies on whether your own skills fade.",
+          "vi": "Sáu nghiên cứu về chuyện dùng AI thì tay nghề có kém đi không."
+        }
+      ]
+    },
+    {
+      "id": "salary",
+      "en": "earn a salary that never lasts the month",
+      "vi": "có lương mà cuối tháng vẫn cạn",
+      "stops": [
+        {
+          "slug": "lap-ngan-sach-lam-chu-dong-tien",
+          "en": "A budget that already counts Tet, weddings and the once-a-year bills.",
+          "vi": "Ngân sách tháng có tính sẵn Tết, hiếu hỉ và các khoản mỗi năm một lần."
+        },
+        {
+          "slug": "giu-tien-trong-tui-cach-de-giau",
+          "en": "Find the leaks, then pick a savings rate you can hold.",
+          "vi": "Tìm chỗ tiền rò, rồi chọn tỷ lệ để dành giữ được lâu."
+        },
+        {
+          "slug": "quy-khan-cap-tu-a-den-z",
+          "en": "Cash for a bad month, kept where it still earns.",
+          "vi": "Khoản phòng thân, để ở chỗ rút gấp không mất lãi."
+        },
+        {
+          "slug": "thoat-no-thong-minh",
+          "en": "Owe on several? Which one to pay first.",
+          "vi": "Đang nợ nhiều khoản thì trả khoản nào trước."
+        },
+        {
+          "slug": "dau-tu-cho-nguoi-moi-bat-dau",
+          "en": "Only now, investing: three checks before the first dong.",
+          "vi": "Tới đây mới là đầu tư: ba thứ kiểm tra trước đồng tiền đầu tiên."
+        }
+      ]
+    },
+    {
+      "id": "leaving",
+      "en": "am about to leave my job in Vietnam",
+      "vi": "sắp nghỉ việc",
+      "stops": [
+        {
+          "slug": "know-your-work-rights",
+          "en": "Notice, exit papers, unemployment pay and tax, under the rules in force.",
+          "vi": "Báo trước bao lâu, lấy giấy tờ gì, trợ cấp và thuế ra sao."
+        },
+        {
+          "slug": "quy-khan-cap-tu-a-den-z",
+          "en": "How big the cushion must be once unemployment insurance is counted.",
+          "vi": "Cần để dành bao nhiêu, khi đã tính cả bảo hiểm thất nghiệp."
+        },
+        {
+          "slug": "lap-ngan-sach-lam-chu-dong-tien",
+          "en": "Then redo the monthly budget, yearly costs included.",
+          "vi": "Rồi tính lại ngân sách tháng, gồm cả những khoản mỗi năm một lần."
+        }
+      ]
+    }
+  ]
+}

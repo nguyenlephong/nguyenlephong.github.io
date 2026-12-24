@@ -1008,6 +1008,9 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.blog-series-nav + .blog-series-nav {
+  margin-top: 1rem;
+}
 .blog-series-nav__link {
   display: flex;
   flex-direction: column;

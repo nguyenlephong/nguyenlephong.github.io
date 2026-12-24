@@ -1,0 +1,205 @@
+/* Reading paths: one long sentence to finish, then a line of stops per ending. */
+.paths {
+  width: min(var(--layout-container-max), 100% - var(--layout-container-gutter));
+  margin: 0 auto;
+  padding: clamp(5.5rem, 4.5rem + 3vw, 7rem) 0 6rem;
+}
+.paths__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.paths__intro {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* The sentence: "I" once, every ending beside it */
+.paths__sentence {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 clamp(0.75rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+.paths__subject {
+  color: var(--accent);
+  font-size: clamp(3.25rem, 1.5rem + 8vw, 8.5rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.paths__sentence ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paths__sentence li + li {
+  border-top: 1px solid var(--divider);
+}
+.paths__sentence a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.3rem 0;
+  color: var(--fg);
+  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-decoration: none;
+  transition: color var(--d-fast);
+}
+@media (min-width: 860px) {
+  .paths__sentence ul {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+  .paths__sentence li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+/* One path */
+.paths__path {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 1.5rem;
+}
+.paths__situation {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.paths__total {
+  margin: 0.4rem 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.paths__stops {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+}
+.paths__stop {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding-left: 3.25rem;
+  counter-increment: stop;
+}
+.paths__stop::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-splash);
+  color: var(--fg-on-splash);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  content: counter(stop);
+}
+/* The track runs from one stop to the next, so it ends at the last one. */
+.paths__stop:not(:last-child)::after {
+  position: absolute;
+  top: 2.25rem;
+  bottom: -1.75rem;
+  left: calc(1.125rem - 1.5px);
+  width: 3px;
+  background: var(--accent);
+  content: "";
+}
+.paths__reason {
+  margin: 0;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.paths__link {
+  color: var(--fg);
+  font-size: 1.08rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-wrap: pretty;
+  transition: color var(--d-fast);
+}
+.paths__minutes {
+  color: var(--fg-subtle);
+  font-size: var(--text-sm);
+}
+.paths__sentence a:hover,
+.paths__link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.paths__sentence a:focus-visible,
+.paths__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 860px) {
+  .paths__stops {
+    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+    gap: 0;
+  }
+  .paths__stop {
+    padding: 3.25rem 1.75rem 0 0;
+  }
+  .paths__stop:not(:last-child)::after {
+    top: calc(1.125rem - 1.5px);
+    right: 0;
+    bottom: auto;
+    left: 2.25rem;
+    width: auto;
+    height: 3px;
+  }
+}
+
+/* The track draws itself as the path scrolls in; without support it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .paths__stops {
+      view-timeline: --path block;
+    }
+    .paths__stop:not(:last-child)::after {
+      transform-origin: 0 0;
+      animation: paths-track linear both;
+      animation-timeline: --path;
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@keyframes paths-track {
+  from {
+    transform: scale(0);
+  }
+}

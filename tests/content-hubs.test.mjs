@@ -333,7 +333,7 @@ test("shared hub structured data preserves surface-specific semantics", () => {
   }
 });
 
-test("sitemap lists every article once per locale, 54 curated hub URLs and 74 other pages", () => {
+test("sitemap lists every article once per locale, 54 curated hub URLs and 76 other pages", () => {
   const sitemap = sitemapModule.default();
   const urls = new Set(sitemap.map(({ url }) => url));
   assert.equal(urls.size, sitemap.length);
@@ -348,7 +348,7 @@ test("sitemap lists every article once per locale, 54 curated hub URLs and 74 ot
   // Publishing adds articles and, now and then, an archive page; anything else that grows or shrinks is a mistake.
   const articleSet = new Set(articleUrls);
   const others = [...urls].filter((url) => !articleSet.has(url) && !/\/page\/\d+$/.test(url));
-  assert.equal(others.length, 74);
+  assert.equal(others.length, 76);
 
   const hubEntries = sitemap.filter(({ url }) =>
     /\/(?:en|vi)\/(?:blog\/series|notes\/topics)\//.test(url)

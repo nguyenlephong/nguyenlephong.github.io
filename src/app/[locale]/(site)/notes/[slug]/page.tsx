@@ -48,6 +48,7 @@ import ContentHubReadingTracker from "@/components/article/ContentHubReadingTrac
 import { EngagementProvider } from "@/components/article/EngagementProvider";
 import LocalizedArticleFallback from "@/components/content/LocalizedArticleFallback";
 import JsonLd from "@/components/seo/JsonLd";
+import ArticlePathNav from "@/components/content/ArticlePathNav";
 import ArticleRelatedLinks from "@/components/content/ArticleRelatedLinks";
 import {
   ArticleAuthorBox,
@@ -419,6 +420,8 @@ export default async function NotePage({ params }: Props) {
               )}
             </div>
           </div>
+
+          <ArticlePathNav slug={slug} locale={locale} />
 
           <ArticleRelatedLinks
             heading={relatedT("notesHeading")}

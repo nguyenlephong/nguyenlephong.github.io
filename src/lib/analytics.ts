@@ -163,6 +163,8 @@ export type AnalyticsEvent =
   | 'article_play'
   // Card shown on hover or focus of a link inside an article (target_surface, target_slug)
   | 'link_preview_open'
+  // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`
+  | 'paths_view'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

@@ -25,6 +25,7 @@ const expectedRoutes = [
   "notes/topics/[topic]/page/[page]/page.tsx",
   "offline/page.tsx",
   "page.tsx",
+  "paths/page.tsx",
   "search/blog.json/route.ts",
   "search/notes.json/route.ts",
   "sitemap/page.tsx",
