@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { LuArrowUpRight, LuExternalLink } from 'react-icons/lu'
+import { explorerUrl } from '@/components/explorer/explorer-url'
+import AddressFollower from '@/components/navigation/AddressFollower'
 import type { GalleryPhoto } from '@/content/gallery'
 import { track } from '@/lib/analytics'
 import GalleryLightbox, { type LightboxItem } from './GalleryLightbox'
@@ -49,8 +51,18 @@ export default function GalleryGrid({ categories }: Props) {
     returnTo.current = null
   }, [openId])
 
-  const select = (id: string, count: number): void => {
+  // The chosen group lives in the address, so a reload, Back or a shared link shows the same photos.
+  const show = (id: string): void => {
     setActive(id)
+    window.history.replaceState(null, '', explorerUrl(window.location, { group: id === GALLERY_FILTER_ALL ? null : id }))
+  }
+  const followUrl = (): void => {
+    const group = new URLSearchParams(window.location.search).get('group')
+    setActive(categories.find((c) => c.id === group)?.id ?? GALLERY_FILTER_ALL)
+  }
+
+  const select = (id: string, count: number): void => {
+    show(id)
     track(
       'gallery_tab_click',
       id === GALLERY_FILTER_ALL ? { filter: id, total: count } : { filter: id, count }
@@ -62,11 +74,12 @@ export default function GalleryGrid({ categories }: Props) {
 
   return (
     <>
+      <AddressFollower onChange={followUrl} />
       <GalleryTable
         photos={tablePhotos}
         onOpen={(id) => {
           // The lightbox walks the visible groups; a polaroid can come from any group.
-          setActive(GALLERY_FILTER_ALL)
+          show(GALLERY_FILTER_ALL)
           setOpenId(id)
         }}
       />
