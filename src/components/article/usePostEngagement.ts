@@ -189,8 +189,18 @@ export function usePostEngagement(
     }
 
     init()
+
+    // The same article open in a second tab: a reaction there is this reader's reaction too, never a second one.
+    const onStorage = (event: StorageEvent) => {
+      if (!queue || event.key !== reactionStoreKey) return
+      const reaction = isReactionKey(event.newValue) ? event.newValue : null
+      queue.adopt(reaction)
+      updateState((current) => transitionReaction(current, reaction))
+    }
+    window.addEventListener('storage', onStorage)
     return () => {
       cancelled = true
+      window.removeEventListener('storage', onStorage)
       // Do not cancel or drain the queue: its remote mutation must settle and
       // publish committed browser state after navigation/unmount.
       if (reactionQueueRef.current?.queue === queue) {

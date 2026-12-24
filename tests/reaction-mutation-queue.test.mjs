@@ -192,3 +192,21 @@ test('failed settlement after unmount preserves the last committed storage', asy
   assert.equal(storedReaction, 'like')
   assert.deepEqual(uiSettlements, [])
 })
+
+test('a reaction adopted from another tab is not counted a second time', async () => {
+  const calls = []
+  const queue = new ReactionMutationQueue({
+    initialCommitted: null,
+    mutate: async (previous, next) => {
+      calls.push([previous, next])
+      return true
+    },
+    onCommitted: () => {},
+    onLatestSettled: () => {},
+  })
+  queue.adopt('like')
+  queue.enqueue('love')
+  queue.enqueue(null)
+  await queue.whenIdle()
+  assert.deepEqual(calls, [['like', 'love'], ['love', null]])
+})
