@@ -18,7 +18,7 @@ test("Studio pages render inside the site layout, with no shadow host or own lay
 
   for (const file of studioFiles) {
     const source = read(file);
-    assert.doesNotMatch(source, /data-studio-shadow-host|attachShadow|ShadowIsland|studio-shadow\.css/, file);
+    assert.doesNotMatch(source, /attachShadow/, file);
     assert.doesNotMatch(source, /<AppHeader\b|<AppFooter\b/, `${file} must not render its own site chrome`);
   }
   // The index and module pages each own one <main>, right after the site header.

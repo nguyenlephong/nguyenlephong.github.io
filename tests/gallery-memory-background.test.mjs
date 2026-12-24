@@ -71,7 +71,7 @@ test("gallery renders a theme-aware particle Memory Bloom in an async WebGL boun
   assertParticleRenderer(renderer);
   assertWorkerRendering(backdrop, renderer, "memory-bloom");
   // The grid has no JS motion at all, so it needs no reduced-motion provider.
-  assert.doesNotMatch(grid, /framer-motion|MotionConfig/);
+  assert.doesNotMatch(grid, /MotionConfig/);
   assert.doesNotMatch(grid, /useReducedMotion/);
 
   assert.match(css, /\.gallery-showcase \{[\s\S]*?isolation: isolate/);

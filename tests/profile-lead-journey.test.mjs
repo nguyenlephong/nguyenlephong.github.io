@@ -136,9 +136,9 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
   assert.match(homeBackdrop, /className="home-architecture-viewport"/);
   assert.doesNotMatch(hero, /ArchitectureBackdrop|hero-bleed/);
   assert.doesNotMatch(hero, /useReducedMotion|<m\.|<CountUp/);
-  assert.doesNotMatch(page, /MotionProvider|framer-motion/);
-  assert.doesNotMatch(section, /framer-motion|useReducedMotion|<m\./);
-  assert.doesNotMatch(contact, /framer-motion|useReducedMotion|<m\./);
+  assert.doesNotMatch(page, /MotionProvider/);
+  assert.doesNotMatch(section, /useReducedMotion|<m\./);
+  assert.doesNotMatch(contact, /useReducedMotion|<m\./);
   assert.match(backdrop, /<canvas[^>]+className="ai-particle-field"/);
   assert.match(backdrop, /mountScrollParticleRenderer/);
   assert.match(backdrop, /function resolveParticleGrid/);

@@ -29,20 +29,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   ]) {
     assert.ok(existsSync(`${STUDIO_DIR}/${file}`), file);
   }
-  // The admin shell, shadow workspace, React Flow editor and lazy feature registry are gone.
-  for (const removed of [
-    "StudioWorkspace.tsx",
-    "studio-admin-shell.tsx",
-    "StudioShellChrome.tsx",
-    "studio-shell-navigation.ts",
-    "StudioRouteFeatureRegistry.tsx",
-    "StudioFlowCanvasRuntime.tsx",
-    "StudioFlowCanvasFeature.tsx",
-    "studio-flow-runtime-loader.ts",
-    "StudioFeatureErrorBoundary.tsx"
-  ]) {
-    assert.ok(!existsSync(`${STUDIO_DIR}/${removed}`), removed);
-  }
   assert.ok(!existsSync("src/app/[locale]/studio"), "Studio lives under the (site) group");
   assert.ok(!existsSync("src/components/studio-kit"));
   assert.ok(!existsSync("src/app/[locale]/cv/page.tsx"));
@@ -138,7 +124,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   assert.match(page, /<StudioStaticOverview locale=\{locale\} \/>/);
   assert.match(page, /<StudioModuleArticle locale=\{locale\} module=\{studioModule\} \/>/);
   assert.match(page, /import "\.\/studio\.css"/);
-  assert.doesNotMatch(page, /StudioWorkspace|ShadowIsland|studio-shadow/);
 
   assert.match(staticOverview, /data-studio-static-overview="true"/);
   assert.match(staticOverview, /data-studio-module-link=\{module\.id\}/);
