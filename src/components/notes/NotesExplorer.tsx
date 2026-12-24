@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
+import { postSearchFields } from '@/lib/content/search'
 import { postStatsId } from '@/lib/firebase/postStats'
 import NoteCard from './NoteCard'
 import {
@@ -97,11 +98,7 @@ export default function NotesExplorer({
       key: (c) => c.note.slug,
       filterId: (c) => c.note.topic,
       tags: (c) => c.note.tags,
-      searchFields: (c) => ({
-        title: c.note.title,
-        meta: [c.topicLabel, ...c.note.tags, c.note.slug].join(' '),
-        summary: c.note.cardSummary,
-      }),
+      searchFields: (c) => postSearchFields(c.topicLabel, c.note, c.note.cardSummary),
     },
     {
       filterParam: 'topic',

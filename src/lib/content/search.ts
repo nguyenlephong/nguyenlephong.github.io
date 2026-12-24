@@ -106,6 +106,15 @@ function indexField(value: string, withJoined: boolean): FieldIndex {
   return { words, joined }
 }
 
+/** What the archive explorers and the header dialog search in a post, so their counts agree. */
+export function postSearchFields(
+  section: string,
+  post: { title: string; tags: string[]; slug: string },
+  summary: string,
+): SearchFields {
+  return { title: post.title, meta: [section, ...post.tags, post.slug].join(' '), summary }
+}
+
 export function indexSearchFields(fields: SearchFields): SearchFieldIndex {
   return {
     title: indexField(fields.title, true),
