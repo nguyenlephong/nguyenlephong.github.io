@@ -641,3 +641,88 @@ html[data-reading-background='night'] {
 .blog-content table:has(th:nth-child(3)) {
   min-width: 640px;
 }
+
+/* On paper: the article alone, black on white whatever the theme, with nothing cut off or on top of it. */
+@media print {
+  @page {
+    margin: 16mm 18mm;
+  }
+  :is(.skip-link, .route-progress, .app-nav, .nav-mobile-panel, .app-footer),
+  :is(.blog-article__toc, .blog-toc-inline, .blog-share-dock, .blog-reader-tools, .blog-reactions),
+  :is(.blog-breadcrumb, .blog-related, .blog-series-nav, .path-nav, .blog-article__footer, .blog-article__tags),
+  .blog-article button,
+  .play:has(.play__ask),
+  .blog-article::before,
+  .blog-article::after {
+    display: none !important;
+  }
+  body {
+    background: none !important;
+  }
+  .blog-article {
+    --fg: #000 !important;
+    --fg-muted: #333 !important;
+    --fg-subtle: #444 !important;
+    --border: #ccc !important;
+    --border-strong: #999 !important;
+    --bg: #fff !important;
+    --bg-elevated: #fff !important;
+    --bg-muted: #f5f5f5 !important;
+    --blog-accent-ink: #0e5761 !important;
+    width: auto !important;
+    padding: 0 !important;
+    color: #000;
+  }
+  .blog-article :is(h1, h2, h3, h4, p, li, td, blockquote):not(.blog-article__summary, .blog-article__meta) {
+    color: #000 !important;
+  }
+  .blog-article__main,
+  .blog-content,
+  .blog-content > * {
+    max-width: none !important;
+  }
+  .blog-content pre {
+    overflow: visible;
+  }
+  .blog-content pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 8pt !important;
+  }
+  .blog-table-wrap {
+    overflow: visible !important;
+  }
+  .blog-figure,
+  .blog-callout,
+  .play,
+  blockquote,
+  tr {
+    break-inside: avoid;
+  }
+  .blog-figure img,
+  .blog-figure svg {
+    max-height: 85mm !important;
+    object-fit: contain !important;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  .blog-content p,
+  .blog-content li {
+    orphans: 3;
+    widows: 3;
+  }
+  /* A closed answer would be lost, and so would the address behind a source. */
+  .blog-article details::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .blog-content a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    color: #444;
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+}
