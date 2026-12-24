@@ -98,5 +98,6 @@ export default function QuoteShare(props: Readonly<QuoteShareProps>) {
   }, [])
 
   if (!quote) return null
-  return <QuoteShareBar {...props} quote={quote} onDone={() => setQuote(null)} />
+  // Keyed by passage: a new selection starts with a fresh label, not the last one's "Copied".
+  return <QuoteShareBar key={quote.fragment} {...props} quote={quote} onDone={() => setQuote(null)} />
 }

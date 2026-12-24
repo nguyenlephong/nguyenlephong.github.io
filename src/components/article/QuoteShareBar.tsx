@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { LuCheck, LuLink, LuShare2 } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
 import './quote-bar.css'
@@ -35,6 +35,8 @@ const BAR_GAP = 10
 export default function QuoteShareBar({ url, title, surface, slug, labels, quote, onDone }: Readonly<QuoteShareBarProps>) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const link = `${url}${quote.fragment}`
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
   const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
   const words = quote.text.split(' ').length
@@ -51,7 +53,7 @@ export default function QuoteShareBar({ url, title, surface, slug, labels, quote
       await navigator.clipboard.writeText(link)
       setState('copied')
       track('quote_link_copy', props)
-      window.setTimeout(onDone, 1400)
+      timer.current = window.setTimeout(onDone, 1400)
     } catch {
       setState('failed')
     }
