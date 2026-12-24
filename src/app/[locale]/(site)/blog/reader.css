@@ -593,11 +593,12 @@ html[data-reading-background='night'] {
 
 /* A phone on its side: the bar would cover a fifth of the text, so it scrolls away. */
 @media (max-height: 32rem) {
-  html {
+  html:has(.blog-article) {
     scroll-padding-top: 0;
-  }
-  .app-nav {
-    position: absolute;
+    /* The menu hangs from the bar, so the bar comes back while it is open. */
+    .app-nav:not(:has([aria-expanded='true'])) {
+      position: absolute;
+    }
   }
 }
 
@@ -617,14 +618,12 @@ html[data-reading-background='night'] {
     /* A cue, not motion: the reduced-motion reset would jump it to the end. */
     animation-duration: auto !important;
     animation-timeline: scroll(self x);
+    mask: linear-gradient(to left, #0003, #000 4rem) 0 / calc(100% + 4rem) no-repeat;
   }
 }
 @keyframes table-more {
   from {
-    mask: linear-gradient(to left, #0003, #000 4rem) 0 / 100% no-repeat;
-  }
-  to {
-    mask: linear-gradient(to left, #0003, #000 4rem) 0 / calc(100% + 4rem) no-repeat;
+    mask-size: 100%;
   }
 }
 

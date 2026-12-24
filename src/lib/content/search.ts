@@ -110,7 +110,7 @@ function indexField(value: string, withJoined: boolean): FieldIndex {
 const VIETNAMESE_FOR: ReadonlyMap<string, string> = new Map([
   ['architecture', 'kiến trúc'],
   ['burnout', 'kiệt sức'],
-  ['career', 'nghề nghiệp sự nghiệp'],
+  ['career', 'nghề nghiệp, sự nghiệp'],
   ['communication', 'giao tiếp'],
   ['culture', 'văn hoá'],
   ['database', 'cơ sở dữ liệu'],
@@ -120,7 +120,7 @@ const VIETNAMESE_FOR: ReadonlyMap<string, string> = new Map([
   ['documentation', 'tài liệu'],
   ['estimate', 'ước lượng'],
   ['estimation', 'ước lượng'],
-  ['feedback', 'phản hồi góp ý'],
+  ['feedback', 'phản hồi, góp ý'],
   ['hiring', 'tuyển dụng'],
   ['incident', 'sự cố'],
   ['interview', 'phỏng vấn'],
@@ -306,13 +306,18 @@ export function highlightParts(text: string, terms: SearchTerm[]): [string, bool
 
 /**
  * The terms to light up: a Vietnamese query also lights the English word it found ("bảo mật api" lights "Security").
- * One syllable of a longer query is not enough: "sự cố" is no "career" ("sự nghiệp").
+ * A longer query must hold the whole meaning: "làm việc nhóm" is not "remote" ("làm việc từ xa").
  */
 export function highlightTerms(terms: SearchTerm[], locale: string): SearchTerm[] {
   if (locale !== 'vi' || !terms.length) return terms
   const words = [...VIETNAMESE_FOR].filter(([, meaning]) => {
     const field = indexField(meaning, false)
-    return terms.filter((term) => fieldMatch(field, term)).length >= Math.min(2, terms.length)
+    return (
+      terms.every((term) => fieldMatch(field, term)) ||
+      meaning.split(', ').some((phrase) =>
+        indexField(phrase, false).words.every((word) => terms.some((term) => matchWord(word, term))),
+      )
+    )
   })
   return [...terms, ...words.flatMap(([word]) => parseSearchQuery(word))]
 }

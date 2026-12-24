@@ -48,7 +48,7 @@ test("wording every job ad has is not read as a skill", () => {
   assert.deepEqual(ids(matchJob("Experience with React to build web apps").matched), ["react"]);
   assert.deepEqual(ids(matchJob("Lead the interview process for engineers").matched), ["hiring"]);
   assert.deepEqual(ids(matchJob("Run technical interviews via HackerRank").matched), ["hiring"]);
-  for (const duty of ["Lead coding interviews via Zoom", "Take part in interviews on a regular basis", "Improve our interview process"]) {
+  for (const duty of ["Lead coding interviews via Zoom", "Take part in interviews on a regular basis", "Lead technical coding interviews via Zoom", "Own interviews on Zoom", "Help with interviews on site", "Improve our interview process"]) {
     assert.deepEqual(ids(matchJob(duty).matched), ["hiring"], duty);
   }
   for (const step of ["Technical interview via Zoom", "Step 2: interview via Google Meet", "- Interviews on site", "Candidates interview on Zoom"]) {
