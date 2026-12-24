@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LOCALES } from "../scripts/lib/site-routes.mjs";
 import { LOCALES as PROFILE_VOICE_LOCALES } from "../scripts/verify-profile-voice.mjs";
-import { SEO_OG_LOCALES } from "../scripts/verify-static-artifact.mjs";
+import { SEO_OG_LOCALES } from "../scripts/lib/artifact-seo.mjs";
 import { routing } from "../src/i18n/routing.ts";
 
 test("script locale lists follow the app routing", () => {

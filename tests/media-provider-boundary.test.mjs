@@ -20,7 +20,7 @@ const {
   new URL("../scripts/postbuild-offline.mjs", import.meta.url)
 );
 const { hasPrivateOrSignedQuery } = await import(
-  new URL("../scripts/verify-static-artifact.mjs", import.meta.url)
+  new URL("../scripts/lib/artifact-privacy.mjs", import.meta.url)
 );
 const { toBlogSearchItem } = await import(
   new URL("../src/lib/content/search-index.ts", import.meta.url)
