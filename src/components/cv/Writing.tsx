@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import Section from './Section'
 import { listPosts, listStartHere } from '@/lib/blog/data'
-import { listNotes, NOTE_CONTENT_LOCALES } from '@/lib/notes/data'
+import { listNotes, notesArchiveLocale } from '@/lib/notes/data'
 
 // Home: the bridge from the CV into the writing. The heading is Phong's own stance ("writing is how
 // thinking finishes", owner-voice belief 7); the counts come from the content, and the four picks and
@@ -20,7 +20,7 @@ export default async function Writing({ locale }: Readonly<{ locale: string }>) 
   const startHere = new Map(listStartHere(locale).map((item) => [item.post.slug, item]))
   const picks = PICKS.flatMap((slug) => startHere.get(slug) ?? [])
   if (picks.length === 0) return null
-  const notesLocale = (NOTE_CONTENT_LOCALES as readonly string[]).includes(locale) ? locale : 'en'
+  const notesLocale = notesArchiveLocale(locale)
 
   return (
     <Section id="writing" title={t('title')}>

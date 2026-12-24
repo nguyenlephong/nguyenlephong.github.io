@@ -77,7 +77,7 @@ const { readRequiredJsonValidated } = await import(
 const { absoluteUrl } = await import(
   new URL("../src/app/seo.config.ts", import.meta.url)
 );
-const { localizedPageIdentity, OG_LOCALE_MAP } = await import(
+const { canonicalFor, localeAlternates, ogLocaleFor, OG_LOCALE_MAP } = await import(
   new URL("../src/lib/seo/locale.ts", import.meta.url)
 );
 const { serializeJsonLd } = await import(
@@ -637,12 +637,12 @@ test("note card summaries and topics have one shared index-body value", () => {
 test("localized page identity aligns canonical, alternates, and Open Graph locales", () => {
   const locales = ["en", "vi", "zh", "ja", "ko", "fr"];
   for (const locale of locales) {
-    const identity = localizedPageIdentity(locale, "/about");
-    assert.equal(identity.canonical, `https://nguyenlephong.github.io/${locale}/about`);
-    assert.equal(identity.languages[locale], identity.canonical);
-    assert.equal(identity.languages["x-default"], "https://nguyenlephong.github.io/en/about");
-    assert.equal(identity.ogLocale, OG_LOCALE_MAP[locale]);
-    assert.equal(identity.alternateOgLocales.length, locales.length - 1);
+    const canonical = canonicalFor(locale, "/about");
+    const languages = localeAlternates("/about", locales);
+    assert.equal(canonical, `https://nguyenlephong.github.io/${locale}/about`);
+    assert.equal(languages[locale], canonical);
+    assert.equal(languages["x-default"], "https://nguyenlephong.github.io/en/about");
+    assert.equal(ogLocaleFor(locale), OG_LOCALE_MAP[locale]);
   }
 });
 
@@ -716,4 +716,46 @@ test("every JSON-LD script uses the script-safe serializer", () => {
   assert.deepEqual(JSON.parse(serialized), {
     value: "</script><script>alert(1)</script>"
   });
+});
+
+test("a single-locale note is listed only in its own language", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "notes-locale-"));
+  const postsDirectory = path.join(root, "content", "notes-data", "posts");
+  mkdirSync(postsDirectory, { recursive: true });
+  const posts = ["en", "vi"].map((locale) => ({
+    slug: `only-${locale}`,
+    title: locale,
+    summary: locale,
+    date: "2020-01-01",
+    readingMinutes: 1,
+    tags: [],
+    baseLocale: locale,
+    locales: [locale]
+  }));
+  writeFileSync(
+    path.join(root, "content", "notes-data", "_index.json"),
+    JSON.stringify({ topics: [], posts })
+  );
+  for (const post of posts) {
+    writeFileSync(
+      path.join(postsDirectory, `${post.slug}.json`),
+      JSON.stringify({ ...post, html: "<p>x</p>" })
+    );
+  }
+
+  const originalCwd = process.cwd();
+  try {
+    process.chdir(root);
+    const data = await import(
+      new URL(`../src/lib/notes/data.ts?single-locale=${Date.now()}`, import.meta.url)
+    );
+    const slugs = (notes) => notes.map((note) => note.slug).sort();
+    assert.deepEqual(slugs(data.listNotes("en")), ["only-en"]);
+    assert.deepEqual(slugs(data.listNotes("fr")), ["only-en"]);
+    assert.deepEqual(slugs(data.listNotes("vi")), ["only-vi"]);
+    assert.deepEqual(slugs(data.listPublishedNotes()), ["only-en", "only-vi"]);
+  } finally {
+    process.chdir(originalCwd);
+    rmSync(root, { recursive: true, force: true });
+  }
 });

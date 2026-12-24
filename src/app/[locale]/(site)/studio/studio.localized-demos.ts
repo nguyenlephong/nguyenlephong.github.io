@@ -1,7 +1,7 @@
 import type {
   StudioFlowArchitectureDemo,
   StudioFlowArchitectureNodeSpec
-} from "./studio.react-flow-system-blueprint";
+} from "./studio.system-blueprint";
 
 type LocalizedNodeCopy = {
   title: string;
@@ -296,6 +296,6 @@ export function localizeStudioBlueprint(demo: StudioFlowArchitectureDemo): Studi
     ...demo,
     nodes: demo.nodes.map(localizeNode),
     edges: demo.edges.map((edge) => ({ ...edge, label: blueprintEdgeCopies[edge.id] ?? edge.label })),
-    views: demo.views.map((view) => ({ ...view, ...blueprintViewCopies[view.id], nodes: view.nodes.map(localizeNode) }))
+    views: demo.views.map((view) => ({ ...view, ...blueprintViewCopies[view.id] }))
   };
 }

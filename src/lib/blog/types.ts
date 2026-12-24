@@ -55,19 +55,13 @@ export interface BlogPostMeta extends EditorialMetadata {
   seriesOrder?: number
 }
 
-/** @see {@link BookSource} — shared with notes. */
-export type BlogBookSource = BookSource
-
-/** @see {@link Faq} — shared with notes. */
-export type BlogFaq = Faq
-
 export interface BlogPost extends BlogPostMeta {
   /** Pre-rendered HTML body (server-trusted, authored in-repo) */
   html: string
   /** Optional source book metadata for book reflections. */
-  book?: BlogBookSource
+  book?: BookSource
   /** Optional FAQ — rendered as a section and emitted as FAQPage JSON-LD */
-  faqs?: BlogFaq[]
+  faqs?: Faq[]
 }
 
 /** Curated reading entry point shown above the blog archive. */

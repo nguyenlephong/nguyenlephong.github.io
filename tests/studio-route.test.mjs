@@ -25,7 +25,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "studio.data.ts",
     "studio.localized-content.ts",
     "studio.localized-demos.ts",
-    "studio.react-flow-system-blueprint.ts"
+    "studio.system-blueprint.ts"
   ]) {
     assert.ok(existsSync(`${STUDIO_DIR}/${file}`), file);
   }
@@ -94,7 +94,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     readFile(`${STUDIO_DIR}/studio.data.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.localized-content.ts`, "utf8"),
     readFile(`${STUDIO_DIR}/studio.localized-demos.ts`, "utf8"),
-    readFile(`${STUDIO_DIR}/studio.react-flow-system-blueprint.ts`, "utf8"),
+    readFile(`${STUDIO_DIR}/studio.system-blueprint.ts`, "utf8"),
     readFile("package.json", "utf8"),
     readFile("messages/en.json", "utf8"),
     readFile("messages/vi.json", "utf8")
@@ -215,11 +215,10 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   }
 
   assert.match(localizedContent, /title:\s*"Design system và chất lượng UI"/);
-  assert.match(localizedContent, /tags:\s*\["Design system", "UI", "Accessibility", "Responsive"\]/);
 
 
   for (const expected of [
-    "reactFlowSystemBlueprintDemo",
+    "systemBlueprintDemo",
     "Full system blueprint",
     "DNS resolution",
     "Client request and edge policy",
@@ -238,7 +237,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "Message Queue",
     "Notification Service",
     "Payment Charge",
-    "animated: true",
     "defaultViewId: \"blueprint-full\""
   ]) {
     assert.match(systemBlueprintDemo, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));

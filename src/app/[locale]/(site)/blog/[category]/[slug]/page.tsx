@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { LOCALE_LABELS, routing, type Locale } from '@/i18n/routing'
 import { PROFILE_URL, SITE, SITE_URL } from '@/app/seo.config'
-import { htmlToPlainText } from '@/lib/blog/seo'
+import { htmlToPlainText } from '@/lib/seo/html-text'
 import { buildArticleDescription } from '@/lib/seo/article-description'
 import {
   OG_LOCALE_MAP,

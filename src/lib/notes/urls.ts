@@ -1,5 +1,7 @@
 import { NOTE_HUB_TOPIC_IDS } from "@/lib/content/route-contract";
 
+export const FALLBACK_TOPIC_COLOR = "#b45309";
+
 export function buildNoteHubPath(topicId: string): string {
   return `/notes/topics/${topicId}`;
 }

@@ -16,11 +16,9 @@ import {
 } from "@/lib/content/catalog";
 import { pageCount } from "@/lib/content/pagination";
 import {
-  contentHubPageLocales,
-  listContentHubRoutes
+  createHubInventory
 } from "@/lib/content/hub-page";
 import {
-  CONTENT_HUB_LOCALES,
   NOTE_HUB_TOPIC_IDS
 } from "@/lib/content/route-contract";
 import { createCatalogCache } from "@/lib/content/catalog-cache";
@@ -103,12 +101,8 @@ export const NOTE_CONTENT_LOCALES = ["en", "vi"] as const;
  * English is the canonical body; Vietnamese uses locale overrides for metadata
  * and article content.
  */
-function contentLocale(locale?: string): "vi" | "en" {
+export function notesArchiveLocale(locale?: string): "vi" | "en" {
   return locale === "vi" ? "vi" : "en";
-}
-
-function noteLocales(): string[] {
-  return [...NOTE_CONTENT_LOCALES];
 }
 
 export function getNoteContentLocales(slug: string): Locale[] {
@@ -187,7 +181,7 @@ function baseCatalog(): NotesCatalog {
  * Untranslated fields keep their base value so the index never goes blank.
  */
 export function loadNotesIndex(locale?: string): NotesIndexFile {
-  if (contentLocale(locale) !== "vi") return baseIndex();
+  if (notesArchiveLocale(locale) !== "vi") return baseIndex();
 
   return catalogCache.localizedIndex("vi");
 }
@@ -290,14 +284,17 @@ function buildVietnameseIndex(catalog: NotesCatalog): NotesIndexFile {
   return index;
 }
 
-/** Notes visible for a locale — both English and Vietnamese serve the shared set. */
+/** Every published note, newest first, whichever locales it is written in. */
+export function listPublishedNotes(locale?: string): NoteMeta[] {
+  return loadNotesIndex(locale).posts.filter((note) => isContentPublished(note)).sort(byDateDesc);
+}
+
+/** Notes visible for a locale: those whose `locales` include its content locale. */
 export function listNotes(locale?: string): NoteMeta[] {
-  const eff = contentLocale(locale);
-  return loadNotesIndex(locale)
-    .posts.filter(
-      (note) => noteLocales().includes(eff) && isContentPublished(note)
-    )
-    .sort(byDateDesc);
+  const archiveLocale = notesArchiveLocale(locale);
+  return listPublishedNotes(locale).filter(
+    (note) => note.locales?.includes(archiveLocale) ?? true
+  );
 }
 
 /** Real note archive locales whose authored corpus reaches this page. */
@@ -331,58 +328,16 @@ export function getNotesByHub(topic: string, locale?: string): NoteMeta[] {
   return listNotes(locale).filter((note) => note.topic === topic);
 }
 
-export function listNoteHubPages(): Array<{
-  topic: string;
-  page: number;
-  locales: Array<(typeof CONTENT_HUB_LOCALES)[number]>;
-}> {
-  return listContentHubRoutes({
-    locales: CONTENT_HUB_LOCALES,
-    listHubIds: (locale) => listNoteHubs(locale).map((hub) => hub.topic),
-    itemCount: (topic, locale) => getNotesByHub(topic, locale).length
-  }).map(({ hubId, page, locales }) => ({
-    topic: hubId,
-    page,
-    locales
-  }));
-}
-
-export function listNoteHubPageLocales(
-  topic: string,
-  page: number
-): Array<(typeof CONTENT_HUB_LOCALES)[number]> {
-  const routes = listNoteHubPages().map(
-    ({ topic: hubTopic, page: routePage, locales }) => ({
-      hubId: hubTopic,
-      page: routePage,
-      locales
-    })
-  );
-  return contentHubPageLocales(routes, topic, page);
-}
-
-export function listNoteHubParams(): Array<{
-  locale: (typeof CONTENT_HUB_LOCALES)[number];
-  topic: string;
-}> {
-  return listNoteHubPages()
-    .filter(({ page }) => page === 1)
-    .flatMap(({ topic, locales }) =>
-      locales.map((locale) => ({ locale, topic }))
-    );
-}
-
-export function listNoteHubPageParams(): Array<{
-  locale: (typeof CONTENT_HUB_LOCALES)[number];
-  topic: string;
-  page: string;
-}> {
-  return listNoteHubPages()
-    .filter(({ page }) => page > 1)
-    .flatMap(({ topic, page, locales }) =>
-      locales.map((locale) => ({ locale, topic, page: String(page) }))
-    );
-}
+export const {
+  pages: listNoteHubPages,
+  pageLocales: listNoteHubPageLocales,
+  params: listNoteHubParams,
+  pageParams: listNoteHubPageParams
+} = createHubInventory(
+  "topic",
+  (locale) => listNoteHubs(locale).map((hub) => hub.topic),
+  (topic, locale) => getNotesByHub(topic, locale).length
+);
 
 export function getTopic(id: string, locale?: string): TopicMeta | null {
   return loadNotesIndex(locale).topics.find((t) => t.id === id) ?? null;
@@ -441,7 +396,7 @@ function loadNoteBody(slug: string, locale?: string): Note | null {
     noteSchema
   );
   if (!base) return null;
-  if (contentLocale(locale) !== "vi") {
+  if (notesArchiveLocale(locale) !== "vi") {
     return rewriteContentAssetValues(base);
   }
 

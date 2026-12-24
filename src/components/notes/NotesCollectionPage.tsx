@@ -15,13 +15,14 @@ import {
   versionedSearchIndexUrl,
 } from '@/lib/content/search-index.server'
 import {
-  getNoteContentLocales,
   listNotes,
   listNotesArchiveLocales,
   listNoteHubs,
   listTopics,
-  NOTE_CONTENT_LOCALES,
+  notesArchiveLocale,
 } from '@/lib/notes/data'
+import { FALLBACK_TOPIC_COLOR } from '@/lib/notes/urls'
+import { popularTags } from '@/lib/blog/article-header'
 import { noteOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
@@ -34,20 +35,6 @@ import startLines from '@/content/notes-start-lines.json'
 import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
 import { formatContentDate } from '@/lib/content/format-date'
 
-export const FALLBACK_TOPIC_COLOR = '#b45309'
-const POPULAR_TAG_LIMIT = 12
-
-function popularTags(notes: { tags: string[] }[]): string[] {
-  const counts = new Map<string, number>()
-  for (const note of notes) {
-    for (const tag of note.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1)
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, POPULAR_TAG_LIMIT)
-    .map(([tag]) => tag)
-}
-
 export function notesPageCount(locale: string): number {
   return paginate(listNotes(locale), 1)?.totalPages ?? 1
 }
@@ -57,9 +44,7 @@ export async function notesCollectionMetadata(
   page: number,
 ): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) notFound()
-  const archiveLocale = NOTE_CONTENT_LOCALES.includes(locale as 'en' | 'vi')
-    ? (locale as 'en' | 'vi')
-    : 'en'
+  const archiveLocale = notesArchiveLocale(locale)
   const pageData = paginate(listNotes(archiveLocale), page)
   if (!pageData) notFound()
 
@@ -132,9 +117,7 @@ export default async function NotesCollectionPage({
   setRequestLocale(locale)
 
   const t = await getTranslations({ locale, namespace: 'Pages.notes' })
-  const archiveLocale = NOTE_CONTENT_LOCALES.includes(locale as 'en' | 'vi')
-    ? (locale as 'en' | 'vi')
-    : 'en'
+  const archiveLocale = notesArchiveLocale(locale)
   const notes = listNotes(archiveLocale)
   const topics = listTopics(archiveLocale)
   const hasCuratedHubs = locale === 'en' || locale === 'vi'
@@ -175,24 +158,17 @@ export default async function NotesCollectionPage({
       '@type': 'ItemList',
       numberOfItems: pageData.items.length,
       itemListOrder: 'https://schema.org/ItemListOrderDescending',
-      itemListElement: pageData.items.map((note, index) => {
-        const noteLocale = getNoteContentLocales(note.slug).includes(
-          archiveLocale,
-        )
-          ? archiveLocale
-          : 'en'
-        return {
-          '@type': 'ListItem',
-          position: pageData.startIndex + index + 1,
-          item: {
-            '@type': 'Article',
-            headline: note.title,
-            url: canonicalFor(noteLocale, `/notes/${note.slug}`),
-            image: noteOgImageUrl(note.slug),
-            datePublished: note.date,
-          },
-        }
-      }),
+      itemListElement: pageData.items.map((note, index) => ({
+        '@type': 'ListItem',
+        position: pageData.startIndex + index + 1,
+        item: {
+          '@type': 'Article',
+          headline: note.title,
+          url: canonicalFor(archiveLocale, `/notes/${note.slug}`),
+          image: noteOgImageUrl(note.slug),
+          datePublished: note.date,
+        },
+      })),
     },
   }
 

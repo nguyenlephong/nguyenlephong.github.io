@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE, SITE_URL } from '@/app/seo.config'
 import { isPagedArchivePath, pageCount } from '@/lib/content/pagination'
+import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
 import { OG_LOCALE_MAP, canonicalFor, localeAlternates } from '@/lib/seo/locale'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 
@@ -95,6 +96,38 @@ export function contentHubPageLocales<
       (route) => route.hubId === hubId && route.page === page,
     )?.locales ?? []),
   ]
+}
+
+type HubLocale = (typeof CONTENT_HUB_LOCALES)[number]
+
+/** The route lists of one hub family; `key` names its route param (`series`, `topic`). */
+export function createHubInventory<Key extends string>(
+  key: Key,
+  listHubIds: (locale: HubLocale) => readonly string[],
+  itemCount: (hubId: string, locale: HubLocale) => number,
+) {
+  const routes = () =>
+    listContentHubRoutes({ locales: CONTENT_HUB_LOCALES, listHubIds, itemCount })
+  const hub = (id: string) => ({ [key]: id }) as Record<Key, string>
+
+  return {
+    pages: () =>
+      routes().map(({ hubId, page, locales }) => ({ ...hub(hubId), page, locales })),
+    pageLocales: (hubId: string, page: number) =>
+      contentHubPageLocales(routes(), hubId, page),
+    params: () =>
+      routes()
+        .filter(({ page }) => page === 1)
+        .flatMap(({ hubId, locales }) =>
+          locales.map((locale) => ({ locale, ...hub(hubId) })),
+        ),
+    pageParams: () =>
+      routes()
+        .filter(({ page }) => page > 1)
+        .flatMap(({ hubId, page, locales }) =>
+          locales.map((locale) => ({ locale, ...hub(hubId), page: String(page) })),
+        ),
+  }
 }
 
 // A hub shares its section's card: series hubs the blog card, topic hubs the notes card (MEP-64).

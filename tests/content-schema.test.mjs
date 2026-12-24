@@ -76,7 +76,7 @@ const { getNoteContentLocales, listNotesArchiveLocales } = await import(
   new URL("../src/lib/notes/data.ts", import.meta.url)
 );
 const { localeAlternates, preferredContentLocale } = await import(
-  new URL("../src/lib/blog/seo.ts", import.meta.url)
+  new URL("../src/lib/seo/locale.ts", import.meta.url)
 );
 const { latestNonFutureDate } = await import(
   new URL("../src/lib/seo/dates.ts", import.meta.url)
@@ -460,7 +460,7 @@ test("notes expose one canonical slug set across English and Vietnamese", () => 
     blogDataSource,
     /post && isContentPublished\(post\) \? visibleBlogLocales\(post\.locales\) : \[\]/
   );
-  assert.match(sitemapSource, /for \(const note of listNotes\("en"\)\)/);
+  assert.match(sitemapSource, /for \(const note of listPublishedNotes\(\)\)/);
   assert.match(sitemapSource, /locales:\s*NOTE_CONTENT_LOCALES/);
   assert.match(sitemapSource, /getPostContentLocales\(slug\)/);
   assert.match(sitemapSource, /getNoteContentLocales\(note\.slug\)/);
