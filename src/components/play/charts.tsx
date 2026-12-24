@@ -2,21 +2,23 @@
 
 const HEIGHT = 230
 const TOP = 26
-const BASE = HEIGHT - 26
-const PLOT = BASE - TOP
+export const BASE = HEIGHT - 26
+export const PLOT = BASE - TOP
 
-const line = (points: ReadonlyArray<readonly [number, number]>) =>
+export const line = (points: ReadonlyArray<readonly [number, number]>) =>
   points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('')
 
 interface FrameProps {
   width: number
   alt: string
+  /** Extra room above the plot, for a legend that would sit on a line. */
+  drop?: number
   children: React.ReactNode
 }
 
-function Frame({ width, alt, children }: FrameProps) {
+export function Frame({ width, alt, drop = 0, children }: FrameProps) {
   return (
-    <svg className="play__chart" width={width} height={HEIGHT} viewBox={`0 0 ${width} ${HEIGHT}`} role="img" aria-label={alt}>
+    <svg className="play__chart" width={width} height={HEIGHT + drop} viewBox={`0 ${-drop} ${width} ${HEIGHT + drop}`} role="img" aria-label={alt}>
       {children}
     </svg>
   )
@@ -26,19 +28,19 @@ interface KeyProps {
   x: number
   row: number
   end?: boolean
-  mark: 'line' | 'line--quiet' | 'line--dashed' | 'area' | 'area--quiet'
+  mark: 'line' | 'line--quiet' | 'line--dashed' | 'area' | 'area--quiet' | 'bar' | 'bar--quiet'
   children: string
 }
 
 /** One legend entry: a sample of the mark, then its name. */
-function Key({ x, row, end = false, mark, children }: KeyProps) {
+export function Key({ x, row, end = false, mark, children }: KeyProps) {
   const y = 14 + row * 21
   const name = `play__${mark.split('--')[0]} play__${mark}`
   const sample = end ? x - 20 : x
   return (
     <g>
-      {mark.startsWith('area') ? (
-        <rect className={`${name} play__swatch`} x={sample} y={y - 11} width={20} height={13} rx={2} />
+      {!mark.startsWith('line') ? (
+        <rect className={`${name} play__swatch`} data-main={mark === 'bar' || undefined} x={sample} y={y - 11} width={20} height={13} rx={2} />
       ) : (
         <path className={name} d={`M${sample} ${y - 4.5}h20`} />
       )}
@@ -49,18 +51,27 @@ function Key({ x, row, end = false, mark, children }: KeyProps) {
   )
 }
 
-/** Year marks along the bottom, far enough apart that the last one never touches its neighbour. */
-function YearAxis({ years, width, label }: { years: number; width: number; label: (year: number) => string }) {
-  const step = [1, 2, 5, 10, 20, 50].find((size) => (width / years) * size >= 84) ?? 50
-  const marks = Array.from({ length: Math.floor(years / step) }, (_, index) => (index + 1) * step)
+interface AxisProps {
+  /** Value at the right edge. */
+  span: number
+  width: number
+  label: (value: number) => string
+  /** Allow marks at fractions of one. */
+  fine?: boolean
+}
+
+/** Marks along the bottom, far enough apart that the last one never touches its neighbour. */
+export function Axis({ span, width, label, fine = false }: AxisProps) {
+  const step = [...(fine ? [0.1, 0.2, 0.5] : []), 1, 2, 5, 10, 20, 50, 100].find((size) => (width / span) * size >= 84) ?? 100
+  const marks = Array.from({ length: Math.floor(span / step) }, (_, index) => (index + 1) * step)
   return (
     <g className="play__axis">
       <line x1={0} x2={width} y1={BASE + 0.5} y2={BASE + 0.5} />
-      {marks.map((year) => {
-        const x = (year / years) * width
+      {marks.map((mark) => {
+        const x = (mark / span) * width
         return (
-          <text key={year} x={x} y={HEIGHT - 6} textAnchor={x > width - 24 ? 'end' : 'middle'}>
-            {label(year)}
+          <text key={mark} x={x} y={HEIGHT - 6} textAnchor={x > width - 24 ? 'end' : 'middle'}>
+            {label(mark)}
           </text>
         )
       })}
@@ -98,7 +109,7 @@ export function DebtChart({ width, alt, minimum, fixed, labels }: DebtChartProps
       <Key x={side} row={1} end={end} mark="line--quiet">
         {labels.fixed}
       </Key>
-      <YearAxis years={months / 12} width={width} label={labels.year} />
+      <Axis span={months / 12} width={width} label={labels.year} />
     </Frame>
   )
 }
@@ -182,7 +193,7 @@ export function FeeChart({ width, alt, without, withFee, paidIn, labels }: FeeCh
       <Key x={0} row={2} mark="line--dashed">
         {labels.paidIn}
       </Key>
-      <YearAxis years={years} width={width} label={labels.year} />
+      <Axis span={years} width={width} label={labels.year} />
     </Frame>
   )
 }
@@ -238,7 +249,7 @@ export function LoanChart({ width, alt, before, after, firstMonths, interest, la
       <Key x={width} row={0} end mark="area--quiet">
         {labels.principal}
       </Key>
-      <YearAxis years={months / 12} width={width} label={labels.year} />
+      <Axis span={months / 12} width={width} label={labels.year} />
     </Frame>
   )
 }

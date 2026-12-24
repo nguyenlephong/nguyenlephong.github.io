@@ -227,6 +227,17 @@
 .play__area--quiet {
   fill: var(--bg-muted);
 }
+/* Same fills as the areas, so one legend serves both. */
+.play__bar {
+  fill: var(--border-strong);
+}
+.play__bar[data-main] {
+  fill: var(--accent);
+}
+.play__label--amount {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
 .play__branch {
   fill: none;
   stroke: var(--accent);

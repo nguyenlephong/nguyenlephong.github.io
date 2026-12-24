@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { cardDebt, failureBound, feeDrag, rateReset, retryLoad } from "../src/components/play/models.ts";
+import { cardDebt, carMonth, chainDowntime, failureBound, feeDrag, idleMoney, lambdaPerMillion, quarterLeft, rateReset, retryLoad, safetyFund, SERVER_MONTH } from "../src/components/play/models.ts";
 
 // Every figure below is printed in the article that holds the figure.
 const near = (actual, expected, step) => assert.ok(Math.abs(actual - expected) <= step / 2 + 1e-9, `${actual} is not ${expected}`);
@@ -56,4 +56,43 @@ test("the loan reset matches the mortgage note", () => {
   near(rateReset(2000, 0.065, 0.145, 24, 240).after, 24.76, 0.01);
   const paid = run.before * 24 + run.after * 216 - run.interest.reduce((sum, charge) => sum + charge, 0);
   near(paid, 2000, 0.01);
+});
+
+test("idle money matches the inflation note", () => {
+  for (const [rate, buys, bowls] of [[0.001, 86.1, 1722], [0.048, 108.3, 2166], [0.07, 120.2, 2403]]) {
+    const run = idleMoney(100, rate, 0.0314, 5);
+    near(run.buys[5], buys, 0.1);
+    near(run.buys[5] * 20, bowls, 1);
+  }
+});
+
+test("the emergency fund matches the three people in the note", () => {
+  const a = safetyFund(30, 4, 20, 6, 26.55);
+  assert.deepEqual([a.benefit, a.paidMonths, a.fund], [18, 4, 48]);
+  const b = safetyFund(60, 2, 35, 6, 26.55);
+  assert.deepEqual([b.benefit, b.paidMonths], [26.55, 3]);
+  near(b.fund, 130.35, 0.01);
+  assert.equal(safetyFund(30, 0, 20, 6, 26.55).fund, 120);
+  // A benefit larger than the bills still leaves the first month to pay.
+  assert.equal(safetyFund(40, 3, 10, 3, 26.55).fund, 10);
+});
+
+test("the car costs what the note says", () => {
+  const { parts, total } = carMonth(600, 3.5, 800, 0.55);
+  near(parts.drop, 6, 0.1);
+  near(parts.fuel, 1.01, 0.01);
+  near(parts.insurance, 0.79, 0.01);
+  near(total, 12.2, 0.1);
+});
+
+test("downtime, break-even and quarter figures match the engineering posts", () => {
+  for (const [services, minutes] of [[1, 43], [2, 86], [5, 216], [10, 430]]) near(chainDowntime(services, 0.999), minutes, 1);
+  near(SERVER_MONTH, 21.05, 0.01);
+  near(SERVER_MONTH / lambdaPerMillion(512, 200, false), 13.7, 0.1);
+  near(SERVER_MONTH / lambdaPerMillion(128, 50, false), 74, 1);
+  near(SERVER_MONTH / lambdaPerMillion(1024, 1000, false), 1.6, 0.1);
+  near(SERVER_MONTH / lambdaPerMillion(512, 200, true), 7.6, 0.1);
+  assert.deepEqual([[1, 30], [1.5, 30], [1, 45], [1.5, 45]].map(([hours, bugs]) => quarterLeft(hours, 1, bugs).left), [151, 130, 136, 115]);
+  assert.equal(quarterLeft(0.5, 0.5, 30).left, 191);
+  near(1.01 ** 365, 37.8, 0.1);
 });

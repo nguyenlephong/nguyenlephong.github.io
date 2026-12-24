@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { track } from '@/lib/analytics'
-import { FIGURES, type PlayId, type PlayLocale } from './figures'
+import type { PlayId, PlayLocale } from './figure'
+import { FIGURES } from './figures'
 import text from './play-text.json'
 import './play.css'
 

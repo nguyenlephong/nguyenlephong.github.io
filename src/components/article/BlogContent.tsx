@@ -5,7 +5,7 @@ import {
   localizeArticleHtmlLinks
 } from "@/lib/content/article-html";
 import PlaySlot from "@/components/play/PlaySlot";
-import type { PlayId } from "@/components/play/figures";
+import type { PlayId } from "@/components/play/figure";
 import ArticleEnhancers from "./ArticleEnhancers";
 
 /** Where an article asks the reader to guess; one per article. */

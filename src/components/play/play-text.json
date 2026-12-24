@@ -14,7 +14,10 @@
       "months": "{n} months",
       "yearTick": "Year {n}",
       "million": "{n} million VND",
-      "aboutYears": "about {n} years"
+      "aboutYears": "about {n} years",
+      "monthTick": "Month {n}",
+      "minutes": "{n} minutes",
+      "days": "{n} days"
     },
     "card-minimum": {
       "question": "A $3,000 card balance at 24% a year. You never use the card again and pay only the minimum each month, 3% of what you owe. How long until it is gone?",
@@ -72,6 +75,99 @@
       "interest": "interest",
       "principal": "paying off the loan",
       "alt": "Monthly payment over {years}: {before} for 24 months, then {after}."
+    },
+    "idle-money": {
+      "question": "100 million VND sits in a payment account at 0.1% a year while prices rise 3.14% a year. After 5 years, how much of today's money is it still worth?",
+      "lead": "{buys} in today's prices.",
+      "rest": "The app will say {balance}. In bowls of pho at 50,000 VND, you go from 2,000 to {bowls}.",
+      "rate": "Interest per year",
+      "cpi": "Price rises per year",
+      "years": "Years",
+      "lineA": "what the app shows",
+      "lineB": "what it buys in today's prices",
+      "alt": "After {years} the balance says {balance}, which buys what {buys} buys today."
+    },
+    "safety-fund": {
+      "question": "You lose your job this year. Essentials cost 20 million VND a month, and you have paid unemployment insurance for 4 years on a 30 million salary. How much do you need saved to last 6 months?",
+      "lead": "{fund}, or {share} of expenses.",
+      "rest": "Insurance pays {benefit} a month for {paid} months, starting in month two.",
+      "restNone": "With no insurance payments, all {months} months come out of your own savings.",
+      "salary": "Contribution salary",
+      "years": "Years paid in",
+      "spend": "Essentials per month",
+      "months": "Months to last",
+      "next": "Last contribution month is in 2027 (cap 28.5 million)",
+      "own": "your savings",
+      "insured": "insurance",
+      "first": "Month 1",
+      "last": "Month {n}",
+      "alt": "{months} months of expenses. Insurance covers part of {paid} of them, savings cover the rest: {fund}."
+    },
+    "car-income": {
+      "question": "A 600 million VND car in Hanoi, paid in full, no loan. To keep the monthly cost under 20% of take-home pay, how much does the household need to bring home each month?",
+      "lead": "{income} a month.",
+      "rest": "The car costs about {total} a month, counting what it loses in value. Fuel is only {fuel} of that.",
+      "price": "Car price",
+      "parking": "Parking per month",
+      "km": "Distance per month",
+      "unit": "{n} km",
+      "rowParking": "Parking",
+      "drop": "Loss of value",
+      "fuel": "Fuel",
+      "insurance": "Insurance",
+      "upkeep": "Maintenance, road fee, tolls",
+      "alt": "Monthly cost {total}: loss of value {drop}, parking {parking}, fuel {fuel}, and the rest."
+    },
+    "daily-one": {
+      "question": "A chat group promises 1% a day. You put in 2 million VND and never withdraw. If the promise were true, how much would you have after a year?",
+      "lead": "{end}, {times}x what you put in.",
+      "rest": "At a bank paying 6.38% a year, the same 2 million would be {bank}.",
+      "rate": "Promised per day",
+      "days": "Days",
+      "lineA": "at the bank",
+      "lineB": "as promised",
+      "alt": "After {days} days, 2 million becomes {end} as promised, against {bank} at the bank."
+    },
+    "call-chain": {
+      "question": "Every service is up 99.9% of the time. One request has to pass through 10 of them, and fails if any is down. How many minutes is it broken in 30 days?",
+      "lead": "{down}, or {hours} hours.",
+      "rest": "The chain as a whole is up {uptime} of the time. One service alone would be down {one}.",
+      "services": "Services in the chain",
+      "uptime": "Uptime of each service",
+      "column": "minutes down in 30 days",
+      "first": "1 service",
+      "last": "{n} services",
+      "alt": "Downtime grows with every service: {one} for one, {down} for {n}."
+    },
+    "lambda-even": {
+      "question": "A tiny webhook: 128 MB, 50 ms a call. How many million calls a month before a small always-on server is cheaper than Lambda?",
+      "unit": "{n} million",
+      "lead": "About {even} calls a month.",
+      "rest": "The server costs {server} a month whether anyone calls or not. Lambda costs {per} per million calls.",
+      "memory": "Memory",
+      "ms": "Time per call",
+      "gateway": "Put an HTTP API in front ($1.25 per million)",
+      "lineA": "server",
+      "lineB": "Lambda",
+      "tick": "{n}M",
+      "alt": "Lambda costs {per} per million calls and passes the server's {server} at {even} calls a month."
+    },
+    "meeting-hour": {
+      "question": "Suppose this team cuts both meetings and code review from an hour a day to half an hour. The roadmap had 151 days. How many does it have now?",
+      "lead": "{left} for the roadmap.",
+      "short": "The roadmap asks for 200, so it is {gap} short.",
+      "spare": "The roadmap asks for 200, so there are {gap} to spare.",
+      "meetings": "Meetings per person per day",
+      "review": "Code review per person per day",
+      "bugs": "Bugs and incidents in the quarter",
+      "hours": "{n} h",
+      "support": "Support rotation",
+      "new": "New teammate, December leftovers",
+      "rowMeetings": "Meetings",
+      "rowReview": "Code review",
+      "rowBugs": "Bugs and incidents",
+      "rowLeft": "Left for the roadmap",
+      "alt": "Meetings take {meetings}, review {review}, bugs {bugs}. The roadmap gets {left}."
     }
   },
   "vi": {
@@ -89,7 +185,10 @@
       "months": "{n} tháng",
       "yearTick": "Năm {n}",
       "million": "{n} triệu",
-      "aboutYears": "khoảng {n} năm"
+      "aboutYears": "khoảng {n} năm",
+      "monthTick": "Tháng {n}",
+      "minutes": "{n} phút",
+      "days": "{n} ngày"
     },
     "card-minimum": {
       "question": "Thẻ tín dụng đang nợ 30 triệu, lãi 30% một năm. Bạn không quẹt thêm đồng nào, mỗi tháng trả đúng mức tối thiểu là 5% dư nợ. Bao lâu thì hết nợ?",
@@ -147,6 +246,99 @@
       "interest": "tiền lãi",
       "principal": "trả vào gốc",
       "alt": "Tiền trả mỗi tháng trong {years}: {before} suốt 24 tháng đầu, sau đó {after}."
+    },
+    "idle-money": {
+      "question": "100 triệu nằm yên trong tài khoản thanh toán, lãi 0,1% một năm, còn giá cả tăng 3,14% một năm. Sau 5 năm, số tiền đó đáng giá bao nhiêu tiền hôm nay?",
+      "lead": "{buys} theo giá hôm nay.",
+      "rest": "App thì vẫn báo {balance}. Tính bằng bát phở 50 nghìn, từ 2.000 bát thành {bowls} bát.",
+      "rate": "Lãi một năm",
+      "cpi": "Giá tăng một năm",
+      "years": "Số năm",
+      "lineA": "số app báo",
+      "lineB": "sức mua theo giá hôm nay",
+      "alt": "Sau {years}, số dư báo {balance} nhưng chỉ mua được bằng {buys} hôm nay."
+    },
+    "safety-fund": {
+      "question": "Bạn mất việc trong năm nay. Chi thiết yếu 20 triệu một tháng, đã đóng bảo hiểm thất nghiệp 4 năm trên mức lương 30 triệu. Muốn trụ được 6 tháng thì phải có sẵn bao nhiêu?",
+      "lead": "{fund}, bằng {share} chi tiêu.",
+      "rest": "Bảo hiểm trả {benefit} mỗi tháng trong {paid} tháng, bắt đầu từ tháng thứ hai.",
+      "restNone": "Không có bảo hiểm trả thì cả {months} tháng đều là tiền của bạn.",
+      "salary": "Lương đóng BHTN",
+      "years": "Số năm đã đóng",
+      "spend": "Chi thiết yếu một tháng",
+      "months": "Số tháng muốn trụ",
+      "next": "Tháng đóng cuối rơi vào năm 2027 (trần 28,5 triệu)",
+      "own": "tiền của bạn",
+      "insured": "bảo hiểm",
+      "first": "Tháng 1",
+      "last": "Tháng {n}",
+      "alt": "{months} tháng chi tiêu. Bảo hiểm đỡ một phần trong {paid} tháng, còn lại là tiền để dành: {fund}."
+    },
+    "car-income": {
+      "question": "Chiếc xe 600 triệu ở Hà Nội, trả thẳng, không vay. Muốn tiền nuôi xe không quá 20% thu nhập thì cả nhà phải mang về bao nhiêu mỗi tháng?",
+      "lead": "{income} mỗi tháng.",
+      "rest": "Nuôi xe hết khoảng {total} một tháng, tính cả phần xe mất giá. Tiền xăng chỉ chiếm {fuel}.",
+      "price": "Giá xe",
+      "parking": "Tiền gửi xe một tháng",
+      "km": "Quãng đường một tháng",
+      "unit": "{n} km",
+      "rowParking": "Gửi xe",
+      "drop": "Xe mất giá",
+      "fuel": "Xăng",
+      "insurance": "Bảo hiểm",
+      "upkeep": "Bảo dưỡng, phí đường, cầu đường",
+      "alt": "Nuôi xe một tháng {total}: mất giá {drop}, gửi xe {parking}, xăng {fuel}, còn lại là các khoản khác."
+    },
+    "daily-one": {
+      "question": "Một nhóm chat hứa lời 1% mỗi ngày. Bạn nạp 2 triệu và không rút ra lần nào. Nếu lời hứa là thật thì sau một năm bạn có bao nhiêu?",
+      "lead": "{end}, gấp {times} lần số tiền nạp vào.",
+      "rest": "Cũng 2 triệu đó, gửi ngân hàng 6,38% một năm thì được {bank}.",
+      "rate": "Lời hứa mỗi ngày",
+      "days": "Số ngày",
+      "lineA": "gửi ngân hàng",
+      "lineB": "theo lời hứa",
+      "alt": "Sau {days} ngày, 2 triệu thành {end} theo lời hứa, còn gửi ngân hàng được {bank}."
+    },
+    "call-chain": {
+      "question": "Service nào cũng sống 99,9% thời gian. Một request phải đi qua 10 service, cái nào sập là hỏng luôn. Trong 30 ngày, nó hỏng tổng cộng bao nhiêu phút?",
+      "lead": "{down}, tức {hours} giờ.",
+      "rest": "Cả chuỗi chỉ sống {uptime} thời gian. Một service đứng một mình thì chỉ chết {one}.",
+      "services": "Số service trong chuỗi",
+      "uptime": "Uptime của mỗi service",
+      "column": "số phút chết trong 30 ngày",
+      "first": "1 service",
+      "last": "{n} service",
+      "alt": "Thêm service nào, thời gian chết tăng theo: một service {one}, {n} service {down}."
+    },
+    "lambda-even": {
+      "question": "Một webhook tí hon: 128 MB, chạy 50 ms mỗi lần gọi. Mỗi tháng phải tới bao nhiêu triệu lượt gọi thì thuê server nhỏ chạy suốt mới rẻ hơn Lambda?",
+      "unit": "{n} triệu",
+      "lead": "Khoảng {even} lượt gọi mỗi tháng.",
+      "rest": "Server tốn {server} một tháng, có ai gọi hay không cũng vậy. Lambda tốn {per} cho mỗi triệu lượt gọi.",
+      "memory": "Bộ nhớ",
+      "ms": "Thời gian mỗi lần chạy",
+      "gateway": "Đặt HTTP API phía trước (1,25 USD mỗi triệu)",
+      "lineA": "server",
+      "lineB": "Lambda",
+      "tick": "{n} triệu",
+      "alt": "Lambda tốn {per} mỗi triệu lượt gọi và vượt mức {server} của server ở {even} lượt gọi một tháng."
+    },
+    "meeting-hour": {
+      "question": "Giả sử team này cắt cả họp lẫn review code từ một tiếng xuống nửa tiếng một ngày. Roadmap đang có 151 ngày, giờ có bao nhiêu?",
+      "lead": "{left} cho roadmap.",
+      "short": "Roadmap cần 200 ngày, vậy là thiếu {gap} ngày.",
+      "spare": "Roadmap cần 200 ngày, vậy là dư {gap} ngày.",
+      "meetings": "Họp, mỗi người mỗi ngày",
+      "review": "Review code, mỗi người mỗi ngày",
+      "bugs": "Bug và sự cố cả quý",
+      "hours": "{n} giờ",
+      "support": "Trực hỗ trợ",
+      "new": "Bạn mới, việc dở từ tháng 12",
+      "rowMeetings": "Họp",
+      "rowReview": "Review code",
+      "rowBugs": "Bug và sự cố",
+      "rowLeft": "Còn lại cho roadmap",
+      "alt": "Họp mất {meetings}, review {review}, bug {bugs}. Roadmap còn {left}."
     }
   }
 }
