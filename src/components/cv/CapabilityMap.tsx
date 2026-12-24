@@ -20,7 +20,7 @@ import { LuArrowDown, LuPause, LuPlay } from "react-icons/lu";
 import { SHOW_PROJECT_DETAIL } from "@/content/project-detail";
 import { caseFileId, openCaseFile, type CaseFileKey } from "./CaseFile";
 
-// Zones with a case file in Projects: the panel links down to it.
+// Zones with a case file in Projects: the panel links down to it while the project detail is published.
 const CASE_FILE_BY_ZONE: Partial<Record<CapabilityKey, CaseFileKey>> = {
   multiTenant: "logiup",
   zeroToPilot: "bonbon"

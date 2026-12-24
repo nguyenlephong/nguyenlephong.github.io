@@ -129,7 +129,7 @@
         "tab": "Documents to declaration",
         "meta": "LogiUP · Tech Lead",
         "figure": "51.5%",
-        "figureLabel": "less AI cost per document, in an A/B test",
+        "figureLabel": "less AI cost per document, in a small A/B test",
         "title": "Drafting export declarations from a shipment's documents",
         "body": "Brokers told us one declaration takes about 15 minutes to enter and half a day to a full day to cross-check. I designed the flow so a broker only uploads the shipment's documents: scanned pages with no text layer go through a separate OCR service so each document gets the right type, AI extracts each field into the 8 sections of the declaration, and the broker confirms every value before the ECUS file goes out. Export declarations have run in production since November 5, 2026. When I measured the AI bill, I dropped an audit step whose output nobody used, and cost per document fell 51.5% in a small A/B test, with recall inside the margin of error."
       },
