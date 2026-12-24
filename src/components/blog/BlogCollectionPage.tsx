@@ -35,6 +35,7 @@ import ScopedIntlProvider from '@/i18n/ScopedIntlProvider'
 import { popularTags } from '@/lib/blog/article-header'
 import { isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
 import HiddenBlogLocaleNotice from '@/components/blog/HiddenBlogLocaleNotice'
+import HubCatalog from '@/components/content/HubCatalog'
 
 const seo = PAGE_SEO.blog
 
@@ -269,31 +270,18 @@ export default async function BlogCollectionPage({
       )}
 
       {page === 1 && seriesCatalog.length > 0 && (
-        <section
-          className="blog-home__section"
-          aria-labelledby="blog-series-heading"
-        >
-          <h2 id="blog-series-heading" className="blog-home__section-title">
-            {t('seriesHeading')}
-          </h2>
-          <div className="content-hub-catalog">
-            {seriesCatalog.map((series) => (
-              <a
-                key={series.id}
-                href={`/${locale}/blog/series/${series.id}`}
-                className="content-hub-catalog__link"
-                data-content-hub-action="catalog"
-                data-content-hub-kind="blog_series"
-                data-content-hub-id={series.id}
-                data-content-hub-page="1"
-                data-source="blog_index"
-              >
-                <h3 className="content-hub-catalog__title">{series.title}</h3>
-                <p className="content-hub-catalog__intro">{series.intro}</p>
-              </a>
-            ))}
-          </div>
-        </section>
+        <HubCatalog
+          heading={t('seriesHeading')}
+          headingId="blog-series-heading"
+          kind="blog_series"
+          source="blog_index"
+          items={seriesCatalog.map(({ id, title, intro }) => ({
+            id,
+            href: `/${locale}/blog/series/${id}`,
+            title,
+            intro,
+          }))}
+        />
       )}
 
       {page === 1 && (

@@ -28,6 +28,7 @@ import { noteOgImageUrl } from '@/lib/og/static-images'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/blog/ContinueReading'
+import HubCatalog from '@/components/content/HubCatalog'
 import MostRead from '@/components/most-read/MostRead'
 import PageTracker from '@/components/analytics/PageTracker'
 import NotesExplorer from '@/components/notes/NotesExplorer'
@@ -232,31 +233,18 @@ export default async function NotesCollectionPage({
       )}
 
       {page === 1 && hubCatalog.length > 0 && (
-        <section
-          className="blog-home__section"
-          aria-labelledby="notes-hubs-heading"
-        >
-          <h2 id="notes-hubs-heading" className="blog-home__section-title">
-            {t('hubs.heading')}
-          </h2>
-          <div className="content-hub-catalog">
-            {hubCatalog.map((hub) => (
-              <a
-                key={hub.topic}
-                href={`/${archiveLocale}/notes/topics/${hub.topic}`}
-                className="content-hub-catalog__link"
-                data-content-hub-action="catalog"
-                data-content-hub-kind="notes_topic"
-                data-content-hub-id={hub.topic}
-                data-content-hub-page="1"
-                data-source="notes_index"
-              >
-                <h3 className="content-hub-catalog__title">{hub.title}</h3>
-                <p className="content-hub-catalog__intro">{hub.intro}</p>
-              </a>
-            ))}
-          </div>
-        </section>
+        <HubCatalog
+          heading={t('hubs.heading')}
+          headingId="notes-hubs-heading"
+          kind="notes_topic"
+          source="notes_index"
+          items={hubCatalog.map(({ topic, title, intro }) => ({
+            id: topic,
+            href: `/${archiveLocale}/notes/topics/${topic}`,
+            title,
+            intro,
+          }))}
+        />
       )}
 
       {page === 1 && hasCuratedHubs && (

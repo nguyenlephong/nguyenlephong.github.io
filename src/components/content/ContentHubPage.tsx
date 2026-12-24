@@ -4,7 +4,7 @@ import { collectionPagePath } from '@/lib/content/pagination'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import { formatContentDate } from '@/lib/content/format-date'
 
-type HubKind = 'blog_series' | 'notes_topic'
+export type HubKind = 'blog_series' | 'notes_topic'
 
 interface HubCard {
   slug: string
