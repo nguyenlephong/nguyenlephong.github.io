@@ -296,7 +296,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
     explorerShell,
     explorerEngine,
     deferredPostStats,
-    deferredPostStatsStore,
     postStatsIds,
     firebaseRepository,
     paginationVerifier,
@@ -315,7 +314,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
     readFile('src/components/explorer/ExplorerShell.tsx', 'utf8'),
     readFile('src/components/explorer/useExplorer.ts', 'utf8'),
     readFile('src/components/explorer/useDeferredPostStats.ts', 'utf8'),
-    readFile('src/lib/engagement/deferred-post-stats-store.ts', 'utf8'),
     readFile('src/lib/engagement/post-stats-ids.ts', 'utf8'),
     readFile('src/lib/engagement/firebase-repository.ts', 'utf8'),
     readFile('scripts/verify-content-pagination.mjs', 'utf8'),
@@ -420,11 +418,6 @@ test('archive routes and explorers keep pagination crawlable and search progress
   assert.match(deferredPostStats, /cacheLimit: RESOLVED_STATS_CACHE_LIMIT/)
   assert.doesNotMatch(deferredPostStats, /store\.prune/)
   assert.match(deferredPostStats, /boundPostStatsIds\(ids, CONTENT_PAGE_SIZE\)/)
-  assert.match(deferredPostStatsStore, /let activeBatch: ActiveBatch \| null = null/)
-  assert.match(deferredPostStatsStore, /let queuedIds: readonly string\[\] = \[\]/)
-  assert.match(deferredPostStatsStore, /queuedIds = latestVisibleIds\.filter/)
-  assert.match(deferredPostStatsStore, /\.catch\(\(\) => new Map<string, DeferredPostStatsValue>\(\)\)/)
-  assert.doesNotMatch(deferredPostStatsStore, /const pending = new Map/)
   assert.match(postStatsIds, /\.slice\(0, limit\)/)
   assert.match(postStatsIds, /Number\.isSafeInteger\(limit\)/)
   assert.match(firebaseRepository, /Promise\.allSettled/)

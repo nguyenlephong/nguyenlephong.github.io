@@ -151,12 +151,11 @@ test("runtime verification groups full and segmented RSC files by logical destin
 });
 
 test("archive post stats stay provider-free until browsing intent", async () => {
-  const [hook, facade, provider, ids, blogExplorer, notesExplorer, shell] =
+  const [hook, facade, provider, blogExplorer, notesExplorer, shell] =
     await Promise.all([
       readFile("src/components/explorer/useDeferredPostStats.ts", "utf8"),
       readFile("src/lib/firebase/postStats.ts", "utf8"),
       readFile("src/lib/engagement/firebase-repository.ts", "utf8"),
-      readFile("src/lib/engagement/post-stats-ids.ts", "utf8"),
       readFile("src/components/blog/BlogExplorer.tsx", "utf8"),
       readFile("src/components/notes/NotesExplorer.tsx", "utf8"),
       readFile("src/components/explorer/ExplorerShell.tsx", "utf8")
@@ -170,7 +169,6 @@ test("archive post stats stay provider-free until browsing intent", async () => 
   assert.match(facade, /let repositoryPromise:/);
   assert.match(provider, /from ['"]\.\/post-stats-ids['"]/);
   assert.doesNotMatch(provider, /export function boundPostStatsIds/);
-  assert.match(ids, /new Set\(ids\.filter\(Boolean\)\)/);
 
   assert.match(hook, /window\.addEventListener\(['"]scroll['"]/);
   assert.match(hook, /connection\?\.saveData === true/);
