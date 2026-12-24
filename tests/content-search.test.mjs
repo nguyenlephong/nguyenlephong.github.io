@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
   indexSearchFields,
+  postSearchFields,
   parseSearchQuery,
   scoreSearch,
 } from '../src/lib/content/search.ts'
@@ -143,4 +144,14 @@ test('long queries may miss one word in three, and full matches rank first', () 
 test('title openings and title phrases decide close ties', () => {
   assert.deepEqual(rank('rag'), ['rag-basics', 'rag-compare'])
   assert.deepEqual(rank('lam phat', 'vi').slice(0, 2), ['lam-phat-va-suc-mua', 'lam-chu'])
+})
+
+test('a Vietnamese reader finds posts filed under English words, an English reader is untouched', () => {
+  const post = { title: 'Shift-left là gì?', tags: ['Security', 'Career Growth'], slug: 'shift-left' }
+  const find = (query, locale) =>
+    scoreSearch(indexSearchFields(postSearchFields('Delivery', post, '', locale)), parseSearchQuery(query, locale)) > 0
+  assert.equal(find('bảo mật', 'vi'), true)
+  assert.equal(find('nghe nghiep', 'vi'), true)
+  assert.equal(find('kiệt sức', 'vi'), false)
+  assert.equal(find('bao mat', 'en'), false)
 })
