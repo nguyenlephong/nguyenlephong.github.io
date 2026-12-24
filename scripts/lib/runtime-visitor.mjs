@@ -1,0 +1,124 @@
+// Runtime boundary gate: the buttons a visitor presses must do what they say. Unit tests read the source of these
+// components; only a click shows that the result reaches the clipboard, the list or the next visit.
+import assert from "node:assert/strict";
+
+import { pageOpener, runChecks } from "./runtime-shared.mjs";
+
+const ARTICLE = "/en/blog/culture/how-to-be-a-kind-engineer";
+const CLIPBOARD = { permissions: ["clipboard-read", "clipboard-write"] };
+const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
+
+export async function verifyVisitorActions(browser, origin) {
+  const inPage = pageOpener(browser, origin);
+
+  // One at a time: the clipboard belongs to the machine, not to the page.
+  const copies = async () => {
+    await inPage("/en/about", CLIPBOARD, async (page) => {
+      await page.locator(".about-copy").click();
+      await page.locator('.about-copy[data-state="copied"]').waitFor();
+      assert.match(await clipboard(page), /^[^@\s]+@[^@\s]+$/, "the email button copied something else");
+    });
+    await inPage("/en", CLIPBOARD, async (page) => {
+      await page.getByRole("button", { name: "Copy a brief to forward" }).click();
+      await page.waitForFunction(() => window.__events.some(({ event }) => event === "cv_brief_copy"));
+      const brief = await clipboard(page);
+      assert.equal(brief.match(/^- /gm)?.length, 3, `the brief carries three proofs:\n${brief}`);
+      assert.match(brief, /linkedin\.com/);
+    });
+  };
+
+  return runChecks({
+    "copy buttons fill the clipboard": copies,
+
+    async "a reader who comes back is offered the place they left"() {
+      await inPage(ARTICLE, {}, async (page) => {
+        const left = await page.evaluate(() => {
+          window.scrollTo(0, document.documentElement.scrollHeight * 0.45);
+          return window.scrollY;
+        });
+        await page.waitForFunction(() => Object.values(localStorage).some((value) => value.includes("how-to-be-a-kind-engineer")));
+        await page.goto("about:blank");
+        await page.goto(`${origin}${ARTICLE}`);
+        await page.locator(".resume-pill__action").click();
+        await page.waitForFunction((y) => Math.abs(window.scrollY - y) < window.innerHeight, left);
+      });
+    },
+
+    async "a reaction shows as chosen, and a second press takes it back"() {
+      await inPage(ARTICLE, {}, async (page) => {
+        const reaction = page.locator(".blog-react").first();
+        await reaction.scrollIntoViewIfNeeded();
+        // The counters load on the way down; a press before that is ignored.
+        await page.waitForFunction(() => {
+          const button = document.querySelector(".blog-react");
+          if (button.getAttribute("aria-pressed") === "false") button.click();
+          return button.getAttribute("aria-pressed") === "true";
+        }, null, { polling: 300 });
+        await reaction.click();
+        await page.locator('.blog-react[aria-pressed="false"]').first().waitFor();
+      });
+    },
+
+    async "a topic, then a reading time, narrow the list"() {
+      await inPage("/en/blog", {}, async (page) => {
+        const count = page.locator(".blog-explorer [role=status]").first();
+        const changed = async (before) => {
+          await page.waitForFunction((old) => document.querySelector(".blog-explorer [role=status]").textContent !== old, before);
+          return count.textContent();
+        };
+        const all = await count.textContent();
+        await page.locator(".blog-command__toggle").click();
+        await page.locator(".blog-command__option").nth(1).click();
+        const topic = await changed(all);
+        await page.keyboard.press("Escape");
+        await page.locator(".blog-times button").first().click();
+        await changed(topic);
+      });
+    },
+
+    async "switching language keeps the reader near the same paragraph"() {
+      await inPage(ARTICLE, { viewport: { width: 1280, height: 900 } }, async (page) => {
+        const section = () => page.evaluate(() => {
+          const passed = [...document.querySelectorAll("[data-article-content] h2")].filter((h) => h.getBoundingClientRect().top < 200);
+          return passed.length;
+        });
+        await page.evaluate(() => {
+          const heads = document.querySelectorAll("[data-article-content] h2");
+          window.scrollTo(0, heads[2].getBoundingClientRect().top + window.scrollY - 100);
+        });
+        const before = await section();
+        const menu = page.locator(".nav-desktop-controls .locale-menu");
+        await menu.locator(".locale-menu-trigger").click();
+        await menu.locator('.locale-menu-item[lang="vi"]').click();
+        await page.waitForURL("**/vi/blog/**");
+        await page.waitForFunction(() => document.documentElement.lang === "vi" && window.scrollY > 300);
+        await page.waitForTimeout(500);
+        assert.equal(await section(), before, "the Vietnamese page opened at another section");
+      });
+    },
+
+    async "Next in the gallery shows the next picture"() {
+      await inPage("/en/gallery", { viewport: { width: 1280, height: 900 } }, async (page) => {
+        // Certificates link out to their issuer; only pictures open here.
+        const pictures = page.locator('.gallery-card[aria-haspopup="dialog"]');
+        const second = await pictures.nth(1).evaluate((link) => link.href);
+        await pictures.first().click();
+        const opened = page.locator(".gallery-lb-original");
+        await opened.waitFor();
+        await page.locator(".gallery-lb-nav").last().click();
+        await page.waitForFunction((href) => document.querySelector(".gallery-lb-original")?.href === href, second);
+      });
+    },
+
+    async "a guess in the quiz is scored and remembered"() {
+      await inPage("/en/guess", {}, async (page) => {
+        await page.locator(".guess__stage .play__show").click();
+        const scored = page.locator(".guess__line button[data-side]");
+        await scored.first().waitFor();
+        const side = await scored.first().getAttribute("data-side");
+        await page.reload();
+        await page.locator(`.guess__line button[data-side="${side}"]`).first().waitFor();
+      });
+    }
+  });
+}

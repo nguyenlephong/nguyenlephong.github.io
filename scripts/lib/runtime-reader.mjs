@@ -2,7 +2,13 @@
 import assert from "node:assert/strict";
 
 import { createArtifactIndex } from "./artifact-index.mjs";
-import { OUT_DIR, installExternalRuntimeStubs, localRequestPath } from "./runtime-shared.mjs";
+import {
+  OUT_DIR,
+  installExternalRuntimeStubs,
+  localRequestPath,
+  pageOpener,
+  runChecks
+} from "./runtime-shared.mjs";
 
 const PUBLIC_ARTICLE = "/en/blog/culture/how-to-be-a-kind-engineer";
 const SECOND_ARTICLE = "/en/blog/culture/how-to-review-code-kindly";
@@ -250,37 +256,7 @@ export async function verifyOptionalDiagramBoundary(
 }
 
 export async function verifyReaderControls(browser, origin) {
-  const inPage = async (route, options, run) => {
-    const context = await browser.newContext({ serviceWorkers: "block", ...options });
-    try {
-      await installExternalRuntimeStubs(context);
-      await context.addInitScript(() => {
-        window.__events = [];
-        window.posthog = {
-          __SV: 1,
-          init() {},
-          capture: (event, properties) => window.__events.push({ event, properties }),
-          identify() {},
-          register() {},
-          unregister() {},
-          register_once() {},
-          set_config() {}
-        };
-      });
-      const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
-      assert.equal(response?.status(), 200);
-      // On a slow machine "networkidle" can fire before the HTML is parsed; the shortcut hint renders after hydration.
-      await page.waitForLoadState("load");
-      await page.locator(".nav-search-kbd").first().waitFor({ state: "attached" });
-      await run(page, context);
-      assert.deepEqual(errors, [], `${route} raised page errors`);
-    } finally {
-      await context.close();
-    }
-  };
+  const inPage = pageOpener(browser, origin);
 
   const checks = {
     async "publish dates match west of UTC"() {
@@ -355,12 +331,5 @@ export async function verifyReaderControls(browser, origin) {
     }
   };
 
-  const failed = [];
-  await Promise.all(
-    Object.entries(checks).map(([name, check]) =>
-      check().catch((error) => failed.push(`${name}: ${error.message}`))
-    )
-  );
-  assert.equal(failed.length, 0, failed.join("\n"));
-  return Object.keys(checks);
+  return runChecks(checks);
 }

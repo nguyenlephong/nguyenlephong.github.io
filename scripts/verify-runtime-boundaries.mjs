@@ -21,6 +21,7 @@ import {
   verifyReaderControls,
   verifyReaderPathnameRemount
 } from "./lib/runtime-reader.mjs";
+import { verifyVisitorActions } from "./lib/runtime-visitor.mjs";
 import {
   verifyGalleryLcpCandidate,
   verifyPublicCssRuntime
@@ -101,6 +102,7 @@ async function main() {
     const persistedReadingFont = await verifyPersistedReadingFont(browser, origin);
     const readerRemount = await verifyReaderPathnameRemount(browser, origin);
     const readerControls = await verifyReaderControls(browser, origin);
+    const visitorActions = await verifyVisitorActions(browser, origin);
     const optionalDiagram = await verifyOptionalDiagramBoundary(
       browser,
       origin,
@@ -135,6 +137,7 @@ async function main() {
           persistedReadingFont,
           readerRemount,
           readerControls,
+          visitorActions,
           optionalDiagram,
           contentHubAnalytics,
           archiveLoading,
