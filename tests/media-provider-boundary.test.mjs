@@ -19,6 +19,9 @@ const {
 } = await import(
   new URL("../scripts/postbuild-offline.mjs", import.meta.url)
 );
+const { hasPrivateOrSignedQuery } = await import(
+  new URL("../scripts/verify-static-artifact.mjs", import.meta.url)
+);
 const { toBlogSearchItem } = await import(
   new URL("../src/lib/content/search-index.ts", import.meta.url)
 );
@@ -241,4 +244,33 @@ test("browser media boundary contains no R2 secrets or client-side signer", () =
     /R2_(?:ACCESS|SECRET)|AWS_(?:ACCESS|SECRET)|SignatureV4|getSignedUrl|@aws-sdk/i,
   );
   assert.match(browserBoundary, /NEXT_PUBLIC_MEDIA_BASE_URL/);
+});
+
+// Three copies on purpose: the artifact gate must not reuse the code it checks.
+test("resolver, offline worker and artifact gate agree on signed or private URLs", () => {
+  const cases = [
+    ["", false],
+    ["w=800&v=2", false],
+    ["tokenizer=1&signatures=2&expiresat=3", false],
+    ["utm_campaign=token", false],
+    ["GoogleAccessId=a", true],
+    ["X-Amz-Signature=a", true],
+    ["x-goog-date=a", true],
+    ["goog-signature=a", true],
+    ["signature=a", true],
+    ["access_token=a", true],
+    ["auth.expires=a", true],
+    ["credential-id=a", true],
+    ["Token%20=a", true],
+    ["access%255Ftoken=a", true],
+    ["amp;amp;X-Amz-Date=a", true],
+    ["access%25ZZtoken=a", false],
+    ["w=1&sig_token=a", true],
+  ];
+  for (const rule of [hasPrivateOrSignedMediaQuery, hasPrivateOrSignedRemoteMediaQuery, hasPrivateOrSignedQuery]) {
+    for (const [query, expected] of cases) {
+      const url = new URL(`https://cdn.example.com/a.webp?${query}`);
+      assert.equal(rule(url), expected, `${rule.name}: ${query}`);
+    }
+  }
 });

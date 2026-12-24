@@ -550,7 +550,7 @@ function normalizeSensitiveQueryName(value) {
   return normalized.trim().toLowerCase().replace(/^(?:amp;)+/, '')
 }
 
-function hasPrivateOrSignedQuery(url) {
+export function hasPrivateOrSignedQuery(url) {
   for (const rawName of url.searchParams.keys()) {
     const name = normalizeSensitiveQueryName(rawName)
     if (
