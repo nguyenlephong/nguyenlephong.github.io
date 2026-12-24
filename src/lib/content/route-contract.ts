@@ -34,3 +34,10 @@ export const NOTE_HUB_TOPIC_IDS = [
 ] as const
 
 export const CONTENT_HUB_LOCALES = ['en', 'vi'] as const
+
+/** A locale with curated series and topic hubs. */
+export type ContentHubLocale = (typeof CONTENT_HUB_LOCALES)[number]
+
+export function isContentHubLocale(locale: string): locale is ContentHubLocale {
+  return CONTENT_HUB_LOCALES.some((hubLocale) => hubLocale === locale)
+}

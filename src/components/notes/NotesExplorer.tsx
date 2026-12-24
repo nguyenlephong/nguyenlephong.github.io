@@ -13,6 +13,7 @@ import { explorerLabels } from '@/components/explorer/explorer-labels'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
+import type { ContentHubLocale } from '@/lib/content/route-contract'
 import {
   isNotesSearchIndex,
   type NoteSearchItem,
@@ -39,7 +40,7 @@ interface NotesExplorerProps {
   popularTags: string[]
   locale: string
   /** Authored locale that owns article and static archive URLs. */
-  archiveLocale: 'en' | 'vi'
+  archiveLocale: ContentHubLocale
   currentPage: number
   totalPages: number
   totalItems: number

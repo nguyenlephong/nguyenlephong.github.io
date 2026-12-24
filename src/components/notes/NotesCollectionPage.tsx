@@ -10,6 +10,7 @@ import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { isContentHubLocale } from '@/lib/content/route-contract'
 import { toNoteSearchItem } from '@/lib/content/search-index'
 import {
   createSearchIndex,
@@ -104,7 +105,7 @@ export default async function NotesCollectionPage({
   const archiveLocale = notesArchiveLocale(locale)
   const notes = listNotes(archiveLocale)
   const topics = listTopics(archiveLocale)
-  const hasCuratedHubs = locale === 'en' || locale === 'vi'
+  const hasCuratedHubs = isContentHubLocale(locale)
   const hubCatalog = hasCuratedHubs ? listNoteHubs(archiveLocale) : []
   const hubTopicIds = new Set(listNoteHubs(archiveLocale).map((hub) => hub.topic))
   const pageData = paginate(notes, page)

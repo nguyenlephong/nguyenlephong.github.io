@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SITE_URL } from '@/app/seo.config'
 import type { Locale } from '@/i18n/routing'
 import { pageCount } from '@/lib/content/pagination'
-import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
+import { CONTENT_HUB_LOCALES, type ContentHubLocale } from '@/lib/content/route-contract'
 import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 
@@ -99,13 +99,11 @@ export function contentHubPageLocales<
   ]
 }
 
-type HubLocale = (typeof CONTENT_HUB_LOCALES)[number]
-
 /** The route lists of one hub family; `key` names its route param (`series`, `topic`). */
 export function createHubInventory<Key extends string>(
   key: Key,
-  listHubIds: (locale: HubLocale) => readonly string[],
-  itemCount: (hubId: string, locale: HubLocale) => number,
+  listHubIds: (locale: ContentHubLocale) => readonly string[],
+  itemCount: (hubId: string, locale: ContentHubLocale) => number,
 ) {
   const routes = () =>
     listContentHubRoutes({ locales: CONTENT_HUB_LOCALES, listHubIds, itemCount })

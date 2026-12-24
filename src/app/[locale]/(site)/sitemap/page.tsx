@@ -16,6 +16,7 @@ import {
 } from '@/lib/blog/data'
 import { isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { isContentHubLocale } from '@/lib/content/route-contract'
 import {
   getNotesByHub,
   listNoteHubs,
@@ -88,7 +89,7 @@ export default async function SiteIndexPage({ params }: Props) {
   const nav = await getTranslations({ locale, namespace: 'Nav' })
   const cta = await getTranslations({ locale, namespace: 'CTA' })
   const base = `/${locale}`
-  const hasCuratedHubs = locale === 'en' || locale === 'vi'
+  const hasCuratedHubs = isContentHubLocale(locale)
   const hasNotes = (NOTE_CONTENT_LOCALES as readonly string[]).includes(locale)
   const hasBlog = !isBlogLocaleHidden(locale)
   const pageLabel = (page: number) => t('pageLabel', { page })

@@ -17,6 +17,7 @@ import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { isContentHubLocale } from '@/lib/content/route-contract'
 import { blogSearchItems } from '@/lib/content/global-search.server'
 import {
   createSearchIndex,
@@ -104,7 +105,7 @@ export default async function BlogCollectionPage({
   const t = await getTranslations({ locale, namespace: 'Pages.blog' })
   const seoT = await getTranslations({ locale, namespace: 'SEO.blog' })
   const categories = listCategories(locale)
-  const hasCuratedHubs = locale === 'en' || locale === 'vi'
+  const hasCuratedHubs = isContentHubLocale(locale)
   const seriesCatalog = hasCuratedHubs ? listBlogSeries(locale) : []
   const posts = listPosts(locale)
   const pageData = paginate(posts, page)

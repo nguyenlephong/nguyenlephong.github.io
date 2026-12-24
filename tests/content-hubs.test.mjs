@@ -111,6 +111,8 @@ test("curated hub catalogs are exact, explicitly ordered, localized, and fall ba
   assert.deepEqual(routeContract.BLOG_SERIES_IDS, BLOG_IDS);
   assert.deepEqual(routeContract.NOTE_HUB_TOPIC_IDS, NOTE_HUB_IDS);
   assert.deepEqual(routeContract.CONTENT_HUB_LOCALES, ["en", "vi"]);
+  assert.equal(routeContract.isContentHubLocale("vi"), true);
+  assert.equal(routeContract.isContentHubLocale("fr"), false);
 
   const enSeries = blogData.listBlogSeries("en");
   const viSeries = blogData.listBlogSeries("vi");
