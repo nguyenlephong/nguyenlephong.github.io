@@ -4,6 +4,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PROFILE_URL, SITE, SITE_URL, displayName } from '@/app/seo.config'
 import { shareCard } from '@/lib/og/share-card'
+import { webManifestPath } from '@/lib/web-manifest'
 import PostHogBootstrap from '@/components/analytics/PostHogBootstrap'
 import WebVitalsReporter from '@/components/analytics/WebVitalsReporter'
 import { routing, type Locale } from '@/i18n/routing'
@@ -110,7 +111,7 @@ export async function generateMetadata({
       description,
       creator: '@nguyenlephong17',
     },
-    manifest: '/manifest.webmanifest',
+    manifest: webManifestPath(locale),
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },

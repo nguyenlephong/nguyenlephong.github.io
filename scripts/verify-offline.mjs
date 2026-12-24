@@ -252,6 +252,10 @@ async function assertArtifacts() {
   )
   assert.match(homeHtml, new RegExp(`<meta\\s+name="offline-manifest-version"\\s+content="${manifest.version}"`))
   assert.equal(webManifest.start_url, '/en')
+  // An app installed from a Vietnamese page opens in Vietnamese.
+  const viManifest = JSON.parse(await fs.readFile(path.join(OUT_DIR, 'vi/manifest.webmanifest'), 'utf8'))
+  assert.equal(viManifest.start_url, '/vi')
+  assert.match(await fs.readFile(path.join(OUT_DIR, 'vi.html'), 'utf8'), /rel="manifest" href="\/vi\/manifest\.webmanifest"/)
 
   const shellRawBytes = shell.reduce((total, asset) => {
     if (asset === '/offline-manifest.json') return total + Buffer.byteLength(manifestRaw)

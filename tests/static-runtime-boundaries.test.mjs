@@ -26,6 +26,7 @@ const expectedRoutes = [
   "offline/page.tsx",
   "page.tsx",
   "guess/page.tsx",
+  "manifest.webmanifest/route.ts",
   "paths/page.tsx",
   "search/blog.json/route.ts",
   "search/notes.json/route.ts",

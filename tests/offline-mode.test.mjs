@@ -10,8 +10,8 @@ test("the site layout mounts the offline runtime and the document links the web 
   const siteLayout = read("src/app/[locale]/(site)/layout.tsx");
   assert.match(siteLayout, /<OfflineNavigationCapture \/>/);
   assert.match(siteLayout, /<OfflineStatusBanner \/>/);
-  assert.match(read("src/app/[locale]/layout.tsx"), /manifest: '\/manifest\.webmanifest'/);
-  assert.match(read("src/app/manifest.ts"), /display: 'standalone'/);
+  assert.match(read("src/app/[locale]/layout.tsx"), /manifest: webManifestPath\(locale\)/);
+  assert.match(read("src/lib/web-manifest.ts"), /display: 'standalone'/);
 });
 
 test("engagement counters stay quiet while offline", () => {
