@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent } from "react";
 import { LuMaximize, LuMinus, LuPlus } from "react-icons/lu";
 import { track } from "@/lib/analytics";
 import type { StudioMapBox, StudioSystemMap } from "./studio-module-sources";
@@ -19,6 +19,9 @@ type Selection = { viewId: string | null; nodeId: string | null };
 
 const ZOOM_STEP = 1.4;
 const DURATION = 460;
+/** Node titles are 21 map units tall; below about 12px on screen nobody reads them. */
+const READABLE_UNITS_PER_PX = 21 / 12;
+const DRAG_START_PX = 6;
 
 function zoomBox(box: StudioMapBox, factor: number, limit: StudioMapBox): StudioMapBox {
   const width = Math.min(limit.width, Math.max(limit.width / 8, box.width / factor));
@@ -37,6 +40,30 @@ function fitAspect(box: StudioMapBox, aspect: number): StudioMapBox {
   return { x: cx - width / 2, y: cy - height / 2, width, height };
 }
 
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+/** On a screen too small to read the whole box, show the readable part of it around one node. */
+function readableBox(box: StudioMapBox, screenWidth: number, focus: StudioMapBox | undefined): StudioMapBox {
+  const width = Math.min(box.width, screenWidth * READABLE_UNITS_PER_PX);
+  if (!focus || width === box.width) return box;
+  const height = (box.height * width) / box.width;
+  return {
+    x: clamp(focus.x + focus.width / 2 - width / 2, box.x, box.x + box.width - width),
+    y: clamp(focus.y + focus.height / 2 - height / 2, box.y, box.y + box.height - height),
+    width,
+    height
+  };
+}
+
+/** The middle of the view stays on the map, so a drag never loses it. */
+function moveBox(box: StudioMapBox, dx: number, dy: number, limit: StudioMapBox): StudioMapBox {
+  return {
+    ...box,
+    x: clamp(box.x + dx, limit.x - box.width / 2, limit.x + limit.width - box.width / 2),
+    y: clamp(box.y + dy, limit.y - box.height / 2, limit.y + limit.height - box.height / 2)
+  };
+}
+
 export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: StudioSystemMap; labels: Labels }>) {
   const aspect = map.bounds.width / map.bounds.height;
   const [box, setBox] = useState<StudioMapBox>(map.bounds);
@@ -44,6 +71,9 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
   const boxRef = useRef(box);
   const frame = useRef(0);
   const figure = useRef<HTMLElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ x: number; y: number; box: StudioMapBox; moved: boolean } | null>(null);
+  const zoomed = box.width < map.bounds.width * 0.75;
 
   const animateTo = useCallback((target: StudioMapBox) => {
     cancelAnimationFrame(frame.current);
@@ -80,10 +110,12 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
     (viewId: string | null, nodeId: string | null, source: string) => {
       setSelection({ viewId, nodeId });
       const view = map.views.find((candidate) => candidate.id === viewId);
-      animateTo(view ? fitAspect(view.bounds, aspect) : map.bounds);
+      const focus = map.nodes.find((candidate) => candidate.id === (nodeId ?? view?.nodeIds[0]));
+      const screenWidth = svg.current?.clientWidth || map.bounds.width;
+      animateTo(view ? readableBox(fitAspect(view.bounds, aspect), screenWidth, focus) : map.bounds);
       track("studio_part_select", { module: "system-maps", part: nodeId ?? viewId ?? "whole-map", source });
     },
-    [animateTo, aspect, map.bounds, map.views]
+    [animateTo, aspect, map.bounds, map.nodes, map.views]
   );
 
   // Rows in the reading column below can point at the map.
@@ -102,6 +134,32 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
       cancelAnimationFrame(frame.current);
     };
   }, [map.nodes, select, viewForZone]);
+
+  // Zoomed in, a drag moves the map. It starts after a few pixels, so a tap on a node stays a tap.
+  const onPointerDown = (event: PointerEvent<SVGSVGElement>) => {
+    drag.current = zoomed && event.isPrimary && event.button === 0
+      ? { x: event.clientX, y: event.clientY, box: boxRef.current, moved: false }
+      : null;
+  };
+  const onPointerMove = (event: PointerEvent<SVGSVGElement>) => {
+    const from = drag.current;
+    if (!from || !event.buttons) return;
+    const dx = event.clientX - from.x;
+    const dy = event.clientY - from.y;
+    if (!from.moved) {
+      if (Math.hypot(dx, dy) < DRAG_START_PX) return;
+      from.moved = true;
+      cancelAnimationFrame(frame.current);
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    const unitsPerPx = from.box.width / event.currentTarget.clientWidth;
+    boxRef.current = moveBox(from.box, -dx * unitsPerPx, -dy * unitsPerPx, map.bounds);
+    setBox(boxRef.current);
+  };
+  const onClickCapture = (event: ReactMouseEvent) => {
+    if (drag.current?.moved) event.stopPropagation();
+    drag.current = null;
+  };
 
   const activeView = map.views.find((view) => view.id === selection.viewId) ?? null;
   const activeNode = map.nodes.find((node) => node.id === selection.nodeId) ?? null;
@@ -142,11 +200,15 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
           </button>
         </div>
         <svg
+          ref={svg}
           className="studio-map__svg"
           viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
           role="group"
           aria-label={labels.map}
-          data-zoomed={box.width < map.bounds.width * 0.75 ? "true" : undefined}
+          data-zoomed={zoomed ? "true" : undefined}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onClickCapture={onClickCapture}
         >
           <defs>
             <marker id="studio-map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
