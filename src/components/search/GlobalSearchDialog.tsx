@@ -85,17 +85,19 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
   const prefetchQuery = useDebouncedValue(query, PREFETCH_DELAY)
   const reportedRef = useRef('')
 
+  // Runs on every open, so a load that failed offline is tried again; a loaded index is cached.
   useEffect(() => {
+    if (!open) return
     let live = true
     void preloadSearch(config).then((loaded) => {
       if (!live) return
       if (loaded) setEntries(loaded)
-      else setFailed(true)
+      setFailed(!loaded)
     })
     return () => {
       live = false
     }
-  }, [config])
+  }, [config, open])
 
   useEffect(() => {
     const dialog = dialogRef.current

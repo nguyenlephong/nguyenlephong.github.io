@@ -5,8 +5,12 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-// MEP-80: pinned to the day publish dates were redistributed so the whole corpus is live.
-process.env.CONTENT_BUILD_DATE = "2026-11-13";
+// The newest publish date, so every article is live whatever day the tests run.
+const articles = ["blog", "notes"].flatMap((surface) =>
+  JSON.parse(readFileSync(`content/${surface}-data/_index.json`, "utf8")).posts
+    .map((post) => ({ ...post, surface }))
+);
+process.env.CONTENT_BUILD_DATE = articles.map(({ date }) => date).sort().at(-1);
 
 const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
 
@@ -370,15 +374,22 @@ test("shared hub structured data preserves surface-specific semantics", () => {
   }
 });
 
-// 853 = 965 - 112 from MEP-91: ja/zh/ko/fr blog hidden (80 articles, 4 x /blog + 5 categories, 4 x archive pages 2-3)
-// 965 = 951 + 14 from MEP-80 (5 blog posts and 1 note x en/vi, plus su-nghiep page 3 x en/vi)
-// 951 = 945 + 4 About locales now authored in all six languages
-// + 2 Studio (MEP-54: hub drops fr/ja/ko/zh, adds en/vi checklists, system-maps, ai-setup).
-// + 1 on 2026-12-24: the English version of ai-ideas-bloom-inside-everyday-work
-test("sitemap contains 854 unique URLs and exactly 54 curated hub URLs", () => {
+test("sitemap lists every article once per locale, 54 curated hub URLs and 74 other pages", () => {
   const sitemap = sitemapModule.default();
-  assert.equal(sitemap.length, 854);
-  assert.equal(new Set(sitemap.map(({ url }) => url)).size, 854);
+  const urls = new Set(sitemap.map(({ url }) => url));
+  assert.equal(urls.size, sitemap.length);
+
+  const articleUrls = articles.flatMap(({ surface, category, slug, locales }) =>
+    locales.filter((locale) => ["en", "vi"].includes(locale)).map((locale) =>
+      ["https://nguyenlephong.github.io", locale, surface, category, slug].filter(Boolean).join("/")
+    )
+  );
+  assert.deepEqual(articleUrls.filter((url) => !urls.has(url)), []);
+
+  // Publishing adds articles and, now and then, an archive page; anything else that grows or shrinks is a mistake.
+  const articleSet = new Set(articleUrls);
+  const others = [...urls].filter((url) => !articleSet.has(url) && !/\/page\/\d+$/.test(url));
+  assert.equal(others.length, 74);
 
   const hubEntries = sitemap.filter(({ url }) =>
     /\/(?:en|vi)\/(?:blog\/series|notes\/topics)\//.test(url)

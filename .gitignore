@@ -27,6 +27,7 @@
 
 # misc
 .DS_Store
+__pycache__/
 .superpowers/
 .cache/
 # .env is local-only; public build config lives in the committed .env.production

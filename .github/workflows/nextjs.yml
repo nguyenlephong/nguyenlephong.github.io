@@ -58,8 +58,9 @@ jobs:
       - name: Run source quality gates
         run: npm run check
 
-      - name: Verify released and scheduled article OG readiness
-        run: npm run verify:og-publication:live -- --include-scheduled
+      # Released articles only: PR CI already checks scheduled ones, and one of those must not block a deploy.
+      - name: Verify live article OG responses
+        run: npm run verify:og-publication:live
 
       - name: Verify concurrent development first hits
         run: npm run verify:dev-concurrency
@@ -79,9 +80,6 @@ jobs:
 
       - name: Verify Studio static artifact
         run: npm run verify:studio-artifact
-
-      - name: Verify live article OG responses
-        run: npm run verify:og-publication:live
 
       - name: Verify crawlable content pagination
         run: npm run verify:pagination
@@ -122,7 +120,8 @@ jobs:
 
   indexnow:
     name: Notify IndexNow of changed URLs
-    if: github.ref == 'refs/heads/main' && needs.deploy.result == 'success'
+    # Not on push: every deploy of the day would send the same two-day window again.
+    if: github.ref == 'refs/heads/main' && needs.deploy.result == 'success' && github.event_name != 'push'
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 5

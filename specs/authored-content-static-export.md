@@ -106,7 +106,7 @@ separately. The reported previous HEAD is the rollback evidence for that review.
 Scheduled publication uses the opposite order: generate the ignored local PNG
 source with `CONTENT_BUILD_DATE` set to the entry's effective release date,
 publish and review its JPEG in `dom-pub`, then open or merge the site change.
-Both PR CI and Pages run:
+PR CI runs:
 
 ```bash
 npm run verify:og-publication:live -- --include-scheduled
@@ -124,10 +124,9 @@ cancellation. A declared `200` `Content-Length` must be a safe integer no larger
 than 5 MiB; an absent length remains compatible with chunked CDN responses. It
 receives no cross-repository write credential. Missing responses, redirects,
 non-BYOB bodies, wrong MIME types, invalid JPEG signatures, timeouts, and
-exhausted retries fail closed. The post-build live check omits
-`--include-scheduled`, so
-only released article assets must be publicly valid before Pages uploads the
-artifact. Remote-tree mode remains available to an operator for repository
+exhausted retries fail closed. Pages runs the same check without
+`--include-scheduled`, once before its build, so only released article assets
+must be publicly valid to deploy. Remote-tree mode remains available to an operator for repository
 inventory, but it is not a CI or release-readiness gate.
 
 ## Non-goals

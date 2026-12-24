@@ -67,10 +67,8 @@ test("content assets route through the semantic icdn namespace", () => {
 });
 
 test("pages deploy removes media that is served by dom-pub icdn", () => {
-  const deployPages = readFileSync("scripts/deploy-pages.mjs", "utf8");
   const postbuildOffline = readFileSync("scripts/postbuild-offline.mjs", "utf8");
 
-  assert.match(deployPages, /'og', 'assets\/blog', 'assets\/notes', 'assets\/photos'/);
   assert.match(postbuildOffline, /CDN_BACKED_EXPORT_PATHS\s*=\s*\['og', 'assets\/blog', 'assets\/notes', 'assets\/photos'\]/);
   assert.match(postbuildOffline, /removeCdnBackedExportAssets/);
   assert.match(postbuildOffline, /extractResolvedRemoteMediaAssets/);

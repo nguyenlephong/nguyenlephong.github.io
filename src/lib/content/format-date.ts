@@ -2,5 +2,6 @@
 export function formatContentDate(iso: string, locale: string, month: 'short' | 'long' = 'short'): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat(locale, { year: 'numeric', month, day: 'numeric' }).format(date)
+  // A YYYY-MM-DD date is UTC midnight; the reader's own zone would show the day before in the Americas.
+  return new Intl.DateTimeFormat(locale, { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' }).format(date)
 }

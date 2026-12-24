@@ -22,6 +22,14 @@ function applyTheme(setting: ThemeSetting): void {
   )
 }
 
+function readStoredSetting(): ThemeSetting {
+  try {
+    return parseThemeSetting(localStorage.getItem(THEME_STORAGE_KEY))
+  } catch {
+    return 'system'
+  }
+}
+
 const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
 export interface ThemeToggleLabels {
@@ -46,12 +54,7 @@ export function ThemeToggleControl({ labels }: { labels: ThemeToggleLabels }) {
     const frame = window.requestAnimationFrame(() => {
       if (cancelled) return
       setMounted(true)
-      try {
-        const stored = localStorage.getItem(THEME_STORAGE_KEY)
-        setSetting(parseThemeSetting(stored))
-      } catch {
-        // ignore
-      }
+      setSetting(readStoredSetting())
     })
     return () => {
       cancelled = true
@@ -62,7 +65,12 @@ export function ThemeToggleControl({ labels }: { labels: ThemeToggleLabels }) {
   useEffect(() => {
     if (setting !== 'system') return
     const mq = window.matchMedia(THEME_MEDIA_QUERY)
-    const handler = () => applyTheme('system')
+    const handler = () => {
+      // The header mounts two toggles; the other one may have stored a choice since.
+      const stored = readStoredSetting()
+      if (stored === 'system') applyTheme('system')
+      else setSetting(stored)
+    }
     mq.addEventListener('change', handler)
     return () => mq.removeEventListener('change', handler)
   }, [setting])

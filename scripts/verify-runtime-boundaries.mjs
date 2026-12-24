@@ -1905,6 +1905,117 @@ async function verifyContentHubAnalytics(browser, origin) {
   }
 }
 
+async function verifyReaderControls(browser, origin) {
+  const inPage = async (route, options, run) => {
+    const context = await browser.newContext({ serviceWorkers: "block", ...options });
+    try {
+      await installExternalRuntimeStubs(context);
+      await context.addInitScript(() => {
+        window.__events = [];
+        window.posthog = {
+          __SV: 1,
+          init() {},
+          capture: (event, properties) => window.__events.push({ event, properties }),
+          identify() {},
+          register() {},
+          unregister() {},
+          register_once() {},
+          set_config() {}
+        };
+      });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
+      assert.equal(response?.status(), 200);
+      await run(page, context);
+      assert.deepEqual(errors, [], `${route} raised page errors`);
+    } finally {
+      await context.close();
+    }
+  };
+
+  const checks = {
+    async "publish dates match west of UTC"() {
+      await inPage("/en/blog", { timezoneId: "America/Los_Angeles" }, async (page) => {
+        const dates = await page.$$eval("time[datetime]", (times) =>
+          times.map((time) => ({ iso: time.dateTime, shown: time.textContent }))
+        );
+        assert.ok(dates.length > 0);
+        const wrong = dates.filter(
+          ({ iso, shown }) => !new RegExp(`\\b${Number(iso.slice(8, 10))}, `).test(shown)
+        );
+        assert.deepEqual(wrong, []);
+      });
+    },
+    async "Back from an in-page anchor leaves the progress bar idle"() {
+      await inPage(PUBLIC_ARTICLE, {}, async (page) => {
+        await page.evaluate(() => {
+          window.location.hash = document.querySelector("h2[id]").id;
+        });
+        await page.goBack();
+        await page.waitForTimeout(500);
+        assert.equal(await page.locator(".route-progress--loading").count(), 0);
+      });
+    },
+    async "a chosen theme survives a system theme change"() {
+      await inPage("/en", { colorScheme: "light" }, async (page) => {
+        await page.locator('button[aria-label="Dark theme"]:visible').first().click();
+        await page.emulateMedia({ colorScheme: "dark" });
+        await page.waitForTimeout(300);
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.waitForTimeout(300);
+        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+      });
+    },
+    async "search loads again after a failed first open"() {
+      await inPage("/en", {}, async (page, context) => {
+        const isIndex = (url) => url.origin === origin && url.pathname.endsWith(".json");
+        const block = (route) => route.abort();
+        await context.route(isIndex, block);
+        const input = page.locator("dialog[open] input");
+        await page.keyboard.press("Control+k");
+        await input.fill("caching");
+        await page.getByText("Search could not load").first().waitFor({ timeout: 8000 });
+        await page.keyboard.press("Escape");
+        await input.waitFor({ state: "hidden" });
+        await context.unroute(isIndex, block);
+        await page.keyboard.press("Control+k");
+        await page.locator('dialog[open] [role="option"]').first().waitFor({ timeout: 8000 });
+      });
+    },
+    async "Space presses the focused button in the English app"() {
+      await inPage("/en/apps/english", {}, async (page) => {
+        const button = await page.locator('button[aria-pressed="false"]').first().elementHandle();
+        await button.focus();
+        await page.keyboard.press("Space");
+        await page.waitForTimeout(200);
+        assert.equal(await button.getAttribute("aria-pressed"), "true");
+      });
+    },
+    async "read time keeps what was read before a tab switch"() {
+      await inPage(PUBLIC_ARTICLE, {}, async (page) => {
+        await page.waitForTimeout(1000);
+        const visibleMs = await page.evaluate(() => {
+          Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+          document.dispatchEvent(new Event("visibilitychange"));
+          return window.__events.find(({ event }) => event === "blog_read_time")?.properties.visible_ms;
+        });
+        assert.ok(visibleMs >= 1000, `visible_ms was ${visibleMs}`);
+      });
+    }
+  };
+
+  const failed = [];
+  await Promise.all(
+    Object.entries(checks).map(([name, check]) =>
+      check().catch((error) => failed.push(`${name}: ${error.message}`))
+    )
+  );
+  assert.equal(failed.length, 0, failed.join("\n"));
+  return Object.keys(checks);
+}
+
 async function main() {
   await fs.access(OUT_DIR);
   const providerChunks = await findEngagementProviderChunks();
@@ -1925,6 +2036,7 @@ async function main() {
     );
     const persistedReadingFont = await verifyPersistedReadingFont(browser, origin);
     const readerRemount = await verifyReaderPathnameRemount(browser, origin);
+    const readerControls = await verifyReaderControls(browser, origin);
     const optionalArticleWorkflow = await verifyOptionalArticleWorkflowBoundary(
       browser,
       origin,
@@ -1956,6 +2068,7 @@ async function main() {
           pageBackNavigation,
           persistedReadingFont,
           readerRemount,
+          readerControls,
           optionalArticleWorkflow,
           contentHubAnalytics,
           archiveLoading,
