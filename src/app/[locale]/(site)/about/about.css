@@ -43,7 +43,7 @@
 }
 
 /* Wide screens: lede and actions beside the scope figure, so the figure sits in the first screen. */
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .about-intro-grid {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -384,7 +384,7 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .about-period {
     grid-template-columns:
       var(--about-date-col) var(--about-rail-col) minmax(0, 58ch)
@@ -481,7 +481,7 @@
 }
 .about-habit-ask:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 /* Wide: measurement | situation | proof, in three columns. */
-@media (min-width: 960px) {
+@media (min-width: 60em) {
   .about-habit {
     grid-template-columns: minmax(0, 15rem) minmax(0, 15rem) minmax(0, 1fr);
     column-gap: clamp(1.5rem, 1rem + 1.5vw, 3rem);

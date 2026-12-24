@@ -61,9 +61,9 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
       toggleRef.current?.focus();
     };
     document.addEventListener("keydown", onKey);
-    // The panel only exists below 1024px: crossing it (resize, tablet rotation)
+    // The panel only exists below 64em: crossing it (resize, tablet rotation)
     // must close the menu, or the page stays inert behind a hidden toggle.
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 64em)");
     const onWide = () => {
       if (wide.matches) setMenuState({ pathname, open: false });
     };

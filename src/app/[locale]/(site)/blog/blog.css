@@ -2305,8 +2305,8 @@
   color: var(--fg-subtle);
 }
 .blog-search__input {
-  flex: 1 1 auto;
-  min-width: 8rem;
+  flex: 1;
+  width: 0; /* the browser's own 20-character width would push the bar off a phone with large text */
   padding: 0.5rem 0;
   border: 0;
   background: transparent;
