@@ -28,6 +28,7 @@ export type StudioStaticModule = StudioStaticModuleCopy & {
 /** Labels for the controls and meta lines; `{count}` is replaced at render. */
 type StudioUiLabels = {
   breadcrumb: string;
+  breadcrumbNav: string;
   copyMarkdown: string;
   showMarkdown: string;
   copied: string;
@@ -82,6 +83,7 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
     aiNotesHeading: "Setup notes",
     ui: {
       breadcrumb: "Studio",
+      breadcrumbNav: "Breadcrumb",
       copyMarkdown: "Copy as Markdown",
       showMarkdown: "Show the prompt",
       copied: "Copied",
@@ -104,7 +106,7 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
       wholeMap: "Whole map",
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
-      mapHint: "Pick a zone on the line or on the map. Its components are listed below the map.",
+      mapHint: "Pick a zone on the line or on the map. Its components are listed below the map. Zoomed in, drag to look around.",
       mapStages: {
         "blueprint-dns-request": "edge",
         "blueprint-runtime": "runtime",
@@ -166,6 +168,7 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
     aiNotesHeading: "Ghi chú thiết lập",
     ui: {
       breadcrumb: "Studio",
+      breadcrumbNav: "Đường dẫn trang",
       copyMarkdown: "Copy dạng Markdown",
       showMarkdown: "Xem prompt",
       copied: "Đã copy",
@@ -188,7 +191,7 @@ export const studioStaticContentCopyByLocale: Record<StudioContentLocale, Studio
       wholeMap: "Toàn bộ",
       zoomIn: "Phóng to",
       zoomOut: "Thu nhỏ",
-      mapHint: "Chọn một vùng trên dòng hoặc trên sơ đồ. Các thành phần của vùng nằm ngay dưới sơ đồ.",
+      mapHint: "Chọn một vùng trên dòng hoặc trên sơ đồ. Các thành phần của vùng nằm ngay dưới sơ đồ. Phóng to rồi thì kéo để xem chỗ khác.",
       mapStages: {
         "blueprint-dns-request": "edge",
         "blueprint-runtime": "runtime",

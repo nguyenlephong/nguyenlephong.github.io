@@ -292,7 +292,7 @@ export default function StudioModuleArticle({ locale, module }: Readonly<{ local
         title={module.title}
         question={module.question}
         meta={meta}
-        crumb={{ href: `/${locale}/studio`, label: content.ui.breadcrumb, current: module.title }}
+        crumb={{ href: `/${locale}/studio`, navLabel: content.ui.breadcrumbNav, label: content.ui.breadcrumb, current: module.title }}
         notice={notice}
         noticeLang={locale}
       />
