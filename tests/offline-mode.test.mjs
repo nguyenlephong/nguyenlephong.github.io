@@ -72,8 +72,6 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
   assert.match(offlineScript, /offlineFallbackCandidates/);
   assert.match(offlineScript, /pageVersions/);
   assert.match(offlineScript, /cache\.match\(cacheKey\)/);
-  assert.match(offlineScript, /manifest\.shared\?\.readingData/);
-  assert.match(offlineScript, /manifest\.shared\?\.readingAssets/);
   assert.match(offlineScript, /completeness: stats\.failed === 0/);
   assert.match(
     offlineScript,

@@ -84,14 +84,6 @@ function isLocaleOfflineFile(relativePath, locale) {
   return relativePath.endsWith('.html')
 }
 
-function isReadingAsset(relativePath) {
-  return relativePath.startsWith('assets/blog/')
-}
-
-function isExtendedAsset(relativePath) {
-  return relativePath.startsWith('assets/photos/')
-}
-
 function isRuntimeAsset(relativePath) {
   return relativePath.startsWith('_next/')
 }
@@ -270,9 +262,6 @@ function buildManifestVersion({
   appVersion,
   shell,
   localeShells,
-  readingData,
-  readingAssets,
-  extendedAssets,
   runtimeAssets,
   remoteAssets,
   pageVersions,
@@ -282,9 +271,6 @@ function buildManifestVersion({
     appVersion,
     shell,
     localeShells,
-    readingData,
-    readingAssets,
-    extendedAssets,
     runtimeAssets,
     remoteAssets,
     pageVersions,
@@ -323,9 +309,6 @@ async function writeOfflineManifestVersion(relativeFiles, version, artifactIndex
 function buildOwnedSameOriginPaths(manifest) {
   const paths = [
     ...(manifest.shared?.shell ?? []),
-    ...(manifest.shared?.readingData ?? []),
-    ...(manifest.shared?.readingAssets ?? []),
-    ...(manifest.shared?.extendedAssets ?? []),
     ...(manifest.shared?.runtimeAssets ?? []),
     ...Object.values(manifest.localeShells ?? {}).flat(),
     ...Object.values(manifest.locales ?? {}).flat(),
@@ -1016,11 +999,6 @@ export async function generateOfflineArtifacts({ outDir = OUT_DIR, artifactIndex
     deriveInstallShell(index),
     deriveLocaleShells(index),
   ])
-  // Reading routes already ship their content in static HTML, so warming the
-  // document set is enough for offline reading without fetching auxiliary data.
-  const readingData = []
-  const readingAssets = uniqueSorted(relativeFiles.filter(isReadingAsset).map(routeUrlFromOutFile))
-  const extendedAssets = uniqueSorted(relativeFiles.filter(isExtendedAsset).map(routeUrlFromOutFile))
   const runtimeAssets = uniqueSorted(relativeFiles.filter(isRuntimeAsset).map(routeUrlFromOutFile))
 
   const locales = {}
@@ -1034,9 +1012,6 @@ export async function generateOfflineArtifacts({ outDir = OUT_DIR, artifactIndex
     appVersion,
     shell,
     localeShells,
-    readingData,
-    readingAssets,
-    extendedAssets,
     runtimeAssets,
     remoteAssets,
     pageVersions,
@@ -1049,9 +1024,6 @@ export async function generateOfflineArtifacts({ outDir = OUT_DIR, artifactIndex
     localeShells,
     shared: {
       shell,
-      readingData,
-      readingAssets,
-      extendedAssets,
       runtimeAssets,
       remoteAssets,
       pageVersions,
