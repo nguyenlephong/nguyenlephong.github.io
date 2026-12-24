@@ -10,16 +10,9 @@ export interface LegacyBlogLocaleFallback {
 /**
  * Narrow compatibility routes for previously indexable locale mistakes. These
  * pages are redirects, not authored variants, and must stay out of sitemap and
- * hreflang output.
+ * hreflang output. Empty since the last one got its own English article.
  */
-export const LEGACY_BLOG_LOCALE_FALLBACKS = [
-  {
-    locale: 'en',
-    category: 'ai',
-    slug: 'ai-ideas-bloom-inside-everyday-work',
-    targetLocale: 'vi',
-  },
-] as const satisfies readonly LegacyBlogLocaleFallback[]
+export const LEGACY_BLOG_LOCALE_FALLBACKS: readonly LegacyBlogLocaleFallback[] = []
 
 export function getLegacyBlogLocaleFallback(
   locale: string,

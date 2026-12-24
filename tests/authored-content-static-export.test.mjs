@@ -158,42 +158,26 @@ test('article static params contain authored locale routes only', () => {
   assert.ok(noteParams.length < notesIndex.posts.length * 6)
 })
 
-test('one proven locale mistake keeps a non-authored compatibility route outside sitemap', () => {
+test('the article that was once Vietnamese only is published in both locales', () => {
   const slug = 'ai-ideas-bloom-inside-everyday-work'
   const authored = listBlogPostParams()
   const routes = listBlogArticleRouteParams()
 
-  assert.deepEqual(LEGACY_BLOG_LOCALE_FALLBACKS, [
-    { locale: 'en', category: 'ai', slug, targetLocale: 'vi' },
-  ])
+  assert.deepEqual(LEGACY_BLOG_LOCALE_FALLBACKS, [])
   const hiddenRoutes = routes.filter((entry) =>
     HIDDEN_BLOG_LOCALES.includes(entry.locale),
   )
-  assert.equal(routes.length, authored.length + 1 + hiddenRoutes.length)
-  assert.equal(
-    authored.some((entry) => entry.locale === 'en' && entry.slug === slug),
-    false,
-  )
-  assert.equal(
-    authored.some((entry) => entry.locale === 'vi' && entry.slug === slug),
-    true,
-  )
-  assert.ok(
-    routes.some(
-      (entry) =>
-        entry.locale === 'en' && entry.category === 'ai' && entry.slug === slug,
-    ),
-  )
+  assert.equal(routes.length, authored.length + hiddenRoutes.length)
 
   const sitemapUrls = new Set(buildSitemap().map((entry) => entry.url))
-  assert.equal(
-    sitemapUrls.has(`https://nguyenlephong.github.io/en/blog/ai/${slug}`),
-    false,
-  )
-  assert.equal(
-    sitemapUrls.has(`https://nguyenlephong.github.io/vi/blog/ai/${slug}`),
-    true,
-  )
+  for (const locale of ['en', 'vi']) {
+    assert.ok(
+      authored.some((entry) => entry.locale === locale && entry.slug === slug),
+    )
+    assert.ok(
+      sitemapUrls.has(`https://nguyenlephong.github.io/${locale}/blog/ai/${slug}`),
+    )
+  }
 })
 
 test('hidden blog locales keep old article URLs as fallbacks and publish nothing else', async () => {
