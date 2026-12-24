@@ -9,9 +9,9 @@ import type { StudioAiSkill, StudioChecklistStep, StudioWorkflowChecklist } from
 import { getLocalizedStudioAiSkills, getLocalizedStudioWorkflowChecklists } from "./studio.localized-content";
 import { localizeStudioBlueprint } from "./studio.localized-demos";
 import {
-  reactFlowSystemBlueprintDemo,
+  systemBlueprintDemo,
   type StudioFlowArchitectureNodeSpec
-} from "./studio.react-flow-system-blueprint";
+} from "./studio.system-blueprint";
 import type { StudioContentLocale } from "./studio-static-content";
 
 /** Server-side readers for the text and geometry the Studio pages render. */
@@ -103,7 +103,7 @@ function exitPoint(box: StudioMapBox, tx: number, ty: number): [number, number] 
 
 /** The full blueprint flattened into SVG geometry, plus the bounds of each focused view. */
 export function getStudioSystemMap(locale: StudioContentLocale): StudioSystemMap {
-  const demo = locale === "vi" ? localizeStudioBlueprint(reactFlowSystemBlueprintDemo) : reactFlowSystemBlueprintDemo;
+  const demo = locale === "vi" ? localizeStudioBlueprint(systemBlueprintDemo) : systemBlueprintDemo;
   const zones: StudioMapZone[] = demo.nodes
     .filter((node) => node.kind === "group")
     .map((node) => ({ id: node.id, title: node.title, detail: node.detail, ...boxOf(node) }));
@@ -127,7 +127,7 @@ export function getStudioSystemMap(locale: StudioContentLocale): StudioSystemMap
   const views: StudioMapView[] = demo.views
     .filter((view) => view.id !== demo.defaultViewId)
     .map((view) => {
-      const ids = new Set(view.nodes.map((node) => node.id));
+      const ids = new Set(view.nodeIds);
       const viewZones = zones.filter((zone) => ids.has(zone.id));
       return {
         id: view.id,

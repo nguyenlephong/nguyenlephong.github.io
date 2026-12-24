@@ -20,7 +20,7 @@ require.extensions[".ts"] = (module, filename) => {
 
 const localizedContent = require("../src/app/[locale]/(site)/studio/studio.localized-content.ts");
 const localizedDemos = require("../src/app/[locale]/(site)/studio/studio.localized-demos.ts");
-const { reactFlowSystemBlueprintDemo: englishDemo } = require("../src/app/[locale]/(site)/studio/studio.react-flow-system-blueprint.ts");
+const { systemBlueprintDemo: englishDemo } = require("../src/app/[locale]/(site)/studio/studio.system-blueprint.ts");
 const { studioAiSetupNotesByLocale } = require("../src/app/[locale]/(site)/studio/studio-ai-workflow-steps.ts");
 
 function flattenChecklistSteps(checklist) {
@@ -97,7 +97,7 @@ test("Vietnamese system blueprint keeps its structure and technical labels and l
   assert.deepEqual(ids(vietnameseDemo.nodes), ids(englishDemo.nodes));
   assert.deepEqual(ids(vietnameseDemo.edges), ids(englishDemo.edges));
   vietnameseDemo.views.forEach((view, index) => {
-    assert.deepEqual(ids(view.nodes), ids(englishDemo.views[index].nodes));
+    assert.deepEqual(view.nodeIds, englishDemo.views[index].nodeIds);
   });
 
   assert.notEqual(vietnameseDemo.views[0].title, englishDemo.views[0].title);
