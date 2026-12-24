@@ -2,6 +2,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { brotliCompressSync } from "node:zlib";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { referencedChunks } from "./lib/chunk-references.mjs";
 import { LOCALES } from "./lib/site-routes.mjs";
 
 const DEFAULT_BUDGET_CONFIG = "config/static-artifact-budgets.json";
@@ -41,9 +42,6 @@ const PAGE_KINDS = Object.freeze({
   }
 });
 
-const chunkReferencePattern =
-  /(?:\/?_next\/)?static\/chunks\/[^"'`\\\s?#]+\.js/g;
-
 function canonicalArtifactPath(outDir, path) {
   const canonicalPath = realpathSync(path);
   const relativePath = relative(outDir, canonicalPath);
@@ -78,17 +76,6 @@ function directScripts(outDir, html) {
     .filter((match) => !/\snomodule(?=[\s=/>])/i.test(match[0]))
     .map((match) => match[1]);
   return [...new Set(refs)].map((ref) => assetPath(outDir, ref));
-}
-
-function referencedChunks(source) {
-  return [
-    ...new Set(
-      [...source.matchAll(chunkReferencePattern)].map((match) => {
-        const normalized = match[0].replace(/^\//, "");
-        return normalized.startsWith("_next/") ? normalized : `_next/${normalized}`;
-      })
-    )
-  ];
 }
 
 function jsonLdTypes(html) {

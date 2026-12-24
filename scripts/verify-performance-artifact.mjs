@@ -15,6 +15,7 @@ import {
   validateClientMessageConfig,
   verifyClientMessageRoutes
 } from "./lib/client-message-artifact.mjs";
+import { referencedChunks } from "./lib/chunk-references.mjs";
 import {
   LOCALES,
   SAMPLE_BLOG_ARTICLE,
@@ -81,9 +82,6 @@ const REQUIRED_SEARCH_JSON_ARTIFACTS = Object.freeze({
   koBlog: "ko/search/blog.json",
   frBlog: "fr/search/blog.json"
 });
-const CHUNK_REFERENCE_PATTERN =
-  /(?:\/?_next\/)?static\/chunks\/[^"'`\\\s?#]+\.js/g;
-
 function compareText(left, right) {
   return left.localeCompare(right, "en");
 }
@@ -169,19 +167,6 @@ function summarizeCssResources(resources) {
   );
 }
 
-function referencedScriptChunks(source) {
-  return [
-    ...new Set(
-      [...source.matchAll(CHUNK_REFERENCE_PATTERN)].map((match) => {
-        const reference = match[0].replace(/^\//, "");
-        return reference.startsWith("_next/")
-          ? reference
-          : `_next/${reference}`;
-      })
-    )
-  ];
-}
-
 async function collectReachableJavaScript({ index, initialFiles, failures }) {
   const queue = [...initialFiles];
   const seen = new Set(queue);
@@ -191,7 +176,7 @@ async function collectReachableJavaScript({ index, initialFiles, failures }) {
     const file = queue[cursor];
     const source = await index.readText(file);
     sources.push(source);
-    for (const reference of referencedScriptChunks(source)) {
+    for (const reference of referencedChunks(source)) {
       if (seen.has(reference)) continue;
       if (!index.has(reference)) {
         failures.push(
