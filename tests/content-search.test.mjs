@@ -152,6 +152,8 @@ test('asking words do not outrank the thing asked about', () => {
   assert.equal(words('là gì'), 'la gi')
   assert.equal(words('what is'), 'what is')
   assert.equal(words('what changes'), 'what changes')
+  assert.equal(words('what is ai'), 'ai')
+  for (const half of ['what is a', 'what is the', 'what is t', 'what is the d']) assert.equal(words(half), half)
 })
 
 test('title openings and title phrases decide close ties', () => {

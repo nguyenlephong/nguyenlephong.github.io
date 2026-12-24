@@ -81,7 +81,8 @@ function splitRaw(value: string): string[] {
 }
 
 // "What is a pull request" and "pull request là gì" ask for the thing itself; the asking words only matched other titles.
-const ASKING = /^what(?:'s|’s| is| are) (?:an? |the )?(?=\S)|\s(?:là gì|la gi)[\s?]*$/giu
+// They stay while the thing itself is still an article or a single letter, or a half-typed query would list everything.
+const ASKING = /^what(?:'s|’s| is| are) (?:an? |the )?(?!(?:an?|the)(?: \S?)?$)(?=\S{2})|\s(?:là gì|la gi)[\s?]*$/giu
 
 /** `locale` is the reader's UI locale; only 'vi' treats a typed tone as a whole syllable. */
 export function parseSearchQuery(query: string, locale?: string): SearchTerm[] {
