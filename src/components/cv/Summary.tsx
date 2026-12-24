@@ -1,6 +1,7 @@
 'use client'
 import { useTranslations } from 'next-intl'
 import CapabilityMap from './CapabilityMap'
+import type { CapabilityReads } from './capability-reads'
 
 const stackKeys = [
   'frontend',
@@ -12,12 +13,12 @@ const stackKeys = [
   'team',
 ] as const
 
-export default function Summary() {
+export default function Summary({ reads }: Readonly<{ reads: CapabilityReads }>) {
   const t = useTranslations('Summary')
 
   return (
     <>
-      <CapabilityMap />
+      <CapabilityMap reads={reads} />
 
       <div className="stack">
         <h3 id="stack-title" className="stack-title">

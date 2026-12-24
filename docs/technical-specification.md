@@ -600,7 +600,7 @@ runbook.
 | System             | Files                                                          | Behavior                                                                                                              |
 |--------------------|----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
 | Theme              | `ThemeScript`, `ThemeSync`, `ThemeToggle`, `theme-preference` | Applies `data-theme` before paint on every public route and shares one parser/resolver for the persisted preference.  |
-| Fonts              | `FontScript`, `FontSwitcher`                                   | Applies the saved font before paint site-wide; interactive switching remains available where the UI exposes it.       |
+| Fonts              | `FontScript`, `FontSwitcher`, `ReaderMenu`                     | Applies the saved font before paint site-wide; interactive switching remains available where the UI exposes it.       |
 | Reading background | `ReadingBackgroundScript`, `ReadingBackgroundSwitcher`         | Applies the saved reading background before paint on every public route.                                               |
 | Reader tools       | `ArticleReaderTools`, `BlogReaderTools`                         | Mounts the floating toolbar only in nested Blog and Notes article layouts.                                             |
 | Route progress     | `RouteProgressBar`                                             | Provides click/popstate-aware progress on every public route.                                                          |

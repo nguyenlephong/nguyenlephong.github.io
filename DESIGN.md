@@ -196,7 +196,7 @@ A single centred container (`min(1120px, 100% - 2rem)`, gutter dropping to 1.25r
 
 Inside a page the recurring grid is a reading column plus a narrow right column: Studio opener `1fr / 26rem` aligned to the title's baseline, Studio parts `1fr / 15rem` with a sticky aside at 96px, index chapters `1fr / 30rem`, the hero `1.15fr / 1fr`. All collapse to one column at 860 to 880px. Horizontal lines of nodes (Studio lifecycle line, About career arc) turn vertical under 720px, with the dot on the left and stage and title beside it.
 
-Targets are at least 44px tall for primary controls (36px for in-figure tools). Anchored parts use `scroll-margin-top: 96px` to clear the header.
+Targets are at least 44px tall for primary controls (36px for in-figure tools). `scroll-padding-top: 88px` on `html` clears the header for every anchor; a part adds its own `scroll-margin-top` only for extra air.
 
 ## Elevation & Depth
 
@@ -223,7 +223,7 @@ Restrained and solid; they lift by 1px on hover and settle on press.
 Inline and navigational links are ink or muted ink with an underline in `border-strong` at 0.25 to 0.3em offset; hover turns the text Deep Signal Aqua and the underline to currentColor. "Next" and "open" links carry a small arrow that shifts 3px on hover.
 
 ### Navigation
-Fixed translucent header with avatar and name, text links at 0.875rem/500 in muted ink with a scaleX underline on hover and `aria-current`, a search trigger, locale menu, a three-way theme toggle (light, system, dark) and a primary Résumé button. Under 1024px the links move into a slide-down panel.
+Fixed translucent header with avatar and name, text links at 0.875rem/500 in muted ink with a scaleX underline on hover and `aria-current`, a search trigger, locale menu, a three-way theme toggle (light, system, dark) and a primary Résumé button. Under 1024px, or 64em when the reader sets larger text, the links move into a slide-down panel.
 
 ### Figure Node
 The only boxed container in the system. White sheet, 1.5px strong border, 10px radius, 12 by 14px padding, a mono badge over a 650 title. Hover turns the border aqua; the active node takes a 3px aqua border; siblings dim to 25% when a zone is picked.

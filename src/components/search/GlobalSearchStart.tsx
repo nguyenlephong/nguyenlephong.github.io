@@ -1,13 +1,13 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { LuClock3, LuShuffle } from 'react-icons/lu'
+import { LuArrowRight, LuClock3, LuShuffle } from 'react-icons/lu'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { useRouter } from '@/i18n/navigation'
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
 import type { SearchEntry } from './search-entries'
 
-export type SuggestionKind = 'recent' | 'pick' | 'topic' | 'random' | 'see_all'
+export type SuggestionKind = 'recent' | 'pick' | 'topic' | 'paths' | 'random' | 'see_all'
 
 interface GlobalSearchStartProps {
   config: GlobalSearchConfig
@@ -85,6 +85,17 @@ export default function GlobalSearchStart({
           </ul>
         </section>
       )}
+
+      {/* A plain-language problem rarely matches a title; the paths start from the reader's situation. */}
+      <IntentPrefetchLink
+        href="/paths"
+        locale={config.locale}
+        className="gsearch__see-all"
+        onClick={() => onNavigate('paths')}
+      >
+        {t('paths')}
+        <LuArrowRight aria-hidden="true" />
+      </IntentPrefetchLink>
 
       {topics.length > 0 && (
         <section className="gsearch__block" aria-labelledby="gsearch-topics">

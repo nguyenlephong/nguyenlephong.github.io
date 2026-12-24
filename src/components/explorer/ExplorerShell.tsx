@@ -42,6 +42,10 @@ interface ExplorerShellProps<T> {
   renderItem: (item: T) => ReactNode
   /** Shown between the controls and the list only while no search or filter is active. */
   lead?: ReactNode
+  /** Between the lead and the list; a search moves it below the results (blog.css). */
+  map?: ReactNode
+  /** Names the unfiltered list. */
+  listHeading?: ReactNode
 }
 
 function accentStyle(color?: string): CSSProperties | undefined {
@@ -67,6 +71,8 @@ export function ExplorerShell<T>({
   onSearchIntent,
   renderItem,
   lead,
+  map,
+  listHeading,
 }: ExplorerShellProps<T>) {
   const {
     view,
@@ -116,6 +122,7 @@ export function ExplorerShell<T>({
       data-deferred-post-stats={postStatsStatus}
       data-explorer-result-count={count}
       data-search-status={searchStatus}
+      data-filtered={hasFilters || undefined}
     >
       <div className="blog-explorer__controls">
         <div
@@ -345,6 +352,8 @@ export function ExplorerShell<T>({
       </div>
 
       {hasFilters ? null : lead}
+      {map}
+      {hasFilters ? null : listHeading}
 
       <div ref={listTopRef} className="blog-explorer__scroll-anchor" />
 

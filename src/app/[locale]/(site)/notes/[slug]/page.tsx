@@ -409,7 +409,6 @@ export default async function NotePage({ params }: Props) {
                     jumpLabel={tReader("jumpToContents")}
                   />
                 )}
-                <ArticleTags locale={locale} links={tagLinks} />
               </header>
 
               <BlogContent html={outline.html} locale={locale} />
@@ -422,6 +421,8 @@ export default async function NotePage({ params }: Props) {
               />
 
               {bookSourceCard}
+
+              <ArticleTags locale={locale} links={tagLinks} />
 
               <ArticleReactions t={t} surface="notes" category="notes" slug={slug} />
 

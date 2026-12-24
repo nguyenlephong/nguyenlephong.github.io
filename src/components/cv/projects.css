@@ -32,6 +32,8 @@
 
 /* --- figure --- */
 .case-figure { margin: 0; }
+.case-caption { margin-top: 0.75rem; color: var(--fg-muted); font-size: var(--text-sm); line-height: 1.5; }
+.case-caption strong { color: var(--fg); }
 .case-svg {
   display: block;
   width: 100%;
@@ -88,7 +90,8 @@
   font-size: var(--text-sm);
   font-weight: 600;
 }
-.case-period {
+.case-period,
+.pm-period {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 400;
@@ -112,7 +115,8 @@
   color: var(--fg-muted);
   text-wrap: pretty;
 }
-.case-row b { color: var(--fg); font-weight: 650; font-variant-numeric: tabular-nums; }
+.case-row b,
+.pm-proof b { color: var(--fg); font-weight: 650; font-variant-numeric: tabular-nums; }
 .case-story dd p + p { margin-top: 0.625rem; }
 
 .case-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
@@ -140,9 +144,7 @@
   list-style: none;
 }
 
-/* Text links in the case files and the map panel share one treatment. */
-.case-links a,
-.cm-case-link {
+.case-links a {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -153,20 +155,15 @@
   text-underline-offset: 3px;
   transition: text-decoration-color var(--d-fast);
 }
-.case-links a:hover,
-.cm-case-link:hover { text-decoration-color: currentColor; }
-.case-links a:focus-visible,
-.cm-case-link:focus-visible {
+.case-links a:hover { text-decoration-color: currentColor; }
+.case-links a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 /* 44px tap targets; negative margins keep the visual rhythm of a text line. */
-.cm-case-link { margin-top: 1rem; font-size: var(--text-sm); }
 @media (pointer: coarse) {
-  .case-links a,
-  .cm-case-link { min-height: 44px; }
-  .cm-case-link { margin-top: 0.25rem; }
+  .case-links a { min-height: 44px; }
   .case-links { row-gap: 0; margin-block: -0.625rem; }
 }
 
@@ -199,15 +196,7 @@
   font-weight: 650;
   line-height: 1.5rem;
 }
-.pm-period {
-  margin-left: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--fg-subtle);
-  white-space: nowrap;
-}
+.pm-period { margin-left: 0.5rem; white-space: nowrap; }
 .pm-proof {
   position: relative;
   margin: 0.5rem 0 0;
@@ -216,7 +205,6 @@
   color: var(--fg-muted);
   text-wrap: pretty;
 }
-.pm-proof b { color: var(--fg); font-weight: 650; font-variant-numeric: tabular-nums; }
 
 /* Nodes sit on the first line of the name and the proof (both line boxes are 1.5rem). */
 .pm-name::before,
@@ -256,13 +244,18 @@
   .case-meta { margin-top: 0.5rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .case-figure.is-playing .cm-edge,
-  .case-figure.is-playing .cm-tile,
-  .case-figure.is-playing .case-switch,
-  .case-figure.is-playing .case-knob { animation: none; }
-}
-
 /* Home "writing" section (Writing.tsx): linked titles in the project index grammar. */
 .writing-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); }
 .writing-link:hover { text-decoration-color: var(--accent); }
+
+/* Page-break rules do nothing between grid rows, so the case file prints as plain blocks. */
+@media print {
+  .case-files, .case-file { display: block; }
+  .case-head { break-after: avoid; }
+  .case-figure { position: static; margin-block: 1rem; break-inside: avoid; }
+  .case-file + .case-file { margin-top: 2.5rem; }
+  .cm-zone { opacity: 1; } /* paper has no tabs: every part of the map at full strength */
+  /* Bottom space after the last section alone would open one more, blank sheet. */
+  .home-showcase { padding-bottom: 0; }
+  .home-showcase .cta { margin-bottom: 0; break-inside: avoid; }
+}

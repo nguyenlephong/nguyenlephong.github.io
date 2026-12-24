@@ -1,0 +1,151 @@
+/**
+ * What changed on the site, for its owner: shown in /admin after the unlock, in Vietnamese only.
+ * Add a day at the top when a release goes live. The repo is public, so nothing private goes in here.
+ */
+export type ChangeKind = 'feature' | 'content' | 'fix' | 'base'
+
+export interface ReleaseDay {
+  /** Day the changes went live, in Vietnam. */
+  date: string
+  title: string
+  /** First and last pull request of the day. */
+  pulls: readonly [number, number]
+  changes: Partial<Record<ChangeKind, readonly string[]>>
+}
+
+export const CHANGELOG: readonly ReleaseDay[] = [
+  {
+    date: '2026-12-24',
+    title: 'Đoán số, lộ trình đọc và ảnh chia sẻ riêng cho từng trang',
+    pulls: [128, 144],
+    changes: {
+      feature: [
+        'Đoán số rồi tự chỉnh: 12 câu hỏi trong bài, đoán trước, xem đáp án rồi thay số để tính lại.',
+        'Quiz /guess gom cả 12 câu, chấm độ lệch và gửi được câu hỏi cho bạn bè.',
+        'Lộ trình đọc /paths theo 8 hoàn cảnh, ví dụ vừa lên lead hay đang tính mua nhà.',
+        'Xem trước bài khi rê chuột hoặc focus vào link.',
+        'Cuối bài có danh sách bài khác từng nhắc tới bài này, kèm đúng câu văn.',
+        'Lọc bài theo thời gian đang có: 5 phút, 10 phút, lâu hơn.',
+        'Dấu "Đã đọc" và "Mới từ lần ghé trước" trên thẻ bài, chỉ lưu trong trình duyệt của người đọc.',
+        'Đổi ngôn ngữ giữa bài vẫn giữ đúng đoạn đang đọc.',
+        'Hình vẽ có thứ tự tự chạy từng bước khi cuộn tới, có nút xem lại.',
+        'Nút copy cho mọi đoạn code.',
+        'Bản in chỉ còn bài viết, chữ đen trên nền trắng.',
+        'Trang 404 gợi ý bài gần đúng khi địa chỉ gõ sai hoặc bị cắt.',
+        'Mỗi trang có ảnh chia sẻ riêng, đúng ngôn ngữ của trang đó.',
+        'Bấm vào hình nào trong bài cũng phóng to được, kéo và zoom được trên điện thoại.',
+        'Mở mục lục ở bất cứ đoạn nào của bài trên điện thoại.',
+        'Cuối bài còn một gợi ý đọc tiếp, thay cho nhiều khối link trùng nhau.',
+        'Trang blog hiện bài ngay màn hình đầu. Tìm không ra thì có gợi ý lộ trình đọc.',
+        'Năm mảng trong sơ đồ năng lực trên CV có link tới bài viết về đúng việc đó.',
+      ],
+      content: [
+        'Viết lại 22 bài blog cuối cùng còn theo khuôn mẫu, cả tiếng Việt lẫn tiếng Anh, thêm 8 hình vẽ.',
+        'Đăng bản tiếng Anh của bài về ý tưởng dùng AI hằng ngày.',
+      ],
+      fix: [
+        'Ngày đăng không còn lệch một ngày với người đọc ở phía tây UTC.',
+        'Tìm kiếm tự tải lại sau khi lỗi, và không nhảy trang khi người dùng đang gõ tiếng Nhật, Trung, Hàn.',
+        'Giữ đúng giao diện sáng tối, font và nền đọc đã chọn.',
+        'Tham số chiến dịch utm không còn mất khi vào từ trang gốc hoặc khi tìm kiếm.',
+        'Một phần tải lỗi không còn làm trắng cả trang.',
+        'Bấm Kinh nghiệm hoặc Dự án trên header giờ dừng đúng mục, trước đây có lúc lệch tới 4.398px.',
+        'iPhone không còn biến các mốc thời gian trên CV thành link gọi điện.',
+        'Menu chọn font và nền đọc không còn lệch ra ngoài màn hình điện thoại.',
+        'Header và ô tìm kiếm không bị cắt khi trình duyệt đặt chữ cỡ rất lớn.',
+        'Tắt JavaScript vẫn thấy menu chính trên điện thoại.',
+        'Bản in CV đủ mọi gạch đầu dòng, chữ đậm, không còn tờ trắng cuối.',
+      ],
+      base: [
+        '962 ảnh có thêm bản nhỏ cho điện thoại.',
+        'Nâng lên Next.js 16.5.3, Firebase 13.5.1 và Node 24.',
+        'Gộp phần dùng chung của blog và notes, bỏ code chết và test trùng.',
+      ],
+    },
+  },
+  {
+    date: '2026-12-23',
+    title: 'CV gói trong một tờ A4 và viết lại phần lớn blog',
+    pulls: [116, 127],
+    changes: {
+      feature: ['PDF CV mới: một tờ A4 hai mặt, mở đầu bằng kết quả.'],
+      content: [
+        'Viết lại các bài blog về AI, kiến trúc, kế hoạch, đội nhóm, văn hóa và các bài suy ngẫm, bám vào câu người đọc hay tìm.',
+        'Thống nhất số liệu BonBon và LogiUP giữa trang chủ, README và CV.',
+      ],
+      fix: ['Bảng hai cột tự xuống dòng trên điện thoại thay vì phải kéo ngang.', 'Đoạn code gập lại được trông rõ là một nút bấm.'],
+    },
+  },
+  {
+    date: '2026-12-22',
+    title: 'Viết lại các bài Google đã index',
+    pulls: [109, 115],
+    changes: {
+      content: [
+        'Viết lại bài blog và ghi chép theo nguồn đã kiểm tra, ưu tiên trang Google đã index.',
+        'Thêm năm câu chuyện thật vào bài.',
+        'Trả lại ý gốc của tác giả ở các ghi chép từng bị rút gọn.',
+      ],
+    },
+  },
+  {
+    date: '2026-12-21',
+    title: 'Mười ghi chép về lãnh đạo, quan hệ và truyện xưa',
+    pulls: [108, 108],
+    changes: { content: ['Viết lại mười ghi chép theo nguồn đã kiểm tra.'] },
+  },
+  {
+    date: '2026-12-20',
+    title: 'Vai trò đang tìm ở đầu trang chủ và một đợt dọn code',
+    pulls: [103, 107],
+    changes: {
+      feature: ['Đầu trang chủ ghi rõ các vai trò đang tìm, Engineering Manager đứng trước.'],
+      content: ['Viết lại mười ghi chép về sách và tâm lý.'],
+      fix: ['Tiến độ đọc, thời gian đọc và chia sẻ câu trích chạy đúng trên điện thoại.', 'Bảng từ ba cột trở lên kéo ngang được trên điện thoại.'],
+      base: ['Bỏ code, style và thư viện không còn dùng.', 'Thư viện chuyển động chỉ tải ở trang cần tới.'],
+    },
+  },
+  {
+    date: '2026-12-18',
+    title: 'Mười bài blog và ba mươi ghi chép có nguồn',
+    pulls: [101, 102],
+    changes: { content: ['Viết lại mười bài blog chung chung nhất thành câu chuyện có nguồn.', 'Dựng lại ba mươi ghi chép trên dữ kiện đã kiểm tra.'] },
+  },
+  {
+    date: '2026-12-16',
+    title: 'LogiUP kể theo luồng tờ khai xuất',
+    pulls: [99, 100],
+    changes: {
+      feature: ['Phần LogiUP trên trang chủ kể theo luồng OCR và trích xuất chứng từ của tờ khai xuất.'],
+      content: ['Viết lại mười ghi chép và kiểm tra lại từng con số.'],
+    },
+  },
+  {
+    date: '2026-12-15',
+    title: 'Trang chủ cho nhà tuyển dụng',
+    pulls: [94, 98],
+    changes: {
+      feature: [
+        'Nhà tuyển dụng so được vị trí của họ với hồ sơ và gửi bản tóm tắt cho đồng nghiệp.',
+        'Mỗi con số ở Zalo có phần giải thích cách đo.',
+        'Trang ghi chép mở đầu bằng một câu khác nhau ở mỗi lần ghé.',
+      ],
+      content: ['Viết lại mười ghi chép, mỗi bài một ý dùng được ngay, và bài về nên trả khoản nợ nào trước.'],
+    },
+  },
+  {
+    date: '2026-12-14',
+    title: 'Đọc tiếp, chia sẻ đoạn văn và tìm kiếm mới',
+    pulls: [91, 93],
+    changes: {
+      feature: [
+        'Quay lại bài dài thì được mời đọc tiếp từ chỗ dừng.',
+        'Bôi đen một câu để lấy link mở đúng câu đó.',
+        'Danh sách bài được đọc nhiều ở blog và notes.',
+        'Theo dõi bài mới bằng RSS từ khung tác giả.',
+        'Tìm kiếm chịu được lỗi gõ và dùng tốt trên điện thoại.',
+      ],
+      content: ['Viết lại mười ghi chép theo nguồn.'],
+    },
+  },
+]

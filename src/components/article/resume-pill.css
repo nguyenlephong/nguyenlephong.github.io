@@ -17,7 +17,6 @@
   background: color-mix(in oklab, var(--bg) 92%, transparent);
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
   color: var(--fg);
 }
 /* Above the article's reader dock (z 61): below 900px the dock stays tucked until the reader scrolls,

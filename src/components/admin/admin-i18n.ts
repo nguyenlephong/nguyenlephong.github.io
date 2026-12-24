@@ -8,6 +8,7 @@ import { createContext, useContext } from 'react'
  * client-message scope contracts never see it. Each language is written on its
  * own, not translated line by line.
  */
+import type { ChangeKind } from '@/content/changelog'
 import type { AdminLocale } from './admin-locale'
 
 export type { AdminLocale }
@@ -61,6 +62,7 @@ interface AdminDictionary {
     tryAgain: string
     findPost: string
   }
+  changelog: { title: string; note: string; kinds: Record<ChangeKind, string> }
   top: { title: string; note: (n: string) => string; empty: string; readsSuffix: string }
   reactions: { title: string; total: Count; none: string; like: string; love: string; insightful: string; clap: string }
   chart: {
@@ -164,6 +166,11 @@ const en: AdminDictionary = {
     loading: 'Loading',
     tryAgain: 'Try again',
     findPost: 'Find a post',
+  },
+  changelog: {
+    title: 'Changelog',
+    note: 'What went live, day by day. Written in Vietnamese.',
+    kinds: { feature: 'New', content: 'Writing', fix: 'Fixed', base: 'Under the hood' },
   },
   top: {
     title: 'What people read most',
@@ -284,6 +291,11 @@ const vi: AdminDictionary = {
     loading: 'Đang tải',
     tryAgain: 'Thử lại',
     findPost: 'Tìm bài',
+  },
+  changelog: {
+    title: 'Changelog',
+    note: 'Những gì đã lên trang, theo từng ngày.',
+    kinds: { feature: 'Tính năng', content: 'Nội dung', fix: 'Sửa lỗi', base: 'Nền tảng' },
   },
   top: {
     title: 'Bài được đọc nhiều nhất',

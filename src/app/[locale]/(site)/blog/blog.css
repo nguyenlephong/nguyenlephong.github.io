@@ -1017,6 +1017,29 @@
 .blog-series-nav + .blog-series-nav {
   margin-top: 1rem;
 }
+/* One next stop on a reading path, with the reason to go there. */
+.blog-series-nav--path {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+.blog-series-nav--path .blog-series-nav__link {
+  border-color: var(--blog-accent-line);
+  background: var(--blog-accent-soft);
+}
+.blog-series-nav--path .blog-series-nav__title {
+  font-size: 1.3rem;
+}
+.blog-series-nav__reason {
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+.blog-series-nav__path {
+  justify-self: start;
+  padding-block: 0.35rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  text-underline-offset: 3px;
+}
 .blog-series-nav__link {
   display: flex;
   flex-direction: column;
@@ -1294,13 +1317,9 @@
 .blog-content > ul,
 .blog-content > ol {
   margin: 0 0 1.3rem;
-}
-/* Body measure stays near 70 characters inside the 760px column (MEP-41);
-   figures, tables and code keep the full width. em, not ch: Inter's digits
-   are wider than its average letter, so 68ch would still run ~90 per line. */
-.blog-content > p,
-.blog-content > ul,
-.blog-content > ol {
+  /* Body measure stays near 70 characters inside the 760px column (MEP-41);
+     figures, tables and code keep the full width. em, not ch: Inter's digits
+     are wider than its average letter, so 68ch would still run ~90 per line. */
   max-width: 32.5em;
 }
 
@@ -2255,8 +2274,6 @@
 /* ---- command bar: one calm field; filters sit behind a neutral icon button ---- */
 .blog-command {
   position: relative;
-  /* Clears the sticky header when a deep link scrolls here. */
-  scroll-margin-top: 6rem;
 }
 .blog-command.is-open {
   z-index: 90;
@@ -2286,8 +2303,8 @@
   color: var(--fg-subtle);
 }
 .blog-search__input {
-  flex: 1 1 auto;
-  min-width: 8rem;
+  flex: 1;
+  width: 0; /* the browser's own 20-character width would push the bar off a phone with large text */
   padding: 0.5rem 0;
   border: 0;
   background: transparent;
@@ -2593,8 +2610,16 @@
   outline-offset: 2px;
 }
 
+/* While searching, the results come first and the star map follows them. */
+.blog-explorer[data-filtered] {
+  display: flex;
+  flex-direction: column;
+}
+.blog-explorer[data-filtered] > .blog-constellation {
+  order: 1;
+}
 .blog-explorer__scroll-anchor {
-  scroll-margin-top: calc(var(--header-h, 64px) + 1.5rem);
+  scroll-margin-top: 1rem;
 }
 
 /* ---- responsive card grid + equal-height cards ---- */

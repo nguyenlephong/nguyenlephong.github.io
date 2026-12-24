@@ -52,6 +52,7 @@
       "related": "你可能会喜欢",
       "topics": "主题",
       "surprise": "随机读一篇",
+      "paths": "不知道搜什么？从你的处境开始选",
       "seeAll": "查看{surface}中的全部 {count} 条结果",
       "minutes": "阅读约 {count} 分钟"
     }
@@ -89,6 +90,8 @@
       "previousMeta": "上一段 · <date>2025年8月 – 2026年3月</date>",
       "logiupMeta": "技术负责人 · <date>2026年3月</date>起",
       "logiupNote": "多租户物流 SaaS",
+      "zaloFirstMeta": "更早 · <date>2024年5月 – 2025年8月</date>",
+      "zaloFirstNote": "核心工程师 · 50+ 开发者使用的设计系统",
       "primedataMeta": "更早 · <date>2020年7月 – 2024年4月</date>",
       "primedataNote": "CDP 产品 · 前端负责人"
     },
@@ -97,12 +100,13 @@
   "Sections": {
     "aboutTitle": "我做的系统，走错一步就会损失金钱或信任。",
     "experienceTitle": "我在 CTO 交接期间带领团队，之后 Zalo 重新聘我担任 Lead。",
-    "projectsTitle": "我在 LogiUP 和 BonBon 解决的难题。"
+    "projectsTitle": "我在 LogiUP 和 BonBon 做的产品。"
   },
   "Summary": {
     "mapTabsLabel": "核心能力",
     "mapPause": "暂停",
     "mapPlay": "播放",
+    "mapRead": "我在这篇文章里写得更细：",
     "stackTitle": "我用来开发的技术",
     "pillars": {
       "crossDevice": {
@@ -125,7 +129,7 @@
         "tab": "从单据到报关单",
         "meta": "LogiUP · Tech Lead",
         "figure": "51.5%",
-        "figureLabel": "每份单据的 AI 成本降低，A/B 测试结果",
+        "figureLabel": "每份单据的 AI 成本降低，小规模 A/B 测试结果",
         "title": "根据货物单据起草出口报关单",
         "body": "报关员只需上传货物单据。没有文字层的扫描件先经过独立的 OCR 服务识别单据类型，AI 再把各字段提取到报关单的 8 个部分，报关员逐项确认后才导出 ECUS 文件。出口报关自 2026 年 11 月 5 日起在生产环境运行。我测算了 AI 账单，去掉一个结果没人使用的审核步骤，在一次小规模 A/B 测试中，每份单据成本降低 51.5%，召回率在测量误差内不变。"
       },

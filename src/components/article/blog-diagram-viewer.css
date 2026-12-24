@@ -1,5 +1,5 @@
-/* Diagram viewer: loaded with blog-diagram-viewer.ts, only on articles that carry
-   a <figure data-blog-diagram>. Static figure styles live in blog.css. */
+/* Picture viewer: loaded with blog-diagram-viewer.ts, on the first tap on a picture or up front on articles
+   that carry a <figure data-blog-diagram>. Static figure styles live in blog.css. */
 
 /* ---- inline figure: expand control ---- */
 .blog-c4[data-diagram-ready] > svg {
@@ -125,6 +125,7 @@
 }
 .bdv-tools {
   display: inline-flex;
+  margin-left: auto;
   gap: 0.35rem;
 }
 .bdv-tool {
@@ -150,6 +151,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
   min-height: 0;
+}
+.bdv-panel[hidden] {
+  display: none;
+}
+.bdv-body:has(> .bdv-panel[hidden]) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .bdv-stage {
   position: relative;
@@ -272,6 +279,9 @@
   }
   .bdv-tab {
     flex: 1 0 auto;
+  }
+  .bdv-tools {
+    order: -1;
   }
   .bdv-body {
     grid-template-columns: minmax(0, 1fr);

@@ -87,33 +87,36 @@
   --d-base: 250ms;
 }
 
-[data-theme='dark'] {
-  --bg: oklch(14% 0.012 260);
-  --bg-elevated: oklch(18% 0.015 260);
-  --bg-muted: oklch(20% 0.015 260);
-  --bg-inverse: oklch(97% 0.003 250);
+/* Screen only: paper is white, so every page prints with the light palette. */
+@media screen {
+  [data-theme='dark'] {
+    --bg: oklch(14% 0.012 260);
+    --bg-elevated: oklch(18% 0.015 260);
+    --bg-muted: oklch(20% 0.015 260);
+    --bg-inverse: oklch(97% 0.003 250);
 
-  --fg: oklch(95% 0.005 250);
-  --fg-muted: oklch(72% 0.015 260);
-  --fg-subtle: oklch(62% 0.015 260); /* 5.2:1 on --bg-elevated, 4.9:1 on --bg-muted */
-  --fg-on-accent: oklch(14% 0.012 260); /* dark accents are light: 11.2:1 on --accent, 14.6:1 on --accent-strong */
+    --fg: oklch(95% 0.005 250);
+    --fg-muted: oklch(72% 0.015 260);
+    --fg-subtle: oklch(62% 0.015 260); /* 5.2:1 on --bg-elevated, 4.9:1 on --bg-muted */
+    --fg-on-accent: oklch(14% 0.012 260); /* dark accents are light: 11.2:1 on --accent, 14.6:1 on --accent-strong */
 
-  --accent: oklch(80.5% 0.073 199); /* Aqua Splash as is: 11.2:1 on --bg */
-  --accent-soft: oklch(29% 0.04 205);
-  --accent-strong: oklch(89% 0.05 199);
-  --accent-splash: oklch(80.5% 0.073 199);
+    --accent: oklch(80.5% 0.073 199); /* Aqua Splash as is: 11.2:1 on --bg */
+    --accent-soft: oklch(29% 0.04 205);
+    --accent-strong: oklch(89% 0.05 199);
+    --accent-splash: oklch(80.5% 0.073 199);
 
-  --border: oklch(28% 0.01 260);
-  --border-strong: oklch(36% 0.012 260);
-  --divider: oklch(24% 0.01 260);
+    --border: oklch(28% 0.01 260);
+    --border-strong: oklch(36% 0.012 260);
+    --divider: oklch(24% 0.01 260);
 
-  --status-online: oklch(75% 0.18 145);
-  --status-offline: oklch(74% 0.18 24);
-  --status-partial: oklch(82% 0.13 72);
+    --status-online: oklch(75% 0.18 145);
+    --status-offline: oklch(74% 0.18 24);
+    --status-partial: oklch(82% 0.13 72);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

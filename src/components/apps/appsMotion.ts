@@ -249,11 +249,8 @@ export function launchApp(
       ease: "expo.inOut"
     })
     .call(() => {
-      const top =
-        stage.getBoundingClientRect().top +
-        window.scrollY -
-        Number.parseFloat(style.scrollMarginTop || "0");
-      window.scrollTo({ top, behavior: "instant" });
+      // scrollIntoView, not scrollTo: it keeps the page's header offset (scroll-padding-top).
+      stage.scrollIntoView({ block: "start", behavior: "instant" });
       // Under the cover, finish the scrubbed opening so the card is whole when the cover lifts.
       ScrollTrigger.update();
       ScrollTrigger.getById(`open-${stage.dataset["app"]}`)

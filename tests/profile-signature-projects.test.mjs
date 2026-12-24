@@ -76,9 +76,9 @@ test('every locale carries the LogiUP and BonBon case files with the same facts'
   const vi = JSON.parse(await read('messages/vi.json'));
   assert.equal(
     en.Sections.projectsTitle,
-    'Hard problems I solved at LogiUP and BonBon.',
+    "What I'm building at LogiUP and BonBon.",
   );
-  assert.equal(vi.Sections.projectsTitle, 'Những bài toán khó tôi đã giải ở LogiUP và BonBon.');
+  assert.equal(vi.Sections.projectsTitle, 'Hai sản phẩm tôi đang làm: LogiUP và BonBon.');
   assert.match(en.Projects.bonbon.context, /BonBon won Tasco Foundry Wash3000/);
   assert.match(en.Projects.bonbon.context, /\$500K<\/b> pre-seed round led by Tasco/);
   assert.match(en.Projects.bonbon.context, /4\.3M users<\/b> as of April 2026/);

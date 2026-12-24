@@ -248,7 +248,7 @@ test("mobile menu is opaque, traps focus, closes on Escape and speaks the page l
   assert.match(header, /muted\.forEach\(\(el\) => \(el\.inert = false\)\)/);
   assert.equal((header.match(/inert=\{menuOpen\}/g) ?? []).length, 2);
   // Crossing the desktop breakpoint closes the menu so the page never stays inert.
-  assert.match(header, /matchMedia\("\(min-width: 1024px\)"\)/);
+  assert.match(header, /matchMedia\("\(min-width: 1024px\) and \(min-width: 64em\)"\)/);
   assert.match(header, /removeEventListener\("change", onWide\)/);
   assert.match(header, /event\.key !== "Escape"/);
   assert.match(header, /toggleRef\.current\?\.focus\(\)/);
@@ -270,6 +270,10 @@ test("mobile menu is opaque, traps focus, closes on Escape and speaks the page l
   // The brand name is the link's accessible name at phone width, so it is clipped, never display:none.
   assert.doesNotMatch(css, /\.brand-text \{ display: none; \}/);
   assert.match(css, /\.brand-text \{[^}]*clip-path: inset\(50%\);/);
+  // GSAP measuring the page cut a page-wide smooth scroll short: /en#projects stopped 1,000px and more away.
+  assert.doesNotMatch(css, /scroll-behavior: smooth/);
+  // iPhone Safari turned the CV's date ranges into phone links, which also broke hydration.
+  assert.match(read("src/app/[locale]/layout.tsx"), /formatDetection: \{ telephone: false/);
 
   const toggle = read("src/components/theme/ThemeToggle.tsx");
   assert.match(toggle, /tabIndex=\{setting === opt\.value \? 0 : -1\}/);

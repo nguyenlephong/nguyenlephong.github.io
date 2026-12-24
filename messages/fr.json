@@ -52,6 +52,7 @@
       "related": "Vous aimerez peut-être",
       "topics": "Thèmes",
       "surprise": "Lire un article au hasard",
+      "paths": "Vous ne savez pas quoi chercher ? Partez de votre situation",
       "seeAll": "Voir les {count} résultats dans {surface}",
       "minutes": "{count} min de lecture"
     }
@@ -89,6 +90,8 @@
       "previousMeta": "précédent · <date>août 2025 – mars 2026</date>",
       "logiupMeta": "Tech Lead · depuis <date>mars 2026</date>",
       "logiupNote": "SaaS logistique multi-tenant",
+      "zaloFirstMeta": "précédent · <date>mai 2024 – août 2025</date>",
+      "zaloFirstNote": "ingénieur core · design system pour 50+ devs",
       "primedataMeta": "précédent · <date>juil. 2020 – avr. 2024</date>",
       "primedataNote": "produit CDP · lead front-end"
     },
@@ -97,12 +100,13 @@
   "Sections": {
     "aboutTitle": "Je travaille là où une erreur coûte de l'argent ou la confiance.",
     "experienceTitle": "J'ai tenu une équipe lors d'un changement de CTO, puis Zalo m'a repris en Lead.",
-    "projectsTitle": "Les problèmes difficiles que j'ai résolus chez LogiUP et BonBon."
+    "projectsTitle": "Ce que je construis chez LogiUP et BonBon."
   },
   "Summary": {
     "mapTabsLabel": "Compétences",
     "mapPause": "Pause",
     "mapPlay": "Lecture",
+    "mapRead": "J’en parle dans cet article :",
     "stackTitle": "Avec quoi je construis",
     "pillars": {
       "crossDevice": {
@@ -125,7 +129,7 @@
         "tab": "Des pièces à la déclaration",
         "meta": "LogiUP · Tech Lead",
         "figure": "51,5 %",
-        "figureLabel": "de coût IA en moins par document, en test A/B",
+        "figureLabel": "de coût IA en moins par document, lors d’un petit test A/B",
         "title": "Préparer la déclaration d'export à partir des pièces d'une expédition",
         "body": "Le déclarant dépose les pièces de l'expédition. Les scans sans couche texte passent par un service OCR séparé qui identifie le type de chaque pièce, l'IA extrait chaque champ dans les 8 sections de la déclaration, et le déclarant valide chaque valeur avant l'export du fichier ECUS. Les déclarations d'export tournent en production depuis le 5 novembre 2026. Après mesure de la facture IA, j'ai retiré une étape d'audit dont personne n'utilisait le résultat : le coût par document a baissé de 51,5 % lors d'un petit test A/B, rappel inchangé à la marge de bruit près."
       },

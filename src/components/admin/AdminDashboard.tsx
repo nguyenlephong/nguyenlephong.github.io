@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from 'react'
-import { LuRefreshCw, LuSearch } from 'react-icons/lu'
+import { LuHistory, LuRefreshCw, LuSearch } from 'react-icons/lu'
 import { buildContentCatalog, buildFirestoreInsights, type AdminInsights } from '@/lib/admin/insights'
 import { fetchAllPostStats, type PostStatsLoad } from '@/lib/admin/post-stats-repository'
 import {
@@ -14,6 +14,7 @@ import {
   type TableState,
 } from '@/lib/admin/post-table'
 import AdminAllPosts from './AdminAllPosts'
+import AdminChangelog from './AdminChangelog'
 import AdminReadsChart from './AdminReadsChart'
 import { AdminLeaderboard, AdminNeedsLove, AdminReactionList } from './AdminSections'
 import AdminTopology, { type TopologyBranch } from './AdminTopology'
@@ -162,6 +163,10 @@ export default function AdminDashboard({ catalog, idleBranches }: AdminDashboard
                   {t.hero.findPost}
                 </button>
               ) : null}
+              <a className="admin-btn admin-btn--secondary" href="#admin-changelog">
+                <LuHistory aria-hidden="true" />
+                {t.changelog.title}
+              </a>
             </div>
           </div>
           <AdminTopology branches={branches} totalViews={ready?.insights.totals.views} onPick={pickCategory} />
@@ -176,6 +181,7 @@ export default function AdminDashboard({ catalog, idleBranches }: AdminDashboard
             dispatch={dispatch}
           />
         ) : null}
+        <AdminChangelog />
       </main>
     </CategoryFocusContext.Provider>
   )

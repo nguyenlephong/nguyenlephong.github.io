@@ -53,6 +53,7 @@
       "related": "Có thể bạn sẽ thích",
       "topics": "Chủ đề",
       "surprise": "Đọc ngẫu nhiên một bài",
+      "paths": "Chưa biết gõ gì? Chọn hoàn cảnh của bạn",
       "seeAll": "Xem cả {count} kết quả trong {surface}",
       "minutes": "{count} phút đọc"
     }
@@ -90,6 +91,8 @@
       "previousMeta": "trước đó · <date>08/2025 – 03/2026</date>",
       "logiupMeta": "Tech Lead · từ <date>03/2026</date>",
       "logiupNote": "SaaS logistics multi-tenant",
+      "zaloFirstMeta": "trước đó · <date>05/2024 – 08/2025</date>",
+      "zaloFirstNote": "core engineer · design system cho hơn 50 dev",
       "primedataMeta": "trước đó · <date>07/2020 – 04/2024</date>",
       "primedataNote": "sản phẩm CDP · dẫn team front-end"
     },
@@ -98,12 +101,13 @@
   "Sections": {
     "aboutTitle": "Tôi làm những hệ thống mà sai một bước là mất tiền hoặc mất lòng tin.",
     "experienceTitle": "Tôi dẫn team qua một đợt chuyển giao CTO, rồi Zalo nhận tôi quay lại làm Lead.",
-    "projectsTitle": "Những bài toán khó tôi đã giải ở LogiUP và BonBon."
+    "projectsTitle": "Hai sản phẩm tôi đang làm: LogiUP và BonBon."
   },
   "Summary": {
     "mapTabsLabel": "Năng lực chính",
     "mapPause": "Tạm dừng",
     "mapPlay": "Tiếp tục",
+    "mapRead": "Tôi có viết thêm trong bài:",
     "stackTitle": "Công nghệ tôi hay dùng",
     "pillars": {
       "crossDevice": {
@@ -126,7 +130,7 @@
         "tab": "Chứng từ ra tờ khai",
         "meta": "LogiUP · Tech Lead",
         "figure": "51,5%",
-        "figureLabel": "chi phí AI mỗi chứng từ giảm, đo bằng A/B test",
+        "figureLabel": "chi phí AI mỗi chứng từ được cắt bớt, đo bằng một A/B test nhỏ",
         "title": "Đọc bộ chứng từ, soạn sẵn tờ khai xuất cho đại lý hải quan",
         "body": "Theo chính các chuyên viên hải quan, khai một tờ khai mất khoảng 15 phút, còn dò lại chứng từ mất nửa ngày tới cả ngày. Tôi thiết kế luồng để chuyên viên chỉ cần tải bộ chứng từ lên: bản scan không có lớp chữ đi qua service OCR riêng để nhận đúng loại chứng từ, AI trích từng trường vào 8 phần của tờ khai, chuyên viên xác nhận từng ô rồi mới xuất file ECUS. Tờ khai xuất chạy production từ 05/11/2026. Đo lại bill AI, tôi bỏ một bước audit mà không ai dùng tới kết quả, chi phí mỗi chứng từ giảm 51,5% trong một A/B test nhỏ, recall chỉ lệch trong khoảng sai số."
       },

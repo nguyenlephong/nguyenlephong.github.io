@@ -36,6 +36,7 @@ export default function CvMotion() {
           SplitText.create(title, {
             type: 'lines',
             mask: 'lines',
+            linesClass: 'cv-line', // print shows these even when they have not risen yet
             autoSplit: true,
             onSplit: (self) =>
               gsap.from(self.lines, {

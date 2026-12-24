@@ -106,7 +106,7 @@ test("search copy exists in every locale", () => {
     const search = catalog.Nav.search;
     for (const key of [
       "label", "dialogLabel", "placeholder", "hint", "blog", "notes", "loading", "error", "empty", "results", "close",
-      "recent", "clearRecent", "picks", "related", "topics", "surprise", "seeAll", "minutes"
+      "recent", "clearRecent", "picks", "related", "topics", "paths", "surprise", "seeAll", "minutes"
     ]) {
       assert.equal(typeof search?.[key], "string", `${locale} Nav.search.${key}`);
     }

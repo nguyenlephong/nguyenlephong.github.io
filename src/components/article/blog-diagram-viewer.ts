@@ -2,10 +2,10 @@ import { track } from "@/lib/analytics";
 import "./blog-diagram-viewer.css";
 
 /**
- * Full-screen viewer for authored diagram figures (`<figure data-blog-diagram>`).
- * The figure stays a plain, crawlable inline SVG; this module only adds an
- * "expand" control and a dialog with pan, zoom, pinch, node details and,
- * for C4 figures sharing `data-c4-group`, level tabs plus drill-down.
+ * Full-screen viewer for the pictures of an article: a dialog with pan, zoom and pinch.
+ * Authored diagrams (`<figure data-blog-diagram>`) also get an "expand" control here, node details and,
+ * for C4 figures sharing `data-c4-group`, level tabs plus drill-down. Every other figure opens through
+ * figure-zoom.ts, which loads this module on the first tap.
  */
 
 interface Box {
@@ -58,6 +58,10 @@ const COPY: Record<"en" | "vi", ViewerCopy> = {
 const ZOOM_STEP = 1.4;
 const TAP_SLOP = 6;
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** What a drawing is called: its title, or the label on drawings written without one. */
+const nameOf = (svg: SVGSVGElement): string =>
+  svg.querySelector("title")?.textContent ?? svg.getAttribute("aria-label") ?? "";
 
 const reducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,10 +126,11 @@ function iconButton(label: string, path: string, className = "bdv-tool"): HTMLBu
  */
 function cloneForStage(source: SVGSVGElement): SVGSVGElement {
   const clone = source.cloneNode(true) as SVGSVGElement;
-  const title = source.querySelector("title")?.textContent ?? "";
+  // A drawing caught while its steps play opens finished.
+  clone.querySelectorAll("[data-step], [data-step] .dgm-flow").forEach((node) => node.removeAttribute("style"));
   clone.removeAttribute("aria-labelledby");
   clone.setAttribute("role", "group");
-  clone.setAttribute("aria-label", title);
+  clone.setAttribute("aria-label", nameOf(source));
   clone.querySelectorAll("title[id], desc[id]").forEach((node) => node.removeAttribute("id"));
   clone.querySelectorAll("marker[id]").forEach((marker) => {
     const id = marker.id;
@@ -139,12 +144,34 @@ function cloneForStage(source: SVGSVGElement): SVGSVGElement {
     node.setAttribute("role", "button");
     node.setAttribute("aria-label", node.dataset["c4Name"] ?? "");
   });
-  clone.removeAttribute("class");
-  clone.classList.add("dgm-svg", "bdv-svg");
+  // Some drawings carry their size in the article (max-width: 360px); here they fill the stage.
+  for (const property of ["width", "max-width", "height", "margin"]) clone.style.removeProperty(property);
+  clone.setAttribute("class", source.classList.contains("dgm-svg") ? "dgm-svg bdv-svg" : "bdv-svg");
   return clone;
 }
 
-class DiagramViewer {
+/** The figure's drawing, or its picture wrapped in one so both pan and zoom the same way. */
+function drawingOf(figure: HTMLElement): SVGSVGElement | null {
+  const img = figure.querySelector("img");
+  if (!img) return figure.querySelector("svg");
+  const svg = document.createElementNS(SVG_NS, "svg");
+  // The file's own size: on the page the picture may be scaled and cropped.
+  const width = img.getAttribute("width") ?? String(img.naturalWidth);
+  const height = img.getAttribute("height") ?? String(img.naturalHeight);
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  const title = document.createElementNS(SVG_NS, "title");
+  title.textContent = img.alt;
+  const image = document.createElementNS(SVG_NS, "image");
+  image.setAttribute("href", img.src);
+  image.setAttribute("width", width);
+  image.setAttribute("height", height);
+  svg.append(title, image);
+  return svg;
+}
+
+let viewers = 0;
+
+export class DiagramViewer {
   private readonly copy: ViewerCopy;
   private readonly dialog: HTMLDialogElement;
   private readonly stage: HTMLDivElement;
@@ -154,6 +181,7 @@ class DiagramViewer {
   private figures: HTMLElement[] = [];
   private figure: HTMLElement | null = null;
   private svg: SVGSVGElement | null = null;
+  private drawing: Box = { x: 0, y: 0, w: 1, h: 1 };
   private base: Box = { x: 0, y: 0, w: 1, h: 1 };
   private box: Box = { x: 0, y: 0, w: 1, h: 1 };
   private frame = 0;
@@ -167,11 +195,14 @@ class DiagramViewer {
   constructor(locale: string, host: HTMLElement) {
     this.copy = COPY[locale === "vi" ? "vi" : "en"];
     this.dialog = el("dialog", "bdv");
-    this.dialog.setAttribute("aria-labelledby", "bdv-heading");
+    // An article with both kinds of figure has two viewers, so their ids must differ.
+    const headingId = `bdv-heading-${++viewers}`;
+    const hintId = `bdv-hint-${viewers}`;
+    this.dialog.setAttribute("aria-labelledby", headingId);
 
     const bar = el("header", "bdv-bar");
     this.heading = el("h2", "bdv-heading");
-    this.heading.id = "bdv-heading";
+    this.heading.id = headingId;
     this.tabs = el("div", "bdv-tabs");
     this.tabs.setAttribute("role", "group");
     this.tabs.setAttribute("aria-label", this.copy.levels);
@@ -190,11 +221,11 @@ class DiagramViewer {
     this.stage = el("div", "bdv-stage");
     this.stage.tabIndex = 0;
     this.stage.setAttribute("role", "group");
-    this.stage.setAttribute("aria-describedby", "bdv-hint");
+    this.stage.setAttribute("aria-describedby", hintId);
     this.panel = el("aside", "bdv-panel");
     this.panel.setAttribute("aria-live", "polite");
     const hint = el("p", "bdv-hint", this.copy.hint);
-    hint.id = "bdv-hint";
+    hint.id = hintId;
 
     const body = el("div", "bdv-body");
     body.append(this.stage, this.panel);
@@ -232,20 +263,28 @@ class DiagramViewer {
     if (!this.dialog.open) this.dialog.showModal();
     this.show(figure);
     if (nodeId) this.select(nodeId, "open");
-    track("blog_diagram_open", { diagram: figure.dataset["blogDiagram"] ?? "", source });
+    const { blogDiagram, dgmPlay } = figure.dataset;
+    const file = figure.querySelector("img")?.src.split("/").pop();
+    track("blog_diagram_open", { diagram: blogDiagram ?? dgmPlay ?? file ?? this.heading.textContent, source });
   }
 
   private show(figure: HTMLElement): void {
-    const source = figure.querySelector<SVGSVGElement>("svg");
+    const source = drawingOf(figure);
     if (!source) return;
     this.figure = figure;
+    this.drawing = parseViewBox(source);
     this.svg = cloneForStage(source);
     this.stage.replaceChildren(this.svg);
-    this.heading.textContent = source.querySelector("title")?.textContent ?? "";
-    this.stage.setAttribute("aria-label", this.heading.textContent);
+    const name = nameOf(source);
+    const caption = figure.querySelector("figcaption")?.textContent ?? "";
+    // The side panel explains boxes. Without any, the caption is the heading and the picture gets the room.
+    const pickable = this.svg.querySelector("[data-c4-node]") !== null;
+    this.panel.hidden = !pickable;
+    this.heading.textContent = pickable ? name : caption || name;
+    this.stage.setAttribute("aria-label", name || caption);
     this.renderTabs();
     this.base = this.fittedBase();
-    this.setBox(this.base);
+    this.setBox(this.start());
     this.renderPanel(null);
     this.stage.focus({ preventScroll: true });
   }
@@ -285,12 +324,24 @@ class DiagramViewer {
   }
 
   private fittedBase(): Box {
-    if (!this.figure) return this.base;
-    const source = this.figure.querySelector<SVGSVGElement>("svg");
-    if (!source) return this.base;
-    const vb = parseViewBox(source);
-    const pad = vb.w * 0.02;
-    return fitAspect({ x: vb.x - pad, y: vb.y - pad, w: vb.w + pad * 2, h: vb.h + pad * 2 }, this.aspect());
+    const { x, y, w, h } = this.drawing;
+    const pad = w * 0.02;
+    return fitAspect({ x: x - pad, y: y - pad, w: w + pad * 2, h: h + pad * 2 }, this.aspect());
+  }
+
+  /**
+   * A wide picture fitted to an upright phone is no larger than it was in the article,
+   * so there it opens at most 2.5 times closer: a drawing on its left side, where reading starts,
+   * a photo in the middle, where its subject is.
+   */
+  private start(): Box {
+    const { x, y, w, h } = this.drawing;
+    const zoom = Math.min(2.5, w / h / this.aspect());
+    if (zoom < 1.3) return this.base;
+    const width = this.base.w / zoom;
+    const height = this.base.h / zoom;
+    const left = this.svg?.querySelector("image") ? x + w / 2 - width / 2 : x - w * 0.02;
+    return { x: left, y: y + h / 2 - height / 2, w: width, h: height };
   }
 
   private setBox(box: Box): void {

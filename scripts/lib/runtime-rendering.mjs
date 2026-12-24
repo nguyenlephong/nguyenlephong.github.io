@@ -14,8 +14,9 @@ const PUBLIC_CSS_RUNTIME_CASES = [
   { name: "offline", path: "/en/offline", selector: ".offline-page-shell", property: "display", value: "grid", stylesheets: 3 },
   { name: "blogArchive", path: "/en/blog", selector: ".blog-home", property: "paddingBottom", notValue: "0px", stylesheets: 3 },
   { name: "notesArchive", path: "/en/notes", selector: ".notes-archive", property: "paddingBottom", notValue: "0px", stylesheets: 4 },
-  { name: "blogArticle", path: `/${SAMPLE_BLOG_ARTICLE}`, selector: ".blog-article", property: "position", value: "relative", stylesheets: 4 },
-  { name: "notesArticle", path: `/${SAMPLE_NOTES_ARTICLE}`, selector: ".notes-reading", property: "position", value: "relative", stylesheets: 5 }
+  // +1 on articles with pictures: the enlarge button (figure-zoom.css) also loads after hydration.
+  { name: "blogArticle", path: `/${SAMPLE_BLOG_ARTICLE}`, selector: ".blog-article", property: "position", value: "relative", stylesheets: 5 },
+  { name: "notesArticle", path: `/${SAMPLE_NOTES_ARTICLE}`, selector: ".notes-reading", property: "position", value: "relative", stylesheets: 6 }
 ];
 
 async function installGalleryLcpObserver(context) {

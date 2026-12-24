@@ -21,7 +21,7 @@ interface BlogTocProps {
 }
 
 /** Move focus to the heading the reader jumped to, without a second scroll. */
-function focusHeading(id: string) {
+export function focusHeading(id: string) {
   window.requestAnimationFrame(() => {
     const heading = document.getElementById(id)
     if (!heading) return
@@ -30,7 +30,7 @@ function focusHeading(id: string) {
   })
 }
 
-function TocList({
+export function TocList({
   items,
   activeId,
   onJump,

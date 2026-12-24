@@ -149,7 +149,6 @@
   margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
   padding-top: 2.5rem;
   border-top: 1px solid var(--divider);
-  scroll-margin-top: 96px;
 }
 .studio-part h2 {
   margin: 0;
@@ -278,7 +277,6 @@
   margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
   padding-top: 2.5rem;
   border-top: 1px solid var(--divider);
-  scroll-margin-top: 96px;
 }
 .studio-chapter h2 {
   margin: 0;

@@ -167,7 +167,7 @@ test("keeps article HTML server-rendered and diagram code behind a second lazy b
   assert.match(content, /const diagram = hasArticleDiagram\(localizedHtml\)/);
   assert.match(
     content,
-    /\(code \|\| diagram \|\| steps\) && \(\s*<ArticleEnhancers locale=\{locale\} code=\{code\} diagram=\{diagram\} steps=\{steps\} \/>/
+    /\(pictures \|\| code \|\| diagram \|\| steps\) && \(\s*<ArticleEnhancers locale=\{locale\} pictures=\{pictures\} code=\{code\} diagram=\{diagram\} steps=\{steps\} \/>/
   );
   assert.match(enhancer, /^["']use client["']/m);
   assert.match(
@@ -175,7 +175,7 @@ test("keeps article HTML server-rendered and diagram code behind a second lazy b
     /import \{ usePathname \} from ["']next\/navigation["']/
   );
   assert.match(enhancer, /const pathname = usePathname\(\)/);
-  assert.match(enhancer, /\}, \[locale, pathname, code, diagram, steps\]\)/);
+  assert.match(enhancer, /\}, \[locale, pathname, pictures, code, diagram, steps\]\)/);
   assert.match(
     blogPage,
     /<BlogContent html=\{outline\.html\} locale=\{locale\} \/>/

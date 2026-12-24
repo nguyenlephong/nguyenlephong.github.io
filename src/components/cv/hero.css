@@ -28,9 +28,6 @@
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.75; transform: scale(0.9); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .status-dot { animation: none; }
-}
 /* Display cut of Inter is pinned to the text optical size, so tighten it by hand. */
 .hero-name {
   margin: 1.5rem 0 1rem;
@@ -239,7 +236,7 @@
 .ht-list {
   list-style: none; margin: 0; padding: 0;
   display: grid;
-  grid-template-columns: var(--gutter) minmax(max-content, 1fr) max-content;
+  grid-template-columns: var(--gutter) minmax(max-content, 1fr) minmax(0, max-content);
 }
 .ht-row {
   --c: var(--live);
@@ -345,6 +342,7 @@
   color: var(--fg);
 }
 .ht-node-note {
+  text-wrap: balance;
   font-size: 13px;
   line-height: 18px;
   color: var(--fg-muted);
@@ -405,4 +403,10 @@
   .hero-bio { font-size: var(--text-sm); margin-bottom: 0.5rem; }
   .hero-seek { font-size: 13px; margin-bottom: 1.5rem; }
   .hero-cta .btn { flex: 1 1 0; white-space: nowrap; }
+}
+
+/* On paper the experience section already lists the same roles, and the drawing would leave a sheet half empty. */
+@media print {
+  .hero { min-height: 0; padding-block: 0; }
+  .ht { display: none; }
 }

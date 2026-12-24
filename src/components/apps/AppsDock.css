@@ -29,7 +29,6 @@
   border-radius: 22px;
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgb(255 255 255 / 0.12);
   backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
 }
 .apps-dock-list {
   display: flex;
@@ -116,6 +115,9 @@
   .apps-hero-app:active { cursor: grabbing; }
   .apps-hero-icon { transition: scale 380ms cubic-bezier(0.2, 1.4, 0.4, 1); }
   .apps-hero-app:hover .apps-hero-icon { scale: 1.06; }
+}
+/* The row below 641px has no line to spare under the names. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 641px) {
   .apps-hero-hint {
     display: block;
     position: absolute;

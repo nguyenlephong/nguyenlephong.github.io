@@ -5,17 +5,20 @@ import { usePathname } from "next/navigation";
 
 interface ArticleEnhancersProps {
   locale: string;
+  pictures: boolean;
   code: boolean;
   diagram: boolean;
   steps: boolean;
 }
 
 /**
- * Mounts the copy buttons on code, the diagram viewer and the step player, each only where an article needs it.
+ * Mounts the copy buttons on code, the enlarge buttons on pictures, the diagram viewer and the step player,
+ * each only where an article needs it.
  * Each loads on its own, so an ordinary article downloads neither.
  */
 export default function ArticleEnhancers({
   locale,
+  pictures,
   code,
   diagram,
   steps
@@ -32,6 +35,16 @@ export default function ArticleEnhancers({
       if (active) cleanups.push(cleanup);
       else cleanup();
     };
+
+    if (pictures) {
+      void import("./figure-zoom")
+        .then(({ mountFigureZoom }) => {
+          if (active) keep(mountFigureZoom(root, locale));
+        })
+        .catch(() => {
+          // The pictures still show at their size in the text.
+        });
+    }
 
     if (code) {
       void import("./blog-code-blocks")
@@ -65,7 +78,7 @@ export default function ArticleEnhancers({
       active = false;
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [locale, pathname, code, diagram, steps]);
+  }, [locale, pathname, pictures, code, diagram, steps]);
 
   return null;
 }

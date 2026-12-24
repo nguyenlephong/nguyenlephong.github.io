@@ -52,6 +52,7 @@
       "related": "こちらもおすすめ",
       "topics": "トピック",
       "surprise": "ランダムに1本読む",
+      "paths": "何を検索するか迷ったら、今の状況から選ぶ",
       "seeAll": "{surface}の{count}件をすべて見る",
       "minutes": "{count}分で読めます"
     }
@@ -89,6 +90,8 @@
       "previousMeta": "前職 · <date>2025年8月 – 2026年3月</date>",
       "logiupMeta": "テックリード · <date>2026年3月</date>から",
       "logiupNote": "マルチテナント物流SaaS",
+      "zaloFirstMeta": "前職 · <date>2024年5月 – 2025年8月</date>",
+      "zaloFirstNote": "コアエンジニア · デザインシステム",
       "primedataMeta": "前職 · <date>2020年7月 – 2024年4月</date>",
       "primedataNote": "CDPプロダクト · フロントエンドリード"
     },
@@ -97,12 +100,13 @@
   "Sections": {
     "aboutTitle": "一歩の誤りがお金や信頼の損失につながるシステムを手がけています。",
     "experienceTitle": "CTO交代の時期にチームを率い、その後ZaloにLeadとして再雇用されました。",
-    "projectsTitle": "LogiUP と BonBon で解いた難しい課題。"
+    "projectsTitle": "LogiUP と BonBon で作っているプロダクト。"
   },
   "Summary": {
     "mapTabsLabel": "得意領域",
     "mapPause": "一時停止",
     "mapPlay": "再生",
+    "mapRead": "詳しくはこの記事に書きました:",
     "stackTitle": "開発で使う技術",
     "pillars": {
       "crossDevice": {
@@ -125,7 +129,7 @@
         "tab": "書類から申告書へ",
         "meta": "LogiUP · Tech Lead",
         "figure": "51.5%",
-        "figureLabel": "書類 1 件あたりの AI コスト削減、A/B テストの結果",
+        "figureLabel": "書類 1 件あたりの AI コスト削減、小規模な A/B テストの結果",
         "title": "貨物の書類から輸出申告書の下書きを作る",
         "body": "担当者は貨物の書類をアップロードするだけです。テキスト層のないスキャンは別の OCR サービスで書類の種類を判定し、AI が申告書の 8 区分に各項目を抽出し、担当者がすべての値を確認してから ECUS ファイルを出力します。輸出申告は 2026 年 11 月 5 日から本番稼働しています。AI の請求を測定し、誰も使っていなかった監査ステップを外したことで、小規模な A/B テストで書類 1 件あたりのコストが 51.5% 下がりました。再現率の差は測定ノイズの範囲内です。"
       },

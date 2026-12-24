@@ -4,7 +4,7 @@ import test from "node:test";
 import { fillDiagramFigures, renderC4Figure, roundedPath } from "../scripts/c4/render.mjs";
 import { C4_SPECS } from "../scripts/c4/specs.mjs";
 import { syncC4Posts } from "../scripts/render-c4-diagrams.mjs";
-import { hasArticleDiagram, hasArticleDiagramSteps } from "../src/lib/content/article-html.ts";
+import { hasArticleDiagram, hasArticleDiagramSteps, hasArticlePicture } from "../src/lib/content/article-html.ts";
 
 test("C4 figures in blog posts match scripts/c4/specs.mjs", () => {
   assert.deepEqual(syncC4Posts({ check: true }), [], "run node scripts/render-c4-diagrams.mjs");
@@ -69,4 +69,12 @@ test("the step player loads only for drawings that ask for it, and the drawing i
       assert.doesNotMatch(figure, /<(?:animate|script|style)\b|\bopacity="0"/, `${path}: the drawing must be finished without script`);
     }
   }
+});
+
+test("an ordinary picture loads the viewer only when a reader opens it", () => {
+  assert.equal(hasArticlePicture('<figure class="blog-figure blog-photo-figure"><img src="/a.webp" alt=""></figure>'), true);
+  assert.equal(hasArticlePicture("<p>text only</p>"), false);
+  const zoom = readFileSync("src/components/article/figure-zoom.ts", "utf8");
+  assert.match(zoom, /import type \{ DiagramViewer \}/);
+  assert.match(zoom, /await import\("\.\/blog-diagram-viewer"\)/);
 });

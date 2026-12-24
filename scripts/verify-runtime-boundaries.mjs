@@ -25,6 +25,7 @@ import {
   verifyGalleryLcpCandidate,
   verifyPublicCssRuntime
 } from "./lib/runtime-rendering.mjs";
+import { verifySectionLinks } from "./lib/runtime-section-links.mjs";
 import { OUT_DIR } from "./lib/runtime-shared.mjs";
 import { verifyPublicToStudioBoundary } from "./lib/runtime-studio-navigation.mjs";
 import { contentTypeFor, resolveFile } from "./verify-offline.mjs";
@@ -94,6 +95,7 @@ async function main() {
       browser,
       origin
     );
+    const sectionLinks = await verifySectionLinks(browser, origin);
     const persistedReadingFont = await verifyPersistedReadingFont(browser, origin);
     const readerRemount = await verifyReaderPathnameRemount(browser, origin);
     const readerControls = await verifyReaderControls(browser, origin);
@@ -126,6 +128,7 @@ async function main() {
           publicCss,
           galleryLcpCandidate,
           pageBackNavigation,
+          sectionLinks,
           persistedReadingFont,
           readerRemount,
           readerControls,
