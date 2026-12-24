@@ -7,7 +7,8 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import { routing } from '@/i18n/routing'
 
 type ProgressPhase = 'idle' | 'loading' | 'finishing'
 
@@ -62,8 +63,13 @@ function findNavigableLink(target: EventTarget | null): HTMLAnchorElement | null
   return anchor
 }
 
+// Pages of this site. Files (/x.pdf, feed.xml), other sites on the host and Studio, which starts from a clean
+// document on purpose, keep their normal load.
+const SITE_PAGE = new RegExp(`^/(${routing.locales.join('|')})(?!/studio(/|$))(/[^.]*)?$`)
+
 export default function RouteProgressBar() {
   const pathname = usePathname()
+  const router = useRouter()
   const [phase, setPhase] = useState<ProgressPhase>('idle')
   const [progress, setProgress] = useState(0)
   const isFirstPath = useRef(true)
@@ -130,12 +136,24 @@ export default function RouteProgressBar() {
       if (window.location.pathname !== lastPath.current) start()
     }
 
+    // Links written as plain HTML (article text, lists, the site index) move within the app like every other link.
+    // On window, so React links and the click trackers on document have had their turn.
+    const handlePlainLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || !isPlainLeftClick(event)) return
+      const link = findNavigableLink(event.target)
+      if (!link || !SITE_PAGE.test(link.pathname)) return
+      event.preventDefault()
+      router.push(link.pathname + link.search + link.hash)
+    }
+
     document.addEventListener('click', handleClick, true)
+    window.addEventListener('click', handlePlainLink)
     window.addEventListener('popstate', handlePopState)
     window.addEventListener('pageshow', finish)
 
     return () => {
       document.removeEventListener('click', handleClick, true)
+      window.removeEventListener('click', handlePlainLink)
       window.removeEventListener('popstate', handlePopState)
       window.removeEventListener('pageshow', finish)
       clearTimer(finishTimer)
@@ -144,7 +162,7 @@ export default function RouteProgressBar() {
       clearTimer(failsafeTimer)
       clearAdvanceTimers()
     }
-  }, [clearAdvanceTimers, finish, start])
+  }, [clearAdvanceTimers, finish, router, start])
 
   useEffect(() => {
     lastPath.current = pathname
