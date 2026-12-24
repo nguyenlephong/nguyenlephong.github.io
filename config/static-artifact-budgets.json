@@ -198,7 +198,7 @@
         "apps": [".apps-page"],
         "english": [".english-page"],
         "offline": [".offline-page-shell"],
-        "blog": [".blog-home"],
+        "blog": [".blog-explorer__controls"],
         "notes": [".notes-archive"],
         "reader": [".blog-reader-tools"]
       },
@@ -253,35 +253,35 @@
         },
         "blogArchive": {
           "html": "en/blog.html",
-          "maxStylesheetCount": 3,
-          "maxGzipBytes": 17152,
-          "maxBrotliBytes": 14464,
+          "maxStylesheetCount": 4,
+          "maxGzipBytes": 12800,
+          "maxBrotliBytes": 11136,
           "requiredOwners": ["blog"],
           "allowedOwners": ["blog"]
         },
         "notesArchive": {
           "html": "en/notes.html",
-          "maxStylesheetCount": 4,
-          "maxGzipBytes": 19072,
-          "maxBrotliBytes": 16512,
+          "maxStylesheetCount": 5,
+          "maxGzipBytes": 15872,
+          "maxBrotliBytes": 13824,
           "requiredOwners": ["blog", "notes"],
           "allowedOwners": ["blog", "notes"]
         },
         "blogArticle": {
           "html": "en/blog/culture/protecting-attention-in-a-busy-team.html",
-          "maxStylesheetCount": 4,
-          "maxGzipBytes": 22016,
-          "maxBrotliBytes": 19072,
-          "requiredOwners": ["blog", "reader"],
-          "allowedOwners": ["blog", "reader"]
+          "maxStylesheetCount": 5,
+          "maxGzipBytes": 18432,
+          "maxBrotliBytes": 16128,
+          "requiredOwners": ["reader"],
+          "allowedOwners": ["reader"]
         },
         "notesArticle": {
           "html": "en/notes/tri-tue-can-duc-hanh.html",
-          "maxStylesheetCount": 5,
-          "maxGzipBytes": 24448,
-          "maxBrotliBytes": 21120,
-          "requiredOwners": ["blog", "notes", "reader"],
-          "allowedOwners": ["blog", "notes", "reader"]
+          "maxStylesheetCount": 6,
+          "maxGzipBytes": 21632,
+          "maxBrotliBytes": 18816,
+          "requiredOwners": ["notes", "reader"],
+          "allowedOwners": ["notes", "reader"]
         }
       }
     },

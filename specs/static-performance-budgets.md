@@ -151,7 +151,7 @@ Measured columns were refreshed from the 2026-11-13 complete export; the
 Gallery Brotli gate moved from 8,192 to 8,448 after the P1 audit work measured
 8,184 bytes. The wave-3 Blog "Start here" list (MEP-36) moved the Blog archive
 CSS Gzip gate from 16,640 to 17,152 (measured 16,648) and its HTML Gzip gate
-from 19,456 to 20,352 (measured 19,644). Wave 4 adds a per-page CSP meta (about 430 B gzip) and the article TOC: Blog archive HTML gate 21,120 (measured 20,413), Notes article HTML gate 22,528 (measured 21,781). The 2026-11-21 About revamp (scope figure, fit figures, endpoint plate and their motion) moved the About CSS gates from 8,576 to 10,752 Gzip (measured 10,253) and from 7,424 to 9,344 Brotli (measured 8,916); the Apps demo stages were re-measured in the same export and stay under their gates. The 2026-12-14 home "writing" section (two title-link rules; the rest reuses existing classes) moved the Home CSS Brotli gate from 12,288 to 12,416 (measured 12,313). The 2026-12-24 reading paths add a "next stop" block to articles on a path; the sampled Blog article sits on two, so its HTML Gzip gate moved from 27,648 to 28,416 (measured 28,104). Hard limits retain a narrow deterministic-build allowance:
+from 19,456 to 20,352 (measured 19,644). Wave 4 adds a per-page CSP meta (about 430 B gzip) and the article TOC: Blog archive HTML gate 21,120 (measured 20,413), Notes article HTML gate 22,528 (measured 21,781). The 2026-11-21 About revamp (scope figure, fit figures, endpoint plate and their motion) moved the About CSS gates from 8,576 to 10,752 Gzip (measured 10,253) and from 7,424 to 9,344 Brotli (measured 8,916); the Apps demo stages were re-measured in the same export and stay under their gates. The 2026-12-14 home "writing" section (two title-link rules; the rest reuses existing classes) moved the Home CSS Brotli gate from 12,288 to 12,416 (measured 12,313). The 2026-12-24 reading paths add a "next stop" block to articles on a path; the sampled Blog article sits on two, so its HTML Gzip gate moved from 27,648 to 28,416 (measured 28,104). On 2026-12-24 the article rules (`blog.css`) and the list rules (`archive.css`) were split, with the colours and the missing-language notice both need in `shared.css`. Each of these routes loads one small file more (1 KB) and 3.4 to 3.5 KB less CSS after Gzip; the byte gates came down with it, and the `blog` owner now names a list rule, so an article page that loads one fails the gate. Hard limits retain a narrow deterministic-build allowance:
 
 The three tables below are dated measurements. Current limits live only in
 `config/static-artifact-budgets.json` (`publicInitialCss`, `searchJson` and
@@ -165,10 +165,10 @@ The three tables below are dated measurements. Current limits live only in
 | Apps | 3 | 39,900 | 10,675 | 11,008 | 9,352 | 9,600 |
 | English practice | 3 | 38,627 | 9,294 | 9,600 | 8,022 | 8,320 |
 | Offline | 3 | 27,042 | 7,135 | 7,424 | 6,410 | 6,656 |
-| Blog archive | 3 | 82,035 | 16,648 | 17,152 | 14,426 | 14,464 |
-| Notes archive | 4 | 86,418 | 18,444 | 19,072 | 15,969 | 16,512 |
-| Blog article | 4 | 101,003 | 21,301 | 22,016 | 18,406 | 19,072 |
-| Notes article | 5 | 108,830 | 23,638 | 24,448 | 20,408 | 21,120 |
+| Blog archive | 4 | 51,781 | 12,277 | 12,800 | 10,709 | 11,136 |
+| Notes archive | 5 | 62,323 | 15,364 | 15,872 | 13,375 | 13,824 |
+| Blog article | 5 | 72,815 | 17,857 | 18,432 | 15,573 | 16,128 |
+| Notes article | 6 | 83,357 | 20,944 | 21,632 | 18,239 | 18,816 |
 The same snapshot contains this exact search JSON matrix. Raw and Gzip are
 hard gates; Brotli is reported but is not used as the GitHub Pages delivery
 claim:

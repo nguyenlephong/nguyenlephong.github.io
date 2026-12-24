@@ -109,7 +109,7 @@ export function ArticlePrevNext({
       {prev ? (
         <IntentPrefetchLink
           href={prev.href}
-          className="blog-series-nav__link blog-series-nav__link--prev"
+          className="blog-series-nav__link"
           data-related-link="prev"
         >
           <span className="blog-series-nav__dir">← {previousLabel}</span>

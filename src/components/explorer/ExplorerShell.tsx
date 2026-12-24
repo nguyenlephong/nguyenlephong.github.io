@@ -44,7 +44,7 @@ interface ExplorerShellProps<T> {
   renderItem: (item: T) => ReactNode
   /** Shown between the controls and the list only while no search or filter is active. */
   lead?: ReactNode
-  /** Between the lead and the list; a search moves it below the results (blog.css). */
+  /** Between the lead and the list; a search moves it below the results (archive.css). */
   map?: ReactNode
   /** Names the unfiltered list. */
   listHeading?: ReactNode

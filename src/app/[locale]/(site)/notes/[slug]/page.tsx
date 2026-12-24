@@ -123,7 +123,7 @@ export default async function NotePage({ params }: Props) {
           }),
           locale: contentLocale
         }))}
-        className="blog-article blog-article--ocean notes-accent notes-reading"
+        className="blog-article blog-article--ocean notes-reading"
         requestedLocale={locale}
         slug={slug}
         surface="notes"
@@ -324,7 +324,7 @@ export default async function NotePage({ params }: Props) {
   return (
     <EngagementProvider category="notes" slug={slug}>
       <main
-        className={`blog-article blog-article--ocean notes-accent notes-reading${
+        className={`blog-article blog-article--ocean notes-reading${
           hasToc ? " blog-article--with-toc" : ""
         }`}
         data-no-dropcap={opensWithPunctuation(note.html) ? "" : undefined}

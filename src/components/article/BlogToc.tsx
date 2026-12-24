@@ -35,7 +35,7 @@ export function TocList({
       {items.map((item) => (
         <li
           key={item.id}
-          className={`blog-toc__item blog-toc__item--l${item.level}${
+          className={`blog-toc__item${item.level === 3 ? ' blog-toc__item--l3' : ''}${
             activeId === item.id ? ' is-active' : ''
           }`}
         >

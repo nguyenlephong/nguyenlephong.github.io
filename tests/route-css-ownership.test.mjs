@@ -57,12 +57,14 @@ const expectedImporters = {
   ],
   "src/app/[locale]/(site)/blog/blog.css": [
     "src/app/[locale]/(site)/blog/[category]/[slug]/page.tsx",
+    "src/app/[locale]/(site)/notes/[slug]/page.tsx"
+  ],
+  "src/app/[locale]/(site)/blog/archive.css": [
     "src/app/[locale]/(site)/blog/[category]/page.tsx",
     "src/app/[locale]/(site)/blog/page.tsx",
     "src/app/[locale]/(site)/blog/page/[page]/page.tsx",
     "src/app/[locale]/(site)/blog/series/[series]/page.tsx",
     "src/app/[locale]/(site)/blog/series/[series]/page/[page]/page.tsx",
-    "src/app/[locale]/(site)/notes/[slug]/page.tsx",
     "src/app/[locale]/(site)/notes/page.tsx",
     "src/app/[locale]/(site)/notes/page/[page]/page.tsx",
     "src/app/[locale]/(site)/notes/topics/[topic]/page.tsx",

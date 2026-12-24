@@ -21,7 +21,7 @@ import BlogPostCard from '@/components/blog/BlogPostCard'
 import BlogCardClickTracker from '@/components/blog/BlogCardClickTracker'
 import HiddenBlogLocaleNotice from '@/components/blog/HiddenBlogLocaleNotice'
 import { BLOG_CONTENT_LOCALES, isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
-import '../blog.css'
+import '../archive.css'
 
 type Props = { params: Promise<{ locale: string; category: string }> }
 

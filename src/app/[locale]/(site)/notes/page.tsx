@@ -5,7 +5,7 @@ import NotesCollectionPage, {
 } from '@/components/notes/NotesCollectionPage'
 import { feedAlternateTypes } from '@/lib/seo/content-feeds'
 import './notes.css'
-import '../blog/blog.css'
+import '../blog/archive.css'
 
 type Props = { params: Promise<{ locale: string }> }
 

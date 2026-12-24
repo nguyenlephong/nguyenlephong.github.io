@@ -3,7 +3,7 @@ import { listBlogSeriesParams } from '@/lib/blog/data'
 import BlogSeriesCollectionPage, {
   blogSeriesMetadata,
 } from '@/components/blog/BlogSeriesCollectionPage'
-import '../../blog.css'
+import '../../archive.css'
 
 type Props = { params: Promise<{ locale: string; series: string }> }
 
