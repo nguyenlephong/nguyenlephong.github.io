@@ -7,12 +7,11 @@ content. A locale switch from an article keeps the article path when that
 translation exists; otherwise it opens the translated collection page instead
 of constructing a non-canonical article URL.
 
-One evidence-backed compatibility exception preserves the former English URL
-for `ai-ideas-bloom-inside-everyday-work`, whose source and history show only a
-Vietnamese article. The route is not part of the authored static-param set. It
-is emitted through a separate exact allowlist as a `noindex` availability page
-that canonical/meta-refreshes to the Vietnamese article, without serializing
-the body or Article structured data.
+`ai-ideas-bloom-inside-everyday-work` was Vietnamese only until 2026-12-24, and
+its English URL was a `noindex` redirect to the Vietnamese article. It now has
+an authored English version, so the exact allowlist for such redirects
+(`src/lib/blog/legacy-locale-fallbacks.ts`) is empty. The mechanism stays for a
+future locale mistake.
 
 The postbuild step also removes `out/og-cache`, which is an input cache for OG
 generation rather than a deployable asset. The unused `public/assets/full-bg.svg`

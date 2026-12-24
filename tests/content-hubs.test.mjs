@@ -166,7 +166,7 @@ test("hub static params produce exactly 54 EN/VI routes with nine cards per page
   const expectedBlogCounts = new Map([
     ["foundations", { en: 15, vi: 15 }],
     ["ways-of-working", { en: 4, vi: 4 }],
-    ["ai-in-practice", { en: 4, vi: 5 }],
+    ["ai-in-practice", { en: 5, vi: 5 }],
     ["kind-engineering", { en: 5, vi: 5 }],
     ["lean-business-analysis", { en: 4, vi: 4 }],
     ["data-eos-operating-system", { en: 4, vi: 4 }],
@@ -374,10 +374,11 @@ test("shared hub structured data preserves surface-specific semantics", () => {
 // 965 = 951 + 14 from MEP-80 (5 blog posts and 1 note x en/vi, plus su-nghiep page 3 x en/vi)
 // 951 = 945 + 4 About locales now authored in all six languages
 // + 2 Studio (MEP-54: hub drops fr/ja/ko/zh, adds en/vi checklists, system-maps, ai-setup).
-test("sitemap contains 853 unique URLs and exactly 54 curated hub URLs", () => {
+// + 1 on 2026-12-24: the English version of ai-ideas-bloom-inside-everyday-work
+test("sitemap contains 854 unique URLs and exactly 54 curated hub URLs", () => {
   const sitemap = sitemapModule.default();
-  assert.equal(sitemap.length, 853);
-  assert.equal(new Set(sitemap.map(({ url }) => url)).size, 853);
+  assert.equal(sitemap.length, 854);
+  assert.equal(new Set(sitemap.map(({ url }) => url)).size, 854);
 
   const hubEntries = sitemap.filter(({ url }) =>
     /\/(?:en|vi)\/(?:blog\/series|notes\/topics)\//.test(url)
@@ -413,17 +414,17 @@ test("sitemap contains 853 unique URLs and exactly 54 curated hub URLs", () => {
     );
   }
 
-  const viOnlyArticle = sitemap.find(({ url }) =>
+  const formerViOnlyArticle = sitemap.find(({ url }) =>
     url.endsWith("/vi/blog/ai/ai-ideas-bloom-inside-everyday-work")
   );
-  assert.ok(viOnlyArticle);
+  assert.ok(formerViOnlyArticle);
   assert.deepEqual(
-    Object.keys(viOnlyArticle.alternates.languages).sort(),
-    ["vi", "x-default"]
+    Object.keys(formerViOnlyArticle.alternates.languages).sort(),
+    ["en", "vi", "x-default"]
   );
   assert.equal(
-    viOnlyArticle.alternates.languages["x-default"],
-    viOnlyArticle.alternates.languages.vi
+    formerViOnlyArticle.alternates.languages["x-default"],
+    formerViOnlyArticle.alternates.languages.en
   );
 });
 
