@@ -1979,6 +1979,8 @@ async function verifyReaderControls(browser, origin) {
         await page.getByText("Search could not load").first().waitFor({ timeout: 8000 });
         await page.keyboard.press("Escape");
         await input.waitFor({ state: "hidden" });
+        // The close event reaches React just after the dialog hides; a shortcut before that is ignored.
+        await page.waitForTimeout(300);
         await context.unroute(isIndex, block);
         await page.keyboard.press("Control+k");
         await page.locator('dialog[open] [role="option"]').first().waitFor({ timeout: 8000 });
