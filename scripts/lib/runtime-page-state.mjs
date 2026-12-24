@@ -43,6 +43,21 @@ export async function verifyPageState(browser, origin) {
     await page.goBack();
     await page.locator(".blog-explorer[data-filtered]").waitFor();
     assert.equal(await search.inputValue(), "kafka", "Back lost the search");
+
+    // The pressed control disappears with its filter; the keyboard reader must not be sent back to the top.
+    const focused = (selector) => page.locator(`${selector}:focus`).waitFor();
+    await page.locator(".blog-search__clear").press("Enter");
+    await focused(".blog-search__input");
+    await page.locator(".blog-command__toggle").press("Enter");
+    await page.locator(".blog-command__option").nth(1).press("Enter");
+    await focused(".blog-command__toggle");
+    await page.locator(".blog-command__reset").press("Enter");
+    await focused(".blog-command__toggle");
+
+    // On the homepage a section link moves the keyboard to that section, not only the view.
+    await page.goto(`${origin}/en`);
+    await page.locator('.nav-link[href="/en#experience"]').press("Enter");
+    await focused("#experience-title");
     return "ok";
   } finally {
     await context.close();

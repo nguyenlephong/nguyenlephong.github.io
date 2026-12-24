@@ -24,6 +24,7 @@ export function explorerLabels(
       prev: t('controls.pagination.prev'),
       next: t('controls.pagination.next'),
       goToPage: t('controls.pagination.goToPage', { page: '{page}' }),
+      page: t('controls.pagination.pageLabel', { page: '{page}', total: '{total}' }),
     },
   }
 }

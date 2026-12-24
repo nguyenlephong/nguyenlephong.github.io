@@ -77,6 +77,7 @@ export interface ExplorerApi<T> {
   paletteOpen: boolean
   palettePlacement: 'dropdown' | 'dropup'
   commandRef: RefObject<HTMLDivElement | null>
+  toggleRef: RefObject<HTMLButtonElement | null>
   listTopRef: RefObject<HTMLDivElement | null>
   hasFilters: boolean
   activeFilter: ExplorerFilterOption | null
@@ -128,6 +129,7 @@ export function useExplorer<T>(
   const debouncedQuery = useDebouncedValue(view.query, 200)
   const deferredQuery = useDeferredValue(view.query)
   const commandRef = useRef<HTMLDivElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const listTopRef = useRef<HTMLDivElement>(null)
   const [urlStateRestored, setUrlStateRestored] = useState(false)
   const [initialSearchIntent, setInitialSearchIntent] = useState(false)
@@ -254,7 +256,9 @@ export function useExplorer<T>(
       setPaletteOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPaletteOpen(false)
+      if (event.key !== 'Escape') return
+      if (commandRef.current?.contains(document.activeElement)) toggleRef.current?.focus()
+      setPaletteOpen(false)
     }
     document.addEventListener('pointerdown', closeOnOutsidePointer)
     document.addEventListener('keydown', closeOnEscape)
@@ -264,8 +268,10 @@ export function useExplorer<T>(
     }
   }, [paletteOpen])
 
-  const scrollToTop = () =>
+  const scrollToTop = () => {
     listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    listTopRef.current?.focus({ preventScroll: true })
+  }
 
   const updatePalettePlacement = () => {
     const rect = commandRef.current?.getBoundingClientRect()
@@ -290,8 +296,15 @@ export function useExplorer<T>(
     setView((v) => ({ ...v, filter: v.filter === id ? null : id, page: 1 }))
   const toggleTag = (value: string) =>
     setView((v) => ({ ...v, tag: v.tag === value ? null : value, page: 1 }))
-  const clearTag = () => setView((v) => ({ ...v, tag: null, page: 1 }))
-  const clearAll = () => setView(INITIAL_VIEW)
+  // The pressed control goes away with its filter: the filter button, always there, takes the focus.
+  const clearTag = () => {
+    setView((v) => ({ ...v, tag: null, page: 1 }))
+    toggleRef.current?.focus()
+  }
+  const clearAll = () => {
+    setView(INITIAL_VIEW)
+    toggleRef.current?.focus()
+  }
   const changePage = (next: number) => {
     setView((v) => ({ ...v, page: next }))
     scrollToTop()
@@ -299,14 +312,17 @@ export function useExplorer<T>(
   const chooseAllFilters = () => {
     setView((v) => ({ ...v, filter: null, page: 1 }))
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
   const chooseFilter = (id: string) => {
     toggleFilter(id)
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
   const chooseTag = (value: string) => {
     toggleTag(value)
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
 
   const chooseTime = (value: ReadingTime) =>
@@ -326,6 +342,7 @@ export function useExplorer<T>(
     paletteOpen,
     palettePlacement,
     commandRef,
+    toggleRef,
     listTopRef,
     hasFilters,
     activeFilter,

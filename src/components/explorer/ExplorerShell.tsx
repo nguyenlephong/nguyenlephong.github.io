@@ -25,7 +25,7 @@ export interface ExplorerLabels {
   results: (count: number) => string
   /** Shown instead of the static total while the search index loads. */
   searching: string
-  pagination: { label: string; prev: string; next: string; goToPage: string }
+  pagination: { label: string; prev: string; next: string; goToPage: string; page: string }
 }
 
 interface ExplorerShellProps<T> {
@@ -95,6 +95,7 @@ export function ExplorerShell<T>({
     paletteOpen,
     palettePlacement,
     commandRef,
+    toggleRef,
     listTopRef,
     hasFilters,
     activeFilter,
@@ -181,9 +182,10 @@ export function ExplorerShell<T>({
               <button
                 type="button"
                 className="blog-search__clear"
-                onClick={() => {
+                onClick={(event) => {
                   trackExplorer('explorer_clear', { clear_kind: 'search' })
                   onSearch('')
+                  event.currentTarget.parentElement?.querySelector('input')?.focus()
                 }}
                 aria-label={labels.clearSearch}
               >
@@ -191,6 +193,7 @@ export function ExplorerShell<T>({
               </button>
             )}
             <button
+              ref={toggleRef}
               type="button"
               className="blog-command__toggle"
               onClick={() => {
@@ -373,7 +376,16 @@ export function ExplorerShell<T>({
       {map}
       {hasFilters ? null : listHeading}
 
-      <div ref={listTopRef} className="blog-explorer__scroll-anchor" />
+      {/* A page change lands here, for the eye and for the keyboard. */}
+      <div
+        ref={listTopRef}
+        className="blog-explorer__scroll-anchor"
+        role="group"
+        tabIndex={-1}
+        aria-label={labels.pagination.page
+          .replace('{page}', String(safePage))
+          .replace('{total}', String(totalPages))}
+      />
 
       {pageItems.length > 0 ? (
         <>
