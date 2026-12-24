@@ -24,7 +24,7 @@ const SLOTS = [
 
 /** Lets a mouse drag and throw the polaroids. The plugins load here, so phones, which cannot drag, never download them. */
 function enableDrag(gsap: Gsap, table: HTMLElement, dragged: RefObject<boolean>): () => void {
-  let drags: Draggable[] = []
+  let stop = () => {}
   let stopped = false
   // One Draggable per polaroid, so each callback closes over its own element instead of using `this`.
   const options = (item: HTMLElement): Draggable.Vars => ({
@@ -50,11 +50,17 @@ function enableDrag(gsap: Gsap, table: HTMLElement, dragged: RefObject<boolean>)
     if (stopped) return
     gsap.registerPlugin(Draggable, InertiaPlugin)
     const items = gsap.utils.toArray<HTMLElement>('.gallery-polaroid', table)
-    drags = items.flatMap((item) => Draggable.create(item, options(item)))
+    const drags = items.flatMap((item) => Draggable.create(item, options(item)))
+    stop = () => {
+      // Trackers first: GSAP 3.15 Draggable.kill() drops x before y, which leaves the last polaroid, and with it
+      // the whole page the reader has left, in a list it reads on every frame.
+      items.forEach((item) => InertiaPlugin.getByTarget(item)?.kill())
+      drags.forEach((d) => d.kill())
+    }
   })
   return () => {
     stopped = true
-    drags.forEach((d) => d.kill())
+    stop()
   }
 }
 
