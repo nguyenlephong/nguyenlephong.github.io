@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
-import path from "node:path";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { readArticleSource } from "./helpers/article-sources.mjs";
+import "./helpers/project-modules.mjs";
 
 // The newest publish date, so every article is live whatever day the tests run.
 const articles = ["blog", "notes"].flatMap((surface) =>
@@ -12,48 +10,6 @@ const articles = ["blog", "notes"].flatMap((surface) =>
     .map((post) => ({ ...post, surface }))
 );
 process.env.CONTENT_BUILD_DATE = articles.map(({ date }) => date).sort().at(-1);
-
-const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
-
-function resolveWithProjectExtensions(url) {
-  const basePath = fileURLToPath(url);
-  if (existsSync(basePath)) return url.href;
-
-  for (const extension of extensionCandidates) {
-    const candidate = `${basePath}${extension}`;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-
-  for (const extension of extensionCandidates) {
-    const candidate = path.join(basePath, `index${extension}`);
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(`../src/${specifier.slice(2)}`, import.meta.url)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-
-    if (
-      context.parentURL?.startsWith("file:") &&
-      (specifier.startsWith("./") || specifier.startsWith("../"))
-    ) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(specifier, context.parentURL)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-
-    return nextResolve(specifier, context);
-  }
-});
 
 const [
   blogData,

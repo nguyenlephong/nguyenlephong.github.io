@@ -1,23 +1,6 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import ts from 'typescript'
-
-async function loadQueueModule() {
-  const source = await readFile(
-    'src/lib/engagement/reaction-mutation-queue.ts',
-    'utf8',
-  )
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  })
-  return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-  )
-}
+import { ReactionMutationQueue } from '../src/lib/engagement/reaction-mutation-queue.ts'
 
 function deferred() {
   let resolve
@@ -36,7 +19,6 @@ async function waitFor(predicate) {
 }
 
 test('rapid reaction clicks serialize against the latest committed transition', async () => {
-  const { ReactionMutationQueue } = await loadQueueModule()
   const first = deferred()
   const second = deferred()
   const calls = []
@@ -80,7 +62,6 @@ test('rapid reaction clicks serialize against the latest committed transition', 
 })
 
 test('a failed earlier click cannot roll back the newer requested reaction', async () => {
-  const { ReactionMutationQueue } = await loadQueueModule()
   const first = deferred()
   const second = deferred()
   const calls = []
@@ -118,7 +99,6 @@ test('a failed earlier click cannot roll back the newer requested reaction', asy
 })
 
 test('latest failure reconciles to the last successful queued reaction', async () => {
-  const { ReactionMutationQueue } = await loadQueueModule()
   const calls = []
   const committed = []
   const settlements = []
@@ -152,7 +132,6 @@ test('latest failure reconciles to the last successful queued reaction', async (
 })
 
 test('successful settlement persists after unmount without reconciling UI', async () => {
-  const { ReactionMutationQueue } = await loadQueueModule()
   const mutation = deferred()
   const uiSettlements = []
   let mounted = true
@@ -185,7 +164,6 @@ test('successful settlement persists after unmount without reconciling UI', asyn
 })
 
 test('failed settlement after unmount preserves the last committed storage', async () => {
-  const { ReactionMutationQueue } = await loadQueueModule()
   const mutation = deferred()
   const uiSettlements = []
   let mounted = true

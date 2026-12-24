@@ -3,32 +3,15 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import vm from 'node:vm'
-import ts from 'typescript'
+import {
+  THEME_STORAGE_KEY,
+  parseThemeSetting,
+  resolveTheme,
+  serializeThemePreference,
+  createThemeBootstrapScript,
+} from '../src/components/theme/theme-preference.ts'
 
-async function loadThemeModule() {
-  const source = await readFile(
-    'src/components/theme/theme-preference.ts',
-    'utf8',
-  )
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  })
-  return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-  )
-}
-
-test('theme preference parser preserves the active persisted contract', async () => {
-  const {
-    THEME_STORAGE_KEY,
-    parseThemeSetting,
-    resolveTheme,
-    serializeThemePreference,
-  } = await loadThemeModule()
-
+test('theme preference parser preserves the active persisted contract', () => {
   assert.equal(THEME_STORAGE_KEY, 'theme_preference')
   assert.equal(parseThemeSetting(null), 'system')
   assert.equal(parseThemeSetting('{broken'), 'system')
@@ -43,8 +26,7 @@ test('theme preference parser preserves the active persisted contract', async ()
   })
 })
 
-test('early bootstrap uses the same parser and resolver contract', async () => {
-  const { createThemeBootstrapScript } = await loadThemeModule()
+test('early bootstrap uses the same parser and resolver contract', () => {
   let applied = null
   const context = {
     localStorage: {

@@ -1,27 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import test from "node:test";
+import "./helpers/project-modules.mjs";
 
-const require = createRequire(import.meta.url);
-const ts = require("typescript");
-
-require.extensions[".ts"] = (module, filename) => {
-  const source = readFileSync(filename, "utf8");
-  const output = ts.transpileModule(source, {
-    compilerOptions: {
-      jsx: ts.JsxEmit.ReactJSX,
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  module._compile(output, filename);
-};
-
-const localizedContent = require("../src/app/[locale]/(site)/studio/studio.localized-content.ts");
-const localizedDemos = require("../src/app/[locale]/(site)/studio/studio.localized-demos.ts");
-const { systemBlueprintDemo: englishDemo } = require("../src/app/[locale]/(site)/studio/studio.system-blueprint.ts");
-const { studioAiSetupNotesByLocale } = require("../src/app/[locale]/(site)/studio/studio-ai-workflow-steps.ts");
+const localizedContent = await import("../src/app/[locale]/(site)/studio/studio.localized-content.ts");
+const localizedDemos = await import("../src/app/[locale]/(site)/studio/studio.localized-demos.ts");
+const { systemBlueprintDemo: englishDemo } = await import("../src/app/[locale]/(site)/studio/studio.system-blueprint.ts");
+const { studioAiSetupNotesByLocale } = await import("../src/app/[locale]/(site)/studio/studio-ai-workflow-steps.ts");
 
 function flattenChecklistSteps(checklist) {
   const flattened = [];

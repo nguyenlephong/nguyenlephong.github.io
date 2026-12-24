@@ -1,18 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
+import { textFragment } from "../src/components/blog/text-fragment.ts";
 
-async function load() {
-  const source = await readFile("src/components/blog/text-fragment.ts", "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
-}
-
-test("a selected passage becomes a text fragment the browser can find", async () => {
-  const { textFragment } = await load();
+test("a selected passage becomes a text fragment the browser can find", () => {
   assert.equal(textFragment("too short", "x"), null, "tiny selections are not worth a link");
   assert.equal(
     textFragment("  Every flag doubles\n the combinations  ", ""),

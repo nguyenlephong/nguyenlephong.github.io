@@ -1,46 +1,12 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import { readArticleSource } from "./helpers/article-sources.mjs";
+import "./helpers/project-modules.mjs";
 
 async function readSources(paths) {
   return (await Promise.all(paths.map((path) => readFile(path, "utf8")))).join(
     "\n"
-  );
-}
-
-async function importTypeScript(source) {
-  const output = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  return import(
-    `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`
-  );
-}
-
-async function importAnalytics(source) {
-  const privacySource = await readFile("src/lib/posthog-privacy.ts", "utf8");
-  const privacyOutput = ts.transpileModule(privacySource, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  const privacyUrl = `data:text/javascript;base64,${Buffer.from(privacyOutput).toString("base64")}`;
-  const output = ts
-    .transpileModule(source, {
-      compilerOptions: {
-        module: ts.ModuleKind.ESNext,
-        target: ts.ScriptTarget.ES2022
-      }
-    })
-    .outputText.replaceAll("@/lib/posthog-privacy", privacyUrl);
-  return import(
-    `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`
   );
 }
 
@@ -77,7 +43,6 @@ test("posthog initialization uses the current sdk host contract", async () => {
 });
 
 test("analytics strips search data and clears stale page context before lazy bootstrap", async () => {
-  const analyticsSource = await readFile("src/lib/analytics.ts", "utf8");
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
   const originalNavigator = Object.getOwnPropertyDescriptor(
     globalThis,
@@ -99,7 +64,7 @@ test("analytics strips search data and clears stale page context before lazy boo
   });
 
   try {
-    const analytics = await importAnalytics(analyticsSource);
+    const analytics = await import("../src/lib/analytics.ts");
     analytics.registerPageContext({
       page_type: "blog_article",
       blog_slug: "stale-article",
@@ -198,8 +163,7 @@ test("analytics strips search data and clears stale page context before lazy boo
 });
 
 test("posthog before_send sanitizes SDK URL properties and keeps 404 strict", async () => {
-  const privacySource = await readFile("src/lib/posthog-privacy.ts", "utf8");
-  const privacy = await importTypeScript(privacySource);
+  const privacy = await import("../src/lib/posthog-privacy.ts");
   const locationProperties = {
     $current_url: "https://nguyenlephong.github.io/en/blog?q=secret#result",
     $pathname: "/en/blog?q=secret#result",
@@ -270,8 +234,7 @@ test("posthog before_send sanitizes SDK URL properties and keeps 404 strict", as
 });
 
 test("page exit reporting keeps the outgoing pathname exactly once", async (t) => {
-  const analyticsSource = await readFile("src/lib/analytics.ts", "utf8");
-  const analytics = await importAnalytics(analyticsSource);
+  const analytics = await import("../src/lib/analytics.ts");
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
   const originalNavigator = Object.getOwnPropertyDescriptor(
     globalThis,

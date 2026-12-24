@@ -1,44 +1,16 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import ts from 'typescript'
+import {
+  createInitialAppCheckStatus,
+  engagementWritesAllowed,
+  activateAppCheck,
+  failAppCheck,
+  parseAppCheckMode,
+} from '../src/lib/firebase/app-check-policy.ts'
+import { bootstrapAppCheckToken } from '../src/lib/firebase/app-check-bootstrap.ts'
 
-async function loadPolicyModule() {
-  const source = await readFile(
-    'src/lib/firebase/app-check-policy.ts',
-    'utf8',
-  )
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  })
-  return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-  )
-}
-
-async function loadBootstrapModule() {
-  const source = await readFile(
-    'src/lib/firebase/app-check-bootstrap.ts',
-    'utf8',
-  )
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  })
-  return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-  )
-}
-
-test('App Check status distinguishes optional absence from required failure', async () => {
-  const { createInitialAppCheckStatus, engagementWritesAllowed } =
-    await loadPolicyModule()
-
+test('App Check status distinguishes optional absence from required failure', () => {
   const optional = createInitialAppCheckStatus('optional', '')
   assert.deepEqual(optional, {
     mode: 'optional',
@@ -60,15 +32,7 @@ test('App Check status distinguishes optional absence from required failure', as
   assert.equal(engagementWritesAllowed(required), false)
 })
 
-test('required mode enables writes only after App Check becomes active', async () => {
-  const {
-    activateAppCheck,
-    createInitialAppCheckStatus,
-    engagementWritesAllowed,
-    failAppCheck,
-    parseAppCheckMode,
-  } = await loadPolicyModule()
-
+test('required mode enables writes only after App Check becomes active', () => {
   assert.equal(parseAppCheckMode('required'), 'required')
   assert.equal(parseAppCheckMode(undefined), 'optional')
   assert.equal(parseAppCheckMode('unexpected'), 'invalid')
@@ -94,12 +58,7 @@ test('required mode enables writes only after App Check becomes active', async (
   assert.equal(engagementWritesAllowed(failed), false)
 })
 
-test('optional mode exposes bootstrap failure while preserving legacy fail-soft writes', async () => {
-  const {
-    createInitialAppCheckStatus,
-    engagementWritesAllowed,
-    failAppCheck,
-  } = await loadPolicyModule()
+test('optional mode exposes bootstrap failure while preserving legacy fail-soft writes', () => {
   const failed = failAppCheck(
     createInitialAppCheckStatus('optional', 'public-site-key'),
   )
@@ -111,7 +70,6 @@ test('optional mode exposes bootstrap failure while preserving legacy fail-soft 
 })
 
 test('App Check becomes active only after initial token acquisition succeeds', async () => {
-  const { bootstrapAppCheckToken } = await loadBootstrapModule()
   const calls = []
   class Provider {
     constructor(siteKey) {

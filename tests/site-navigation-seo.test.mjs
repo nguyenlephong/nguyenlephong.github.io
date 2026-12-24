@@ -1,29 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
+import { readFileSync } from "node:fs";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-function resolveProjectModule(url) {
-  const basePath = fileURLToPath(url);
-  for (const extension of ["", ".ts", ".tsx", ".js", ".mjs"]) {
-    const candidate = basePath + extension;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveProjectModule(
-        new URL("../src/" + specifier.slice(2), import.meta.url)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    return nextResolve(specifier, context);
-  }
-});
+import "./helpers/project-modules.mjs";
 
 const SITE_URL = "https://nguyenlephong.github.io";
 const locales = ["en", "vi", "fr", "ja", "ko", "zh"];

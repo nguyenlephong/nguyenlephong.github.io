@@ -1,50 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
 import path from "node:path";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import "./helpers/project-modules.mjs";
 
 // The header language switcher must never send a reader to a route that the
 // target locale does not export (MEP review: fr/ja/ko/zh have no hub pages).
 process.env.CONTENT_BUILD_DATE ??= "2026-07-19";
-
-const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
-
-function resolveWithProjectExtensions(url) {
-  const basePath = fileURLToPath(url);
-  if (existsSync(basePath)) return url.href;
-  for (const extension of extensionCandidates) {
-    const candidate = `${basePath}${extension}`;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  for (const extension of extensionCandidates) {
-    const candidate = path.join(basePath, `index${extension}`);
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(`../src/${specifier.slice(2)}`, import.meta.url)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    if (
-      context.parentURL?.startsWith("file:") &&
-      (specifier.startsWith("./") || specifier.startsWith("../"))
-    ) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(specifier, context.parentURL)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    return nextResolve(specifier, context);
-  }
-});
 
 const [blogData, notesData, { localeSwitchPath }, { routing }, { collectionPagePath }] =
   await Promise.all([

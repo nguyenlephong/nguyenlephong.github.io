@@ -1,38 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { registerHooks } from "node:module";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-function resolveProjectModule(url) {
-  const basePath = fileURLToPath(url);
-  if (existsSync(basePath)) return url.href;
-  for (const extension of [".ts", ".tsx", ".js", ".mjs"]) {
-    const candidate = basePath + extension;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveProjectModule(
-        new URL("../src/" + specifier.slice(2), import.meta.url)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    if (
-      context.parentURL?.startsWith("file:") &&
-      (specifier.startsWith("./") || specifier.startsWith("../"))
-    ) {
-      const resolved = resolveProjectModule(new URL(specifier, context.parentURL));
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    return nextResolve(specifier, context);
-  }
-});
+import "./helpers/project-modules.mjs";
 
 const { rankRelated } = await import("../src/lib/content/related.ts");
 const { getRelatedPosts } = await import("../src/lib/blog/related.ts");

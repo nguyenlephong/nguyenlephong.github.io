@@ -1,16 +1,14 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
-
-async function importTypeScriptModule(path) {
-  const source = await readFile(path, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  const encoded = Buffer.from(outputText).toString("base64");
-  return import(`data:text/javascript;base64,${encoded}`);
-}
+import {
+  layoutConstellation,
+  VIEW,
+  layoutDust,
+  focusBox,
+  topStars,
+  clipTitle,
+  TITLE_COUNT
+} from "../src/components/blog/constellationLayout.ts";
 
 const STARS = [
   ["zeta", "ai", 12, "Zeta"],
@@ -20,10 +18,7 @@ const STARS = [
 ];
 const CATEGORIES = ["architecture", "culture", "ai"];
 
-test("constellation layout is deterministic, in bounds, and ignores input order", async () => {
-  const { layoutConstellation, VIEW } = await importTypeScriptModule(
-    "src/components/blog/constellationLayout.ts"
-  );
+test("constellation layout is deterministic, in bounds, and ignores input order", () => {
   const first = layoutConstellation(STARS, CATEGORIES);
   const second = layoutConstellation([...STARS].reverse(), CATEGORIES);
 
@@ -45,10 +40,7 @@ const MANY = Array.from({ length: 24 }, (_, i) => [
   `Post number ${i} with a fairly long title that needs clipping`
 ]);
 
-test("every star has a depth layer and same-category nearest neighbours", async () => {
-  const { layoutConstellation } = await importTypeScriptModule(
-    "src/components/blog/constellationLayout.ts"
-  );
+test("every star has a depth layer and same-category nearest neighbours", () => {
   const { points } = layoutConstellation(MANY, ["ai", "culture"]);
   const bySlug = new Map(points.map((p) => [p.slug, p]));
   const again = layoutConstellation([...MANY].reverse(), ["ai", "culture"]).points;
@@ -69,10 +61,7 @@ test("every star has a depth layer and same-category nearest neighbours", async 
   assert.equal(small.find((p) => p.slug === "zeta").near.length, 1);
 });
 
-test("dust, focus box, top stars and title clipping", async () => {
-  const { layoutConstellation, layoutDust, focusBox, topStars, clipTitle, VIEW, TITLE_COUNT } =
-    await importTypeScriptModule("src/components/blog/constellationLayout.ts");
-
+test("dust, focus box, top stars and title clipping", () => {
   const dust = layoutDust(120);
   assert.equal(dust.length, 120);
   assert.deepEqual(dust, layoutDust(120), "dust is deterministic");
