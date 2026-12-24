@@ -3,7 +3,7 @@
 
 LAYOUT_WITH_LEGEND()
 
-title C4 Component - Routing, Content, SEO, and OG Generation
+title C4 Component - Routing, Content, SEO, and Share Cards
 
 Container_Boundary(app, "Static Next.js App") {
   Component(root_page, "Root Redirect Page", "src/app/page.tsx", "Sends / to /en while keeping metadata for crawlers.")
@@ -18,14 +18,14 @@ Container_Boundary(app, "Static Next.js App") {
   Component(notes_loader, "Notes Loader", "src/lib/notes/data.ts", "Loads notes, promoted hub catalogs, topic metadata, and vi/en content-locale visibility rules.")
   Component(profile_data, "Profile Data", "src/content/*.ts", "Structured TypeScript data for profile, experience, projects, gallery, and social links.")
   Component(seo_helpers, "SEO Helpers", "src/app/seo.config.ts and src/lib/seo/*", "Separates route and authored-content locale, then builds canonical, hreflang, robots, description, JSON-LD, and OpenGraph identity.")
-  Component(og_routes, "OpenGraph Routes", "src/app/**/opengraph-image.tsx", "Creates social preview images with next/og ImageResponse.")
-  Component(og_scripts, "Locked Transactional OG Post-Build", "scripts/build-og.mjs, scripts/postbuild-og.mjs, scripts/lib/consumer-url-tokens.mjs, and scripts/lib/og-artifact-transaction.mjs", "Uses concrete Next metadata inventory, context-aware URL tokens plus AST-proven Flight payloads, bounded consumer spooling, byte-verified in-output transactions, and PID-owned recovery locking.")
+  Component(share_card, "Share Card Address", "src/lib/og/share-card.ts", "Turns a page title into the address of its share card.")
+  Component(share_cards_script, "Share Card Script", "scripts/share-cards.mjs", "Draws missing cards and checks that linked cards are live.")
 }
 
 ContainerDb(messages, "Locale Messages", "messages/*.json", "Translated UI copy.")
 ContainerDb(blog_json, "Blog JSON", "content/blog-data", "Canonical blog content and locale overrides.")
 ContainerDb(notes_json, "Notes JSON", "content/notes-data", "Canonical notes content and Vietnamese overrides.")
-ContainerDb(og_cache, "OG Cache", "public/og-cache", "Cached generated social-image PNGs.")
+System_Ext(media_host, "dom-pub Media Host", "Serves share cards, covers, and article pictures.")
 
 Rel(root_page, i18n, "Reads default locale")
 Rel(locale_layout, i18n, "Validates locale and provides translations")
@@ -46,10 +46,8 @@ Rel(blog_loader, content_io, "Uses shared read, overlay, and validation helpers"
 Rel(notes_loader, content_io, "Uses shared read, overlay, and validation helpers")
 Rel(content_io, blog_json, "Reads and validates canonical data")
 Rel(content_io, notes_json, "Reads and validates canonical data")
-Rel(og_routes, blog_loader, "Reads post/category data for social cards")
-Rel(og_routes, notes_loader, "Reads note data for social cards")
-Rel(og_routes, og_cache, "Reads and writes cached PNGs")
-Rel(og_scripts, og_routes, "Controls which OG routes build")
-Rel(og_scripts, og_cache, "Restores missing generated images")
+Rel(route_pages, share_card, "Links og:image and twitter:image")
+Rel(share_cards_script, share_card, "Uses the same address rule")
+Rel(share_cards_script, media_host, "Draws into its repository and checks it")
 
 @enduml

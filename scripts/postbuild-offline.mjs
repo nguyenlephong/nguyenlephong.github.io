@@ -23,8 +23,7 @@ export {
 const ROOT = process.cwd()
 const OUT_DIR = path.resolve(ROOT, 'out')
 const APP_VERSION_FILE = path.resolve(ROOT, 'app-version.json')
-const CDN_BACKED_EXPORT_PATHS = ['og', 'assets/blog', 'assets/notes', 'assets/photos']
-const BUILD_ONLY_EXPORT_PATHS = ['og-cache']
+const CDN_BACKED_EXPORT_PATHS = ['assets/blog', 'assets/notes', 'assets/photos']
 const DEFAULT_HTML_FILE_CONCURRENCY = 16
 // Bump when worker logic changes so every visitor gets a fresh cache generation.
 const SW_SCHEMA_VERSION = 2
@@ -33,7 +32,6 @@ const SW_SCHEMA_VERSION = 2
 const ESSENTIAL_SHELL_FILES = [
   'index.html',
   '404.html',
-  '_not-found.html',
   'favicon.ico',
   'icon.png',
   'apple-icon.png',
@@ -47,14 +45,6 @@ function localeShellFiles(locale) {
 async function removeCdnBackedExportAssets(outDir, artifactIndex) {
   await Promise.all(
     CDN_BACKED_EXPORT_PATHS.map((relativePath) => artifactIndex
-      ? artifactIndex.removeTree(relativePath)
-      : fs.rm(path.join(outDir, relativePath), { recursive: true, force: true })),
-  )
-}
-
-export async function pruneBuildOnlyExportAssets(outDir = OUT_DIR, artifactIndex = null) {
-  await Promise.all(
-    BUILD_ONLY_EXPORT_PATHS.map((relativePath) => artifactIndex
       ? artifactIndex.removeTree(relativePath)
       : fs.rm(path.join(outDir, relativePath), { recursive: true, force: true })),
   )
@@ -86,7 +76,6 @@ function isLocaleScoped(relativePath, locale) {
 
 function isLocaleOfflineFile(relativePath, locale) {
   if (!isLocaleScoped(relativePath, locale)) return false
-  if (relativePath.endsWith('opengraph-image.png')) return false
   return relativePath.endsWith('.html')
 }
 
@@ -261,10 +250,7 @@ export async function generateOfflineArtifacts({ outDir = OUT_DIR, artifactIndex
   if (path.resolve(index.root) !== path.resolve(outDir)) {
     throw new Error('[postbuild-offline] artifact index root does not match outDir')
   }
-  await Promise.all([
-    removeCdnBackedExportAssets(outDir, index),
-    pruneBuildOnlyExportAssets(outDir, index),
-  ])
+  await removeCdnBackedExportAssets(outDir, index)
   const relativeFiles = index.files()
   const [appVersion, remoteAssets, pageVersions, shell, localeShells] = await Promise.all([
     readAppVersion(),

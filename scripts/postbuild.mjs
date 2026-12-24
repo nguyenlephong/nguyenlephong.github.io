@@ -1,59 +1,20 @@
-#!/usr/bin/env node
+// What happens to out/ after next build; scripts/build.mjs runs it.
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import nextEnv from '@next/env'
 
 import { createArtifactIndex } from './lib/artifact-index.mjs'
 import { applyContentSecurityPolicy } from './lib/content-security-policy.mjs'
-import {
-  recoverStaleOgTransactions,
-  withPostbuildTransformLock,
-} from './lib/og-artifact-transaction.mjs'
 import { generateOfflineArtifacts } from './postbuild-offline.mjs'
-import { normalizeStaticOgArtifacts } from './postbuild-og.mjs'
 
-const OUT_DIR = path.resolve(process.env.OG_OUT_DIR ?? path.join(process.cwd(), 'out'))
-const NEXT_DIR = path.resolve(process.env.NEXT_BUILD_DIR ?? path.join(process.cwd(), '.next'))
-
-export async function runPostbuildTransforms({
-  acquireLock = true,
-  nextDir = NEXT_DIR,
-  outDir = OUT_DIR,
-} = {}) {
-  const transform = async () => {
-    try {
-      await fs.access(outDir)
-    } catch {
-      return { skipped: true }
-    }
-
-    await recoverStaleOgTransactions(outDir)
-    await gateAdsTxt(outDir)
-    const artifactIndex = await createArtifactIndex(outDir)
-    const og = await normalizeStaticOgArtifacts({
-      acquireLock: false,
-      outDir,
-      artifactIndex,
-      nextDir,
-      recoverTransactions: false,
-    })
-    // After OG (it rewrites flight data), before offline (it fingerprints final HTML).
-    const csp = await applyContentSecurityPolicy(artifactIndex, cspBuildOptions())
-    const offline = await generateOfflineArtifacts({ outDir, artifactIndex })
-
-    return {
-      skipped: false,
-      og,
-      csp,
-      offline,
-      inventory: artifactIndex.metrics(),
-    }
-  }
-
-  if (!acquireLock) return transform()
-  return withPostbuildTransformLock(outDir, transform)
+export async function runPostbuildTransforms(outDir) {
+  await gateAdsTxt(outDir)
+  const artifactIndex = await createArtifactIndex(outDir)
+  // Before offline, which fingerprints the final HTML.
+  const csp = await applyContentSecurityPolicy(artifactIndex, cspBuildOptions())
+  const offline = await generateOfflineArtifacts({ outDir, artifactIndex })
+  return { csp, offline, inventory: artifactIndex.metrics() }
 }
 
 // MEP-66: public/ads.txt is kept in the repo but ships only while AdSense is on,
@@ -85,17 +46,7 @@ function loadBuildEnv() {
   return { ...nextEnv.loadEnvConfig(process.cwd(), false, quiet).combinedEnv, ...process.env }
 }
 
-export function reportPostbuildResult(result, { outDir = OUT_DIR } = {}) {
-  if (result.skipped) {
-    console.warn(`[postbuild] skip: ${outDir} does not exist`)
-    return
-  }
-
-  console.log(
-    `[postbuild] normalized ${result.og.renamed.length} OG file(s), deduplicated ` +
-      `${result.og.deduplicated.length} file(s) / ${result.og.savedBytes} byte(s), rewrote ` +
-      `${result.og.updatedHtml} HTML and ${result.og.updatedText} text metadata file(s)`,
-  )
+export function reportPostbuildResult(result) {
   console.log(
     `[postbuild] CSP meta on ${result.csp.pages} page(s), at most ${result.csp.maxHashes} script hash(es) per page`,
   )
@@ -107,16 +58,4 @@ export function reportPostbuildResult(result, { outDir = OUT_DIR } = {}) {
     `[postbuild] artifact inventory walks=${result.inventory.walks} files=${result.inventory.files} ` +
     `diskReads=${result.inventory.diskReads} cacheHits=${result.inventory.cacheHits}`,
   )
-}
-
-async function main() {
-  const result = await runPostbuildTransforms()
-  reportPostbuildResult(result)
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
-    console.error('[postbuild] failed:', error)
-    process.exitCode = 1
-  })
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Guard for the profile-voice skill (AI/skills/profile-voice/SKILL.md).
-// Scans CV/profile copy in messages/*.json, the profile OG cards and the other profile source surfaces
+// Scans CV/profile copy in messages/*.json and the other profile source surfaces
 // for AI tells, em dashes, locale format slips and claims the evidence ledger contradicts.
 // Usage: node scripts/verify-profile-voice.mjs [--json]
 import { readFileSync } from 'node:fs'
@@ -26,8 +26,8 @@ const CLAIM_RULES = [
 
 const ALL_LOCALE_RULES = [EM_DASH_RULE, ...CLAIM_RULES]
 
-// The OG card has no room for a qualifier, so any 80M figure is out.
-const OG_RULES = [{ id: 'og-80m', re: /\b80\s?(M\b|million|triệu)/i, why: 'OG card: use the Zalo PC 18M+ MAU figure' }]
+// SEO titles are drawn on the share cards, which have no room for a qualifier, so any 80M figure is out.
+const SHARE_CARD_RULES = [{ id: 'og-80m', re: /\b80\s?(M\b|million|triệu)/i, why: 'share card: use the Zalo PC 18M+ MAU figure' }]
 
 // Profile surfaces outside messages/*.json: file -> rules on the raw text.
 const SOURCE_SURFACES = {
@@ -98,7 +98,7 @@ export function findViolations(messagesByLocale) {
       const scope = ns.split('.').reduce((node, part) => node?.[part], messages)
       if (!scope) continue
       for (const [key, text] of walk(scope, ns)) {
-        for (const rule of rules) {
+        for (const rule of ns === 'SEO' ? [...rules, ...SHARE_CARD_RULES] : rules) {
           const m = text.match(rule.re)
           if (m) out.push({ locale, key, rule: rule.id, match: m[0], why: rule.why })
         }
@@ -107,20 +107,6 @@ export function findViolations(messagesByLocale) {
           out.push({ locale, key, rule: 'bold-overuse', match: `${bolds} <b>`, why: `max ${MAX_BOLD_PER_STRING} bold spans` })
       }
     }
-  }
-  return out
-}
-
-// cardsByLocale: { en: PROFILE_OG_CONTENT, vi: PROFILE_OG_CONTENT_VI }
-export function findCardViolations(cardsByLocale) {
-  const out = []
-  for (const [locale, card] of Object.entries(cardsByLocale)) {
-    const rules = [...localeRules(locale), ...OG_RULES]
-    for (const [key, text] of walk(card, `og.${locale}`))
-      for (const rule of rules) {
-        const m = text.match(rule.re)
-        if (m) out.push({ locale, key, rule: rule.id, match: m[0], why: rule.why })
-      }
   }
   return out
 }
@@ -135,11 +121,6 @@ export function findSourceViolations(textByFile) {
         if (m) out.push({ locale: '-', key: `${file}:${i + 1}`, rule: rule.id, match: m[0], why: rule.why })
       }
   return out
-}
-
-export async function loadProfileOgCards() {
-  const { PROFILE_OG_CONTENT, PROFILE_OG_CONTENT_VI } = await import('../src/app/_og/profile-og.ts')
-  return { en: PROFILE_OG_CONTENT, vi: PROFILE_OG_CONTENT_VI }
 }
 
 export function loadSourceSurfaces() {
@@ -157,7 +138,6 @@ function loadMessages() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const violations = [
     ...findViolations(loadMessages()),
-    ...findCardViolations(await loadProfileOgCards()),
     ...findSourceViolations(loadSourceSurfaces()),
   ]
   if (process.argv.includes('--json')) console.log(JSON.stringify(violations, null, 2))

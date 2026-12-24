@@ -68,7 +68,7 @@ test('Pages workflow configures Pages without rewriting the composed Next config
 
 test('Pages workflow verifies the built out tree before uploading it', () => {
   const buildIndex = workflow.indexOf('run: npm run build')
-  const publicationReadinessIndex = workflow.indexOf('run: npm run verify:og-publication:live')
+  const shareImageIndex = workflow.indexOf('run: npm run cards:check')
   const verifyIndex = workflow.indexOf('run: npm run verify:artifact')
   const performanceIndex = workflow.indexOf('run: npm run verify:performance-artifact')
   const studioIndex = workflow.indexOf('run: npm run verify:studio-artifact')
@@ -77,9 +77,9 @@ test('Pages workflow verifies the built out tree before uploading it', () => {
   const uploadIndex = workflow.indexOf('uses: actions/upload-pages-artifact@')
 
   assert.ok(
-    publicationReadinessIndex >= 0 &&
-      publicationReadinessIndex < buildIndex &&
-      buildIndex < verifyIndex &&
+    buildIndex >= 0 &&
+      buildIndex < shareImageIndex &&
+      shareImageIndex < verifyIndex &&
       verifyIndex < performanceIndex &&
       performanceIndex < studioIndex &&
       studioIndex < runtimeBoundaryIndex &&
@@ -94,29 +94,10 @@ test('Pages workflow verifies the built out tree before uploading it', () => {
   assert.match(workflow, /cancel-in-progress: false/)
 })
 
-test('PR CI checks scheduled article images; Pages checks released ones once, before the build', () => {
-  assert.equal(pkg.scripts['verify:og-publication'], 'node scripts/verify-og-publication.mjs')
-  assert.equal(
-    pkg.scripts['verify:og-publication:live'],
-    'node scripts/verify-og-publication.mjs --live',
-  )
-  const readinessCommand = 'run: npm run verify:og-publication:live -- --include-scheduled'
-  assert.doesNotMatch(workflow, new RegExp(readinessCommand))
-  assert.match(ciWorkflow, new RegExp(readinessCommand))
-  assert.equal(
-    workflow.match(/run: npm run verify:og-publication:live\s*$/gm)?.length,
-    1,
-  )
-  assert.equal(
-    ciWorkflow.match(/run: npm run verify:og-publication:live -- --include-scheduled\s*$/gm)?.length,
-    1,
-  )
-  assert.doesNotMatch(workflow, /--remote-tree[^\n]*--include-scheduled/)
-  assert.doesNotMatch(ciWorkflow, /--remote-tree[^\n]*--include-scheduled/)
-  assert.doesNotMatch(workflow, /OG_PUBLICATION_GITHUB_TOKEN|github\.token/)
-  assert.doesNotMatch(ciWorkflow, /OG_PUBLICATION_GITHUB_TOKEN|github\.token/)
-  assert.doesNotMatch(ciWorkflow, /publish-og-assets|og:publish/)
-  assert.doesNotMatch(workflow, /publish-og-assets|og:publish/)
+test('PR CI checks the share images of scheduled articles; Pages checks released pages only', () => {
+  assert.equal(pkg.scripts['cards:check'], 'node scripts/share-cards.mjs --check')
+  assert.equal(ciWorkflow.match(/run: npm run cards:check -- --scheduled\s*$/gm)?.length, 1)
+  assert.equal(workflow.match(/run: npm run cards:check\s*$/gm)?.length, 1)
 })
 
 test('IndexNow runs on the daily schedule or by hand, not on every push', () => {
@@ -146,8 +127,8 @@ test('CI is read-only, never persists checkout credentials, and holds no secrets
 
 test('CI verifies Studio and offline behavior after its single complete artifact build', () => {
   const buildIndex = ciWorkflow.indexOf('run: npm run build')
-  const publicationReadinessIndex = ciWorkflow.indexOf(
-    'run: npm run verify:og-publication:live -- --include-scheduled',
+  const shareImageIndex = ciWorkflow.indexOf(
+    'run: npm run cards:check -- --scheduled',
   )
   const artifactIndex = ciWorkflow.indexOf('run: npm run verify:artifact')
   const performanceIndex = ciWorkflow.indexOf('run: npm run verify:performance-artifact')
@@ -155,33 +136,34 @@ test('CI verifies Studio and offline behavior after its single complete artifact
   const runtimeBoundaryIndex = ciWorkflow.indexOf('run: npm run verify:runtime-boundaries')
   const offlineIndex = ciWorkflow.indexOf('run: npm run verify:offline')
   assert.ok(
-    publicationReadinessIndex >= 0 &&
-      publicationReadinessIndex < buildIndex &&
-      buildIndex < artifactIndex &&
+    buildIndex >= 0 &&
+      buildIndex < shareImageIndex &&
+      shareImageIndex < artifactIndex &&
       artifactIndex < performanceIndex &&
       performanceIndex < studioIndex &&
       studioIndex < runtimeBoundaryIndex &&
       runtimeBoundaryIndex < offlineIndex,
   )
   assert.equal(ciWorkflow.match(/run: npm run build\s*$/gm)?.length, 1)
-  assert.doesNotMatch(ciWorkflow, /run: npm run build:fast\s*$/m)
   assert.equal(ciWorkflow.match(/run: npm run verify:performance-artifact\s*$/gm)?.length, 1)
   assert.equal(ciWorkflow.match(/run: npm run verify:studio-artifact\s*$/gm)?.length, 1)
   assert.equal(ciWorkflow.match(/run: npm run verify:runtime-boundaries\s*$/gm)?.length, 1)
   assert.equal(pkg.scripts['verify:performance-artifact'], 'node scripts/verify-performance-artifact.mjs')
   assert.equal(pkg.scripts['verify:studio-artifact'], 'node scripts/verify-studio-artifact.mjs')
   assert.equal(pkg.scripts['verify:runtime-boundaries'], 'node scripts/verify-runtime-boundaries.mjs')
-  assert.equal(pkg.scripts.build, 'node scripts/build-og.mjs --full')
-  assert.equal(pkg.scripts['build:fast'], 'node scripts/build-og.mjs --skip')
-  assert.doesNotMatch(pkg.scripts.quality, /npm run build:fast/)
+  assert.equal(pkg.scripts.build, 'node scripts/build.mjs')
   assert.match(ciWorkflow, /npx playwright install --with-deps chromium/)
 })
 
-test('CI and deploy workflows gate concurrent clean-cache development startup', () => {
+test('pull requests gate concurrent clean-cache development startup, which a deploy does not need', () => {
   assert.equal(pkg.scripts['verify:dev-concurrency'], 'node scripts/verify-dev-concurrency.mjs')
-  for (const currentWorkflow of [workflow, ciWorkflow]) {
-    assert.match(currentWorkflow, /run: npm run verify:dev-concurrency/)
-  }
+  assert.match(ciWorkflow, /run: npm run verify:dev-concurrency/)
+  assert.doesNotMatch(workflow, /verify:dev-concurrency/)
+})
+
+test('every CI job stops on its own instead of hanging for six hours', () => {
+  const jobs = ciWorkflow.match(/^    runs-on: /gm)
+  assert.equal(ciWorkflow.match(/^    timeout-minutes: \d+$/gm)?.length, jobs.length)
 })
 
 test('workflows use Node 24 action majors instead of deprecated Node 20 runtimes', () => {
@@ -189,7 +171,6 @@ test('workflows use Node 24 action majors instead of deprecated Node 20 runtimes
     assert.doesNotMatch(currentWorkflow, /uses: actions\/(?:checkout|setup-node)@v4/)
   }
 
-  assert.match(workflow, /uses: actions\/cache@v5/)
   assert.doesNotMatch(workflow, /uses: actions\/cache@v4/)
   assert.match(ciWorkflow, /uses: actions\/setup-java@v5/)
   assert.doesNotMatch(ciWorkflow, /uses: actions\/setup-java@v4/)

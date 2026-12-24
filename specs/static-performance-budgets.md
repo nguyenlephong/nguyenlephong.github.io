@@ -55,9 +55,9 @@ route-oriented measurements.
   have an explicit namespace allowlist.
 - Keep authored article HTML in a Server Component and localize its internal
   Blog, Notes, and Thoughts links during static rendering, including authored
-  FAQ fragments. The optional workflow-canvas component mounts only when the
-  exact marker exists, and its drawing implementation remains behind a second
-  dynamic import so an ordinary article does not request that runtime.
+  FAQ fragments. The diagram viewer and the step player mount only for an
+  article that has such a drawing, each behind its own dynamic import, so an
+  ordinary article requests neither.
 - Inventory every supported Next.js source module (`.js`, `.jsx`, `.ts`,
   `.tsx`, `.mjs`, and `.mts`) with the TypeScript AST. Provider-dependent
   `next-intl` hooks and locale-navigation imports must use direct named imports
@@ -103,40 +103,6 @@ route-oriented measurements.
   JavaScript reads. File sizes use metadata reads, and localized RSC bodies are
   checked sequentially outside the content cache, so the complete scope scan
   does not retain the full corpus in Node.js memory.
-- Discover Next.js route social images only from the concrete routes in
-  `.next/prerender-manifest.json`; a matching basename elsewhere in `out/` does
-  not establish ownership. Require one regular artifact form per declared
-  route, canonicalize Unicode and percent-encoded path segments, then group the
-  declared candidates by SHA-256 digest. A byte-identical group keeps
-  `/opengraph-image.png` when present; otherwise it keeps the shortest URL and
-  then the lexical winner.
-- Rewrite exact root-relative or same-origin aliases only as complete,
-  consumer-aware URL values: relevant HTML/HTM attributes, source-set
-  candidates, inline style attributes and style blocks parsed as CSS, JSON/Web
-  Manifest string values, structural RSC/TXT quoted values, and CSS `url(...)`
-  arguments. Source-set candidates support `x` and `w` descriptors and fail
-  closed on malformed descriptors without splitting commas inside `data:` URLs.
-  Preserve query, fragment, slash escaping, quote style, and surrounding source
-  formatting. JavaScript files, arbitrary HTML script bodies, CSS
-  strings/comments, ordinary prose,
-  protocol-relative values, external origins, and aliases embedded inside
-  non-HTTP values are excluded. The sole script-body exception is an AST-proven
-  `self.__next_f.push(...)` payload: decode only its JavaScript string literals,
-  apply the structural RSC/TXT rules, and re-encode only changed source spans.
-  An independent context-aware alias-absence proof must pass before pruning;
-  the artifact verifier independently resolves the same consumer contexts to
-  remaining local files.
-- Apply normalization writes, consumer rewrites, and duplicate removals through
-  an in-output same-filesystem transaction workspace created only after the
-  artifact inventory. Preflight the complete plan before the
-  first mutation, back up every changed file, journal state transitions, roll
-  back handled failures, and recover stale `applying` journals before building
-  the shared artifact inventory. Persist a manifest-bound committed route map
-  bound to the output directory identity before transaction commit so only a
-  same-tree second invocation can prove intentional pruning and remain
-  idempotent. Hold one output-scoped transform lock through OG and offline
-  generation. Run this transform before deriving the offline manifest so page
-  versions describe the final HTML.
 - Expose the official dependency-free Next.js analyzer as
   `npm run analyze`. Its output remains under the ignored
   `.next/diagnostics/analyze` directory.
@@ -342,103 +308,26 @@ KiB Gzip and 231.0 KiB Brotli snapshot.
 - **AC-SPB-034:** A type-only CSS import is reported as non-runtime and cannot
   satisfy a stylesheet's declared importer. Type-only non-CSS imports remain
   outside the stylesheet inventory.
-- **AC-SPB-035:** Byte-identical emitted OpenGraph/Twitter route images retain
-  one deterministic canonical artifact. Different digests and non-social PNGs
-  are preserved, and a second post-build run performs no further rewrite or
-  deletion.
-- **AC-SPB-036:** Duplicate route social images are removed only after every
-  HTML and RSC/text consumer has been rewritten and validated. The artifact
-  verifier fails on any remaining local social-image URL whose target is
-  missing.
-- **AC-SPB-037:** Offline manifest generation runs after social-image
-  canonicalization, remains sorted and unique, and hashes the final rewritten
-  HTML without owning a removed duplicate URL.
-- **AC-SPB-038:** Social-image candidates come only from valid concrete
-  `prerender-manifest.json` image routes. A missing, ambiguous, non-regular, or
-  inconsistent declared artifact fails before mutation, while a manual
-  lookalike PNG outside that inventory remains untouched.
-- **AC-SPB-039:** Canonicalization rewrites only exact root-relative or exact
-  same-origin Unicode/percent-normalized paths in HTML, HTM, RSC, TXT, JSON,
-  CSS, and Web Manifest files; it preserves query, fragment, and escaped-slash
-  form, does not use suffix matching, and never rewrites JavaScript or an
-  external origin.
-- **AC-SPB-040:** Normalization, consumer promotion, and prune failures restore
-  the byte-identical pre-run tree. A stale applying journal is recovered before
-  inventory creation, path collisions fail during preflight, and a committed
-  manifest-bound route map makes a second run a no-op.
-- **AC-SPB-041:** Consumer planning reads the supported corpus without adding it
-  to the shared content cache, spools only changed bodies into the in-output
-  transaction workspace, and retains a concurrency-bounded working set rather
-  than the complete HTML/RSC/TXT corpus.
-- **AC-SPB-042:** One PID/token-owned transform lock covers stale recovery,
-  inventory, OG commit, and offline derivation. A live owner is never displaced;
-  a dead owner can be retired safely. Committed route state is bound to the
-  output directory identity and invalidated before the official wrapper creates
-  a fresh export.
-- **AC-SPB-043:** The final preflight verifies expected byte length and SHA-256
-  for every existing write/removal immediately before `applying`. A failure in
-  `prepared` state performs no rollback mutation, and URL rewriting ignores
-  protocol-relative and non-HTTP schemes including `data:`, `urn:`, `mailto:`,
-  and `javascript:`.
-- **AC-SPB-044:** Social-image rewriting and missing-target verification operate
-  only on complete URL tokens appropriate to each consumer: HTML metadata/asset
-  attributes, source sets, inline style attributes and style blocks parsed as
-  CSS, JSON/Web Manifest string values, structural RSC/TXT quoted values, and
-  CSS `url(...)` arguments. Aliases embedded in arbitrary script text,
-  JSON/RSC strings whose complete value is non-HTTP or prose,
-  CSS strings/comments/data URLs, or larger path substrings remain byte-identical;
-  surrounding whitespace, quote style, query/fragment text, and escaped-slash
-  form are preserved.
-- **AC-SPB-045:** Inline Next Flight metadata is rewritten only inside an
-  AST-recognized `self.__next_f.push(...)` call. Its JavaScript string literals
-  are decoded, transformed with the structural Flight quoted-value contract,
-  and re-encoded through byte-local source spans; escaped Unicode and
-  query/fragment text remain valid. A recognized malformed payload fails before
-  mutation. Arbitrary inline scripts and external JavaScript
-  remain untouched, and post-build verification finds no removed alias in
-  visible metadata, RSC/TXT consumers, or recognized Flight payloads.
-- **AC-SPB-046:** If an `applying` transaction cannot complete rollback, its
-  journal, backups, and moved files remain in the reported in-output recovery
-  workspace. The next lock owner retries that rollback before inventory; a
-  repeated recovery failure remains fail-closed and preserves the workspace.
-- **AC-SPB-047:** Social-image aliases in CSS `url(...)` values inside HTML
-  `style` attributes and `<style>` bodies are rewritten and independently
-  verified. CSS strings, comments, and non-HTTP/data values remain byte-identical.
-- **AC-SPB-048:** `srcset` and `imagesrcset` parsing accepts comma-adjacent
-  candidates with valid positive `x` or `w` descriptors, treats commas inside a
-  `data:` URL as URL data, and aborts before mutation on malformed, duplicate,
-  or mixed descriptor forms.
-- **AC-SPB-049:** The official build wrapper acquires the output-scoped lock
-  before invalidating export detail or committed OG state and before deleting
-  the prior output. It holds that lock through Next export and the shared
-  postbuild pipeline, avoids nested acquisition for its owned postbuild call,
-  and releases it on build, postbuild, or preparation failure. Direct postbuild
-  invocation still acquires the same lock.
-- **AC-SPB-050:** Every HTML URL-bearing `content`, `href`, `src`, `srcset`,
-  `imagesrcset`, and `style` attribute is interpreted after decoding named
-  `quot`, `apos`, `amp`, `lt`, and `gt` references plus valid decimal and
-  hexadecimal numeric references. An unchanged semantic value remains
-  byte-identical; a changed value is re-encoded only within its original
-  double-quoted, single-quoted, or unquoted attribute context. Unknown or
-  malformed references intersecting a candidate URL fail before mutation.
-  Source-set density descriptors accept every finite positive HTML
-  valid-floating-point form, including exponent notation, while width remains
-  a positive integer; zero, negative, non-finite, malformed, and mixed
-  descriptor kinds fail closed in both transformation and verification.
-- **AC-SPB-051:** AC-SPB-050's enumerated entity set and unknown-reference
-  failure rule are superseded by the HTML parser contract. Before URL,
-  source-set, or CSS parsing, the complete raw attribute is decoded in HTML
-  attribute context by the direct build-only `entities` dependency, including
-  the full named-reference table, numeric replacement rules, multi-code-point
-  references, and legacy semicolon behavior. A reference that the HTML parser
-  does not decode remains literal rather than becoming an error. Unchanged
-  semantic attributes remain byte-identical; a changed attribute is encoded
-  for its original quote or unquoted context and must parse back to the
-  transformed decoded value. Density uses exactly
-  `(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?` before the `x` suffix and must
-  also be finite and greater than zero, so `1`, `1.0`, `.5`, `1e0`, and
-  `1.0e+2` are accepted while `1.`, `1.e2`, zero, negative, non-finite, and
-  mixed descriptor forms fail closed.
+- **AC-SPB-035:** **Removed**, like every criterion up to AC-SPB-051. They
+  described how the build merged duplicate social images. The build no longer
+  draws images: every page links one share card on the media host, and the
+  artifact verifier checks that link.
+- **AC-SPB-036:** **Removed.**
+- **AC-SPB-037:** **Removed.**
+- **AC-SPB-038:** **Removed.**
+- **AC-SPB-039:** **Removed.**
+- **AC-SPB-040:** **Removed.**
+- **AC-SPB-041:** **Removed.**
+- **AC-SPB-042:** **Removed.**
+- **AC-SPB-043:** **Removed.**
+- **AC-SPB-044:** **Removed.**
+- **AC-SPB-045:** **Removed.**
+- **AC-SPB-046:** **Removed.**
+- **AC-SPB-047:** **Removed.**
+- **AC-SPB-048:** **Removed.**
+- **AC-SPB-049:** **Removed.**
+- **AC-SPB-050:** **Removed.**
+- **AC-SPB-051:** **Removed.**
 - **AC-SPB-052:** The exact Home, Blog and Notes archive, representative Blog
   and Notes article, and Studio initial-JavaScript matrix reports and
   hard-gates Gzip as well as Brotli bytes. A missing or malformed Gzip ceiling
@@ -446,7 +335,7 @@ KiB Gzip and 231.0 KiB Brotli snapshot.
 - **AC-SPB-053:** The exact five-route HTML matrix reports raw, Gzip, and
   Brotli bytes and hard-gates Gzip. Authored article and FAQ internal links are
   localized in the static HTML, the article body is not a Client Component,
-  and workflow drawing code stays behind a marker-gated dynamic boundary.
+  and diagram code stays behind a marker-gated dynamic boundary.
 - **AC-SPB-054:** Every route in the exact ten-route public initial-CSS matrix
   reports raw, Gzip, and Brotli bytes and hard-gates Gzip, Brotli, and local
   stylesheet count. A missing or malformed Gzip ceiling invalidates the
@@ -480,16 +369,6 @@ KiB Gzip and 231.0 KiB Brotli snapshot.
   paths and fields, and missing or unexpected emitted matrix artifacts. Run
   source fixtures for static template and binary module specifiers plus
   unresolved identifier and function expressions.
-- Run social-image fixtures for authoritative inventory failure, Unicode and
-  escaped URLs, external-origin and substring exclusion, every supported
-  consumer extension, JavaScript exclusion, collision preflight, three injected
-  transaction phases, incomplete-rollback workspace preservation and retry,
-  prepared-state and digest drift, live/dead and whole-build lock behavior,
-  concurrent destructive-prepare exclusion, HTML CSS contexts, valid and
-  malformed source sets including exponent density forms, React-escaped and
-  numeric and full named HTML attribute entities, parser-equivalent legacy and
-  non-decoding reference behavior, fresh-output state isolation, bounded
-  planning memory, stale-journal recovery, and idempotence.
 - Run `npm run verify:performance-artifact` against the fixed-date production
   export.
 - Run `npm run analyze` when investigating a bundle regression; the interactive

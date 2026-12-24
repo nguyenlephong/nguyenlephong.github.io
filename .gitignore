@@ -17,10 +17,10 @@
 /coverage
 /output/pdf/
 
-# OG image build cache (populated/restored by CI)
-/public/og-cache/*.png
-/public/og/blog/*.png
-/public/og/notes/*.png
+# Held while a build runs (scripts/lib/build-lock.mjs)
+/.out.build.lock
+
+# Served by dom-pub
 /public/assets/blog/
 /public/assets/notes/
 /public/assets/photos/

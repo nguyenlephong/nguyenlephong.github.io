@@ -1,13 +1,10 @@
 /** Static segments that must never be shadowed by authored dynamic routes. */
 export const BLOG_RESERVED_CATEGORY_SEGMENTS = new Set([
-  'opengraph-image',
   'page',
   'series',
 ])
 
 export const BLOG_RESERVED_SERIES_SEGMENTS = new Set(['page'])
-
-export const BLOG_RESERVED_ARTICLE_SEGMENTS = new Set(['opengraph-image'])
 
 export const NOTES_RESERVED_ARTICLE_SEGMENTS = new Set(['page', 'topics'])
 

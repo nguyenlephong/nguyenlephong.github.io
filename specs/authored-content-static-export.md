@@ -13,14 +13,13 @@ an authored English version, so the exact allowlist for such redirects
 (`src/lib/blog/legacy-locale-fallbacks.ts`) is empty. The mechanism stays for a
 future locale mistake.
 
-The postbuild step also removes `out/og-cache`, which is an input cache for OG
-generation rather than a deployable asset. The unused `public/assets/full-bg.svg`
-asset is removed from the source and offline manifest policy.
+The unused `public/assets/full-bg.svg` asset is removed from the source and
+offline manifest policy.
 
 The canonical JSON corpus now lives under the repository-only `content/`
 directory. Next.js server modules and build scripts read it from disk and emit
 only the public contracts used by readers: static HTML/RSC, generated search
-indexes, sitemap entries, and declared OG media.
+indexes, sitemap entries, and links to share cards.
 
 ## Why
 
@@ -33,18 +32,14 @@ deployment cost without adding indexable content.
 The compatibility audit found no browser reader for the historical
 `/blog-data`, `/notes-data`, or `/thoughts-data` URLs. The only readers are the
 filesystem loaders under `src/lib/{blog,notes}`, content/schema tests,
-OG generators, and authoring scripts. Browser search uses the generated
+and authoring scripts. Browser search uses the generated
 `/search/blog.json` and `/search/notes.json` endpoints. Moving 848 source files
 (10,163,237 bytes, 9.692 MiB) out of `public/` removes them from every static
 export without changing those public reader contracts.
 
-Article OG publication is a separate cross-repository boundary. The publisher
-may prune only `.jpg` files under the exact managed `icdn/og/blogs` and
-`icdn/og/notes` namespaces when the slug is still present in the source index
-and its canonical lifecycle state is explicitly `status: "draft"`. Scheduled
-entries remain reserved even before `CONTENT_BUILD_DATE`; unknown names,
-removed-source names, manual media, and other extensions are unowned and must
-remain untouched.
+Share cards and article covers live in the `dom-pub` repository. The site links
+them and never deletes them; see "Share cards" in
+`docs/technical-specification.md`.
 
 ## Acceptance criteria
 
@@ -54,85 +49,30 @@ remain untouched.
 4. Selecting an authored locale keeps the current article URL.
 5. Selecting an unavailable locale opens that locale's blog or notes collection.
 6. The existing `locale_change` analytics event remains wired.
-7. `out/og-cache` is removed before the offline manifest and deployment artifact
-   are finalized.
+7. **Removed.** The build no longer has an image cache.
 8. The artifact verifier and pagination/offline checks pass on a production
    export.
 9. CI warns at 75% of the rebased 20,000-file/600 MiB budget and fails before
    the artifact can return to its previous size.
 10. No raw corpus directory, raw-corpus browser URL, or unpublished article
     metadata/route may be present in `out/`.
-11. Generated search JSON, HTML/RSC, sitemap, and article OG URL behavior remain
+11. Generated search JSON, HTML/RSC, sitemap, and article cover URLs remain
     available after the source move.
-12. OG stale-asset pruning is opt-in, reports exact candidates and the previous
-    `dom-pub` HEAD, enforces count and percentage caps, and rolls the complete
-    local tree back after a partial failure.
-13. **Superseded by AC 16 and AC 17.** A future asset pruned today is generated
-    and publishable again when its release date becomes current.
+12. **Removed.** No tool deletes files from `dom-pub`.
+13. **Superseded by AC 16.**
 14. Blog and Notes slugs are globally unique across published, scheduled, and
     draft canonical entries. Localized indexes may only reuse slugs from their
     own canonical surface, and the build fails before Next.js starts otherwise.
 15. A compatibility locale route requires an exact allowlist entry, a published
     authored target, `noindex`, canonical and meta-refresh agreement, no Article
     JSON-LD, and exclusion from sitemap and hreflang output.
-16. A scheduled asset must pass public live-response readiness before build and
-    is never a prune candidate.
-17. A canonical draft is the only lifecycle state eligible for explicit prune;
-    after its lifecycle changes to released, it can be generated and published
-    again through the normal reviewed flow.
-
-## OG prune operation
-
-Inventory first against a clean local `dom-pub` checkout:
-
-```bash
-CONTENT_BUILD_DATE=2026-07-19 node scripts/publish-og-assets.mjs \
-  --surface blog --dom-pub ../dom-pub --missing-only --prune-stale --dry-run
-```
-
-Apply only after reviewing every reported key:
-
-```bash
-CONTENT_BUILD_DATE=2026-07-19 node scripts/publish-og-assets.mjs \
-  --surface blog --dom-pub ../dom-pub --missing-only --prune-stale --apply-prune
-```
-
-The operation mutates the clean local checkout transactionally but does not
-commit, push, or update the remote `dom-pub` ref. The site deployment workflow
-has read-only contents permission and no cross-repository write credential, so
-an operator must review the resulting diff, commit it in `dom-pub`, and push it
-separately. The reported previous HEAD is the rollback evidence for that review.
-
-Scheduled publication uses the opposite order: generate the ignored local PNG
-source with `CONTENT_BUILD_DATE` set to the entry's effective release date,
-publish and review its JPEG in `dom-pub`, then open or merge the site change.
-PR CI runs:
-
-```bash
-npm run verify:og-publication:live -- --include-scheduled
-```
-
-before the static build. This reservation makes the JPEG publicly reachable at
-its guessable CDN key before the article is linked or exported. The trade-off is
-intentional: it prevents the daily release build from failing after the content
-date becomes current. The verifier requests bytes zero through three and uses
-a BYOB reader in the supported Node 24+ runtime to retain and inspect no more
-than four decoded body bytes before cancelling the stream. This is not a
-four-byte network-transfer guarantee: when a CDN ignores `Range` and returns
-`200`, additional bytes can reach the socket or Undici buffers before
-cancellation. A declared `200` `Content-Length` must be a safe integer no larger
-than 5 MiB; an absent length remains compatible with chunked CDN responses. It
-receives no cross-repository write credential. Missing responses, redirects,
-non-BYOB bodies, wrong MIME types, invalid JPEG signatures, timeouts, and
-exhausted retries fail closed. Pages runs the same check without
-`--include-scheduled`, once before its build, so only released article assets
-must be publicly valid to deploy. Remote-tree mode remains available to an operator for repository
-inventory, but it is not a CI or release-readiness gate.
+16. The cards and cover of a scheduled article are live before its content
+    change is merged (`npm run cards:check -- --scheduled` in PR CI).
+17. **Removed** with AC 12.
 
 ## Non-goals
 
 - Automatically committing or pushing changes to `dom-pub`.
-- Deleting unknown/manual media or removed-content assets that cannot be proven
-  to belong to the current managed source index.
+- Deleting media from `dom-pub`.
 - Enabling experimental Next.js prefetch or segment-output behavior.
 - Changing sitemap coverage for authored content.

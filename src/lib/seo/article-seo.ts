@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/routing'
 import type { EditorialMetadata, Faq } from '@/lib/content/types'
 import { buildArticleDescription } from '@/lib/seo/article-description'
 import { htmlToPlainText } from '@/lib/seo/html-text'
+import { shareCard } from '@/lib/og/share-card'
 import { canonicalFor, localeAlternates, ogLocaleFor } from '@/lib/seo/locale'
 
 /** Metadata and JSON-LD that blog posts and notes share. Each page keeps its own article schema. */
@@ -22,7 +23,6 @@ interface ArticleMetadataInput {
   canonicalLocale: Locale
   contentLocales: readonly Locale[]
   hasLocalizedContent: boolean
-  imageUrl: string
   /** Author profile URLs for Open Graph. */
   authors?: string[]
 }
@@ -33,13 +33,13 @@ export function buildArticleMetadata({
   canonicalLocale,
   contentLocales,
   hasLocalizedContent,
-  imageUrl,
   authors,
 }: ArticleMetadataInput): Metadata {
   const title = article.seoTitle ?? article.title
   const description =
     article.seoDescription ?? buildArticleDescription(article.summary || article.html)
   const canonical = canonicalFor(canonicalLocale, path)
+  const card = shareCard(canonicalLocale, path, article.title)
 
   return {
     title: { absolute: title },
@@ -63,7 +63,7 @@ export function buildArticleMetadata({
       ...(article.updated ? { modifiedTime: article.updated } : {}),
       ...(authors ? { authors } : {}),
       tags: article.tags,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
+      images: [card],
     },
     twitter: {
       card: 'summary_large_image',
@@ -71,7 +71,7 @@ export function buildArticleMetadata({
       description,
       site: SITE.twitter,
       creator: SITE.twitter,
-      images: [imageUrl],
+      images: [card],
     },
   }
 }

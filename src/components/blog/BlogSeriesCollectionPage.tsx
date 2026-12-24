@@ -8,7 +8,7 @@ import {
   getPostsBySeries,
   listBlogSeriesPageLocales,
 } from '@/lib/blog/data'
-import { blogPostOgImageUrl } from '@/lib/og/static-images'
+import { blogPostCoverUrl } from '@/lib/og/article-cover'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import {
@@ -70,7 +70,6 @@ export async function blogSeriesMetadata(
     path,
     title,
     description,
-    section: 'blog',
   })
 }
 
@@ -123,7 +122,7 @@ export default async function BlogSeriesCollectionPage({
           resolvedLocale,
           `/blog/${post.category}/${post.slug}`,
         ),
-        image: blogPostOgImageUrl(post.slug),
+        image: blogPostCoverUrl(post.slug),
         datePublished: post.date,
         position: pageData.startIndex + index + 1,
       })),

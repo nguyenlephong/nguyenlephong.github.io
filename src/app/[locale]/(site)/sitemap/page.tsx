@@ -28,7 +28,7 @@ import { feedLocales, feedPath } from '@/lib/seo/content-feeds'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
 import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { canonicalFor } from '@/lib/seo/locale'
-import { sectionOgImages } from '@/lib/seo/section-og-image'
+import { shareCard } from '@/lib/og/share-card'
 import {
   SITE_INDEX_PATH,
   archivePageNumbers,
@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locales: routing.locales,
     title: t('metaTitle'),
     description: t('metaDescription'),
-    // A site-wide page shares the locale's profile card (MEP-64).
-    images: sectionOgImages('/[locale]/(site)', { locale }, home('title')),
+    // A site-wide page shares the home card.
+    images: [shareCard(locale, '/', home('title'))],
   })
 }
 

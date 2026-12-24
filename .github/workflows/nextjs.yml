@@ -44,29 +44,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Cache generated OpenGraph images
-        uses: actions/cache@v5
-        with:
-          path: public/og-cache
-          key: og-images-v2-${{ hashFiles('content/blog-data/**/*.json', 'content/notes-data/**/*.json', 'scripts/generate-static-og.mjs', 'src/app/**/*opengraph*', 'src/app/_og/**') }}
-          restore-keys: |
-            og-images-v2-
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
       - name: Run source quality gates
         run: npm run check
 
-      # Released articles only: PR CI already checks scheduled ones, and one of those must not block a deploy.
-      - name: Verify live article OG responses
-        run: npm run verify:og-publication:live
-
-      - name: Verify concurrent development first hits
-        run: npm run verify:dev-concurrency
-
       - name: Build production static export
         run: npm run build
+
+      # Released pages only: PR CI already checks scheduled articles, and one of those must not block a deploy.
+      - name: Verify live share images
+        run: npm run cards:check
 
       # Search Console stopped re-reading /sitemap.xml; the same file under a new URL gets fetched fresh.
       - name: Publish sitemap alias

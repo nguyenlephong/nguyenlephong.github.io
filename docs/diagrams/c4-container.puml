@@ -10,12 +10,13 @@ Person(owner, "Site Owner", "Maintains content, code, and deployment configurati
 
 System_Boundary(system, "nguyenlephong.github.io") {
   Container(static_app, "Static Next.js App", "Next.js 16, React 19, TypeScript", "Pre-rendered localized pages, route metadata, JSON-LD, static assets, and hydrated client widgets.")
-  ContainerDb(content_files, "Repository Content Files", "TypeScript modules and JSON files", "Profile data, blog posts, notes, translated messages, gallery media references, and cached OG images.")
+  ContainerDb(content_files, "Repository Content Files", "TypeScript modules and JSON files", "Profile data, blog posts, notes, translated messages, and gallery media references.")
   Container(client_widgets, "Client Enhancements", "React client components", "Theme/font/background preferences, explorers, reader tools, route progress, analytics emitters, and engagement UI.")
-  Container(og_pipeline, "OpenGraph Build Pipeline", "Next ImageResponse and Node scripts", "Generates social images, caches PNGs, renames extensionless image routes, and rewrites exported HTML.")
+  Container(share_cards, "Share Card Script", "Playwright and sharp", "Draws the pictures shown next to shared links and checks that they are live.")
 }
 
 System_Ext(github_pages, "GitHub Pages", "Static hosting for the exported out directory.")
+System_Ext(media_host, "dom-pub Media Host", "GitHub Pages site for pictures and share cards.")
 System_Ext(github_actions, "GitHub Actions", "CI and deployment runner.")
 System_Ext(firebase, "Firebase Firestore", "postStats collection for views, shares, and reactions.")
 System_Ext(posthog, "PostHog", "Analytics event collection.")
@@ -25,8 +26,8 @@ Rel(owner, content_files, "Edits content and code", "Git")
 Rel(github_actions, content_files, "Checks out repository")
 Rel(github_actions, static_app, "Runs typecheck, lint, tests, and static build", "Node 24 / npm")
 Rel(static_app, content_files, "Reads content at build time", "Node fs + Zod")
-Rel(static_app, og_pipeline, "Invokes OG image routes during build", "Next build")
-Rel(og_pipeline, content_files, "Reads indexes and writes public/og-cache", "Node fs")
+Rel(share_cards, static_app, "Reads the titles and card addresses of the built pages", "Node fs")
+Rel(share_cards, media_host, "Draws into its repository, checks live files", "Git, HTTPS")
 Rel(github_actions, github_pages, "Publishes out directory", "GitHub Pages deploy")
 Rel(visitor, github_pages, "Loads static files", "HTTPS")
 Rel(github_pages, static_app, "Serves generated files")

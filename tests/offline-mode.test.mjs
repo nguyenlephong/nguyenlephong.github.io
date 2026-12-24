@@ -6,7 +6,6 @@ import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
 test("offline mode wires bounded cache warming and owned-route fallbacks", async () => {
   const [
     packageJson,
-    buildScript,
     offlineScript,
     offlineVerifyScript,
     manifestRoute,
@@ -22,7 +21,6 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
     viMessages
   ] = await Promise.all([
     readFile("package.json", "utf8"),
-    readFile("scripts/build-og.mjs", "utf8"),
     readOfflineBuildSource(),
     readFile("scripts/verify-offline.mjs", "utf8"),
     readFile("src/app/manifest.ts", "utf8"),
@@ -48,8 +46,6 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
     "if (url.origin === self.location.origin)"
   );
 
-  assert.match(buildScript, /runPostbuildTransforms\(\{/);
-  assert.match(buildScript, /acquireLock: false/);
   assert.equal(
     pkg.scripts["verify:offline"],
     "node scripts/verify-offline.mjs"

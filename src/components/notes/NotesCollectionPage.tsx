@@ -22,8 +22,8 @@ import {
 } from '@/lib/notes/data'
 import { FALLBACK_TOPIC_COLOR } from '@/lib/notes/urls'
 import { popularTags } from '@/lib/blog/article-header'
-import { noteOgImageUrl } from '@/lib/og/static-images'
-import { sectionOgImages } from '@/lib/seo/section-og-image'
+import { noteCoverUrl } from '@/lib/og/article-cover'
+import { shareCard } from '@/lib/og/share-card'
 import ContentHubPageTracker from '@/components/analytics/ContentHubPageTracker'
 import ContinueReading from '@/components/article/ContinueReading'
 import HubCatalog from '@/components/content/HubCatalog'
@@ -75,7 +75,7 @@ export async function notesCollectionMetadata(
     locales: listNotesArchiveLocales(page),
     title,
     description,
-    images: sectionOgImages('/[locale]/(site)/notes', { locale }, seoT('title')),
+    images: [shareCard(locale, path, seoT('title'))],
   })
 
   return {
@@ -147,7 +147,7 @@ export default async function NotesCollectionPage({
           '@type': 'Article',
           headline: note.title,
           url: canonicalFor(archiveLocale, `/notes/${note.slug}`),
-          image: noteOgImageUrl(note.slug),
+          image: noteCoverUrl(note.slug),
           datePublished: note.date,
         },
       })),

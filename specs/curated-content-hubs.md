@@ -45,7 +45,7 @@ The exact public route shapes are:
 root route. Invalid values, `/page/1`, unknown catalog IDs, and page numbers
 beyond the collection total return not found. Reserved route segments prevent
 authored categories, series, topics, or article slugs from shadowing static
-routes such as `page`, `series`, `topics`, and `opengraph-image`.
+routes such as `page`, `series`, and `topics`.
 
 ## Fixed-date catalogs and route count
 

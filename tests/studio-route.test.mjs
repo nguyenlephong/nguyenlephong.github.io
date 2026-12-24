@@ -13,7 +13,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   for (const file of [
     "page.tsx",
     "[module]/page.tsx",
-    "opengraph-image.tsx",
     "StudioPageFrame.tsx",
     "StudioStaticOverview.tsx",
     "StudioModuleArticle.tsx",
@@ -116,9 +115,8 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   assert.match(page, /"@type":\s*"CollectionPage"/);
   assert.match(page, /hasPart:/);
   assert.match(page, /getStudioStaticModuleHref/);
-  // MEP-64: Studio's own card, attached with a localized alt through the static-page policy.
+  // The static-page policy attaches the share card.
   assert.match(page, /buildStaticPageMetadata\(/);
-  assert.doesNotMatch(page, /opengraph-image\.png/);
   assert.doesNotMatch(page, /"@type":\s*"HowTo"/);
   assert.doesNotMatch(page, /"@type":\s*"TechArticle"/);
   assert.match(page, /<StudioStaticOverview locale=\{locale\} \/>/);

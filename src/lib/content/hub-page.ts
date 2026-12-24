@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/routing'
 import { pageCount } from '@/lib/content/pagination'
 import { CONTENT_HUB_LOCALES, type ContentHubLocale } from '@/lib/content/route-contract'
 import { buildListingMetadata } from '@/lib/seo/listing-metadata'
-import { sectionOgImages } from '@/lib/seo/section-og-image'
+import { shareCard } from '@/lib/og/share-card'
 
 interface ContentHubRoute<Locale extends string, HubId extends string> {
   hubId: HubId
@@ -129,19 +129,12 @@ export function createHubInventory<Key extends string>(
   }
 }
 
-// A hub shares its section's card: series hubs the blog card, topic hubs the notes card (MEP-64).
-const HUB_OG_SEGMENT = {
-  blog: '/[locale]/(site)/blog',
-  notes: '/[locale]/(site)/notes',
-} as const
-
 interface ContentHubMetadataOptions {
   locale: string
   availableLocales: readonly Locale[]
   path: string
   title: string
   description: string
-  section: keyof typeof HUB_OG_SEGMENT
 }
 
 export function buildContentHubMetadata({
@@ -150,7 +143,6 @@ export function buildContentHubMetadata({
   path,
   title,
   description,
-  section,
 }: ContentHubMetadataOptions): Metadata {
   return buildListingMetadata({
     locale,
@@ -158,7 +150,7 @@ export function buildContentHubMetadata({
     locales: availableLocales,
     title,
     description,
-    images: sectionOgImages(HUB_OG_SEGMENT[section], { locale }, title),
+    images: [shareCard(locale, path, title)],
   })
 }
 

@@ -264,14 +264,11 @@ test("experience data is one reverse-chronological role list that every locale c
 });
 
 test("launch evidence is accessible, tracked, and reflected in structured profile data", async () => {
-  const [component, analytics, schema, rootOg, localizedOg, sharedOg] =
+  const [component, analytics, schema] =
     await Promise.all([
       read("src/components/cv/Experience.tsx"),
       read("src/lib/analytics.ts"),
-      read("src/lib/seo/profile-schema.ts"),
-      read("src/app/opengraph-image.tsx"),
-      read("src/app/[locale]/(site)/opengraph-image.tsx"),
-      read("src/app/_og/profile-og.ts")
+      read("src/lib/seo/profile-schema.ts")
     ]);
 
   assert.match(component, /role\.evidence/);
@@ -312,9 +309,6 @@ test("launch evidence is accessible, tracked, and reflected in structured profil
   assert.match(schema, /name: 'Zalo',/);
   assert.match(schema, /name: 'VNG Corporation'/);
   assert.doesNotMatch(schema, /worksFor:[\s\S]{0,120}NDSVN JSC/);
-  assert.match(rootOg, /PROFILE_OG_CONTENT/);
-  assert.match(localizedOg, /PROFILE_OG_CONTENT/);
-  assert.match(sharedOg, /title: 'Lead Software Engineer · Zalo PC'/);
 });
 
 test("hero leads with both the Zalo PC role and the BonBon co-founder role", async () => {

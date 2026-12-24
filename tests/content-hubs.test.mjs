@@ -253,8 +253,7 @@ test("one page-aware hub inventory prevents asymmetric 404 alternates", () => {
       availableLocales: pageTwo.locales,
       path: "/blog/series/boundary/page/2",
       title: "Boundary page",
-      description: "A page-aware locale boundary.",
-      section: "blog"
+      description: "A page-aware locale boundary."
     });
     // MEP-65: page 2+ lists different posts per locale, so it declares no hreflang at all.
     assert.equal(metadata.alternates.languages, undefined);
@@ -268,17 +267,16 @@ test("one page-aware hub inventory prevents asymmetric 404 alternates", () => {
       availableLocales: pageTwo.locales,
       path: "/blog/series/boundary",
       title: "Boundary",
-      description: "A page-aware locale boundary.",
-      section: "blog"
+      description: "A page-aware locale boundary."
     });
     assert.deepEqual(Object.keys(pageOne.alternates.languages).sort(), [
       locale,
       "x-default"
     ]);
-    // MEP-64: a series hub shares the blog card, with its own title as the alt.
+    // A hub has its own share card, with its title drawn on it and as the alt.
     assert.match(
       metadata.openGraph.images[0].url,
-      new RegExp(`^https://nguyenlephong\\.github\\.io/${locale}/blog/opengraph-image-[a-z0-9]{6}$`)
+      new RegExp(`/og/cards/${locale}/blog-series-boundary-[0-9a-f]{8}\\.jpg$`)
     );
     assert.equal(metadata.openGraph.images[0].alt, "Boundary page");
   }
@@ -472,14 +470,6 @@ test("editorial metadata remains optional and route collisions fail schema valid
     }).success,
     false
   );
-  assert.equal(
-    blogSchemas.blogIndexSchema.safeParse({
-      series: [series],
-      categories: [category],
-      posts: [{ ...post, slug: "opengraph-image" }]
-    }).success,
-    false
-  );
 
   const topic = {
     id: "thoughts",
@@ -649,7 +639,7 @@ test("hub implementation stays static-first and reviewedAt never becomes dateMod
   assert.match(sharedContract, /'@type': 'CollectionPage'/);
   assert.match(sharedContract, /'@type': 'ItemList'/);
   assert.match(sharedContract, /'@type': 'BreadcrumbList'/);
-  assert.match(sharedContract, /sectionOgImages\(HUB_OG_SEGMENT\[section\]/);
+  assert.match(sharedContract, /images: \[shareCard\(locale, path, title\)\]/);
   assert.match(collectionSources, /buildContentHubMetadata/);
   assert.match(collectionSources, /buildContentHubStructuredData/);
   assert.match(collectionSources, /pageData\.startIndex \+ index \+ 1/);

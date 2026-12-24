@@ -52,13 +52,13 @@ The locale prefix is always present in public URLs.
 
 | Area                    | Technology                                | How it is used                                                                                           |
 |-------------------------|-------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| Application framework   | Next.js 16 App Router                     | Static export, localized routes, metadata generation, OpenGraph image routes.                            |
+| Application framework   | Next.js 16 App Router                     | Static export, localized routes, metadata generation.                                                    |
 | UI runtime              | React 19                                  | Server components for page assembly, client components for interaction.                                  |
 | Language                | TypeScript 5                              | Strict typing, app components, data contracts, scripts.                                                  |
 | Internationalization    | `next-intl`                               | Locale routing, translated messages, locale-aware links and metadata.                                    |
 | Content validation      | Zod                                       | Build-time validation for canonical blog and notes JSON files.                                           |
 | SEO structured data     | `schema-dts` and manual JSON-LD           | Person, WebSite, Blog, BlogPosting, Article, BreadcrumbList, FAQPage, ImageGallery, ItemList.            |
-| Social images           | `next/og`, `ImageResponse`, Node scripts  | Generates and caches OpenGraph images for profile, blog, notes, apps, and gallery pages.                 |
+| Social images           | Playwright, `sharp`, `scripts/share-cards.mjs` | Draws share cards into the `dom-pub` media repository; the site links them.                         |
 | Styling                 | Global CSS, CSS variables, `next/font`    | Theme system, reading backgrounds, responsive layout, typography.                                        |
 | Motion                  | CSS transitions, `useReducedMotion`       | No `LazyMotion` provider; CV sections use the local `useReducedMotion` hook; GSAP loads lazily.         |
 | Icons                   | `react-icons`                             | Navigation, cards, controls, app visuals.                                                                |
@@ -109,14 +109,13 @@ It must either be built ahead of time or handled by client-side JavaScript.
 | `src/lib/seo`          | Canonical and hreflang rules, article and listing head tags, JSON-LD builders.              |
 | `src/lib/engagement`   | Provider-neutral counter domain, repository port, id bounding, and Firebase adapter.        |
 | `src/lib/firebase`     | Lazy compatibility facade, client-only Firebase initialization, and App Check bootstrap.    |
-| `src/lib/og`           | OpenGraph image cache and build-target filtering.                                           |
+| `src/lib/og`           | Addresses of the share cards and article covers.                                            |
 | `messages`             | Locale message files for UI copy.                                                           |
 | `content/blog-data`    | Build-only canonical blog metadata/posts and locale overrides.                              |
 | `content/notes-data`   | Build-only canonical notes metadata/posts and Vietnamese overrides.                         |
 | `content/thoughts-data` | Authored thought notes, kept as source content; no route or component reads them.           |
-| `public/og-cache`      | Cached generated OpenGraph PNGs.                                                            |
-| `scripts`              | Build helpers for OG generation, post-build rewriting, artifact verification, favicon generation. |
-| `tests`                | Node test-runner tests for schemas, route/UI contracts, privacy rules, and OG targeting.    |
+| `scripts`              | Build, share cards, post-build rewriting, artifact verification, favicon generation. |
+| `tests`                | Node test-runner tests for schemas, route/UI contracts, privacy rules, and share cards.    |
 | `.github/workflows`    | CI and GitHub Pages deployment workflows.                                                   |
 
 ## 6. Routing and Page Behavior
@@ -219,8 +218,8 @@ Important behavior:
   they are not inferred from tags or dates.
 - `posts/<slug>.json` holds the full HTML article body.
 - `BlogContent` keeps that body in a Server Component and localizes authored
-  Blog, Notes, Thoughts, and FAQ links in the exported HTML. Workflow-canvas
-  drawing code is loaded through a marker-gated dynamic client boundary.
+  Blog, Notes, Thoughts, and FAQ links in the exported HTML. Diagram
+  code is loaded through a marker-gated dynamic client boundary.
 - `src/lib/blog/data.ts` overlays translated fields on top of canonical entries.
 - Missing translated fields fall back to English instead of creating blank cards
   or missing metadata.
@@ -339,7 +338,7 @@ SEO is a first-class part of the app.
 | Structured data        | Layout and page files               | Person, WebSite, Blog, BlogPosting, Article, FAQPage, BreadcrumbList, ImageGallery, ItemList. |
 | Sitemap                | `src/app/sitemap.ts`                | Locale-aware static route, blog, and notes URL generation.                                    |
 | Robots                 | `src/app/robots.ts`                 | Allows public and removed routes to be crawled while retaining `/private` and `/api` blocks.                 |
-| OpenGraph image routes | `src/app/**/opengraph-image.tsx`    | Dynamic social images rendered during static export.                                          |
+| Share cards            | `src/lib/og/share-card.ts`          | One `og:image` and `twitter:image` per page, linked from the media host.                      |
 | Artifact SEO verifier  | `scripts/verify-static-artifact.mjs`| Checks exported sitemap URLs, canonicals, titles, descriptions, language metadata, and robots. |
 
 About, Apps, Gallery, and the four Studio pages use
@@ -411,103 +410,47 @@ npm run build
 That runs:
 
 ```bash
-node scripts/build-og.mjs --full
+node scripts/build.mjs
 ```
 
 The flow:
 
-1. `scripts/build-og.mjs` sets OG-related environment flags.
-2. `next build --turbopack` performs a static export.
-3. OpenGraph routes generate images with `ImageResponse`.
-4. `src/lib/og/cache.ts` stores generated PNGs in `public/og-cache`,
-   keyed on the card copy and the shell source (`src/app/_og/cached-card.tsx`).
-5. `scripts/postbuild-og.mjs` reads concrete social-image ownership from
-   `.next/prerender-manifest.json`, requires exactly one regular emitted form
-   for each declared route, and leaves filename lookalikes outside that
-   inventory untouched.
-6. It groups only byte-identical declared images by SHA-256, preferring the root
-   `/opengraph-image.png`, then the shortest and lexical URL. Exact root-relative
-   and same-origin aliases are Unicode/percent-normalized only when they are a
-   complete URL token in a relevant HTML/HTM attribute, source-set candidate,
-   inline style attribute or style block parsed as CSS, JSON/Web Manifest string
-   value, structural RSC/TXT quoted value, or CSS `url(...)` argument. Source
-   sets support positive `x` and `w` descriptors, including comma-adjacent
-   candidates, without splitting commas inside `data:` URLs; malformed
-   descriptors fail before mutation. Density uses the complete positive HTML
-   valid-floating-point grammar, including exponent notation; width remains a
-   positive integer, and descriptor kinds cannot be mixed. Density uses exactly
-   `(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?` before the `x` suffix, followed
-   by a finite, greater-than-zero check; forms such as `1.` and `1.e2` are not
-   accepted. Before parsing any URL-bearing HTML attribute, the build-time
-   transformer uses the direct dev-only `entities` dependency to decode the
-   complete value in HTML attribute context. This covers the full named table,
-   decimal/hexadecimal replacement rules, multi-code-point references, and the
-   browser's legacy semicolon rules. A reference that does not decode in that
-   context remains literal. Unchanged values retain their original bytes;
-   changed values are safely re-encoded only inside the original quote or
-   unquoted context and parse back to the transformed decoded value.
-   Query strings, fragments, escaped slash
-   form, quote style, and surrounding formatting are preserved. JavaScript files,
-   arbitrary HTML script bodies, CSS strings/comments, protocol-relative
-   values, non-HTTP values, prose, substrings, and external origins are not
-   rewritten. The only script-body exception is a TypeScript-AST-recognized
-   `self.__next_f.push(...)` call: its JavaScript string literals are decoded,
-   structurally transformed as Flight data, and re-encoded through byte-local
-   source spans. A malformed recognized payload fails before mutation.
-7. An independent consumer-context alias-absence proof completes before an in-output
-   same-filesystem transaction promotes normalized images and consumers and
-   moves duplicates into its backup tree. Consumers are read uncached and only
-   changed bodies are spooled, so planning memory is bounded by concurrency
-   rather than corpus size. The final preflight rechecks byte length and SHA-256
-   before the journal enters `applying`; prepared failures do not mutate output.
-   An incomplete `applying` rollback retains its reported journal, backup, and
-   moved-file workspace for the next locked recovery attempt. The official build
-   wrapper acquires an exclusive PID/token lock before invalidating state or
-   deleting the prior output and holds it through Next export, recovery, social
-   image normalization, and offline derivation. Its owned postbuild call avoids
-   nested acquisition, while direct postbuild invocations acquire the same lock.
-   A manifest-plus-output-identity committed route map proves intentional
-   missing aliases only on idempotent same-tree reruns. The official build
-   wrapper invalidates that state before deleting the prior export.
-8. Offline manifest generation runs after that canonicalization, so page
-   versions and owned files describe the final export rather than removed
-   social-image paths. Runtime cache reads and writes are best-effort:
-   quota/private-mode storage failure never replaces a valid network response.
-   Required install-shell population stays fail-closed.
-9. In fast or targeted builds, missing dynamic OG files can be restored from the
-   cache.
+1. Resolve one `CONTENT_BUILD_DATE` and fail when two articles share a slug.
+2. Take the lock beside `out/`, so two builds cannot write the same folder.
+3. Remove `out/` and run `next build --turbopack`, a static export. A build that
+   takes longer than 20 minutes is stopped and fails.
+4. `scripts/postbuild.mjs` adds the Content Security Policy to every page, then
+   writes the offline manifest from the final HTML.
 
-The wrapper accepts a terminated `next build` only when the same wrapper
-actually sent the observed signal after reading a fresh successful
-`.next/export-detail.json` whose `outDirectory` resolves to the current `out/`
-tree. A stale detail file must be removed before the previous output is
-deleted; an unlink failure aborts the build. Exported HTML is diagnostic
-evidence only; it never authorizes termination or converts a non-zero exit into
-success. A build that does not exit cleanly is failed after 20 minutes by
-default. The local timeout can be changed explicitly, for example:
+### Share cards
+
+A share card is the picture other apps show next to a link to the site. The
+site only links the cards. The JPEG files live in the `dom-pub` repository:
+
+- `icdn/og/cards/<locale>/<page>-<hash>.jpg`: the card, 1200 by 630, with the
+  page title, the name, and a photo when there is one.
+- `icdn/og/blogs/<slug>.jpg` and `icdn/og/notes/<slug>.jpg`: the article's
+  photo without text. Article JSON-LD and the archive lists use it.
+- `icdn/og/sections/<page>.jpg`: an optional photo for a page that is not an
+  article.
+
+The hash comes from the title (`src/lib/og/share-card-path.ts`). A new title
+gives a new address, so a social network never shows its cached picture of the
+old one. To change the design of every card, raise `CARD_DESIGN` in that file.
+
+After a new article or a changed title:
 
 ```bash
-OG_BUILD_TIMEOUT_MS=900000 npm run build:fast
+npm run build
+npm run cards -- <dom-pub checkout>
 ```
 
-This exists because GitHub Pages can serve extensionless image files with a
-generic content type. Some social scrapers reject those files, so the project
-renames them to explicit PNG paths. The artifact gate independently tokenizes
-the same supported consumer contexts and requires each complete same-origin
-route social-image URL to resolve to a remaining local file. This includes
-AST-recognized inline Next Flight metadata payloads but excludes arbitrary
-script code. Alias-like text inside a non-HTTP value, CSS string/comment,
-arbitrary script, or prose is not interpreted as a deployable URL; only CSS
-`url(...)` tokens in style bodies or attributes are interpreted.
-
-Article OG images use a separate cross-repository flow. Generated PNG inputs
-under ignored `public/og/{blog,notes}` paths are converted to JPEG by
-`scripts/publish-og-assets.mjs` and installed into the exact managed
-`dom-pub/icdn/og/{blogs,notes}` namespaces. Scheduled entries must be generated
-against their effective future `CONTENT_BUILD_DATE` and published before the
-site change is accepted. This makes the reserved JPEG publicly reachable at a
-guessable CDN URL before the article route exists, but avoids a failed daily
-release build. No page links to that JPEG until the article is released.
+This draws only what the checkout lacks. For a scheduled article, build with
+`CONTENT_BUILD_DATE` set to its publish date. Look at the new pictures, then
+publish `dom-pub` before the site change: `npm run cards:check` fails CI while
+a linked card is not on the media host. PR CI adds `-- --scheduled`, so a
+scheduled article cannot block a later daily deploy. Files of removed articles
+and old titles stay on the host, because old posts elsewhere still link them.
 
 ## 10. Analytics and Engagement
 
@@ -689,7 +632,7 @@ npm test
 Current test focus:
 
 - content schemas
-- OpenGraph build target filtering
+- share card addresses and checks
 - note breadcrumb URL behavior
 - family privacy guardrails
 - reader background behavior
@@ -700,57 +643,25 @@ Current test focus:
 
 ```bash
 npm run build
-npm run build:fast
-npm run build:og
+npm run cards -- <dom-pub checkout>
+npm run cards:check
 npm run analyze
 npm run verify:artifact
 npm run verify:performance-artifact
-npm run verify:og-publication
-npm run verify:og-publication:live -- --include-scheduled
 ```
 
 | Command      | Meaning                                                               |
 |--------------|-----------------------------------------------------------------------|
-| `build`      | Full static export with full OG generation.                           |
-| `build:fast` | Non-deployable compile/smoke export with dynamic OG generation skipped/restored from cache; never use its output for artifact verification or publishing. |
-| `build:og`   | Targeted OG build helper.                                             |
+| `build`      | Full static export.                                                   |
+| `cards`      | Draws the share cards and covers that a `dom-pub` checkout lacks.     |
+| `cards:check` | Checks that every linked card and cover is on the media host.        |
 | `analyze`    | Writes the official Next.js bundle analysis to `.next/diagnostics/analyze` without starting a server. |
 | `verify:artifact` | Verifies output size, route assets, SEO output, and public-secret guardrails without rebuilding. |
 | `verify:performance-artifact` | Verifies route Brotli, RSC payload, scoped client messages, Studio runtime, and third-party connection budgets without rebuilding. |
-| `verify:og-publication` | Verifies that every currently released article has its declared managed OG asset. `--include-scheduled` expands the required set to released plus non-draft future entries. |
 
 Raw authored JSON is a build input, not a deployable API. The artifact verifier
 fails if `blog-data`, `notes-data`, or `thoughts-data` paths, browser references,
 or scheduled/draft article records appear in `out/`.
-
-`scripts/publish-og-assets.mjs` is the only owner of generated article JPEGs in
-`dom-pub/icdn/og/blogs` and `dom-pub/icdn/og/notes`. Stale pruning requires both
-`--prune-stale` and the explicit `--apply-prune` flag; `--dry-run` reports the
-same inventory without mutation. Only current-index canonical slugs with
-explicit `status: "draft"` are managed deletion candidates. Scheduled entries
-are reservations, while unknown or removed-source files, manual media, and
-other extensions are preserved. Each local transaction pins and reports the
-previous clean `dom-pub` HEAD, quarantines deletions, rolls the complete tree
-back after partial failure, and enforces the contract's count and percentage
-caps. The tool does not commit or push the cross-repository change.
-
-PR CI runs the live verifier with `--include-scheduled` before building; Pages
-checks released articles only, so a scheduled one cannot block a deploy. It requests bytes zero through three and uses a BYOB reader in the
-supported Node 24+ runtime to retain and inspect at most four decoded body
-bytes before cancelling the stream. This is not a four-byte network-transfer
-guarantee: a CDN that ignores `Range` and returns `200` may place additional
-bytes in socket or Undici buffers before cancellation. A declared `200`
-`Content-Length` must be a safe integer no larger than 5 MiB; an absent length
-remains compatible with chunked CDN responses. Missing responses, redirects,
-non-BYOB bodies, wrong MIME types, invalid JPEG signatures, timeouts, and
-exhausted retries fail before the expensive export. Both jobs persist no checkout credentials,
-invoke no publisher, and receive no cross-repository write credential.
-
-`--remote-tree` remains an operator-only inventory mode. It accepts only exact
-expected paths represented as `100644` Git blobs of at least four bytes, but
-does not prove that the public CDN serves those bytes with the required status,
-MIME type, and JPEG signature; workflows therefore never use it as release
-readiness.
 
 `config/static-artifact-budgets.json` contains the static artifact limits. The
 limits deliberately sit close to the measured export so new growth is visible
@@ -990,8 +901,8 @@ Firestore rules are not part of the Pages workflow. After changing
 
 | Workflow                            | Trigger                           | Responsibility                                                      |
 |-------------------------------------|-----------------------------------|---------------------------------------------------------------------|
-| `.github/workflows/ci-frontend.yml` | Pull requests                     | Type-check, lint, tests, public live released-plus-scheduled OG readiness, one full production build, artifact/SEO verification, and offline browser verification. |
-| `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, public live released-only OG readiness, one full build, artifact/SEO/offline verification, official Pages artifact upload and deployment. IndexNow runs on the daily schedule or a manual run, not on pushes. |
+| `.github/workflows/ci-frontend.yml` | Pull requests                     | Type-check, lint, tests, one full production build, share-image check with scheduled articles, artifact/SEO verification, and offline browser verification. |
+| `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, one full build, share-image check, artifact/SEO/offline verification, official Pages artifact upload and deployment. IndexNow runs on the daily schedule or a manual run, not on pushes. |
 
 ## 13. Deployment View
 

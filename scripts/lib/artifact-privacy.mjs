@@ -1,6 +1,11 @@
 // Static artifact gate: nothing secret, private or unpublished may ship.
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
+import {
+  isContentPublishedAtBuildDate,
+  resolveContentBuildDate,
+} from '../../src/lib/content/publication-contract.mjs'
 import { decodeHtmlCodePoint } from './artifact-html.mjs'
 
 const FORBIDDEN_PUBLIC_ROUTE_SEGMENTS = new Set([
@@ -225,6 +230,18 @@ export function inspectForbiddenPublicRouteReferences(
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** Drafts and scheduled articles, which must not leak into the public artifact. */
+export function loadUnpublishedContent(rootDir) {
+  const buildDate = resolveContentBuildDate(process.env.CONTENT_BUILD_DATE)
+  return ['blog', 'notes'].flatMap((surface) => {
+    const indexPath = path.join(rootDir, 'content', `${surface}-data`, '_index.json')
+    if (!existsSync(indexPath)) return []
+    return JSON.parse(readFileSync(indexPath, 'utf8'))
+      .posts.filter((post) => !isContentPublishedAtBuildDate(post, buildDate))
+      .map(({ slug }) => ({ slug, surface }))
+  })
 }
 
 export function buildUnpublishedContentLookup(unpublishedContent) {

@@ -12,18 +12,19 @@ import {
   injectCspMeta,
 } from '../scripts/lib/content-security-policy.mjs'
 
-// Fixture pages get the policy the postbuild step would inject, so the gate's CSP check passes.
+const shareCard = (url) => `<meta property="og:image" content="${url}"><meta name="twitter:image" content="${url}">`
+const SHARE_CARD = 'https://example.com/dom-pub/icdn/og/cards/en/page-0a1b2c3d.jpg'
+
+// Fixture pages get what every real page has: a share card, and the policy the postbuild step injects.
 function writeFileSync(file, content, ...rest) {
+  if (typeof content === 'string' && content.includes('rel="canonical"') && !content.includes('og:image')) {
+    content = content.replace('</head>', `${shareCard(SHARE_CARD)}</head>`)
+  }
   const page = typeof content === 'string' && file.endsWith('.html') && /<head[\s>]/i.test(content)
   if (!page || /http-equiv="Content-Security-Policy"/i.test(content)) return writeRawFileSync(file, content, ...rest)
   const policy = buildCspPolicy({ hashes: inlineScriptBodies(content).map(hashSource) })
   return writeRawFileSync(file, injectCspMeta(content, policy) ?? content, ...rest)
 }
-
-const ONE_PIXEL_PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
-  'base64',
-)
 
 function createFixture(t, overrides = {}) {
   const rootDir = mkdtempSync(path.join(tmpdir(), 'static-artifact-verifier-'))
@@ -212,8 +213,6 @@ function writeStudioFixture(outDir, { broken = false } = {}) {
       '<!doctype html><html lang="en"><head>',
       '<title>Engineering Studio</title>',
       '<meta name="description" content="A useful public engineering workspace.">',
-      broken ? '' : '<meta property="og:image" content="https://example.com/en/opengraph-image.png">',
-      broken ? '' : '<meta name="twitter:image" content="https://example.com/en/opengraph-image.png">',
       `<link rel="canonical" href="${studioUrl}">`,
       '</head><body>',
       `<main${broken ? '' : ' data-studio-static-overview="true"'}>`,
@@ -226,7 +225,6 @@ function writeStudioFixture(outDir, { broken = false } = {}) {
       '</body></html>',
     ].join(''),
   )
-  if (!broken) writeFileSync(path.join(outDir, 'en/opengraph-image.png'), ONE_PIXEL_PNG)
 
   const sitemapPath = path.join(outDir, 'sitemap.xml')
   const sitemap = readFileSync(sitemapPath, 'utf8')
@@ -313,12 +311,6 @@ function writeLocalizedGenericSeoFixtures(outDir) {
           `<title>${route} ${locale}</title>`,
           `<meta name="description" content="Localized ${route} page for ${locale}.">`,
           `<meta property="og:url" content="${pageUrl}">`,
-          isStudio
-            ? '<meta property="og:image" content="https://example.com/en/studio/opengraph-image.png">'
-            : '',
-          isStudio
-            ? '<meta name="twitter:image" content="https://example.com/en/studio/opengraph-image.png">'
-            : '',
           `<link rel="canonical" href="${pageUrl}">`,
           '</head><body>',
           isStudio ? '<main data-studio-static-overview="true">' : '<main>',
@@ -340,9 +332,6 @@ function writeLocalizedGenericSeoFixtures(outDir) {
     }
   }
 
-  writeFileSync(path.join(outDir, 'opengraph-image.png'), ONE_PIXEL_PNG)
-  mkdirSync(path.join(outDir, 'en/studio'), { recursive: true })
-  writeFileSync(path.join(outDir, 'en/studio/opengraph-image.png'), ONE_PIXEL_PNG)
   const sitemapPath = path.join(outDir, 'sitemap.xml')
   writeFileSync(
     sitemapPath,
@@ -418,9 +407,7 @@ function writeStaticPageSeoPolicyFixtures(outDir) {
           alternateOgLocales,
           `<meta name="twitter:title" content="${title}">`,
           `<meta name="twitter:description" content="${description}">`,
-          isStudio ? '<meta property="og:image" content="https://example.com/en/studio/opengraph-image.png">' : '',
-          isStudio ? '<meta name="twitter:image" content="https://example.com/en/studio/opengraph-image.png">' : '',
-          `<link rel="canonical" href="${canonical}">`,
+                  `<link rel="canonical" href="${canonical}">`,
           authored ? htmlAlternates : '',
           '</head><body>',
           `<main${authored ? '' : ` lang="${contentLocale}"`}>`,
@@ -438,9 +425,6 @@ function writeStaticPageSeoPolicyFixtures(outDir) {
     }
   }
 
-  writeFileSync(path.join(outDir, 'opengraph-image.png'), ONE_PIXEL_PNG)
-  mkdirSync(path.join(outDir, 'en/studio'), { recursive: true })
-  writeFileSync(path.join(outDir, 'en/studio/opengraph-image.png'), ONE_PIXEL_PNG)
   const sitemapPath = path.join(outDir, 'sitemap.xml')
   writeFileSync(
     sitemapPath,
@@ -451,57 +435,9 @@ function writeStaticPageSeoPolicyFixtures(outDir) {
   )
 }
 
-function writeMediaPublicationFixture(rootDir) {
+function writeContentIndexFixture(rootDir) {
   mkdirSync(path.join(rootDir, 'content/blog-data'), { recursive: true })
   mkdirSync(path.join(rootDir, 'content/notes-data'), { recursive: true })
-  writeFileSync(
-    path.join(rootDir, 'config/media-publication.json'),
-    JSON.stringify({
-      schemaVersion: 1,
-      remoteTreeUrl: 'https://api.example.com/tree',
-      liveBaseUrl: 'https://example.com/dom-pub/icdn',
-      articleOg: {
-        blog: {
-          sourceIndex: 'content/blog-data/_index.json',
-          sourceDirectory: 'public/og/blog',
-          sourceExtension: '.png',
-          publicPathPrefix: '/og/blogs',
-          publicationDirectory: 'og/blogs',
-          publicationExtension: '.jpg',
-          publicationFormat: 'jpeg',
-          prunePolicy: { maxDeleteCount: 20, maxDeletePercent: 100 },
-        },
-        notes: {
-          sourceIndex: 'content/notes-data/_index.json',
-          sourceDirectory: 'public/og/notes',
-          sourceExtension: '.png',
-          publicPathPrefix: '/og/notes',
-          publicationDirectory: 'og/notes',
-          publicationExtension: '.jpg',
-          publicationFormat: 'jpeg',
-          prunePolicy: { maxDeleteCount: 20, maxDeletePercent: 100 },
-        },
-      },
-    }),
-  )
-  writeFileSync(
-    path.join(rootDir, 'config/media-publication-public.json'),
-    JSON.stringify({
-      schemaVersion: 1,
-      articleOg: {
-        blog: {
-          localPathPrefix: '/og/blog',
-          publicPathPrefix: '/og/blogs',
-          publicationExtension: '.jpg',
-        },
-        notes: {
-          localPathPrefix: '/og/notes',
-          publicPathPrefix: '/og/notes',
-          publicationExtension: '.jpg',
-        },
-      },
-    }),
-  )
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({ posts: [{ slug: 'static', date: '2020-01-01' }] }),
@@ -627,7 +563,7 @@ test('fails closed when raw authored corpus paths or runtime references reach th
 
 test('fails closed when scheduled or draft metadata is serialized under an unrelated path', async (t) => {
   const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
+  writeContentIndexFixture(rootDir)
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({
@@ -671,7 +607,7 @@ test('fails closed when scheduled or draft metadata is serialized under an unrel
 
 test('route-only leaks accept static extensions without matching longer slug substrings', async (t) => {
   const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
+  writeContentIndexFixture(rootDir)
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({
@@ -715,7 +651,7 @@ test('route-only leaks accept static extensions without matching longer slug sub
 
 test('curated hub route segments do not masquerade as unpublished article references', async (t) => {
   const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
+  writeContentIndexFixture(rootDir)
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({
@@ -744,7 +680,7 @@ test('curated hub route segments do not masquerade as unpublished article refere
 
 test('topic-less and category-less unpublished metadata fail closed on exact slug tokens', async (t) => {
   const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
+  writeContentIndexFixture(rootDir)
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({
@@ -777,7 +713,7 @@ test('exact slug tokens survive nested, escaped metadata records larger than 16 
   const { rootDir, outDir } = createFixture(t, {
     limits: { maxJavaScriptBytes: 100_000, totalBytes: 200_000 },
   })
-  writeMediaPublicationFixture(rootDir)
+  writeContentIndexFixture(rootDir)
   writeFileSync(
     path.join(rootDir, 'content/blog-data/_index.json'),
     JSON.stringify({
@@ -840,7 +776,6 @@ test('rejects blank or duplicate-heading Studio HTML and structured-data link dr
   const failures = report.failures.join('\n')
 
   assert.match(failures, /must export a no-JavaScript static overview/)
-  assert.match(failures, /must export Open Graph and Twitter images/)
   assert.match(failures, /must contain exactly one H1; found 2/)
   assert.match(failures, /hasPart URLs do not match visible module links/)
 })
@@ -860,10 +795,10 @@ test('validates localized canonical, Open Graph, and page JSON-LD identity acros
   const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
 
   assert.deepEqual(report.failures, [])
-  assert.equal(report.seo.localSocialImageCount, GENERIC_SEO_LOCALES.length * 2)
+  assert.equal(report.seo.socialImageCount, 1 + GENERIC_SEO_LOCALES.length * Object.keys(GENERIC_SEO_ROUTES).length)
 })
 
-test('rejects unlocalized generic page identities and a non-root Studio social image', async (t) => {
+test('rejects unlocalized generic page identities', async (t) => {
   const { rootDir, outDir } = createFixture(t, {
     limits: { fileCount: 100 },
     config: {
@@ -895,11 +830,6 @@ test('rejects unlocalized generic page identities and a non-root Studio social i
     '"url":"https://example.com/gallery"',
   )
   replaceInFixture(
-    'ko/studio.html',
-    'https://example.com/en/studio/opengraph-image.png',
-    'https://example.com/ko/opengraph-image.png',
-  )
-  replaceInFixture(
     'fr/studio.html',
     '<link rel="canonical" href="https://example.com/fr/studio">',
     '<link rel="canonical" href="https://example.com/en/studio">',
@@ -911,7 +841,6 @@ test('rejects unlocalized generic page identities and a non-root Studio social i
   assert.match(failures, /vi\/about\.html og:url must match localized page identity/)
   assert.match(failures, /zh\/apps\.html ItemList @id must match localized page identity/)
   assert.match(failures, /ja\/gallery\.html ImageGallery url must match localized page identity/)
-  assert.match(failures, /ko\/studio\.html Studio og:image must resolve to the Studio opengraph-image/)
   assert.match(failures, /fr\/studio\.html canonical must match localized page identity/)
 })
 
@@ -1036,263 +965,27 @@ test('rejects fallback indexing, language drift, keyword inheritance, and metada
   assert.match(failures, /vi\/studio\/checklists\.html Studio module page must contain exactly one H1; found 2/)
 })
 
-test('requires local social images to have an emitted image file and matching signature', async (t) => {
+test('requires one share card, the same for Open Graph and Twitter, on every page people can share', async (t) => {
   const { rootDir, outDir } = createFixture(t)
-  const htmlPath = path.join(outDir, 'en.html')
-  const html = readFileSync(htmlPath, 'utf8').replace(
-    '</head>',
-    [
-      '<meta property="og:image" content="https://example.com/opengraph-image-hashed?revision">',
-      '<meta property="og:image" content="https://example.com/missing-social-image.png">',
-      '<meta name="twitter:image" content="/twitter-image.png">',
-      '</head>',
-    ].join(''),
-  )
-  writeFileSync(htmlPath, html)
-  writeFileSync(path.join(outDir, 'opengraph-image-hashed'), ONE_PIXEL_PNG)
-  writeFileSync(path.join(outDir, 'twitter-image.png'), 'not a png')
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  assert.match(failures, /og:image must use a supported image extension/)
-  assert.match(failures, /og:image references a missing local image/)
-  assert.match(failures, /twitter:image extension does not match its image signature/)
-})
-
-test('rejects dangling route social images in RSC consumers after canonicalization', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeFileSync(
-    path.join(outDir, 'en.txt'),
-    '[\\"https://example.com/removed/opengraph-image.png?flight\\",\\"/twitter-image.png\\"]',
-  )
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  assert.match(
-    failures,
-    /en\.txt social image consumer references a missing local image: \/removed\/opengraph-image\.png/,
-  )
-  assert.match(
-    failures,
-    /en\.txt social image consumer references a missing local image: \/twitter-image\.png/,
-  )
-})
-
-test('checks every supported social-image text consumer but excludes JavaScript', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  const consumers = {
-    'dangling.css': '.card{background:url("/removed/opengraph-image.png")}',
-    'dangling.htm': [
-      '<meta content="/removed/opengraph-image.png?one=1&amp;two=2">',
-      '<style>.hero{background:url("/removed/opengraph-image.png")}</style>',
-      '<div style="background:url(&quot;/removed/opengraph-image.png?one=1&amp;two=2&quot;)"></div>',
-      '<img srcset=" , /removed/opengraph-image.png?one=1&amp;two=2 1e0x,/removed/opengraph-image.png 2E+0x,">',
-    ].join(''),
-    'dangling.json': '{"image":"\\/removed\\/opengraph-image.png"}',
-    'dangling.rsc': '["/removed/opengraph-image.png"]',
-    'dangling.txt': '[\\"/removed/opengraph-image.png\\"]',
-    'dangling.webmanifest': '{"src":"/removed/opengraph-image.png"}',
-    'ignored.js': 'const image = "/removed/opengraph-image.png"',
-  }
-  for (const [file, content] of Object.entries(consumers)) {
-    writeFileSync(path.join(outDir, file), content)
+  const page = path.join(outDir, 'en.html')
+  const html = readFileSync(page, 'utf8')
+  const card = shareCard(SHARE_CARD)
+  const failures = async (replacement) => {
+    writeRawFileSync(page, html.replace(card, replacement))
+    return (await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })).failures
   }
 
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  for (const file of Object.keys(consumers).filter((value) => !value.endsWith('.js'))) {
-    assert.match(
-      failures,
-      new RegExp(`${file.replace('.', '\\.')} social image consumer references a missing local image`),
-    )
+  assert.deepEqual(await failures(card), [])
+  for (const broken of [
+    '',
+    card + card,
+    card.replace('en/page', 'en/other'),
+    shareCard('https://example.com/en/opengraph-image.png'),
+    shareCard('https://example.com/dom-pub/icdn/og/blogs/photo.jpg'),
+    shareCard(`${SHARE_CARD}?v=2`),
+  ]) {
+    assert.match((await failures(broken)).join('\n'), /^en\.html must have one share card/, broken)
   }
-  assert.doesNotMatch(failures, /ignored\.js social image consumer/)
-})
-
-test('ignores social-image-looking text outside complete consumer URL tokens', async (t) => {
-  const { rootDir, outDir } = createFixture(t, {
-    limits: { fileCount: 30, totalBytes: 200_000 },
-  })
-  const alias = '/removed/opengraph-image.png'
-  const consumers = {
-    'safe.html': [
-      `<a href="mailto:test@example.com?body=${alias}">mail</a>`,
-      `<a href="javascript:window.value='${alias}'">script URL</a>`,
-      `<a href="//example.com${alias}">protocol relative</a>`,
-      `<meta content="data:text/html,<img src='${alias}'>">`,
-      `<script>const image = "${alias}"</script>`,
-      `<style>.inline{background:url("data:image/svg+xml,<svg>${alias}</svg>")}</style>`,
-      `<div style="background:url('mailto:test@example.com?body=${alias}')"></div>`,
-      `<p>normal prose ${alias} and prefix${alias}</p>`,
-    ].join(''),
-    'safe.json': JSON.stringify({
-      mail: `mailto:test@example.com?body=${alias}`,
-      javascript: `javascript:window.value='${alias}'`,
-      data: `data:text/html,<img src='${alias}'>`,
-      prose: `normal prose ${alias}`,
-      nested: `mailto:test@example.com?body=\"${alias}\"`,
-    }),
-    'safe.webmanifest': JSON.stringify({ note: `data:text/html,<img src='${alias}'>` }),
-    'safe.rsc': `["mailto:test@example.com?body=\\"${alias}\\"","normal prose ${alias}"]`,
-    'safe.txt': `[\\"javascript:window.value=\\\\\\"${alias}\\\\\\"\\"]`,
-    'safe.css': [
-      `.data{background:url("data:image/svg+xml,<svg>${alias}</svg>")}`,
-      `.external{background:url("https://cdn.example.com${alias}")}`,
-      `.text{content:"url('${alias}')"}`,
-      `/* url("${alias}") */`,
-    ].join(''),
-  }
-  for (const [file, content] of Object.entries(consumers)) {
-    writeFileSync(path.join(outDir, file), content)
-  }
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  for (const file of Object.keys(consumers)) {
-    assert.doesNotMatch(
-      failures,
-      new RegExp(`${file.replace('.', '\\.')} social image consumer references a missing local image`),
-    )
-  }
-})
-
-test('enumerates no-whitespace srcset candidates without splitting data URL commas', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeFileSync(
-    path.join(outDir, 'srcset.html'),
-    [
-      '<img srcset=" , data:image/svg+xml,%3Csvg%3E,/ignored/opengraph-image.png%3C/svg%3E 1e0x,',
-      '/removed/opengraph-image.png 2E+0x,https://example.com/second/opengraph-image.png .5e1x, ">',
-    ].join(''),
-  )
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  assert.match(failures, /srcset\.html social image consumer references a missing local image: \/removed\/opengraph-image\.png/)
-  assert.match(failures, /srcset\.html social image consumer references a missing local image: \/second\/opengraph-image\.png/)
-  assert.doesNotMatch(failures, /\/ignored\/opengraph-image\.png/)
-})
-
-test('fails closed when a srcset descriptor is malformed', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeFileSync(
-    path.join(outDir, 'broken-srcset.html'),
-    '<img srcset="/removed/opengraph-image.png 0e0x,/second/opengraph-image.png 2x">',
-  )
-
-  await assert.rejects(
-    verifyStaticArtifact({ rootDir, configPath: 'budgets.json' }),
-    /invalid srcset/,
-  )
-})
-
-test('checks a consumer URL containing an unknown non-decoding HTML reference', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeFileSync(
-    path.join(outDir, 'broken-entity.html'),
-    '<meta content="/removed/opengraph-image.png?label=&unknown;">',
-  )
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-
-  assert.match(
-    report.failures.join('\n'),
-    /broken-entity\.html social image consumer references a missing local image: \/removed\/opengraph-image\.png/,
-  )
-})
-
-test('checks recognized Next Flight string payloads without scanning arbitrary scripts', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeFileSync(
-    path.join(outDir, 'flight.html'),
-    [
-      '<script>self.__next_f.push([1,"[\\"/removed/opengraph-image.png?flight#card\\"]"])</script>',
-      '<script>const image = "/ignored/opengraph-image.png"</script>',
-    ].join(''),
-  )
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-  const failures = report.failures.join('\n')
-
-  assert.match(
-    failures,
-    /flight\.html social image consumer references a missing local image: \/removed\/opengraph-image\.png/,
-  )
-  assert.doesNotMatch(failures, /\/ignored\/opengraph-image\.png/)
-})
-
-test('allows only manifest-declared same-origin remote social image publications', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
-  const htmlPath = path.join(outDir, 'en.html')
-  const html = readFileSync(htmlPath, 'utf8').replace(
-    '</head>',
-    '<meta property="og:image" content="https://example.com/dom-pub/icdn/og/blogs/static.jpg"></head>',
-  )
-  writeFileSync(htmlPath, html)
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-
-  assert.deepEqual(report.failures, [])
-})
-
-test('rejects undeclared images under the same-origin publication namespace', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
-  const htmlPath = path.join(outDir, 'en.html')
-  const html = readFileSync(htmlPath, 'utf8').replace(
-    '</head>',
-    '<meta property="og:image" content="https://example.com/dom-pub/icdn/og/blogs/not-declared.jpg"></head>',
-  )
-  writeFileSync(htmlPath, html)
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-
-  assert.match(
-    report.failures.join('\n'),
-    /og:image is not declared by the media publication contract/,
-  )
-})
-
-test('rejects arbitrary external-origin social images outside the publication manifest', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
-  const htmlPath = path.join(outDir, 'en.html')
-  const html = readFileSync(htmlPath, 'utf8').replace(
-    '</head>',
-    '<meta property="og:image" content="https://images.example.net/arbitrary.jpg"></head>',
-  )
-  writeFileSync(htmlPath, html)
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-
-  assert.match(
-    report.failures.join('\n'),
-    /og:image remote URL is not declared by the media publication contract: https:\/\/images\.example\.net\/arbitrary\.jpg/,
-  )
-})
-
-test('requires an exact manifest URL without undeclared query or fragment suffixes', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  writeMediaPublicationFixture(rootDir)
-  const htmlPath = path.join(outDir, 'en.html')
-  const html = readFileSync(htmlPath, 'utf8').replace(
-    '</head>',
-    '<meta property="og:image" content="https://example.com/dom-pub/icdn/og/blogs/static.jpg?variant=unreviewed"></head>',
-  )
-  writeFileSync(htmlPath, html)
-
-  const report = await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })
-
-  assert.match(
-    report.failures.join('\n'),
-    /og:image is not declared by the media publication contract/,
-  )
 })
 
 test('reports budget growth and a sitemap canonical mismatch', async (t) => {
@@ -1747,8 +1440,6 @@ function writePaginatedArchiveFixture(outDir, { pagedHreflang = false } = {}) {
     const directory = path.join(outDir, path.dirname(route))
     mkdirSync(directory, { recursive: true })
     const url = `https://example.com/${route}`
-    const hubSection = /\/series\//.test(`/${route}`) ? 'blog' : /\/topics\//.test(`/${route}`) ? 'notes' : null
-    const card = `https://example.com/en/${hubSection}/opengraph-image.png`
     writeFileSync(
       path.join(outDir, `${route}.html`),
       [
@@ -1758,8 +1449,6 @@ function writePaginatedArchiveFixture(outDir, { pagedHreflang = false } = {}) {
         `<link rel="canonical" href="${url}">`,
         withAlternates(route) ? `<link rel="alternate" hreflang="en" href="${url}">` : '',
         withAlternates(route) ? `<link rel="alternate" hreflang="x-default" href="${url}">` : '',
-        hubSection ? `<meta property="og:image" content="${card}">` : '',
-        hubSection ? `<meta name="twitter:image" content="${card}">` : '',
         '</head><body><main><h1>Archive</h1></main></body></html>',
       ].join(''),
     )
@@ -1782,11 +1471,6 @@ function writePaginatedArchiveFixture(outDir, { pagedHreflang = false } = {}) {
       '</urlset>',
     ].join(''),
   )
-  writeFileSync(path.join(outDir, 'opengraph-image.png'), ONE_PIXEL_PNG)
-  for (const section of ['blog', 'notes']) {
-    mkdirSync(path.join(outDir, 'en', section), { recursive: true })
-    writeFileSync(path.join(outDir, 'en', section, 'opengraph-image.png'), ONE_PIXEL_PNG)
-  }
 }
 
 test('does not classify paginated blog or notes archives as articles', async (t) => {
@@ -1811,44 +1495,6 @@ test('rejects hreflang on paged archives in HTML and the sitemap (MEP-65)', asyn
   const failures = report.failures.join('\n')
   assert.match(failures, /Sitemap paged archive URL must not carry hreflang alternates: https:\/\/example\.com\/en\/blog\/page\/2/)
   assert.match(failures, /en\/blog\/series\/foundations\/page\/2\.html paged content hub must not emit hreflang alternates/)
-})
-
-test('requires deterministic Open Graph and Twitter images on content hubs', async (t) => {
-  const { rootDir, outDir } = createFixture(t)
-  const route = 'en/blog/series/foundations'
-  const url = `https://example.com/${route}`
-  mkdirSync(path.join(outDir, path.dirname(route)), { recursive: true })
-  writeFileSync(
-    path.join(outDir, `${route}.html`),
-    [
-      '<!doctype html><html lang="en"><head>',
-      '<title>Foundations</title>',
-      '<meta name="description" content="A curated architecture series.">',
-      `<link rel="canonical" href="${url}">`,
-      `<link rel="alternate" hreflang="en" href="${url}">`,
-      `<link rel="alternate" hreflang="x-default" href="${url}">`,
-      '</head><body><main><h1>Foundations</h1></main></body></html>',
-    ].join(''),
-  )
-  const sitemap = readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8')
-  writeFileSync(
-    path.join(outDir, 'sitemap.xml'),
-    sitemap.replace(
-      '</urlset>',
-      `<url><loc>${url}</loc>` +
-        `<xhtml:link rel="alternate" hreflang="en" href="${url}" />` +
-        `<xhtml:link rel="alternate" hreflang="x-default" href="${url}" />` +
-        '</url></urlset>',
-    ),
-  )
-
-  const report = await verifyStaticArtifact({
-    rootDir,
-    configPath: 'budgets.json',
-  })
-  const failures = report.failures.join('\n')
-  assert.match(failures, /content hub must emit exactly one og:image/)
-  assert.match(failures, /content hub must emit exactly one twitter:image/)
 })
 
 test('rejects a language switch to a page the export does not have', async (t) => {

@@ -9,7 +9,7 @@ export async function installExternalRuntimeStubs(
   { stubGalleryImages = false } = {}
 ) {
   const galleryImageBody = stubGalleryImages
-    ? await fs.readFile(path.join(OUT_DIR, "opengraph-image.png"))
+    ? await fs.readFile(path.join(OUT_DIR, "icon.png"))
     : null;
   await context.route(/^https:\/\//, async (route) => {
     const url = new URL(route.request().url());
