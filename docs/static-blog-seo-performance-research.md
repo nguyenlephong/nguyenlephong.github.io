@@ -153,7 +153,7 @@ analytics, reaction/share, search và canvas tùy chọn.
 Trong working tree hiện tại, bài viết được render bởi Server Component và canvas
 được tách thành enhancer tùy chọn
 ([`src/components/article/BlogContent.tsx`](../src/components/article/BlogContent.tsx),
-[`src/components/article/ArticleDiagrams.tsx`](../src/components/article/ArticleDiagrams.tsx)).
+[`src/components/article/ArticleEnhancers.tsx`](../src/components/article/ArticleEnhancers.tsx)).
 Boundary này phù hợp với kiến trúc đích: giữ toàn bộ bài trong HTML, không
 hydrate cả article body chỉ để sửa link hoặc vẽ một canvas.
 
