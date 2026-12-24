@@ -87,8 +87,6 @@ interface ArticleNeighbor {
   /** Locale-less path, for example `/notes/some-slug`. */
   href: string
   title: string
-  category: string
-  slug: string
 }
 
 interface ArticlePrevNextProps {
@@ -113,8 +111,6 @@ export function ArticlePrevNext({
           href={prev.href}
           className="blog-series-nav__link blog-series-nav__link--prev"
           data-related-link="prev"
-          data-related-target-category={prev.category}
-          data-related-target-slug={prev.slug}
         >
           <span className="blog-series-nav__dir">← {previousLabel}</span>
           <span className="blog-series-nav__title">{prev.title}</span>
@@ -127,8 +123,6 @@ export function ArticlePrevNext({
           href={next.href}
           className="blog-series-nav__link blog-series-nav__link--next"
           data-related-link="next"
-          data-related-target-category={next.category}
-          data-related-target-slug={next.slug}
         >
           <span className="blog-series-nav__dir">{nextLabel} →</span>
           <span className="blog-series-nav__title">{next.title}</span>

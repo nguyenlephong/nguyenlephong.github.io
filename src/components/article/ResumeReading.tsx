@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 import { loadEntries, minutesLeft, saveEntry, isResumable, type ReadingEntry } from './reading-progress'
+import { markDone } from './read-marks'
 import { subscribeWindowScroll } from './windowScroll'
 
 const ResumePill = dynamic(() => import('./ResumePill').catch(missingChunk), { ssr: false })
@@ -21,10 +22,12 @@ interface ResumeReadingProps {
 
 const READ_LINE = 0.3 // the reader's eye sits about a third down the screen
 const SAVE_AFTER_MS = 800
+const DONE_AT = 0.95
+const DONE_AFTER = 0.2 // of the estimated minutes; a faster trip to the end was scrolling, not reading
 const DISMISS_AFTER_PX = 400 // scrolling this far on their own means they chose to read from the top
 
 function measure(): { progress: number; heading?: string } | null {
-  const body = document.querySelector<HTMLElement>('.blog-content')
+  const body = document.querySelector<HTMLElement>('[data-article-content]')
   if (!body) return null
   const line = window.innerHeight * READ_LINE
   const rect = body.getBoundingClientRect()
@@ -39,7 +42,7 @@ function measure(): { progress: number; heading?: string } | null {
 }
 
 function jumpTo(progress: number): void {
-  const body = document.querySelector<HTMLElement>('.blog-content')
+  const body = document.querySelector<HTMLElement>('[data-article-content]')
   if (!body) return
   const rect = body.getBoundingClientRect()
   const top = window.scrollY + rect.top + progress * rect.height - window.innerHeight * READ_LINE
@@ -52,6 +55,7 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
 
   useEffect(() => {
     const path = window.location.pathname
+    const openedAt = Date.now()
     let offerTimer = 0
     const saved = loadEntries().find((e) => e.path === path)
     const url = new URL(window.location.href)
@@ -81,7 +85,9 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
       // After an in-site link the DOM already holds the next article; measuring it would overwrite this one.
       if (!scrolled || window.location.pathname !== path) return
       const now = measure()
-      if (now) saveEntry({ path, title, kind, minutes, progress: Math.round(now.progress * 1000) / 1000, heading: now.heading, at: Date.now() })
+      if (!now) return
+      saveEntry({ path, title, kind, minutes, progress: Math.round(now.progress * 1000) / 1000, heading: now.heading, at: Date.now() })
+      if (now.progress >= DONE_AT && Date.now() - openedAt > minutes * 60_000 * DONE_AFTER) markDone(path)
     }
     const onScroll = () => {
       scrolled = true

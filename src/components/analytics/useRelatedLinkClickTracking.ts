@@ -3,8 +3,9 @@
 import { useEffect } from 'react'
 import { track } from '@/lib/analytics'
 import { authorClickProperties } from '@/components/analytics/article-author-click'
+import { linkTarget } from '@/components/analytics/link-target'
 
-type RelatedKind = 'related' | 'prev' | 'next'
+type RelatedKind = 'related' | 'prev' | 'next' | 'path' | 'path_next' | 'mention'
 
 /**
  * One delegated listener for the related-reading block and the prev/next
@@ -58,15 +59,13 @@ export function useRelatedLinkClickTracking(
       const link = target.closest<HTMLAnchorElement>('a[data-related-link]')
       if (!link) return
 
-      const targetSlug = link.dataset['relatedTargetSlug']
-      if (!targetSlug) return
-
+      const { category, slug } = linkTarget(link)
       track(eventName, {
         content_surface: surface,
         source_category: sourceCategory,
         source_slug: sourceSlug,
-        target_category: link.dataset['relatedTargetCategory'] ?? null,
-        target_slug: targetSlug,
+        target_category: category,
+        target_slug: slug,
         link_kind: (link.dataset['relatedLink'] as RelatedKind | undefined) ?? 'related',
       })
     }

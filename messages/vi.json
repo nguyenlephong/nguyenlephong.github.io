@@ -509,6 +509,10 @@
         "searchPlaceholder": "Tìm ghi chép…",
         "searchLabel": "Tìm trong ghi chép",
         "clearSearch": "Xóa tìm kiếm",
+        "timeLabel": "Mình có",
+        "time5": "5 phút",
+        "time10": "10 phút",
+        "timeMore": "lâu hơn",
         "filtersLabel": "Lọc theo chủ đề",
         "allTopics": "Tất cả",
         "popularTags": "Thẻ phổ biến",
@@ -546,6 +550,10 @@
         "searchPlaceholder": "Tìm bài viết…",
         "searchLabel": "Tìm bài viết",
         "clearSearch": "Xóa tìm kiếm",
+        "timeLabel": "Mình có",
+        "time5": "5 phút",
+        "time10": "10 phút",
+        "timeMore": "lâu hơn",
         "filtersLabel": "Lọc theo chủ đề",
         "allCategories": "Tất cả",
         "popularTags": "Thẻ phổ biến",
@@ -587,6 +595,7 @@
       "partOf": "Phần {part}/{total}",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
+      "mentionsHeading": "Bài khác có nhắc tới bài này",
       "relatedHeading": "Bài liên quan",
       "relatedIntro": "Một vài bài gần chủ đề này để bạn đọc tiếp mạch suy nghĩ với nhiều ngữ cảnh hơn.",
       "seriesNames": {
@@ -743,6 +752,7 @@
     "followNotes": "Theo dõi ghi chép mới:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "Bài khác có nhắc tới bài này",
     "notesHeading": "Ghi chép liên quan",
     "notesIntro": "Vài ghi chép gần chủ đề này để bạn đọc tiếp mạch suy nghĩ."
   },

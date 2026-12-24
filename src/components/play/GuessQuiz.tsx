@@ -1,0 +1,184 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
+import { track } from '@/lib/analytics'
+import type { GuessCopy, GuessQuestion } from '@/lib/content/guess-quiz'
+import { fill, type PlayLocale } from './figure'
+import { answerOf, FIGURES } from './figures'
+import { clearGuesses, loadGuesses, missOf, sideOf, withGuess, type Guesses } from './guesses'
+import PlayFigure from './PlayFigure'
+import text from './play-text.json'
+import SendButton from './SendButton'
+
+interface GuessQuizProps {
+  locale: PlayLocale
+  copy: GuessCopy
+  questions: readonly GuessQuestion[]
+}
+
+const JUMP = { near: 'jumpNear', low: 'jumpLow', high: 'jumpHigh' } as const
+
+/** Every guess figure, one at a time, beside a line that shows how far off each guess was. */
+export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQuizProps>) {
+  const [guesses, setGuesses] = useState<Guesses>({})
+  /** Index of the question shown; the result comes after the last one. */
+  const [at, setAt] = useState(0)
+  const quiz = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const count = questions.length
+
+  useEffect(() => {
+    // Guesses made on an article, or on an earlier visit, are already on the line.
+    const frame = window.requestAnimationFrame(() => {
+      const saved = loadGuesses(locale)
+      const open = questions.findIndex(({ id }) => !(id in saved))
+      setGuesses(saved)
+      setAt(open < 0 ? questions.length : open)
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [locale, questions])
+
+  const shots = questions.map(({ id }) => {
+    const guess = guesses[id]
+    if (guess === undefined) return undefined
+    const { guess: scale } = FIGURES[id](locale)
+    const answer = answerOf(id, locale)
+    const miss = missOf(guess, answer, scale)
+    return { miss, side: sideOf(miss), guess: scale.show(guess), answer: scale.show(answer) }
+  })
+  const tally = (side: 'near' | 'low' | 'high') => shots.filter((shot) => shot?.side === side).length
+  const score = { near: tally('near'), low: tally('low'), high: tally('high') }
+  const done = shots.filter(Boolean).length
+  const said = (template: string) =>
+    fill(template, Object.fromEntries(Object.entries({ ...score, done, count }).map(([key, n]) => [key, String(n)])))
+
+  const go = (index: number) => {
+    setAt(index)
+    if (index === count) track('guess_finish', score)
+    // The old question is gone, so the reader starts at the top of the new one.
+    window.requestAnimationFrame(() => {
+      stage.current?.focus({ preventScroll: true })
+      quiz.current?.scrollIntoView({ block: 'start' })
+    })
+  }
+
+  const question = questions[at]
+  const answered = Boolean(shots[at])
+  /** The next open question, going round; past the end when none is left. */
+  const next =
+    Array.from({ length: count - 1 }, (_, step) => (at + step + 1) % count).find((index) => !shots[index]) ?? count
+
+  return (
+    <div className="guess__quiz" ref={quiz}>
+      <div className="guess__board">
+        <div className="guess__line">
+          <span className="guess__side">{copy.high}</span>
+          <span className="guess__side">{copy.low}</span>
+          <ol>
+            {shots.map((shot, index) => (
+              <li key={questions[index]!.id}>
+                <button
+                  type="button"
+                  aria-label={fill(copy[shot ? JUMP[shot.side] : 'jump'], { n: String(index + 1) })}
+                  aria-current={index === at ? 'step' : undefined}
+                  data-side={shot?.side}
+                  style={{ '--miss': shot?.miss ?? 0 } as React.CSSProperties}
+                  onClick={() => go(index)}
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="guess__status" role="status">
+          {said(done ? copy.status : copy.start)}
+        </p>
+      </div>
+
+      <div className="guess__stage" ref={stage} tabIndex={-1}>
+        {question ? (
+          <>
+            <PlayFigure
+              key={question.id}
+              id={question.id}
+              locale={locale}
+              quiz={{
+                href: question.href,
+                given: guesses[question.id],
+                onGuess: (guess) => setGuesses((current) => withGuess(current, question.id, guess)),
+              }}
+            />
+            <div className="guess__go">
+              {answered && (
+                <button type="button" className="play__show" onClick={() => go(next)}>
+                  {next === count ? copy.finish : copy.next}
+                </button>
+              )}
+              {!answered && next !== count && (
+                <button type="button" className="play__reset" onClick={() => go(next)}>
+                  {copy.skip}
+                </button>
+              )}
+            </div>
+            {answered && (
+              <IntentPrefetchLink
+                href={question.href}
+                locale={locale}
+                className="guess__read"
+                data-cross-link
+                data-source="guess_read"
+              >
+                {fill(copy.read, { title: question.title })}
+              </IntentPrefetchLink>
+            )}
+          </>
+        ) : (
+          <div className="play">
+            <p className="play__lead">{said(copy.result)}</p>
+            <p className="play__rest">{score.near === count ? copy.all : said(copy.rest)}</p>
+            <div className="guess__next">
+              <SendButton
+                what="quiz"
+                message={() => `${said(copy.sendText)} ${window.location.origin}${window.location.pathname}`}
+                words={{ ...text[locale].common, send: copy.send }}
+              />
+              <button
+                type="button"
+                className="play__reset"
+                onClick={() => {
+                  clearGuesses(locale)
+                  setGuesses({})
+                  go(0)
+                }}
+              >
+                {copy.again}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <section className="guess__sources" aria-labelledby="guess-sources">
+        <h2 id="guess-sources">{copy.sources}</h2>
+        <ol>
+          {questions.map(({ id, href, title }, index) => {
+            const shot = shots[index]
+            return (
+              <li key={id}>
+                <IntentPrefetchLink href={href} locale={locale} data-cross-link data-source="guess_source">
+                  {title}
+                </IntentPrefetchLink>
+                {shot && (
+                  <p>
+                    <span>{fill(copy.guessed, { n: shot.guess })}</span>
+                    <span>{fill(copy.answer, { n: shot.answer })}</span>
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+    </div>
+  )
+}

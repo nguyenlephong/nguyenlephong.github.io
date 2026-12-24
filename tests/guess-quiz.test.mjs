@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
+
+const quiz = JSON.parse(readFileSync("src/content/guess-quiz.json", "utf8"));
+const words = JSON.parse(readFileSync("src/components/play/play-text.json", "utf8"));
+
+test("the quiz asks every figure in the articles once, in both languages", () => {
+  const listed = quiz.questions.map(({ id, slug }) => `${id} ${slug}`).sort();
+  for (const sub of ["", "vi/"]) {
+    const placed = ["blog", "notes"].flatMap((kind) => {
+      const dir = `content/${kind}-data/${sub}posts`;
+      return readdirSync(dir)
+        .filter((file) => file.endsWith(".json"))
+        .flatMap((file) =>
+          [...readFileSync(`${dir}/${file}`, "utf8").matchAll(/<div data-play=\\"([\w-]+)\\">/g)].map(
+            ([, id]) => `${id} ${file.replace(".json", "")}`
+          )
+        );
+    });
+    assert.deepEqual(placed.sort(), listed);
+  }
+  for (const locale of ["en", "vi"]) {
+    for (const { id } of quiz.questions) assert.ok(words[locale][id].question);
+  }
+  assert.deepEqual(Object.keys(quiz.copy.en), Object.keys(quiz.copy.vi));
+});
+
+test("a guess is placed by how much of the slider it missed", () => {
+  const scale = { min: 0, max: 200 };
+  assert.equal(missOf(50, 100, scale), -0.25);
+  assert.deepEqual(
+    [80, 79, 121, 100].map((guess) => sideOf(missOf(guess, 100, scale))),
+    ["near", "low", "high", "near"]
+  );
+});
+
+test("the first guess counts, and broken storage starts empty", () => {
+  assert.deepEqual(withGuess({ a: 1 }, "a", 2), { a: 1 });
+  assert.deepEqual(withGuess({ a: 1 }, "b", 2), { a: 1, b: 2 });
+  assert.deepEqual(parseGuesses('{"a":1,"b":"x"}'), { a: 1 });
+  for (const raw of [null, "nope", "null", "3"]) assert.deepEqual(parseGuesses(raw), {});
+});

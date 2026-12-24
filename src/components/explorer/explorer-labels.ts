@@ -14,6 +14,8 @@ export function explorerLabels(
     clear: t('controls.clear'),
     allFilters,
     popularTags: t('controls.popularTags'),
+    timeLabel: t('controls.timeLabel'),
+    times: { '5': t('controls.time5'), '10': t('controls.time10'), more: t('controls.timeMore') },
     noResults: t('controls.noResults'),
     results: (count) => t('controls.results', { count }),
     searching: t('controls.searching'),

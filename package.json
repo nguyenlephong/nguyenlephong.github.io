@@ -35,12 +35,6 @@
     "sonar:check": "sonar-scanner -Dsonar.qualitygate.wait=true",
     "fb-deploy": "npm run verify:artifact && npm run verify:performance-artifact && firebase deploy --only hosting"
   },
-  "lint-staged": {
-    "**/*.{js,jsx,ts,tsx}": [
-      "npx prettier --write",
-      "npx eslint --fix"
-    ]
-  },
   "dependencies": {
     "entities": "8.0.0",
     "firebase": "13.5.1",

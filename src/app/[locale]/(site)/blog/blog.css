@@ -749,6 +749,12 @@
   font-size: var(--text-sm);
   color: var(--fg-subtle);
 }
+/* Set by ReadMarks on cards of articles this reader has finished, or that are new to them. */
+.blog-card__meta::after {
+  color: var(--blog-accent-ink);
+  font-weight: 600;
+  content: var(--read, none);
+}
 .blog-card__meta time {
   font-variant-numeric: tabular-nums;
 }
@@ -1007,6 +1013,9 @@
   .blog-series-nav {
     grid-template-columns: 1fr 1fr;
   }
+}
+.blog-series-nav + .blog-series-nav {
+  margin-top: 1rem;
 }
 .blog-series-nav__link {
   display: flex;
@@ -1411,7 +1420,7 @@
   font-weight: 600;
 }
 .blog-content pre .str {
-  color: #0a9396;
+  color: color-mix(in srgb, #0a9396 72%, var(--fg));
 }
 
 /* ---- figures / diagrams ---- */
@@ -1725,6 +1734,36 @@
   color: var(--fg-muted);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
+}
+
+/* Articles that link here: the title, then the sentence with the words that link in full colour. */
+.blog-mentions {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-mentions a {
+  color: var(--fg);
+  font-weight: 650;
+  line-height: 1.4;
+  text-underline-offset: 0.2em;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+}
+.blog-mentions a:hover {
+  color: var(--blog-accent-ink);
+}
+.blog-mentions p {
+  margin: 0.25rem 0 0;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.blog-mentions b {
+  color: var(--fg);
+  font-weight: 500;
 }
 
 /* ---- Blog and Notes intros link to each other (MEP-46) ---- */
@@ -2386,6 +2425,47 @@
 .blog-command__reset:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* ---- how long the reader has ---- */
+.blog-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0 1rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.blog-times button {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.blog-times button:hover,
+.blog-times button[aria-pressed='true'] {
+  text-decoration-color: currentColor;
+}
+.blog-times button[aria-pressed='true'] {
+  color: var(--fg);
+}
+.blog-times button:focus-visible {
+  outline: 2px solid var(--blog-control-focus);
+  outline-offset: -4px;
+}
+
+@media (scripting: none) {
+  .blog-times {
+    display: none;
+  }
 }
 
 /* ---- filter palette ---- */

@@ -570,6 +570,10 @@
         "searchPlaceholder": "搜索笔记…",
         "searchLabel": "搜索笔记",
         "clearSearch": "清除搜索",
+        "timeLabel": "我有",
+        "time5": "5分钟",
+        "time10": "10分钟",
+        "timeMore": "更多时间",
         "filtersLabel": "按专题筛选",
         "allTopics": "全部",
         "popularTags": "热门标签",
@@ -607,6 +611,10 @@
         "searchPlaceholder": "搜索文章…",
         "searchLabel": "搜索文章",
         "clearSearch": "清除搜索",
+        "timeLabel": "我有",
+        "time5": "5分钟",
+        "time10": "10分钟",
+        "timeMore": "更多时间",
         "filtersLabel": "按主题筛选",
         "allCategories": "全部",
         "popularTags": "热门标签",
@@ -648,6 +656,7 @@
       "partOf": "第 {part} 篇，共 {total} 篇",
       "nextUp": "下一篇",
       "previously": "上一篇",
+      "mentionsHeading": "提到这篇的文章",
       "relatedHeading": "相关阅读",
       "relatedIntro": "几篇相近主题的文章，方便沿着同一条思路继续阅读。",
       "seriesNames": {
@@ -681,6 +690,7 @@
     "followNotes": "关注新笔记："
   },
   "ArticleRelated": {
+    "mentionsHeading": "提到这篇的文章",
     "notesHeading": "相关笔记",
     "notesIntro": "与这篇主题相近的几篇笔记，方便你顺着同一条思路继续读。"
   },

@@ -8,7 +8,6 @@ interface ArticleRelatedLinkItem {
   kicker: string
   meta: string
   slug: string
-  category: string
 }
 
 interface ArticleRelatedLinksProps {
@@ -46,8 +45,6 @@ export default function ArticleRelatedLinks({
               className="blog-related__card"
               prefetch={false}
               data-related-link="related"
-              data-related-target-category={item.category}
-              data-related-target-slug={item.slug}
             >
               <span className="blog-related__body">
                 <span className="blog-related__kicker">{item.kicker}</span>

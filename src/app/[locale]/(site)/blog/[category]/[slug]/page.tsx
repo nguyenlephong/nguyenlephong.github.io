@@ -24,6 +24,7 @@ import {
 } from '@/lib/blog/data'
 import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
+import { listMentions } from '@/lib/content/mentions'
 import { rankRelated } from '@/lib/content/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
 import type { BlogPostMeta } from '@/lib/blog/types'
@@ -32,7 +33,7 @@ import {
   articleTagLinks,
 } from '@/lib/blog/article-header'
 import { buildArticleOutline, MIN_OUTLINE_ITEMS } from '@/lib/content/article-outline'
-import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
+import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
 import { blogPostCoverUrl } from '@/lib/og/article-cover'
 import BlogContent from '@/components/article/BlogContent'
 import BlogToc from '@/components/article/BlogToc'
@@ -43,6 +44,8 @@ import ContentHubReadingTracker from '@/components/article/ContentHubReadingTrac
 import { EngagementProvider } from '@/components/article/EngagementProvider'
 import BlogViewCount from '@/components/article/BlogViewCount'
 import BlogShareDock from '@/components/article/BlogShareDock'
+import ArticleMentions from '@/components/content/ArticleMentions'
+import ArticlePathNav from '@/components/content/ArticlePathNav'
 import ArticleRelatedLinks from '@/components/content/ArticleRelatedLinks'
 import { ArticleAuthorBox, ArticleByline } from '@/components/content/ArticleAuthor'
 import {
@@ -98,7 +101,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function neighborLink({ category, slug, title }: BlogPostMeta) {
-  return { href: `/blog/${category}/${slug}`, title, category, slug }
+  return { href: `/blog/${category}/${slug}`, title }
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -188,7 +191,10 @@ export default async function BlogPostPage({ params }: Props) {
       Boolean(value),
     ),
   )
-  const relatedPosts = rankRelated(post, localePosts, { exclude: adjacentSlugs })
+  const mentions = isContentHubLocale(locale) ? listMentions(slug, locale, adjacentSlugs) : []
+  const relatedPosts = rankRelated(post, localePosts, {
+    exclude: new Set([...adjacentSlugs, ...mentions.map((mention) => mention.slug)]),
+  })
   const tagLinks = articleTagLinks(
     post.tags,
     [cat?.title, getCategory(category)?.title].filter(
@@ -202,7 +208,6 @@ export default async function BlogPostPage({ params }: Props) {
       getCategory(relatedPost.category, locale)?.title ?? relatedPost.category,
     meta: t('readingTime', { minutes: relatedPost.readingMinutes }),
     slug: relatedPost.slug,
-    category: relatedPost.category,
   }))
 
   const articleLd = {
@@ -415,6 +420,10 @@ export default async function BlogPostPage({ params }: Props) {
               )}
             </div>
           </div>
+
+          <ArticlePathNav slug={slug} locale={locale} />
+
+          <ArticleMentions heading={t('mentionsHeading')} items={mentions} />
 
           <ArticleRelatedLinks
             heading={t('relatedHeading')}

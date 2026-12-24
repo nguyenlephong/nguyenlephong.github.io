@@ -2,6 +2,7 @@
 
 import { type RefObject, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { explorerUrl } from '@/components/explorer/explorer-url'
+import { fitsReadingTime, toReadingTime, type ReadingTime } from '@/components/explorer/reading-time'
 import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import type { Locale } from '@/i18n/routing'
 import {
@@ -29,6 +30,8 @@ interface ExplorerAccessors<T> {
   filterId: (item: T) => string | null | undefined
   /** Tags used by the tag filter. */
   tags: (item: T) => string[]
+  /** Reading time, used by the time filter. */
+  minutes: (item: T) => number
   /** Title, topic/tags and summary; matched by word prefix and ranked by field. */
   searchFields: (item: T) => SearchFields
 }
@@ -37,6 +40,7 @@ interface ExplorerView {
   query: string
   filter: string | null
   tag: string | null
+  time: ReadingTime | null
   page: number
 }
 
@@ -89,13 +93,14 @@ export interface ExplorerApi<T> {
   chooseAllFilters: () => void
   chooseFilter: (id: string) => void
   chooseTag: (value: string) => void
+  chooseTime: (value: ReadingTime) => void
 }
 
-const INITIAL_VIEW: ExplorerView = { query: '', filter: null, tag: null, page: 1 }
+const INITIAL_VIEW: ExplorerView = { query: '', filter: null, tag: null, time: null, page: 1 }
 
 /**
- * Headless engine for the blog/notes index: instant search, single-filter +
- * tag narrowing, numbered pagination, and URL mirroring (?q=&<filter>=&tag=&page=).
+ * Headless engine for the blog/notes index: instant search, single-filter,
+ * tag and reading-time narrowing, numbered pagination, and URL mirroring (?q=&<filter>=&tag=&time=&page=).
  * Presentation lives in {@link ExplorerShell}; both surfaces share this so the
  * filtering/URL/palette logic exists in exactly one place.
  */
@@ -131,21 +136,23 @@ export function useExplorer<T>(
     const q = readUrlParam('q') ?? ''
     const f = readUrlParam(filterParam)
     const tg = readUrlParam('tag')
+    const time = toReadingTime(readUrlParam('time'))
     const pg = Number(readUrlParam('page'))
-    const hasSearchState = Boolean(q || f || tg)
+    const hasSearchState = Boolean(q || f || tg || time)
     const next: ExplorerView = {
       query: q,
       filter: f && filters.some((x) => x.id === f) ? f : null,
       // Any tag deep-links (article tag rows), not just the popular chips;
       // an unknown tag simply filters to the empty state (MEP-51).
       tag: tg?.trim() || null,
+      time,
       page: hasSearchState && Number.isInteger(pg) && pg > 1 ? pg : 1,
     }
-    if (next.query || next.filter || next.tag || next.page > 1) {
+    if (next.query || next.filter || next.tag || next.time || next.page > 1) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setView(next)
     }
-    if (next.query || next.filter || next.tag) {
+    if (next.query || next.filter || next.tag || next.time) {
       setInitialSearchIntent(true)
       // A deep link (from site search or a tag) lands on the results, not the
       // hub cards above them, which push them below the fold on a phone.
@@ -164,7 +171,7 @@ export function useExplorer<T>(
     [deferredQuery, locale],
   )
 
-  const hasFilters = Boolean(view.query || view.filter || view.tag)
+  const hasFilters = Boolean(view.query || view.filter || view.tag || view.time)
   const searchItems = untypedSearchItems as readonly T[] | null | undefined
   const hasSearchIndex = searchItems !== null && searchItems !== undefined
   const isStaticBrowsing = !hasFilters || !hasSearchIndex || searchFailed
@@ -189,11 +196,12 @@ export function useExplorer<T>(
       const narrowed = searchable
         .filter(({ item }) => !view.filter || accessors.filterId(item) === view.filter)
         .filter(({ item }) => !view.tag || accessors.tags(item).includes(view.tag as string))
+        .filter(({ item }) => !view.time || fitsReadingTime(accessors.minutes(item), view.time))
       if (!queryTerms.length) return narrowed.map(({ item }) => item)
       return topMatches(narrowed, queryTerms, Infinity).map(({ item }) => item)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isStaticBrowsing, items, searchable, view.filter, view.tag, queryTerms],
+    [isStaticBrowsing, items, searchable, view.filter, view.tag, view.time, queryTerms],
   )
 
   const clientTotalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
@@ -214,6 +222,7 @@ export function useExplorer<T>(
       q: debouncedQuery.trim(),
       [filterParam]: view.filter,
       tag: view.tag,
+      time: view.time,
       page: hasFilters && clientSafePage > 1 ? String(clientSafePage) : null,
     }))
   }, [
@@ -221,6 +230,7 @@ export function useExplorer<T>(
     view.query,
     view.filter,
     view.tag,
+    view.time,
     hasFilters,
     clientSafePage,
     filterParam,
@@ -285,6 +295,9 @@ export function useExplorer<T>(
     setPaletteOpen(false)
   }
 
+  const chooseTime = (value: ReadingTime) =>
+    setView((v) => ({ ...v, time: v.time === value ? null : value, page: 1 }))
+
   const activeFilter = view.filter
     ? (filters.find((f) => f.id === view.filter) ?? null)
     : null
@@ -315,5 +328,6 @@ export function useExplorer<T>(
     chooseAllFilters,
     chooseFilter,
     chooseTag,
+    chooseTime,
   }
 }

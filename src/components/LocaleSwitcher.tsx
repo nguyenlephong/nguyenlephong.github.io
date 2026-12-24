@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRouter, usePathname } from '@/i18n/navigation'
 import { routing, LOCALE_LABELS, type Locale } from '@/i18n/routing'
 import { LuCheck, LuChevronDown } from 'react-icons/lu'
+import { keepSpot, returnToSpot } from '@/components/reading/reading-spot'
 import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
 import { track } from '@/lib/analytics'
 import {
@@ -18,9 +19,11 @@ interface LocaleSwitcherProps {
   source?: 'header' | 'mobile-nav' | 'reader'
 }
 
-// Kept on <html> so it survives the [locale] layout remount after a switch.
-const FOCUS_FLAG = 'localeSwitchFocus'
-const root = () => document.documentElement.dataset
+// Out here so it survives the [locale] layout remount after a switch, which also clears what is set on <html>.
+let focusIsDue = false
+const setFocusDue = (due: boolean) => {
+  focusIsDue = due
+}
 
 function readContentLocaleRoute(): ContentLocaleRoute | null {
   const element = document.querySelector<HTMLElement>('[data-content-locales]')
@@ -50,19 +53,19 @@ export default function LocaleSwitcher({
   const { ref: rootRef, open, setOpen } = useDismissibleMenu(() => triggerRef.current?.focus())
 
   useEffect(() => {
-    if (!root()[FOCUS_FLAG]) return
-    const trigger = triggerRef.current
+    returnToSpot()
+    if (!focusIsDue) return
     // Only a visible instance takes focus (the mobile-nav copy closes on navigation).
-    if (trigger && trigger.getClientRects().length > 0) {
-      delete root()[FOCUS_FLAG]
-      trigger.focus()
+    triggerRef.current?.focus({ preventScroll: true })
+    if (triggerRef.current && document.activeElement === triggerRef.current) {
+      setFocusDue(false)
       return
     }
     // No visible switcher this commit: fall back to the skip-link target.
     const frame = requestAnimationFrame(() => {
-      if (!root()[FOCUS_FLAG]) return
-      delete root()[FOCUS_FLAG]
-      document.getElementById('main-content')?.focus()
+      if (!focusIsDue) return
+      setFocusDue(false)
+      document.getElementById('main-content')?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(frame)
   }, [currentLocale])
@@ -75,14 +78,13 @@ export default function LocaleSwitcher({
     track('locale_change', { from: currentLocale, to: nextLocale, source })
     setOpen(false)
     const target = localeSwitchPath(pathname, nextLocale, readContentLocaleRoute())
-    // Same page in another locale: keep the reader's filters and anchor.
-    const href =
-      target === pathname
-        ? `${target}${window.location.search}${window.location.hash}`
-        : target
-    root()[FOCUS_FLAG] = 'true'
+    const reading = target === pathname && keepSpot()
+    // Same page in another locale: keep the reader's filters, and the anchor unless they read on from it.
+    const hash = reading ? '' : window.location.hash
+    const href = target === pathname ? `${target}${window.location.search}${hash}` : target
+    setFocusDue(true)
     startTransition(() => {
-      router.replace(href, { locale: nextLocale })
+      router.replace(href, { locale: nextLocale, scroll: !reading })
     })
   }
 

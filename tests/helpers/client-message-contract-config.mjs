@@ -35,6 +35,7 @@ const CLIENT_PROVIDER_CONSUMER_ROUTES = {
   "src/components/blog/BlogConstellation.tsx": "blog",
   "src/components/blog/BlogExplorer.tsx": "blog",
   "src/components/explorer/BlogPagination.tsx": "blog",
+  "src/components/content/ArticleMentions.tsx": "site",
   "src/components/content/ArticleRelatedLinks.tsx": "site",
   "src/components/content/LocalizedArticleFallback.tsx": "site",
   "src/components/cv/ContactCTA.tsx": "home",

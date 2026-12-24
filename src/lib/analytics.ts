@@ -97,6 +97,7 @@ export type AnalyticsEvent =
   | 'notes_card_click'
   | 'explorer_search'
   | 'explorer_filter_select'
+  | 'explorer_time_select'
   | 'explorer_tag_select'
   | 'explorer_page_change'
   | 'explorer_clear'
@@ -159,6 +160,18 @@ export type AnalyticsEvent =
   // A reader copied or shared a link to a selected passage (text fragment); length bucket only, never the text
   | 'quote_link_copy'
   | 'quote_share'
+  // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high, place: article | quiz)
+  | 'article_play'
+  // Copy button on a code block (result: copied | failed)
+  | 'code_copy'
+  // Card shown on hover or focus of a link inside an article (target_surface, target_slug)
+  | 'link_preview_open'
+  // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`
+  | 'paths_view'
+  // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }
+  | 'guess_view'
+  | 'guess_finish'
+  | 'question_send'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

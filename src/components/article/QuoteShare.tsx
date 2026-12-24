@@ -46,9 +46,12 @@ function wholeWords(source: Range): Range {
 function readSelection(): QuoteSelection | null {
   const selection = window.getSelection()
   if (!selection || selection.isCollapsed || selection.rangeCount === 0) return null
-  const body = document.querySelector<HTMLElement>('.blog-content')
+  const body = document.querySelector<HTMLElement>('[data-article-content]')
   const range = selection.getRangeAt(0)
   if (!body || !body.contains(range.commonAncestorContainer)) return null
+  // A figure's answer is not on the page the recipient opens.
+  const figure = body.querySelector('.play')
+  if (figure && range.intersectsNode(figure)) return null
   const words = wholeWords(range)
   const text = words.toString()
   const fragment = textFragment(text, body.textContent ?? '')

@@ -1,0 +1,416 @@
+/* Loaded with PlayFigure, only on articles that carry a <div data-play>. */
+.play {
+  box-sizing: border-box;
+  scroll-margin-top: 5.5rem;
+  width: 100%;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: clamp(1.1rem, 0.8rem + 1.4vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+.play p {
+  margin: 0;
+}
+.play__question {
+  max-width: 34em;
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Sliders */
+.play__ask {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 1.5rem;
+  align-items: end;
+  margin-top: 1.25rem;
+}
+.play__range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.play__range span {
+  color: var(--fg);
+  font-size: var(--text-base);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.play__ask .play__range span {
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+.play__range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.play__range input:active {
+  cursor: grabbing;
+}
+.play__range input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--accent) 0 0) 0 / calc(13px + var(--p) * (100% - 26px)) 100% no-repeat var(--border-strong);
+}
+.play__range input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+.play__range input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.play__range input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-splash);
+  appearance: none;
+}
+.play__range input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-splash);
+}
+.play__range input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+
+.play__show {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent-splash);
+  color: var(--fg-on-splash);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--d-fast);
+}
+.play__show:hover {
+  background: var(--accent-splash-hover);
+}
+.play__show:active,
+.play__reset:active {
+  translate: 0 1px;
+}
+.play__show:focus-visible,
+.play__reset:focus-visible,
+.play__toggle input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Guess and answer, on the scale the reader just used */
+.play__scale {
+  margin-top: 1.1rem;
+  outline: none;
+}
+.play__verdict,
+.play__legend {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.play__track {
+  position: relative;
+  height: 6px;
+  margin: 1.1rem 13px 1rem;
+  border-radius: 3px;
+  background: var(--border);
+}
+.play__track i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--accent);
+}
+.play__track b {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--fg-muted);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  translate: -50% -50%;
+}
+.play__track b[data-answer] {
+  width: 26px;
+  height: 26px;
+  border-color: var(--accent);
+  background: var(--accent-splash);
+}
+.play__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+/* Each label sits on the side of its dot. */
+.play__legend[data-over] {
+  flex-direction: row-reverse;
+}
+.play__legend [data-answer] {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+/* Result */
+.play__result {
+  margin-top: 1.5rem;
+}
+.play__lead {
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.85rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.play .play__rest {
+  max-width: 36em;
+  margin-top: 0.5rem;
+  color: var(--fg-muted);
+}
+.play__canvas {
+  min-height: 206px;
+  margin-top: 1.25rem;
+}
+.play__chart {
+  display: block;
+  overflow: visible;
+}
+.play__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+.play__line--quiet {
+  stroke: var(--fg-subtle);
+  stroke-width: 2;
+}
+.play__line--dashed {
+  stroke: var(--fg-subtle);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.5;
+}
+.play__area {
+  fill: color-mix(in oklab, var(--accent-splash) 30%, transparent);
+}
+.play__area--quiet {
+  fill: var(--bg-muted);
+}
+/* Same fills as the areas, so one legend serves both. */
+.play__bar {
+  fill: var(--border-strong);
+}
+.play__bar[data-main] {
+  fill: var(--accent);
+}
+.play__label--amount {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.play__branch {
+  fill: none;
+  stroke: var(--accent);
+}
+.play__branch[data-idle] {
+  stroke: var(--border-strong);
+}
+.play__dot,
+.play__wall,
+.play__dots--marked {
+  fill: var(--accent);
+}
+.play__dots:not(.play__dots--marked) {
+  fill: var(--border-strong);
+}
+.play__axis line {
+  stroke: var(--border-strong);
+}
+.play__axis text {
+  fill: var(--fg-muted);
+  font-size: 12.5px;
+}
+.play__label {
+  fill: var(--fg);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.play__swatch {
+  stroke: var(--border-strong);
+}
+
+/* Controls */
+.play__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0.75rem 1.75rem;
+  align-items: end;
+  margin-top: 1.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+.play__try {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.play__try p {
+  font-weight: 650;
+}
+.play__toggle {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.play__toggle input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  appearance: none;
+  cursor: pointer;
+}
+.play__toggle input:checked {
+  background: var(--accent-splash);
+}
+.play__toggle input:checked::after {
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--fg-on-splash);
+  border-width: 0 2.5px 2.5px 0;
+  content: "";
+  rotate: 45deg;
+}
+.play__reset {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.play__reset:hover {
+  text-decoration-thickness: 2px;
+}
+.play__reset:disabled {
+  visibility: hidden;
+}
+
+/* What next: pass the question on, or guess another */
+.play__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider);
+}
+.play__more a {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.play__sent {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.play__sent:empty {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .play__ask {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play__track i {
+    animation: play-fade 500ms both;
+  }
+  .play__track b[data-answer] {
+    animation: play-pop 420ms 200ms var(--ease) both;
+  }
+  .play__line[pathLength] {
+    stroke-dasharray: 1;
+    animation: play-draw 1100ms 250ms ease-out both;
+  }
+  .play__area,
+  .play__label,
+  .play__dots--marked {
+    animation: play-fade 500ms 700ms both;
+  }
+  .play__branch {
+    animation: play-fade 320ms both;
+  }
+}
+@keyframes play-pop {
+  from {
+    scale: 0;
+  }
+}
+@keyframes play-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes play-fade {
+  from {
+    opacity: 0;
+  }
+}

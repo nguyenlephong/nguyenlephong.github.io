@@ -17,6 +17,8 @@ import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { guessCopy, GUESS_PATH } from '@/lib/content/guess-quiz'
+import { readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 import { searchIndexUrl } from '@/lib/content/global-search.server'
 import { blogPostCoverUrl } from '@/lib/og/article-cover'
@@ -202,6 +204,17 @@ export default async function BlogCollectionPage({
             ),
           })}
         </p>
+        {page === 1 && isContentHubLocale(locale) && (
+          <p className="blog-home__intro">
+            <a href={`/${locale}${READING_PATHS_PATH}`} className="content-cross-link" data-cross-link data-source="blog_paths">
+              {readingPathCopy(locale).invite}
+            </a>
+            <br />
+            <a href={`/${locale}${GUESS_PATH}`} className="content-cross-link" data-cross-link data-source="blog_guess">
+              {guessCopy(locale).invite}
+            </a>
+          </p>
+        )}
       </header>
 
       <div className="blog-home__archive">

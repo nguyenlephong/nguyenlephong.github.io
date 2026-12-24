@@ -16,6 +16,8 @@ import {
 } from '@/lib/blog/data'
 import { isBlogLocaleHidden } from '@/lib/blog/locale-visibility'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { guessCopy, GUESS_PATH } from '@/lib/content/guess-quiz'
+import { readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 import {
   getNotesByHub,
@@ -115,6 +117,12 @@ export default async function SiteIndexPage({ params }: Props) {
       href: hasNotes ? `${base}/notes` : `/${routing.defaultLocale}/notes`,
       label: t('sections.notes'),
     },
+    ...(isContentHubLocale(locale)
+      ? [
+          { href: `${base}${READING_PATHS_PATH}`, label: readingPathCopy(locale).title },
+          { href: `${base}${GUESS_PATH}`, label: guessCopy(locale).title },
+        ]
+      : []),
     { href: staticHref('gallery', '/gallery'), label: t('sections.gallery') },
     { href: staticHref('apps', '/apps'), label: t('sections.apps') },
     { href: `${base}/studio`, label: t('sections.studio') },

@@ -3,21 +3,23 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-interface ArticleDiagramsProps {
+interface ArticleEnhancersProps {
   locale: string;
+  code: boolean;
   diagram: boolean;
   steps: boolean;
 }
 
 /**
- * Mounts the diagram viewer and the step player, and only for an article that has such a drawing.
+ * Mounts the copy buttons on code, the diagram viewer and the step player, each only where an article needs it.
  * Each loads on its own, so an ordinary article downloads neither.
  */
-export default function ArticleDiagrams({
+export default function ArticleEnhancers({
   locale,
+  code,
   diagram,
   steps
-}: ArticleDiagramsProps) {
+}: ArticleEnhancersProps) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -30,6 +32,16 @@ export default function ArticleDiagrams({
       if (active) cleanups.push(cleanup);
       else cleanup();
     };
+
+    if (code) {
+      void import("./blog-code-blocks")
+        .then(({ mountCodeBlocks }) => {
+          if (active) keep(mountCodeBlocks(root, locale));
+        })
+        .catch(() => {
+          // The code still reads and selects fine without the button.
+        });
+    }
 
     if (diagram) {
       void import("./blog-diagram-viewer")
@@ -53,7 +65,7 @@ export default function ArticleDiagrams({
       active = false;
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [locale, pathname, diagram, steps]);
+  }, [locale, pathname, code, diagram, steps]);
 
   return null;
 }

@@ -570,6 +570,10 @@
         "searchPlaceholder": "노트 검색…",
         "searchLabel": "노트 검색",
         "clearSearch": "검색 지우기",
+        "timeLabel": "읽을 시간",
+        "time5": "5분",
+        "time10": "10분",
+        "timeMore": "더 길게",
         "filtersLabel": "주제로 필터링",
         "allTopics": "전체",
         "popularTags": "인기 태그",
@@ -607,6 +611,10 @@
         "searchPlaceholder": "글 검색…",
         "searchLabel": "글 검색",
         "clearSearch": "검색 지우기",
+        "timeLabel": "읽을 시간",
+        "time5": "5분",
+        "time10": "10분",
+        "timeMore": "더 길게",
         "filtersLabel": "주제로 필터링",
         "allCategories": "전체",
         "popularTags": "인기 태그",
@@ -648,6 +656,7 @@
       "partOf": "{total}부 중 {part}부",
       "nextUp": "다음 글",
       "previously": "이전 글",
+      "mentionsHeading": "이 글을 언급한 글",
       "relatedHeading": "함께 읽기 좋은 글",
       "relatedIntro": "같은 흐름을 조금 더 이어서 볼 수 있는 가까운 주제의 글입니다.",
       "seriesNames": {
@@ -681,6 +690,7 @@
     "followNotes": "새 노트 구독:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "이 글을 언급한 글",
     "notesHeading": "함께 읽으면 좋은 노트",
     "notesIntro": "같은 주제와 가까운 노트들입니다. 이어서 읽어 보세요."
   },

@@ -3,6 +3,7 @@ import { SITE_URL } from "@/app/seo.config";
 import PostHogBootstrap from "@/components/analytics/PostHogBootstrap";
 import NotFoundRecovery from "@/components/not-found/NotFoundRecovery";
 import ThemeScript from "@/components/theme/ThemeScript";
+import { globalSearchConfig } from "@/lib/content/global-search.server";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -148,6 +149,19 @@ export default function GlobalNotFound() {
             background: #0e5761;
             color: #ffffff;
           }
+          .not-found__closest { margin-top: 2.5rem; }
+          .not-found__closest h2 { margin: 0; font-size: 1.15rem; }
+          .not-found__closest ul { display: grid; gap: 0.9rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+          .not-found__closest a {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            text-underline-offset: 0.2em;
+            text-decoration-color: var(--nf-pill);
+          }
+          .not-found__closest a:hover { text-decoration-color: currentColor; }
+          .not-found__closest a:focus-visible { outline: 3px solid rgba(21, 112, 121, 0.38); outline-offset: 3px; }
+          .not-found__closest span { display: block; margin-top: 0.15rem; color: var(--nf-subtle); font-size: 0.9rem; }
           .not-found__languages {
             display: grid;
             grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -183,7 +197,7 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <PostHogBootstrap locale="en" surface="not_found" />
-        <NotFoundRecovery />
+        <NotFoundRecovery search={{ en: globalSearchConfig("en"), vi: globalSearchConfig("vi") }} />
       </body>
     </html>
   );

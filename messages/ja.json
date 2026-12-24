@@ -570,6 +570,10 @@
         "searchPlaceholder": "ノートを検索…",
         "searchLabel": "ノートを検索",
         "clearSearch": "検索をクリア",
+        "timeLabel": "読む時間",
+        "time5": "5分",
+        "time10": "10分",
+        "timeMore": "もっと長く",
         "filtersLabel": "トピックで絞り込む",
         "allTopics": "すべて",
         "popularTags": "人気のタグ",
@@ -607,6 +611,10 @@
         "searchPlaceholder": "記事を検索…",
         "searchLabel": "記事を検索",
         "clearSearch": "検索をクリア",
+        "timeLabel": "読む時間",
+        "time5": "5分",
+        "time10": "10分",
+        "timeMore": "もっと長く",
         "filtersLabel": "トピックで絞り込む",
         "allCategories": "すべて",
         "popularTags": "人気のタグ",
@@ -648,6 +656,7 @@
       "partOf": "全 {total} 回中第 {part} 回",
       "nextUp": "次の記事",
       "previously": "前の記事",
+      "mentionsHeading": "この記事に触れている記事",
       "relatedHeading": "関連する読みもの",
       "relatedIntro": "同じ流れをもう少し深く追える、近いテーマの記事です。",
       "seriesNames": {
@@ -681,6 +690,7 @@
     "followNotes": "新しいノートをフォロー:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "この記事に触れている記事",
     "notesHeading": "関連するノート",
     "notesIntro": "同じテーマに近いノートです。続けて読みたいときにどうぞ。"
   },

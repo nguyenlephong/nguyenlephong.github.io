@@ -104,6 +104,7 @@ export default function BlogExplorer({
       key: (c) => c.post.slug,
       filterId: (c) => c.post.category,
       tags: (c) => c.post.tags,
+      minutes: (c) => c.post.readingMinutes,
       searchFields: (c) => postSearchFields(c.categoryTitle, c.post, c.post.summary),
     },
     {

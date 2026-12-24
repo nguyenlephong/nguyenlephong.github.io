@@ -98,6 +98,7 @@ export default function NotesExplorer({
       key: (c) => c.note.slug,
       filterId: (c) => c.note.topic,
       tags: (c) => c.note.tags,
+      minutes: (c) => c.note.readingMinutes,
       searchFields: (c) => postSearchFields(c.topicLabel, c.note, c.note.cardSummary),
     },
     {

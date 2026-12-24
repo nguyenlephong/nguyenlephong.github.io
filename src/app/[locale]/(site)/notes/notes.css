@@ -311,7 +311,7 @@ html[data-reading-background] .notes-reading {
 
 /* Encyclopedia drop-cap on the opening paragraph. Skipped when the note opens
    with a quote mark: ::first-letter would enlarge the mark with the letter. */
-.notes-reading:not([data-no-dropcap]) .blog-content > p:first-of-type::first-letter {
+.notes-reading:not([data-no-dropcap]) .blog-content:not([data-continued]) > p:first-of-type::first-letter {
   font-family: var(--notes-font);
   font-weight: 600;
   float: left;

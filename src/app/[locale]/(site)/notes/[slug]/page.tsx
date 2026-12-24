@@ -33,7 +33,9 @@ import {
   FALLBACK_TOPIC_COLOR
 } from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
+import { listMentions } from "@/lib/content/mentions";
 import { rankRelated } from "@/lib/content/related";
+import { isContentHubLocale } from "@/lib/content/route-contract";
 import type { NoteMeta } from "@/lib/notes/types";
 import { resolveNoteAuthorIdentity } from "@/lib/notes/authorship";
 import { noteCoverUrl } from "@/lib/og/article-cover";
@@ -48,6 +50,8 @@ import ContentHubReadingTracker from "@/components/article/ContentHubReadingTrac
 import { EngagementProvider } from "@/components/article/EngagementProvider";
 import LocalizedArticleFallback from "@/components/content/LocalizedArticleFallback";
 import JsonLd from "@/components/seo/JsonLd";
+import ArticleMentions from "@/components/content/ArticleMentions";
+import ArticlePathNav from "@/components/content/ArticlePathNav";
 import ArticleRelatedLinks from "@/components/content/ArticleRelatedLinks";
 import {
   ArticleAuthorBox,
@@ -89,7 +93,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function neighborLink({ slug, title }: NoteMeta) {
-  return { href: `/notes/${slug}`, title, category: "notes", slug };
+  return { href: `/notes/${slug}`, title };
 }
 
 export default async function NotePage({ params }: Props) {
@@ -168,8 +172,16 @@ export default async function NotePage({ params }: Props) {
       (value): value is string => Boolean(value)
     )
   );
+  const mentions = isContentHubLocale(locale)
+    ? listMentions(slug, locale, adjacentSlugs)
+    : [];
   const relatedNotes = currentMeta
-    ? rankRelated(currentMeta, visibleNotes, { exclude: adjacentSlugs })
+    ? rankRelated(currentMeta, visibleNotes, {
+        exclude: new Set([
+          ...adjacentSlugs,
+          ...mentions.map((mention) => mention.slug)
+        ])
+      })
     : [];
   const relatedItems = relatedNotes.map((related) => ({
     href: `/notes/${related.slug}`,
@@ -177,8 +189,7 @@ export default async function NotePage({ params }: Props) {
     kicker:
       (related.topic && getTopic(related.topic, locale)?.label) || t("title"),
     meta: t("readingTime", { minutes: related.readingMinutes }),
-    slug: related.slug,
-    category: "notes"
+    slug: related.slug
   }));
   const topicColor = topic?.color ?? FALLBACK_TOPIC_COLOR;
   const tagLinks = articleTagLinks(note.tags, topic ? [topic.label] : [], "/notes");
@@ -419,6 +430,13 @@ export default async function NotePage({ params }: Props) {
               )}
             </div>
           </div>
+
+          <ArticlePathNav slug={slug} locale={locale} />
+
+          <ArticleMentions
+            heading={relatedT("mentionsHeading")}
+            items={mentions}
+          />
 
           <ArticleRelatedLinks
             heading={relatedT("notesHeading")}
