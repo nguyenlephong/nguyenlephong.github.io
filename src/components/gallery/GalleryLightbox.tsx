@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuX } from 'react-icons/lu'
 import type { GalleryPhoto } from '@/content/gallery'
@@ -103,7 +103,7 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
     shown.current = index
   }, [index])
 
-  const close = () => {
+  const finish = () => {
     if (closing.current) return
     closing.current = true
     const id = photo.id
@@ -114,6 +114,19 @@ export default function GalleryLightbox({ items, startId, onClose }: Readonly<Pr
     const box = cell.getBoundingClientRect()
     if (box.bottom < 0 || box.top > window.innerHeight) cell.scrollIntoView({ block: 'center', behavior: 'instant' })
     motion.current.close(all, cell, () => onClose(id))
+  }
+
+  // Back closes the photo, not the page: opening adds a history entry, and every way out goes back over it.
+  const onBack = useEffectEvent(finish)
+  useEffect(() => {
+    if (!window.history.state?.lightbox) window.history.pushState({ ...window.history.state, lightbox: true }, '')
+    const listener = () => onBack()
+    window.addEventListener('popstate', listener)
+    return () => window.removeEventListener('popstate', listener)
+  }, [])
+  const close = () => {
+    if (window.history.state?.lightbox) window.history.back()
+    else finish()
   }
 
   const go = (step: 1 | -1, via: 'button' | 'key') => {
