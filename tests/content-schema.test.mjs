@@ -76,7 +76,7 @@ const { getNoteContentLocales, listNotesArchiveLocales } = await import(
   new URL("../src/lib/notes/data.ts", import.meta.url)
 );
 const { localeAlternates, preferredContentLocale } = await import(
-  new URL("../src/lib/blog/seo.ts", import.meta.url)
+  new URL("../src/lib/seo/locale.ts", import.meta.url)
 );
 const { latestNonFutureDate } = await import(
   new URL("../src/lib/seo/dates.ts", import.meta.url)

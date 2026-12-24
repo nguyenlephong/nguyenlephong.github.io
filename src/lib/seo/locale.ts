@@ -47,24 +47,3 @@ export function localeAlternates(
 export function ogLocaleFor(locale: string): string {
   return OG_LOCALE_MAP[locale as Locale] ?? OG_LOCALE_MAP[routing.defaultLocale]
 }
-
-export interface LocalizedPageIdentity {
-  canonical: string
-  languages: Record<string, string>
-  ogLocale: string
-  alternateOgLocales: string[]
-}
-
-/** One locale-aware identity shared by canonical, Open Graph, and JSON-LD. */
-export function localizedPageIdentity(
-  locale: string,
-  pathAfterLocale: string,
-  locales: readonly string[] = routing.locales,
-): LocalizedPageIdentity {
-  return {
-    canonical: canonicalFor(locale, pathAfterLocale),
-    languages: localeAlternates(pathAfterLocale, locales),
-    ogLocale: ogLocaleFor(locale),
-    alternateOgLocales: locales.filter((candidate) => candidate !== locale).map(ogLocaleFor),
-  }
-}
