@@ -2233,6 +2233,25 @@
   outline: 2px solid var(--blog-accent-ink);
   outline-offset: 3px;
 }
+.blog-locale-fallback__starters {
+  margin: 2rem 0 0;
+  font-size: var(--text-lg);
+}
+.blog-locale-fallback__starters + ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-locale-fallback__starters + ul a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--blog-accent-ink);
+  font-weight: 600;
+}
+.blog-locale-fallback__starters + ul span {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
 
 /* ---- view count badge on post cards (injected client-side, >= 100 views) ---- */
 .blog-card__views {

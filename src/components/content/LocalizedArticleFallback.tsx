@@ -16,6 +16,8 @@ interface LocalizedArticleFallbackProps {
   surface: Surface
   title: string
   titleLocale: Locale
+  /** Articles to open right away, in the first available language. */
+  starters?: { heading: string; items: Array<{ href: string; slug: string; title: string; minutes: string }> }
   labels: {
     description: string
     eyebrow: string
@@ -32,6 +34,7 @@ export default function LocalizedArticleFallback({
   surface,
   title,
   titleLocale,
+  starters,
   labels,
 }: LocalizedArticleFallbackProps) {
   return (
@@ -82,6 +85,34 @@ export default function LocalizedArticleFallback({
             )
           })}
         </ul>
+        {starters && (
+          <>
+            <h2 className="blog-locale-fallback__starters">{starters.heading}</h2>
+            <ul>
+              {starters.items.map(({ href, slug: starter, title: name, minutes }) => (
+                <li key={starter}>
+                  <Link
+                    href={href}
+                    locale={availableVariants[0].locale}
+                    lang={availableVariants[0].locale}
+                    hrefLang={availableVariants[0].locale}
+                    onClick={() =>
+                      track('content_fallback_language_click', {
+                        from_locale: requestedLocale,
+                        slug: starter,
+                        surface,
+                        to_locale: availableVariants[0].locale,
+                      })
+                    }
+                  >
+                    {name}
+                  </Link>{' '}
+                  <span>{minutes}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     </main>
   )
