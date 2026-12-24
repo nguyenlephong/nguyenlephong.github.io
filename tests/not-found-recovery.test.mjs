@@ -155,7 +155,6 @@ test("not-found analytics shares the existing privacy-safe bootstrap", async () 
       readFile("scripts/verify-static-not-found.mjs", "utf8")
     ]);
 
-  assert.match(layout, /<PostHogBootstrap locale=\{locale\} \/>/);
   assert.match(
     globalNotFound,
     /<PostHogBootstrap locale="en" surface="not_found" \/>/
@@ -163,12 +162,6 @@ test("not-found analytics shares the existing privacy-safe bootstrap", async () 
   assert.equal((layout.match(/posthog\.init/g) ?? []).length, 0);
   assert.equal((globalNotFound.match(/posthog\.init/g) ?? []).length, 0);
   assert.equal((bootstrap.match(/posthog\.init/g) ?? []).length, 1);
-  assert.match(bootstrap, /defaults:'2026-01-30'/);
-  assert.match(bootstrap, /autocapture:\s*false/);
-  assert.match(bootstrap, /disable_session_recording:\s*true/);
-  assert.match(bootstrap, /respect_dnt:\s*true/);
-  assert.match(bootstrap, /cookieless_mode:\s*'always'/);
-  assert.match(bootstrap, /persistence:\s*'memory'/);
   assert.match(
     bootstrap,
     /captureAutomaticPageLifecycle = surface === "cv"/

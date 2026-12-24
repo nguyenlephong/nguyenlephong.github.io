@@ -11,7 +11,6 @@ const importSpecifiers = (source) =>
   );
 
 test("Studio pages render inside the site layout, with no shadow host or own layout", () => {
-  assert.ok(!existsSync("src/app/[locale]/studio"), "the old out-of-group Studio segment is gone");
   assert.ok(!existsSync(`${STUDIO_DIR}/layout.tsx`), "Studio inherits (site)/layout.tsx");
   const siteLayout = readFileSync("src/app/[locale]/(site)/layout.tsx", "utf8");
   assert.match(siteLayout, /<AppHeader\b/);

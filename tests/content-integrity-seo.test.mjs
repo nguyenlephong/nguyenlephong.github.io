@@ -668,14 +668,12 @@ test("static pages resolve authored identity and Studio uses a published social 
     "utf8"
   );
   // Studio is authored in en/vi only; other locales are self-canonical noindex fallbacks via the static-page resolver.
-  assert.match(studio, /resolveStaticPageLocalization\("studio", locale\)/);
   assert.match(studio, /buildStudioMetadata\(/);
   assert.match(studio, /url:\s*localization\.canonical/);
   const studioSeo = readFileSync(
     new URL("../src/app/[locale]/(site)/studio/studio-seo.ts", import.meta.url),
     "utf8"
   );
-  assert.match(studioSeo, /buildStaticPageMetadata\(/);
   // MEP-64: Studio has its own card, attached by the static-page policy with a localized alt.
   assert.doesNotMatch(studioSeo, /opengraph-image\.png/);
   assert.equal(

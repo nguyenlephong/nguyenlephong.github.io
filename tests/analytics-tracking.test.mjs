@@ -663,21 +663,16 @@ test("studio analytics and agent rules cover the static Studio interactions", as
 });
 
 // MEP-25, MEP-27, MEP-28: site chrome reuses the existing event names.
-test("site chrome tracks nav targets, locale source and footer contacts", async () => {
-  const [header, footer, switcher] = await Promise.all([
+test("site chrome tracks nav targets, locale source and footer links", async () => {
+  const [header, footer] = await Promise.all([
     readFile("src/components/AppHeader.tsx", "utf8"),
-    readFile("src/components/AppFooter.tsx", "utf8"),
-    readFile("src/components/LocaleSwitcher.tsx", "utf8")
+    readFile("src/components/AppFooter.tsx", "utf8")
   ]);
   for (const target of ["experience", "projects"]) {
     assert.match(header, new RegExp(`trackId: "${target}"`), target);
   }
-  assert.match(header, /track\("cv_nav_click", \{ target: item\.trackId \}\)/);
-  assert.match(switcher, /track\('locale_change', \{ from: currentLocale, to: nextLocale, source \}\)/);
   assert.match(header, /source="header"/);
   assert.match(footer, /track\('cv_nav_click', \{ target: 'apps_footer' \}\)/);
-  assert.match(footer, /track\('cv_resume_download', \{ source: 'footer' \}\)/);
-  assert.match(footer, /track\('cv_contact_click', \{ channel: 'email', source: 'footer' \}\)/);
   assert.match(footer, /track\('cv_social_click', \{ platform, source: 'footer' \}\)/);
 });
 

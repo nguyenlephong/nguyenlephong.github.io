@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  assertParticleRenderer,
   assertWorkerRendering,
   readAll,
   readParticleRuntime
@@ -140,25 +141,13 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
   assert.doesNotMatch(contact, /framer-motion|useReducedMotion|<m\./);
   assert.match(backdrop, /<canvas[^>]+className="ai-particle-field"/);
   assert.match(backdrop, /mountScrollParticleRenderer/);
-  assert.match(renderer, /getContext\("webgl"/);
-  assert.match(
-    renderer,
-    /gl\.bufferData\(gl\.ARRAY_BUFFER, data, gl\.STATIC_DRAW\)/
-  );
-  assert.match(renderer, /gl\.drawArrays\(gl\.POINTS, 0, vertexCount\)/);
   assert.match(backdrop, /function resolveParticleGrid/);
   assert.match(backdrop, /function selectParticleColor/);
   assert.match(backdrop, /function appendParticlePair/);
-  assert.match(renderer, /const TARGET_FRAME_MS = 1000 \/ 24/);
-  assert.match(renderer, /const ACTIVE_SCROLL_MS = 180/);
   assert.match(
     backdrop,
     /dprCap: \(width\) => \(width < 720 \? 1\.25 : 1\.5\)/
   );
-  assert.match(renderer, /requestIdleCallback/);
-  assert.match(renderer, /scheduler\.request\(renderFrame\)/);
-  assert.match(renderer, /prefers-reduced-motion: reduce/);
-  assert.match(renderer, /new MutationObserver\(onThemeChange\)/);
   assert.match(backdrop, /const LIGHT_PALETTE = \[/);
   assert.match(backdrop, /frame\.dark \? DARK_PALETTE : LIGHT_PALETTE/);
   const lightPalette = backdrop
@@ -189,30 +178,8 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
   assert.match(backdrop, /uniform float uScroll/);
   // The homepage keeps .home-showcase as the default scroll root; /admin passes its own.
   assert.match(backdrop, /rootSelector = "\.home-showcase"/);
-  assert.match(
-    renderer,
-    /canvas\.closest<HTMLElement>\(options\.rootSelector\)/
-  );
-  assert.match(renderer, /const readScrollProgress = \(\) =>/);
-  assert.match(
-    renderer,
-    /return clamp\(-rect\.top \/ scrollableHeight, 0, 1\)/
-  );
-  assert.match(
-    renderer,
-    /gl\.uniform1f\(uniforms\.uScroll, frame\.scrollProgress\)/
-  );
-  assert.match(
-    renderer,
-    /scrollActiveUntil = performance\.now\(\) \+ ACTIVE_SCROLL_MS/
-  );
-  assert.match(
-    renderer,
-    /performance\.now\(\) < scrollActiveUntil \? 0 : TARGET_FRAME_MS/
-  );
-  assert.match(renderer, /window\.addEventListener\("scroll", onScroll/);
   assert.doesNotMatch(backdrop, /scrollVelocity|scrollTarget/);
-  assert.match(renderer, /new IntersectionObserver/);
+  assertParticleRenderer(renderer);
   assertWorkerRendering(backdrop, renderer, "architecture");
   assert.match(css, /\.ai-particle-field/);
   assert.match(
