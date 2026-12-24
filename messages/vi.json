@@ -484,7 +484,8 @@
       },
       "startLine": {
         "heading": "Một câu để bắt đầu",
-        "next": "Câu khác"
+        "next": "Câu khác",
+        "nextFailed": "Chưa tải được, bấm để thử lại"
       },
       "backToNotes": "Quay lại Ghi chép",
       "onThisPage": "Trong bài này",

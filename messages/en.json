@@ -484,7 +484,8 @@
       },
       "startLine": {
         "heading": "One line to start",
-        "next": "Another line"
+        "next": "Another line",
+        "nextFailed": "Couldn't load it, try again"
       },
       "backToNotes": "Back to notes",
       "onThisPage": "On this page",

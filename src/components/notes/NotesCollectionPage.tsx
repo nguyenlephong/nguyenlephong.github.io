@@ -238,6 +238,7 @@ export default async function NotesCollectionPage({
           labels={{
             heading: t('startLine.heading'),
             next: t('startLine.next'),
+            nextFailed: t('startLine.nextFailed'),
             readingTime: t('readingTime', { minutes: '{minutes}' }),
           }}
         />
