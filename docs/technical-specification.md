@@ -735,7 +735,7 @@ caps. The tool does not commit or push the cross-repository change.
 
 PR CI runs the live verifier with `--include-scheduled` before building; Pages
 checks released articles only, so a scheduled one cannot block a deploy. It requests bytes zero through three and uses a BYOB reader in the
-supported Node 22+ runtime to retain and inspect at most four decoded body
+supported Node 24+ runtime to retain and inspect at most four decoded body
 bytes before cancelling the stream. This is not a four-byte network-transfer
 guarantee: a CDN that ignores `Range` and returns `200` may place additional
 bytes in socket or Undici buffers before cancellation. A declared `200`
@@ -976,7 +976,7 @@ the active control-plane source.
 
 `npm run fb-deploy` runs `verify:artifact` and `verify:performance-artifact`
 immediately before publishing `out/` to Firebase Hosting. CI and deployment both
-use npm and Node 22 (minimum 22.18.0).
+use npm and Node 24 (minimum 24.12.0).
 
 To roll back, revert the commit on `main` and let the workflow deploy it.
 
@@ -999,7 +999,7 @@ See [C4 Deployment Diagram](./diagrams/c4-deployment.puml).
 Main deployment path:
 
 1. Developer commits source and content.
-2. GitHub Actions installs dependencies with Node 22 (minimum 22.18.0).
+2. GitHub Actions installs dependencies with Node 24 (minimum 24.12.0).
 3. Source quality checks and public live released-plus-scheduled article OG
    readiness run before publication.
 4. Next.js performs one full static export into `out/`.
