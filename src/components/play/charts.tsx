@@ -16,7 +16,7 @@ interface FrameProps {
   children: React.ReactNode
 }
 
-export function Frame({ width, alt, drop = 0, children }: FrameProps) {
+export function Frame({ width, alt, drop = 0, children }: Readonly<FrameProps>) {
   return (
     <svg className="play__chart" width={width} height={HEIGHT + drop} viewBox={`0 ${-drop} ${width} ${HEIGHT + drop}`} role="img" aria-label={alt}>
       {children}
@@ -33,7 +33,7 @@ interface KeyProps {
 }
 
 /** One legend entry: a sample of the mark, then its name. */
-export function Key({ x, row, end = false, mark, children }: KeyProps) {
+export function Key({ x, row, end = false, mark, children }: Readonly<KeyProps>) {
   const y = 14 + row * 21
   const name = `play__${mark.split('--')[0]} play__${mark}`
   const sample = end ? x - 20 : x
@@ -61,7 +61,7 @@ interface AxisProps {
 }
 
 /** Marks along the bottom, far enough apart that the last one never touches its neighbour. */
-export function Axis({ span, width, label, fine = false }: AxisProps) {
+export function Axis({ span, width, label, fine = false }: Readonly<AxisProps>) {
   const step = [...(fine ? [0.1, 0.2, 0.5] : []), 1, 2, 5, 10, 20, 50, 100].find((size) => (width / span) * size >= 84) ?? 100
   const marks = Array.from({ length: Math.floor(span / step) }, (_, index) => (index + 1) * step)
   return (
@@ -87,7 +87,7 @@ interface DebtChartProps {
   labels: { minimum: string; fixed: string; year: (year: number) => string }
 }
 
-export function DebtChart({ width, alt, minimum, fixed, labels }: DebtChartProps) {
+export function DebtChart({ width, alt, minimum, fixed, labels }: Readonly<DebtChartProps>) {
   // A debt that never ends is cut at 30 years: the curve is already pointing up.
   const months = Math.min(360, Math.max(minimum.length, fixed.length) - 1)
   const top = Math.max(...minimum.slice(0, months + 1), ...fixed.slice(0, months + 1))
@@ -100,7 +100,7 @@ export function DebtChart({ width, alt, minimum, fixed, labels }: DebtChartProps
   const side = end ? width : 0
   return (
     <Frame width={width} alt={alt}>
-      <path className="play__area" d={`${line(slow)}L${slow[slow.length - 1]![0]} ${BASE}L0 ${BASE}Z`} />
+      <path className="play__area" d={`${line(slow)}L${slow.at(-1)![0]} ${BASE}L0 ${BASE}Z`} />
       <path className="play__line play__line--quiet" pathLength={1} d={line(fast)} />
       <path className="play__line" pathLength={1} d={line(slow)} />
       <Key x={side} row={0} end={end} mark="line">
@@ -123,7 +123,7 @@ interface RetryChartProps {
   labels: { click: string; database: string }
 }
 
-export function RetryChart({ width, alt, layers, tries, budget, labels }: RetryChartProps) {
+export function RetryChart({ width, alt, layers, tries, budget, labels }: Readonly<RetryChartProps>) {
   const left = 8
   const column = (width - 2 * left) / layers
   const y = (index: number, count: number) => TOP + ((index + 0.5) / count) * (HEIGHT - TOP - 10)
@@ -171,7 +171,7 @@ interface FeeChartProps {
   labels: { without: string; withFee: string; paidIn: string; year: (year: number) => string }
 }
 
-export function FeeChart({ width, alt, without, withFee, paidIn, labels }: FeeChartProps) {
+export function FeeChart({ width, alt, without, withFee, paidIn, labels }: Readonly<FeeChartProps>) {
   const years = without.length - 1
   const top = without[years]!
   const y = (value: number) => BASE - (value / top) * PLOT
@@ -199,7 +199,7 @@ export function FeeChart({ width, alt, without, withFee, paidIn, labels }: FeeCh
 }
 
 /** 1,000 cases as dots; the marked ones are the failures still possible. */
-export function DotsChart({ width, alt, marked }: { width: number; alt: string; marked: number }) {
+export function DotsChart({ width, alt, marked }: Readonly<{ width: number; alt: string; marked: number }>) {
   const columns = width > 560 ? 50 : 40
   const pitch = width / columns
   const radius = pitch * 0.32
@@ -231,7 +231,7 @@ interface LoanChartProps {
   labels: { interest: string; principal: string; year: (year: number) => string }
 }
 
-export function LoanChart({ width, alt, before, after, firstMonths, interest, labels }: LoanChartProps) {
+export function LoanChart({ width, alt, before, after, firstMonths, interest, labels }: Readonly<LoanChartProps>) {
   const months = interest.length
   const top = Math.max(before, after)
   const x = (month: number) => (month / months) * width

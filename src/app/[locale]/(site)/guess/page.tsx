@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Every "guess, then change the numbers" figure from the articles, as one quiz. */
-export default async function GuessPage({ params }: Props) {
+export default async function GuessPage({ params }: Readonly<Props>) {
   const { locale } = await params
   if (!isContentHubLocale(locale)) notFound()
   setRequestLocale(locale)

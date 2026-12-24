@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Situations a reader may be in, each with a few articles in order. */
-export default async function ReadingPathsPage({ params }: Props) {
+export default async function ReadingPathsPage({ params }: Readonly<Props>) {
   const { locale } = await params
   if (!isContentHubLocale(locale)) notFound()
   setRequestLocale(locale)

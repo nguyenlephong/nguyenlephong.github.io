@@ -80,10 +80,8 @@ export default function LocaleSwitcher({
     const target = localeSwitchPath(pathname, nextLocale, readContentLocaleRoute())
     const reading = target === pathname && keepSpot()
     // Same page in another locale: keep the reader's filters, and the anchor unless they read on from it.
-    const href =
-      target === pathname
-        ? `${target}${window.location.search}${reading ? '' : window.location.hash}`
-        : target
+    const hash = reading ? '' : window.location.hash
+    const href = target === pathname ? `${target}${window.location.search}${hash}` : target
     setFocusDue(true)
     startTransition(() => {
       router.replace(href, { locale: nextLocale, scroll: !reading })

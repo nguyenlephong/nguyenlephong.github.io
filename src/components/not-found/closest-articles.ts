@@ -11,8 +11,8 @@ function pieces(slug: string): Set<string> {
 
 /** The part of the address that names an article, or null when nothing in it could. */
 export function requestedSlug(pathname: string): string | null {
-  const last = pathname.split('/').filter(Boolean).at(-1) ?? ''
-  const slug = last.toLowerCase().replace(/\.html?$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  const last = pathname.split('/').findLast(Boolean) ?? ''
+  const slug = last.toLowerCase().replace(/\.html?$/, '').split(/[^a-z0-9]+/).filter(Boolean).join('-')
   return slug.includes('-') ? slug : null
 }
 

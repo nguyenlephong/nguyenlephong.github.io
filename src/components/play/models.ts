@@ -47,9 +47,13 @@ export const retryLoad = (layers: number, tries: number, budget: boolean): numbe
 export function feeDrag(monthly: number, yearlyReturn: number, yearlyFee: number, years: number) {
   const grow = (rate: number) => {
     const monthlyRate = (1 + rate) ** (1 / 12) - 1
-    return Array.from({ length: years + 1 }, (_, year) =>
-      monthlyRate === 0 ? monthly * year * 12 : (monthly * ((1 + monthlyRate) ** (year * 12) - 1)) / monthlyRate,
-    )
+    const balances = [0]
+    let balance = 0
+    for (let month = 1; month <= years * 12; month++) {
+      balance += balance * monthlyRate + monthly
+      if (month % 12 === 0) balances.push(balance)
+    }
+    return balances
   }
   const without = grow(yearlyReturn)
   const withFee = grow(yearlyReturn - yearlyFee)

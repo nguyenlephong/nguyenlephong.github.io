@@ -75,8 +75,11 @@ export function newMarksCss({ latest, previous }: Visits, word: string): string 
   if (!previous) return ''
   const days = Math.round((Date.parse(latest) - Date.parse(previous)) / DAY_MS)
   if (!(days > 0 && days <= MAX_AWAY_DAYS)) return ''
-  const dates = Array.from({ length: days }, (_, back) => new Date(Date.parse(latest) - back * DAY_MS).toISOString().slice(0, 10))
-  return `.blog-card__link:where(:has(${dates.map((date) => `[datetime="${date}"]`).join(',')})){--read:"${word}"}`
+  const times = Array.from({ length: days }, (_, back) => {
+    const date = new Date(Date.parse(latest) - back * DAY_MS).toISOString().slice(0, 10)
+    return `[datetime="${date}"]`
+  })
+  return `.blog-card__link:where(:has(${times.join(',')})){--read:"${word}"}`
 }
 
 /** Notes today's visit and returns it with the one before. */
