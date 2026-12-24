@@ -22,8 +22,8 @@ export async function verifySectionLinks(browser, origin) {
           await page.locator(`.nav-link[href="/en#${id}"]`).click();
           await page.waitForURL(`**/en#${id}`);
         }
-        // GSAP loads when the page goes idle and measures it shortly after.
-        await page.waitForLoadState("networkidle");
+        // GSAP loads when the page goes idle; a split title is the sign that it ran. Its measuring follows shortly after.
+        await page.locator(".cv-line").first().waitFor({ state: "attached" });
         await page.waitForTimeout(1500);
         const { top, padding } = await page.evaluate((target) => ({
           top: document.getElementById(target).getBoundingClientRect().top,
