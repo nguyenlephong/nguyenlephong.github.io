@@ -248,7 +248,7 @@ test("mobile menu is opaque, traps focus, closes on Escape and speaks the page l
   assert.match(header, /muted\.forEach\(\(el\) => \(el\.inert = false\)\)/);
   assert.equal((header.match(/inert=\{menuOpen\}/g) ?? []).length, 2);
   // Crossing the desktop breakpoint closes the menu so the page never stays inert.
-  assert.match(header, /matchMedia\("\(min-width: 64em\)"\)/);
+  assert.match(header, /matchMedia\("\(min-width: 1024px\) and \(min-width: 64em\)"\)/);
   assert.match(header, /removeEventListener\("change", onWide\)/);
   assert.match(header, /event\.key !== "Escape"/);
   assert.match(header, /toggleRef\.current\?\.focus\(\)/);

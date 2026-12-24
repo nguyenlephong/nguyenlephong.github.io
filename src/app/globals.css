@@ -262,8 +262,8 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 .nav-link:hover::after,
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 /* Six labels need about 980px in vi and fr; below 1024px the panel takes over.
-   In em, so a larger browser font size switches earlier instead of cutting off the CV button. */
-@media (max-width: 63.9375em) { .nav-links { display: none; } }
+   Also in em, so a larger browser font size switches earlier instead of cutting off the CV button. */
+@media (max-width: 1023px), (max-width: 63.9375em) { .nav-links { display: none; } }
 
 .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
 /* 34px button, 44px to a thumb: the hit area grows up and down only. */
@@ -304,22 +304,20 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   white-space: nowrap;
 }
 /* Six nav labels fill 1024 to 1279px in vi and fr: the hint waits for room. */
-@media (max-width: 79.9375em) {
+@media (max-width: 1023px), (max-width: 79.9375em) {
   .nav-search-btn { padding: 0; width: 34px; }
   .nav-search-kbd { display: none; }
 }
-@media (max-width: 63.9375em) {
+@media (max-width: 1023px), (max-width: 63.9375em) {
   .nav-search-btn {
     width: 40px;
     height: 40px;
-    padding: 0;
     border-color: var(--border);
     border-radius: var(--radius-md);
     background: transparent;
   }
   .nav-search-btn::before { inset: -2px; }
   .nav-search-btn svg { width: 1.125rem; height: 1.125rem; }
-  .nav-search-kbd { display: none; }
 }
 
 /* =========================================================
@@ -340,7 +338,7 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   flex-shrink: 0;
 }
 .nav-mobile-toggle:hover { background: var(--bg-muted); }
-@media (max-width: 63.9375em) {
+@media (max-width: 1023px), (max-width: 63.9375em) {
   .nav-mobile-toggle { display: flex; }
   /* The mobile panel carries language and theme, so the header keeps Résumé. */
   .nav-desktop-controls { display: none; }
@@ -448,16 +446,18 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
 }
 
 /* Desktop never shows the mobile panel, even if it was left open across the breakpoint. */
-@media (min-width: 64em) {
+@media (min-width: 1024px) and (min-width: 64em) {
   .nav-mobile-panel,
   .nav-mobile-backdrop { display: none; }
 }
 
 /* Without JavaScript the toggle can do nothing, so the links sit in the page under the header. */
-@media (scripting: none) and (max-width: 63.9375em) {
-  .nav-mobile-panel { position: relative; margin-bottom: 1.5rem; transform: none; opacity: 1; visibility: visible; }
-  .nav-mobile-inner { flex-flow: row wrap; }
-  .nav-mobile-toggle, .nav-mobile-footer { display: none; }
+@media (max-width: 1023px), (max-width: 63.9375em) {
+  @media (scripting: none) {
+    .nav-mobile-panel { position: relative; margin-bottom: 1.5rem; transform: none; opacity: 1; visibility: visible; }
+    .nav-mobile-inner { flex-flow: row wrap; }
+    .nav-mobile-toggle, .nav-mobile-footer { display: none; }
+  }
 }
 
 /* =========================================================
