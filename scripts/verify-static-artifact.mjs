@@ -88,7 +88,7 @@ const LOCALIZED_PAGE_SCHEMA_CONTRACTS = new Map([
   ['studio/system-maps', { fragment: 'webpage', schemaTypes: new Set(['WebPage']) }],
   ['studio/ai-setup', { fragment: 'webpage', schemaTypes: new Set(['WebPage']) }],
 ])
-const SEO_OG_LOCALES = new Map([
+export const SEO_OG_LOCALES = new Map([
   ['en', 'en_US'],
   ['vi', 'vi_VN'],
   ['zh', 'zh_CN'],

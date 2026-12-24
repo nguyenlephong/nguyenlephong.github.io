@@ -15,20 +15,24 @@ import {
   validateClientMessageConfig,
   verifyClientMessageRoutes
 } from "./lib/client-message-artifact.mjs";
+import {
+  LOCALES,
+  SAMPLE_BLOG_ARTICLE,
+  SAMPLE_NOTES_ARTICLE
+} from "./lib/site-routes.mjs";
 
 export { expectedClientMessageScopesForLocalizedRoute } from "./lib/client-message-artifact.mjs";
 
 const DEFAULT_CONFIG = "config/static-artifact-budgets.json";
 const DEFAULT_OUTPUT_DIRECTORY = "out";
 const CONNECTION_RELATIONS = new Set(["dns-prefetch", "preconnect"]);
-const REQUIRED_LOCALES = Object.freeze(["en", "vi", "zh", "ja", "ko", "fr"]);
 const REQUIRED_ROUTE_INITIAL_JAVASCRIPT = Object.freeze({
   home: "en.html",
   blog: "en/blog.html",
   notes: "en/notes.html",
   studio: "en/studio.html",
-  blogArticle: "en/blog/culture/protecting-attention-in-a-busy-team.html",
-  notesArticle: "en/notes/tri-tue-can-duc-hanh.html"
+  blogArticle: `${SAMPLE_BLOG_ARTICLE}.html`,
+  notesArticle: `${SAMPLE_NOTES_ARTICLE}.html`
 });
 const REQUIRED_RSC_SURFACES = Object.freeze([
   "home",
@@ -57,15 +61,15 @@ const REQUIRED_PUBLIC_CSS_ROUTES = Object.freeze({
   offline: "en/offline.html",
   blogArchive: "en/blog.html",
   notesArchive: "en/notes.html",
-  blogArticle: "en/blog/culture/protecting-attention-in-a-busy-team.html",
-  notesArticle: "en/notes/tri-tue-can-duc-hanh.html"
+  blogArticle: `${SAMPLE_BLOG_ARTICLE}.html`,
+  notesArticle: `${SAMPLE_NOTES_ARTICLE}.html`
 });
 const REQUIRED_HTML_TRANSFER_ROUTES = Object.freeze({
   home: "en.html",
   blogArchive: "en/blog.html",
   notesArchive: "en/notes.html",
-  blogArticle: "en/blog/culture/protecting-attention-in-a-busy-team.html",
-  notesArticle: "en/notes/tri-tue-can-duc-hanh.html"
+  blogArticle: `${SAMPLE_BLOG_ARTICLE}.html`,
+  notesArticle: `${SAMPLE_NOTES_ARTICLE}.html`
 });
 const REQUIRED_SEARCH_JSON_ARTIFACTS = Object.freeze({
   enBlog: "en/search/blog.json",
@@ -401,9 +405,9 @@ function validateConfig(config) {
         routes[surface].maxBrotliBytes > 0
     ) ||
     !Array.isArray(locales) ||
-    locales.length !== REQUIRED_LOCALES.length ||
-    new Set(locales).size !== REQUIRED_LOCALES.length ||
-    REQUIRED_LOCALES.some((locale) => !locales.includes(locale)) ||
+    locales.length !== LOCALES.length ||
+    new Set(locales).size !== LOCALES.length ||
+    LOCALES.some((locale) => !locales.includes(locale)) ||
     !Number.isInteger(rsc?.warnTotalBytes) ||
     rsc.warnTotalBytes < 1 ||
     !Array.isArray(rsc.localizedRouteSamples) ||
@@ -830,7 +834,7 @@ export async function verifyPerformanceArtifact({
   const configuredSamples = new Map();
   const configuredPaths = new Map();
   const expectedKeys = new Set(
-    REQUIRED_LOCALES.flatMap((locale) =>
+    LOCALES.flatMap((locale) =>
       REQUIRED_RSC_SURFACES.map((surface) => localizedRscKey(locale, surface))
     )
   );
@@ -867,7 +871,7 @@ export async function verifyPerformanceArtifact({
   const surfaceBytes = Object.fromEntries(
     REQUIRED_RSC_SURFACES.map((surface) => [surface, []])
   );
-  for (const locale of REQUIRED_LOCALES) {
+  for (const locale of LOCALES) {
     for (const surface of REQUIRED_RSC_SURFACES) {
       const key = localizedRscKey(locale, surface);
       const sample = configuredSamples.get(key);

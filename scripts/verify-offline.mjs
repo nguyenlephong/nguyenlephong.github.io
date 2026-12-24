@@ -5,13 +5,13 @@ import { promises as fs, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { measureOfflineShell } from './lib/offline-shell-budget.mjs'
+import { LOCALES } from './lib/site-routes.mjs'
 
 const ROOT = process.cwd()
 const OUT_DIR = path.join(ROOT, 'out')
 const HOST = '127.0.0.1'
 const PORT = Number(process.env.OFFLINE_VERIFY_PORT ?? '4173')
 const LOCALE = process.env.OFFLINE_VERIFY_LOCALE ?? 'en'
-const LOCALES = ['en', 'vi', 'zh', 'ja', 'ko', 'fr']
 const SIBLING_ASSET_PATH = '/dom-pub/offline-probe.js'
 const SIBLING_ASSET_BODY = 'sibling-project-network-response'
 

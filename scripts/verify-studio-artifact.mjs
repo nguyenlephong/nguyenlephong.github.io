@@ -2,6 +2,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { brotliCompressSync } from "node:zlib";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LOCALES } from "./lib/site-routes.mjs";
 
 const DEFAULT_BUDGET_CONFIG = "config/static-artifact-budgets.json";
 const REPOSITORY_ROOT = realpathSync(
@@ -11,7 +12,7 @@ const CLI_OUT_DIR = join(REPOSITORY_ROOT, "out");
 const CLI_BUDGET_CONFIG = join(REPOSITORY_ROOT, DEFAULT_BUDGET_CONFIG);
 // Sanity ceiling for the configured budgets, not the budget itself.
 const STUDIO_BROTLI_LIMIT_EXCLUSIVE = 250 * 1024;
-export const STUDIO_LOCALES = Object.freeze(["en", "vi", "zh", "ja", "ko", "fr"]);
+export const STUDIO_LOCALES = LOCALES;
 export const STUDIO_MODULE_SLUGS = Object.freeze([
   "checklists",
   "system-maps",

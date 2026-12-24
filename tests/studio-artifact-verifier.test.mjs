@@ -199,6 +199,11 @@ test("Studio artifact verifier CLI rejects a fixed out path symlinked outside it
     const copiedScript = join(cliRoot, "scripts/verify-studio-artifact.mjs");
     mkdirSync(dirname(copiedScript), { recursive: true });
     copyFileSync(VERIFIER_SCRIPT, copiedScript);
+    mkdirSync(join(cliRoot, "scripts/lib"));
+    copyFileSync(
+      join(dirname(VERIFIER_SCRIPT), "lib/site-routes.mjs"),
+      join(cliRoot, "scripts/lib/site-routes.mjs")
+    );
     symlinkSync(artifactRoot, join(cliRoot, "out"), "dir");
 
     const result = spawnSync(process.execPath, [realpathSync(copiedScript)], {

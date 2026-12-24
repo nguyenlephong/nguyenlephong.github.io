@@ -5,11 +5,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createArtifactIndex, toPosix } from './lib/artifact-index.mjs'
 import { mapWithConcurrency } from './lib/map-with-concurrency.mjs'
+import { LOCALES } from './lib/site-routes.mjs'
 
 const ROOT = process.cwd()
 const OUT_DIR = path.resolve(ROOT, 'out')
 const APP_VERSION_FILE = path.resolve(ROOT, 'app-version.json')
-const LOCALES = ['en', 'vi', 'zh', 'ja', 'ko', 'fr']
 const DEFAULT_LOCALE = 'en'
 const PAGE_VERSION_PARAM = '__offlineVersion'
 const OFFLINE_MANIFEST_VERSION_META = 'offline-manifest-version'

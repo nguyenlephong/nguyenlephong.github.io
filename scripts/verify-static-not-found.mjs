@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { contentTypeFor, resolveFile } from "./verify-offline.mjs";
+import { LOCALES } from "./lib/site-routes.mjs";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
@@ -69,7 +70,7 @@ async function assertRawArtifact() {
   assert.match(html, /href="\/en"/);
   assert.match(html, /href="\/NguyenLePhong_Lead_Software_Engineer\.pdf"/);
   assert.match(html, /href="\/en#contact"/);
-  for (const locale of ["en", "vi", "zh", "ja", "ko", "fr"]) {
+  for (const locale of LOCALES) {
     assert.match(html, new RegExp(`href="/${locale}"`));
   }
   assert.match(html, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i);

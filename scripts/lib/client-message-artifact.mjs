@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { HIDDEN_BLOG_LOCALES } from "./hidden-blog-locales.mjs";
+import { LOCALES } from "./site-routes.mjs";
 
-const REQUIRED_LOCALES = Object.freeze(["en", "vi", "zh", "ja", "ko", "fr"]);
 const REQUIRED_CLIENT_MESSAGE_ROUTES = Object.freeze({
   home: Object.freeze({
     path: "{locale}.txt",
@@ -37,7 +37,7 @@ function parseLocalizedRoutePath(relativePath) {
   }
   const segments = relativePath.slice(0, -4).split("/");
   const [locale, ...routeSegments] = segments;
-  if (!REQUIRED_LOCALES.includes(locale)) return null;
+  if (!LOCALES.includes(locale)) return null;
   return { locale, routeSegments };
 }
 
@@ -345,7 +345,7 @@ export async function verifyClientMessageRoutes({ index, config, failures }) {
     );
   });
 
-  for (const locale of REQUIRED_LOCALES) {
+  for (const locale of LOCALES) {
     for (const [surface, sampleConfig] of Object.entries(
       config.localizedRouteSamples
     )) {
