@@ -57,8 +57,9 @@ export default function AppsDock({ apps, label }: Readonly<AppsDockProps>) {
       const mm = gsap.matchMedia(page)
       let wasDragged = () => false
 
+      // Only where the dock floats; on a short screen (AppsDock.css) it waits at the end of the page.
+      mm.add(`${MOTION_OK} and (min-height: 32.01rem)`, () => flyIntoDock(gsap, page, dock))
       mm.add(MOTION_OK, () => {
-        flyIntoDock(gsap, page, dock)
         openStagesFromIcons(gsap, page)
         let running: gsap.core.Timeline | null = null
         launch.current = (appId, from) => {

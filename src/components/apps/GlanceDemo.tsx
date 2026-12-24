@@ -7,6 +7,7 @@ import { track } from '@/lib/analytics'
 interface GlanceDemoProps {
   demo: GlanceDemoData
   hint: string
+  hotkeyHint: string
   replaceLabel: string
 }
 
@@ -36,7 +37,7 @@ const isTyping = (el: EventTarget | null): boolean =>
  * goes to a phrase, the selection sweeps across, ⌃⌥T goes down, the Glance panel pops. The first
  * click or real ⌃⌥T hands control to the visitor and the autoplay stops for good.
  */
-export default function GlanceDemo({ demo, hint, replaceLabel }: Readonly<GlanceDemoProps>) {
+export default function GlanceDemo({ demo, hint, hotkeyHint, replaceLabel }: Readonly<GlanceDemoProps>) {
   const count = demo.phrases.length
   const [active, setActive] = useState(0)
   const [panel, setPanel] = useState(0)
@@ -230,7 +231,9 @@ export default function GlanceDemo({ demo, hint, replaceLabel }: Readonly<Glance
             </kbd>
           ))}
         </span>
-        <span>{hint}</span>
+        <span>
+          {hint} <span className="glance-hotkey-hint">{hotkeyHint}</span>
+        </span>
       </p>
     </div>
   )

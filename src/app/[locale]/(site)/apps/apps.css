@@ -583,6 +583,11 @@
   font-size: var(--text-sm);
 }
 .glance-keys { display: inline-flex; gap: 0.3rem; }
+/* A phone has no such keys to press. */
+@media (hover: none) {
+  .glance-keys,
+  .glance-hotkey-hint { display: none; }
+}
 .apps-stage[data-app='glance'] .glance-keys kbd {
   min-width: 32px;
   height: 32px;

@@ -97,6 +97,7 @@ export interface AppsPageCopy {
   // {places} is replaced with DishDemo.places.
   openDish: string
   glanceHint: string
+  glanceHotkeyHint: string
   shake: string
   wishFor: string
   wishOccasion: string
@@ -119,7 +120,8 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     dishLead: "Today we're having",
     spin: 'Spin',
     openDish: 'Find {places}',
-    glanceHint: "Click an underlined phrase, or press the same shortcut you'd use on a Mac.",
+    glanceHint: 'Pick an underlined phrase.',
+    glanceHotkeyHint: "Or press the same shortcut you'd use on a Mac.",
     shake: 'Shake the jar',
     wishFor: 'Send to',
     wishOccasion: 'Occasion',
@@ -139,7 +141,8 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     dishLead: 'Hôm nay ăn',
     spin: 'Quay đại',
     openDish: 'Xem {places} trên Ăn Gì',
-    glanceHint: 'Bấm vào một cụm gạch chân, hoặc bấm phím tắt này y như trên Mac.',
+    glanceHint: 'Bấm vào một cụm gạch chân.',
+    glanceHotkeyHint: 'Hoặc bấm phím tắt này y như trên Mac.',
     shake: 'Lắc hũ',
     wishFor: 'Gửi cho',
     wishOccasion: 'Dịp',
