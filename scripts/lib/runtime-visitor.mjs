@@ -55,7 +55,8 @@ export async function verifyVisitorActions(browser, origin) {
           return button.getAttribute("aria-pressed") === "true";
         }, null, { polling: 300 });
         await reaction.click();
-        await page.locator('.blog-react[aria-pressed="false"]').first().waitFor();
+        // At once: the gate blocks the counter's server, so a later look would only see the failed write rolled back.
+        assert.equal(await reaction.getAttribute("aria-pressed"), "false", "the second press kept the reaction");
       });
     },
 
