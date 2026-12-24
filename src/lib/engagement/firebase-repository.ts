@@ -61,7 +61,7 @@ function reactionUpdate(
   return update
 }
 
-export class FirebaseEngagementRepository implements EngagementRepository {
+class FirebaseEngagementRepository implements EngagementRepository {
   async getStats(id: string): Promise<PostStats | null> {
     if (isNavigatorOffline()) return null
     const db = await getDb()

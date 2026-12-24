@@ -2,7 +2,7 @@
 // Nothing here leaves the device; analytics only learns that a resume was offered or taken.
 // Pure functions over a plain list, so tests can load this file straight.
 
-export const READING_PROGRESS_KEY = 'reading-progress:v1'
+const READING_PROGRESS_KEY = 'reading-progress:v1'
 
 export interface ReadingEntry {
   /** location.pathname of the article, locale included. */
@@ -21,8 +21,8 @@ export interface ReadingEntry {
 const MAX_ENTRIES = 12
 const MAX_AGE_MS = 45 * 24 * 60 * 60 * 1000
 /** Below this the reader barely started; above it they are on the closing lines. */
-export const RESUME_MIN = 0.08
-export const RESUME_MAX = 0.9
+const RESUME_MIN = 0.08
+const RESUME_MAX = 0.9
 
 function isEntry(value: unknown): value is ReadingEntry {
   if (!value || typeof value !== 'object') return false

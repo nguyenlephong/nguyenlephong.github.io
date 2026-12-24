@@ -240,17 +240,15 @@ type DiagramProps = {
   active: CapabilityKey;
   onSelect: (key: CapabilityKey) => void;
   figures: Record<CapabilityKey, string>;
-  animate: boolean;
 };
 
 export default function CapabilityMapDiagram({
   active,
   onSelect,
-  figures,
-  animate
+  figures
 }: DiagramProps) {
   const zone = { active, onSelect };
-  const live = (key: CapabilityKey) => animate && active === key;
+  const live = (key: CapabilityKey) => active === key;
 
   return (
     <>

@@ -21,7 +21,7 @@ export interface ExplorerFilterOption {
 }
 
 /** How to read filter/search/tag data off an arbitrary card item. */
-export interface ExplorerAccessors<T> {
+interface ExplorerAccessors<T> {
   /** Stable key (slug). */
   key: (item: T) => string
   /** Owning filter id (category slug / topic id), or null/undefined. */
@@ -32,14 +32,14 @@ export interface ExplorerAccessors<T> {
   searchFields: (item: T) => SearchFields
 }
 
-export interface ExplorerView {
+interface ExplorerView {
   query: string
   filter: string | null
   tag: string | null
   page: number
 }
 
-export interface UseExplorerOptions {
+interface UseExplorerOptions {
   /** URL query key for the active filter (`cat` | `topic`). */
   filterParam: string
   pageSize: number
@@ -53,7 +53,7 @@ export interface UseExplorerOptions {
   locale: string
 }
 
-export interface StaticPagination {
+interface StaticPagination {
   current: number
   total: number
   totalItems: number

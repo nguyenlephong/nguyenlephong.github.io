@@ -3,7 +3,7 @@ import mediaPublication from '../../../config/media-publication-public.json' wit
 
 type ArticleOgSurface = keyof typeof mediaPublication.articleOg
 
-export function staticOgUrl(path: string): string {
+function staticOgUrl(path: string): string {
   return icdnAssetUrl(path)
 }
 
@@ -12,11 +12,11 @@ function articleOgImagePath(surface: ArticleOgSurface, slug: string): string {
   return `${publication.publicPathPrefix}/${slug}${publication.publicationExtension}`
 }
 
-export function blogPostOgImagePath(slug: string): string {
+function blogPostOgImagePath(slug: string): string {
   return articleOgImagePath('blog', slug)
 }
 
-export function noteOgImagePath(slug: string): string {
+function noteOgImagePath(slug: string): string {
   return articleOgImagePath('notes', slug)
 }
 

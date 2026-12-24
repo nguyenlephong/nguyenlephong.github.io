@@ -1,7 +1,7 @@
 // Pure part of the "Most read" list on /blog and /notes: joins the site's top view counters with the
 // locale's search index, so titles are in the reader's language and unpublished items drop out.
 
-export interface IndexedItem {
+interface IndexedItem {
   slug: string
   title: string
   readingMinutes: number
@@ -17,7 +17,7 @@ export interface MostReadItem {
 }
 
 /** Fewer than this and the list reads as noise, so it is not shown. */
-export const MIN_ITEMS = 3
+const MIN_ITEMS = 3
 
 export function pickMostRead(
   top: ReadonlyArray<{ id: string; views: number }>,

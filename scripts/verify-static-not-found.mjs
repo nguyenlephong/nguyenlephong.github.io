@@ -60,7 +60,7 @@ async function startStaticServer() {
   return { server, origin: `http://${HOST}:${address.port}` };
 }
 
-export async function assertRawArtifact() {
+async function assertRawArtifact() {
   const entries = await fs.readdir(OUT_DIR, { recursive: true });
   const notFoundArtifacts = entries.filter(
     (entry) => entry === "404.html" || entry.endsWith(`${path.sep}404.html`)

@@ -14,7 +14,7 @@ const MANIFEST_PATH = path.join(ROOT, 'config/icdn-responsive-variants.json')
 const CONTENT_DIRS = ['blogs', 'notes', 'gallery']
 // 800 rather than 960: a 390px phone at DPR 2 needs 780px, and 960w WebP of the
 // 1600px article art is 38-44 KiB against the 35 KiB per-image target (800w: 32-35).
-export const VARIANT_WIDTHS = [480, 800]
+const VARIANT_WIDTHS = [480, 800]
 const WEBP_QUALITY = Number(process.env.ICDN_VARIANT_QUALITY ?? 78)
 const VARIANT_SUFFIX = /-\d+w\.webp$/i
 
@@ -22,12 +22,12 @@ export function variantWidthsFor(width) {
   return VARIANT_WIDTHS.filter((candidate) => candidate < width)
 }
 
-export function variantPath(filePath, width) {
+function variantPath(filePath, width) {
   return filePath.replace(/\.webp$/i, `-${width}w.webp`)
 }
 
 /** Manifest key: the URL-encoded path below icdn/, as media URLs spell it. */
-export function manifestKey(icdnDir, filePath) {
+function manifestKey(icdnDir, filePath) {
   return path.relative(icdnDir, filePath).split(path.sep).map(encodeURIComponent).join('/')
 }
 

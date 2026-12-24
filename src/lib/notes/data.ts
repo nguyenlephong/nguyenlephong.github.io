@@ -85,7 +85,7 @@ const catalogCache = createCatalogCache<NotesIndexFile, NotesCatalog>({
 /** See `invalidateBlogContentCatalog`. */
 export const invalidateNotesContentCatalog = catalogCache.invalidate;
 
-export interface TopicReadingContext {
+interface TopicReadingContext {
   topic: TopicMeta | null;
   scope: "topic" | "all";
   part: number;
@@ -428,21 +428,11 @@ function loadNoteBody(slug: string, locale?: string): Note | null {
     );
   }
 
-  const note = {
+  // The override declares its own source locale; the note keeps the canonical pair.
+  return rewriteContentAssetValues({
     ...base,
-    title: override.title ?? base.title,
-    summary: override.summary ?? base.summary,
-    cardSummary: override.cardSummary ?? base.cardSummary,
-    readingMinutes: override.readingMinutes ?? base.readingMinutes,
-    updated: override.updated ?? base.updated,
-    html: override.html ?? base.html,
-    tags: override.tags ?? base.tags,
-    author: override.author ?? base.author,
-    seoTitle: override.seoTitle ?? base.seoTitle,
-    seoDescription: override.seoDescription ?? base.seoDescription,
-    book: override.book ?? base.book,
-    faqs: override.faqs ?? base.faqs
-  };
-
-  return rewriteContentAssetValues(note);
+    ...override,
+    baseLocale: base.baseLocale,
+    locales: base.locales
+  });
 }

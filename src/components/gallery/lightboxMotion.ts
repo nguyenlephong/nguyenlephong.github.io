@@ -4,7 +4,7 @@
 type Gsap = typeof import('gsap').gsap
 type FlipPlugin = typeof import('gsap/Flip').Flip
 
-export interface LightboxParts {
+interface LightboxParts {
   scrim: HTMLElement
   img: HTMLElement
   /** The close button and caption bar, which fade in after the photo lands and out before it leaves. */

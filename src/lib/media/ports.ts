@@ -1,13 +1,13 @@
 import type { AssetRef } from "./url-resolver";
 
-export type MediaUploadRequest = Readonly<{
+type MediaUploadRequest = Readonly<{
   key: string;
   contentType: string;
   sizeBytes: number;
   checksumSha256: string;
 }>;
 
-export type MediaUploadGrant = Readonly<{
+type MediaUploadGrant = Readonly<{
   uploadUrl: string;
   method: "PUT";
   requiredHeaders: Readonly<Record<string, string>>;
@@ -16,7 +16,7 @@ export type MediaUploadGrant = Readonly<{
   finalizeToken: string;
 }>;
 
-export type MediaUploadResult = Readonly<{
+type MediaUploadResult = Readonly<{
   asset: AssetRef;
   sizeBytes: number;
   checksumSha256: string;

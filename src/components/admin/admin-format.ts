@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { AdminPostRow } from '@/lib/admin/insights.mjs'
+import type { AdminPostRow } from '@/lib/admin/insights'
 
 // Category identity, one fixed hue per category. Validated with the dataviz
 // palette checker for light and dark surfaces (CVD and normal-vision separation

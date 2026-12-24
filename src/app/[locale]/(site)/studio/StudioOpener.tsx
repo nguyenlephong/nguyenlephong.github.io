@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type StudioLineStop = {
+type StudioLineStop = {
   id: string;
   stage: string;
   title: string;

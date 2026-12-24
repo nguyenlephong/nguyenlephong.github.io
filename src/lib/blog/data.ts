@@ -307,7 +307,7 @@ export function getPostsByCategory(
   return listPosts(locale).filter((post) => post.category === category)
 }
 
-export interface SeriesContext {
+interface SeriesContext {
   series: string
   part: number
   total: number
@@ -415,22 +415,11 @@ function loadPostBody(
     BLOG_CANONICAL_OVERRIDE_FIELDS,
   )
 
-  const post = {
+  return rewriteContentAssetValues({
     ...base,
+    ...override,
     locales: [...indexedPost.locales],
-    title: override.title ?? base.title,
-    summary: override.summary ?? base.summary,
-    readingMinutes: override.readingMinutes ?? base.readingMinutes,
-    updated: override.updated ?? base.updated,
-    html: override.html ?? base.html,
-    tags: override.tags ?? base.tags,
-    seoTitle: override.seoTitle ?? base.seoTitle,
-    seoDescription: override.seoDescription ?? base.seoDescription,
-    book: override.book ?? base.book,
-    faqs: override.faqs ?? base.faqs,
-  }
-
-  return rewriteContentAssetValues(post)
+  })
 }
 
 export function getPostContentLocales(slug: string): BlogPostMeta['locales'] {

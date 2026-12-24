@@ -35,17 +35,17 @@ function normaliseCounter(value: unknown): number {
     : 0
 }
 
-export function normalisePostStats(
-  data: Record<string, unknown> | undefined,
-): PostStats {
-  const rawReactions =
-    data?.['reactions'] && typeof data['reactions'] === 'object'
-      ? (data['reactions'] as Record<string, unknown>)
-      : {}
+const asRecord = (value: unknown): Record<string, unknown> =>
+  value && typeof value === 'object' ? (value as Record<string, unknown>) : {}
+
+/** Coerce a raw postStats document to the counters the rules allow. */
+export function normalisePostStats(data: unknown): PostStats {
+  const source = asRecord(data)
+  const rawReactions = asRecord(source['reactions'])
 
   return {
-    views: normaliseCounter(data?.['views']),
-    shares: normaliseCounter(data?.['shares']),
+    views: normaliseCounter(source['views']),
+    shares: normaliseCounter(source['shares']),
     reactions: {
       like: normaliseCounter(rawReactions['like']),
       love: normaliseCounter(rawReactions['love']),

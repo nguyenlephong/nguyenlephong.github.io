@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/routing";
 import type { NotFoundSurface, RecoveryTarget } from "./not-found-routing";
 
-export type NotFoundCopy = {
+type NotFoundCopy = {
   metaTitle: string;
   eyebrow: string;
   title: string;

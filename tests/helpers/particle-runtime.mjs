@@ -12,6 +12,7 @@ export async function readAll(...relativePaths) {
 export function readParticleRuntime() {
   return readAll(
     "src/components/webgl/ScrollParticleRenderer.ts",
+    "src/components/motion/loadGsap.ts",
     "src/components/webgl/particle-engine.ts",
     "src/components/webgl/particle-gl.ts",
     "src/components/webgl/particle-worker-host.ts"

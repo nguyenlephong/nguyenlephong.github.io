@@ -3,14 +3,39 @@
  * URL query that mirrors them. Unit-tested in tests/admin-post-table.test.mjs.
  */
 
+import type { AdminPostRow } from './insights'
+
+export type TableSortKey = 'title' | 'category' | 'date' | 'views' | 'shares' | 'reactionTotal'
+export type TableDirection = 'asc' | 'desc'
+
+export interface TableState {
+  query: string
+  category: string
+  neverViewed: boolean
+  sort: TableSortKey
+  direction: TableDirection
+  page: number
+  size: number
+}
+
+export type TableAction =
+  | { type: 'query'; value: string }
+  | { type: 'category'; value: string }
+  | { type: 'neverViewed'; value: boolean }
+  | { type: 'sort'; value: TableSortKey }
+  | { type: 'size'; value: number }
+  | { type: 'page'; value: number }
+  | { type: 'reset' }
+  | { type: 'replace'; value: TableState }
+
 export const PAGE_SIZES = [20, 50, 100]
-export const SORT_KEYS = ['title', 'category', 'date', 'views', 'shares', 'reactionTotal']
-const TEXT_KEYS = new Set(['title', 'category'])
+const SORT_KEYS: readonly TableSortKey[] = ['title', 'category', 'date', 'views', 'shares', 'reactionTotal']
+const isTextKey = (key: TableSortKey) => key === 'title' || key === 'category'
 
 /** Text columns start A to Z; numbers and dates start with the largest. */
-export const defaultDirection = (key) => (TEXT_KEYS.has(key) ? 'asc' : 'desc')
+const defaultDirection = (key: TableSortKey): TableDirection => (isTextKey(key) ? 'asc' : 'desc')
 
-export const DEFAULT_TABLE = Object.freeze({
+export const DEFAULT_TABLE: Readonly<TableState> = Object.freeze({
   query: '',
   category: 'all',
   neverViewed: false,
@@ -20,18 +45,18 @@ export const DEFAULT_TABLE = Object.freeze({
   size: 20,
 })
 
-const positiveInt = (value, fallback) => {
+const positiveInt = (value: string | null, fallback: number) => {
   const number = Number(value)
   return Number.isSafeInteger(number) && number > 0 ? number : fallback
 }
 
 /** Read the table state from a URL query string; anything unknown falls back to the default. */
-export function parseTableQuery(search) {
+export function parseTableQuery(search: string): TableState {
   const params = new URLSearchParams(search)
-  const sort = SORT_KEYS.includes(params.get('sort')) ? params.get('sort') : DEFAULT_TABLE.sort
-  const direction = ['asc', 'desc'].includes(params.get('dir')) ? params.get('dir') : defaultDirection(sort)
+  const sort = SORT_KEYS.find((key) => key === params.get('sort')) ?? DEFAULT_TABLE.sort
+  const direction = (['asc', 'desc'] as const).find((dir) => dir === params.get('dir')) ?? defaultDirection(sort)
   const size = PAGE_SIZES.includes(Number(params.get('size'))) ? Number(params.get('size')) : DEFAULT_TABLE.size
-  const category = (params.get('cat') ?? '').match(/^[a-z0-9-]{1,64}$/) ? params.get('cat') : 'all'
+  const category = params.get('cat')?.match(/^[a-z0-9-]{1,64}$/)?.[0] ?? 'all'
   return {
     query: (params.get('q') ?? '').slice(0, 120),
     category,
@@ -44,7 +69,7 @@ export function parseTableQuery(search) {
 }
 
 /** Only non-default values reach the URL, so a fresh visit keeps a clean /admin. */
-export function serializeTableQuery(state) {
+export function serializeTableQuery(state: TableState): string {
   const params = new URLSearchParams()
   if (state.query) params.set('q', state.query)
   if (state.category !== 'all') params.set('cat', state.category)
@@ -60,7 +85,7 @@ export function serializeTableQuery(state) {
 }
 
 /** Any filter change goes back to page 1; paging and sorting keep the rest. */
-export function tableReducer(state, action) {
+export function tableReducer(state: TableState, action: TableAction): TableState {
   switch (action.type) {
     case 'query':
       return { ...state, query: action.value, page: 1 }
@@ -85,14 +110,14 @@ export function tableReducer(state, action) {
   }
 }
 
-const textOf = (post, key, categoryTitles) =>
+const textOf = (post: AdminPostRow, key: TableSortKey, categoryTitles: ReadonlyMap<string, string>) =>
   key === 'category' ? (categoryTitles.get(post.category) ?? post.category) : post.title
 
-function compareBy(key, direction, categoryTitles) {
+function compareBy(key: TableSortKey, direction: TableDirection, categoryTitles: ReadonlyMap<string, string>) {
   const sign = direction === 'asc' ? 1 : -1
-  return (left, right) => {
-    let order
-    if (TEXT_KEYS.has(key)) {
+  return (left: AdminPostRow, right: AdminPostRow) => {
+    let order: number
+    if (key === 'title' || key === 'category') {
       order = textOf(left, key, categoryTitles).localeCompare(textOf(right, key, categoryTitles), 'en', { sensitivity: 'base' })
     } else if (key === 'date') {
       // Undated counters (not in the catalog) always sink to the end.
@@ -106,7 +131,11 @@ function compareBy(key, direction, categoryTitles) {
 }
 
 /** Filtered and sorted rows, before paging. */
-export function filterAndSort(posts, state, categoryTitles = new Map()) {
+export function filterAndSort(
+  posts: AdminPostRow[],
+  state: TableState,
+  categoryTitles: ReadonlyMap<string, string> = new Map(),
+) {
   const query = state.query.trim().toLocaleLowerCase()
   return posts
     .filter((post) => state.category === 'all' || post.category === state.category)
@@ -116,7 +145,7 @@ export function filterAndSort(posts, state, categoryTitles = new Map()) {
 }
 
 /** One page of rows, with the page clamped to what exists. */
-export function paginate(rows, page, size) {
+export function paginate(rows: AdminPostRow[], page: number, size: number) {
   const pageCount = Math.max(1, Math.ceil(rows.length / size))
   const current = Math.min(Math.max(1, page), pageCount)
   const start = (current - 1) * size
@@ -124,14 +153,14 @@ export function paginate(rows, page, size) {
 }
 
 /** Page numbers to show, with null for a gap: 1 … 4 5 6 … 18. */
-export function pageWindow(page, pageCount) {
+export function pageWindow(page: number, pageCount: number): Array<number | null> {
   const wanted = new Set([1, pageCount, page - 1, page, page + 1])
   const pages = [...wanted].filter((n) => n >= 1 && n <= pageCount).sort((a, b) => a - b)
   return pages.flatMap((n, index) => (index > 0 && n - pages[index - 1] > 1 ? [null, n] : [n]))
 }
 
 /** The page a post lands on under the given state, or null when filtered out. */
-export function pageOfPost(sortedRows, postId, size) {
+export function pageOfPost(sortedRows: AdminPostRow[], postId: string, size: number) {
   const index = sortedRows.findIndex((post) => post.id === postId)
   return index < 0 ? null : Math.floor(index / size) + 1
 }

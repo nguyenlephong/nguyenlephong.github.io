@@ -124,7 +124,7 @@ function renderZone(zone, locale) {
   ].join('')
 }
 
-function renderEdge(edge, diagramId, locale) {
+function renderEdge(edge, diagramId) {
   assertOrthogonal(edge.points, `${diagramId}:${edge.from}->${edge.to}`)
   const accent = edge.accent === true
   const cls = accent ? 'dgm-flow' : 'dgm-line'
@@ -278,7 +278,7 @@ export function renderC4Figure(spec, locale) {
     `<desc id="${prefix}-desc">${escapeXml(desc)}</desc>`,
     `<defs>${markers}</defs>`,
     (spec.zones ?? []).map((z) => renderZone(z, locale)).join(''),
-    spec.edges.map((e) => renderEdge(e, spec.id, locale)).join(''),
+    spec.edges.map((e) => renderEdge(e, spec.id)).join(''),
     spec.nodes.map((n) => renderNode(n, locale)).join(''),
     spec.edges.map((e) => renderEdgeLabel(e, locale)).join(''),
     renderLegend(spec, locale, spec.height),

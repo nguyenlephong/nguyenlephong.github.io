@@ -198,7 +198,7 @@ export function buildCspPolicy({
 }
 
 /** Drop a meta from an earlier run so the transform is idempotent. */
-export function stripCspMeta(html) {
+function stripCspMeta(html) {
   return html.replace(new RegExp(CSP_META_SOURCE, 'gi'), '')
 }
 
@@ -222,7 +222,7 @@ export function injectCspMeta(html, policy) {
  * mounts later (for example GA's inline config when the flag is on). Ids the page
  * already has are skipped: next/script runs each id once per document.
  */
-export function pageScriptHashes(page, runtimeById) {
+function pageScriptHashes(page, runtimeById) {
   const ownIds = new Set(page.runtime.map((script) => script.id).filter(Boolean))
   const sources = [...page.inline, ...page.runtime.map((script) => script.source)]
   for (const [id, idSources] of runtimeById) {
@@ -231,11 +231,11 @@ export function pageScriptHashes(page, runtimeById) {
   return unique(sources.map(hashSource))
 }
 
-export function analyzePage(html) {
+function analyzePage(html) {
   return { inline: inlineScriptBodies(html), runtime: runtimeInlineScripts(html) }
 }
 
-export function collectRuntimeById(pages) {
+function collectRuntimeById(pages) {
   const byId = new Map()
   for (const page of pages) {
     for (const script of page.runtime) {

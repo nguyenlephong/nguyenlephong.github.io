@@ -1,6 +1,6 @@
 import type { BlogPostMeta } from './types'
 
-export interface CategoryNeighbors {
+interface CategoryNeighbors {
   prev: BlogPostMeta | null
   next: BlogPostMeta | null
 }

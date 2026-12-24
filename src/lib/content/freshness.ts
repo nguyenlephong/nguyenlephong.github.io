@@ -22,7 +22,7 @@ interface RegisteredTracker {
 
 type TrackerRegistry = Map<string, ContentVersionTracker & RegisteredTracker>
 
-export interface ContentVersionTrackerOptions {
+interface ContentVersionTrackerOptions {
   /** Bounded stat-only fallback when a platform drops an fs.watch event. */
   pollIntervalMs?: number
 }
@@ -35,7 +35,7 @@ export interface ContentVersionTrackerOptions {
  * editors or filesystems that coalesce/drop watch events. It reads no content
  * bytes and runs at most once per configured interval.
  */
-export class ContentVersionTracker {
+class ContentVersionTracker {
   readonly protocol = TRACKER_PROTOCOL
 
   private readonly root: string

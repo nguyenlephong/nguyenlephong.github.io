@@ -12,10 +12,7 @@ import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 import { toNoteSearchItem } from '@/lib/content/search-index'
-import {
-  createSearchIndex,
-  versionedSearchIndexUrl,
-} from '@/lib/content/search-index.server'
+import { searchIndexUrl } from '@/lib/content/global-search.server'
 import {
   listNotes,
   listNotesArchiveLocales,
@@ -110,7 +107,7 @@ export default async function NotesCollectionPage({
   const hubTopicIds = new Set(listNoteHubs(archiveLocale).map((hub) => hub.topic))
   const pageData = paginate(notes, page)
   if (!pageData) notFound()
-  const searchRevision = createSearchIndex(notes.map(toNoteSearchItem)).revision
+  const indexUrl = searchIndexUrl('notes', archiveLocale)
 
   const topicBySlug = new Map(topics.map((topic) => [topic.id, topic]))
   // The page opens on the first (best) line of the curated list; the reader shuffles the rest in the browser.
@@ -224,7 +221,7 @@ export default async function NotesCollectionPage({
         <NotesStartLine
           initial={openingLine}
           archiveLocale={archiveLocale}
-          searchIndexUrl={versionedSearchIndexUrl(archiveLocale, 'notes', searchRevision)}
+          searchIndexUrl={indexUrl}
           labels={{
             heading: t('startLine.heading'),
             next: t('startLine.next'),
@@ -252,7 +249,7 @@ export default async function NotesCollectionPage({
         <MostRead
           kind="notes"
           locale={archiveLocale}
-          searchIndexUrl={versionedSearchIndexUrl(archiveLocale, 'notes', searchRevision)}
+          searchIndexUrl={indexUrl}
         />
       )}
 
@@ -284,11 +281,7 @@ export default async function NotesCollectionPage({
             currentPage={page}
             totalPages={pageData.totalPages}
             totalItems={pageData.totalItems}
-            searchIndexUrl={versionedSearchIndexUrl(
-              archiveLocale,
-              'notes',
-              searchRevision,
-            )}
+            searchIndexUrl={indexUrl}
             fallbackTopicColor={FALLBACK_TOPIC_COLOR}
           />
         ) : (

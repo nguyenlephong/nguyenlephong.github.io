@@ -26,7 +26,7 @@ export interface StarPoint {
 
 export type Depth = 0 | 1 | 2;
 
-export interface DustPoint {
+interface DustPoint {
   x: number;
   y: number;
   r: number;
@@ -40,7 +40,7 @@ export interface ViewBox {
   h: number;
 }
 
-export interface ClusterPoint {
+interface ClusterPoint {
   category: string;
   cx: number;
   cy: number;
@@ -63,7 +63,7 @@ export const TITLE_COUNT = 12;
 const round = (n: number): number => Math.round(n * 10) / 10;
 
 /** FNV-1a, folded to [0, 1). */
-export function unitHash(text: string, salt = ""): number {
+function unitHash(text: string, salt = ""): number {
   let h = 0x811c9dc5;
   for (const ch of `${salt}${text}`) {
     h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 0x01000193);

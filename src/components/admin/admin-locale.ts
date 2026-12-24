@@ -1,9 +1,9 @@
 /** Locale resolution for /admin, shared by the inline bootstrap and React. No 'use client': the server page builds the script. */
 export type AdminLocale = 'en' | 'vi'
-export const ADMIN_LOCALE_KEY = 'admin_locale'
+const ADMIN_LOCALE_KEY = 'admin_locale'
 
 /** Stored choice first, then the browser language. Shared with the inline bootstrap. */
-export function resolveAdminLocale(stored: string | null, browserLanguage: string): AdminLocale {
+function resolveAdminLocale(stored: string | null, browserLanguage: string): AdminLocale {
   if (stored === 'en' || stored === 'vi') return stored
   return browserLanguage.toLowerCase().startsWith('vi') ? 'vi' : 'en'
 }

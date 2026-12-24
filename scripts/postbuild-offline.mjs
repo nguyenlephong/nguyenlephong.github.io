@@ -163,7 +163,7 @@ export async function deriveInstallShell(artifactIndex) {
   ])
 }
 
-export async function deriveLocaleShells(artifactIndex) {
+async function deriveLocaleShells(artifactIndex) {
   const entries = await Promise.all(
     LOCALES.map(async (locale) => [
       locale,
@@ -188,7 +188,7 @@ export function pageVersionForHtml(relativePath, html) {
   })
 }
 
-export async function buildPageVersions(relativeFiles, artifactIndex) {
+async function buildPageVersions(relativeFiles, artifactIndex) {
   const htmlFiles = relativeFiles
     .filter((relativePath) => relativePath.endsWith('.html'))
     .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))

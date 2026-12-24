@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {
-  LEAST_VIEWED_LIMIT,
-  buildContentCatalog,
-  buildFirestoreInsights,
-  normalisePostStats,
-} from '../src/lib/admin/insights.mjs'
+import './helpers/project-modules.mjs'
+import { normalisePostStats } from '../src/lib/engagement/domain.ts'
+
+const { LEAST_VIEWED_LIMIT, buildContentCatalog, buildFirestoreInsights } = await import(
+  '../src/lib/admin/insights.ts'
+)
 
 const blogIndex = {
   categories: [

@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing'
 
-export interface LegacyBlogLocaleFallback {
+interface LegacyBlogLocaleFallback {
   locale: Locale
   category: string
   slug: string

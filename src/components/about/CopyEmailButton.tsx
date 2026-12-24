@@ -1,13 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { LuCheck, LuCopy } from 'react-icons/lu'
-import { track } from '@/lib/analytics'
-
-type CopyState = 'idle' | 'copied' | 'failed'
-
-// Failed stays longer so the manual-copy instruction can be read.
-const RESET_MS = { copied: 2000, failed: 4000 } as const
+import { useCopyEmail } from '@/components/useCopyEmail'
 
 interface CopyEmailButtonProps {
   email: string
@@ -19,35 +13,7 @@ interface CopyEmailButtonProps {
 
 /** Labels come in as props, so this works on routes that ship no client messages. */
 export default function CopyEmailButton({ email, targetId, source, labels }: Readonly<CopyEmailButtonProps>) {
-  const [state, setState] = useState<CopyState>('idle')
-  const resetTimer = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(resetTimer.current), [])
-
-  // Clipboard can be missing (http, old WebView) or denied; then select the address so it can be copied by hand.
-  const selectAddress = (): void => {
-    const node = document.getElementById(targetId)
-    const selection = window.getSelection()
-    if (!node || !selection) return
-    const range = document.createRange()
-    range.selectNodeContents(node)
-    selection.removeAllRanges()
-    selection.addRange(range)
-  }
-
-  const copy = async (): Promise<void> => {
-    let next: keyof typeof RESET_MS = 'copied'
-    try {
-      await navigator.clipboard.writeText(email)
-    } catch {
-      next = 'failed'
-      selectAddress()
-    }
-    window.clearTimeout(resetTimer.current)
-    resetTimer.current = window.setTimeout(() => setState('idle'), RESET_MS[next])
-    setState(next)
-    track('cv_email_copy', { source, result: next })
-  }
+  const [state, copy] = useCopyEmail(email, source, () => document.getElementById(targetId))
 
   return (
     <>

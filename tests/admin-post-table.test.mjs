@@ -9,7 +9,7 @@ import {
   parseTableQuery,
   serializeTableQuery,
   tableReducer,
-} from '../src/lib/admin/post-table.mjs'
+} from '../src/lib/admin/post-table.ts'
 
 const post = (id, title, views, extra = {}) => ({
   id,

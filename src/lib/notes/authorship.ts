@@ -1,6 +1,6 @@
 import { PROFILE_URL, SITE, SITE_URL } from '@/app/seo.config'
 
-export interface NoteAuthorIdentity {
+interface NoteAuthorIdentity {
   name: string
   profileUrl?: string
   structuredData: {

@@ -2,14 +2,15 @@
 
 import { useState, type CSSProperties } from 'react'
 import { LuHeart, LuLightbulb, LuPartyPopper, LuThumbsUp } from 'react-icons/lu'
-import type { AdminPostRow, AdminReactionKey } from '@/lib/admin/insights.mjs'
+import type { AdminPostRow } from '@/lib/admin/insights'
+import type { ReactionKey } from '@/lib/engagement/domain'
 import { categoryStyle, postHref } from './admin-format'
 import { useAdminText } from './admin-i18n'
 
 const LEADERBOARD_LIMIT = 10
 const NEVER_PREVIEW = 6
 
-const REACTIONS: Array<{ key: AdminReactionKey; Icon: typeof LuHeart }> = [
+const REACTIONS: Array<{ key: ReactionKey; Icon: typeof LuHeart }> = [
   { key: 'like', Icon: LuThumbsUp },
   { key: 'love', Icon: LuHeart },
   { key: 'insightful', Icon: LuLightbulb },
@@ -104,7 +105,7 @@ export function AdminLeaderboard({ posts, categoryTitles, localeById }: {
   )
 }
 
-export function AdminReactionList({ reactions, total }: { reactions: Record<AdminReactionKey, number>; total: number }) {
+export function AdminReactionList({ reactions, total }: { reactions: Record<ReactionKey, number>; total: number }) {
   const { t, fmt } = useAdminText()
   const max = Math.max(0, ...REACTIONS.map(({ key }) => reactions[key]))
   return (

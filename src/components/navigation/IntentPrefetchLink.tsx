@@ -4,7 +4,7 @@ import { useState, type ComponentProps } from "react";
 import { Link } from "@/i18n/navigation";
 import { resolveIntentPrefetch } from "./intent-prefetch";
 
-export type IntentPrefetchLinkProps = Omit<
+type IntentPrefetchLinkProps = Omit<
   ComponentProps<typeof Link>,
   "prefetch"
 >;

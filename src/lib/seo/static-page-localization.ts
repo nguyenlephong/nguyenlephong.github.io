@@ -47,7 +47,7 @@ export const STATIC_PAGE_SEO_POLICY = {
   { path: `/${string}`; ogSegment: string; contentLocales: readonly Locale[] }
 >
 
-export type StaticPageName = keyof typeof STATIC_PAGE_SEO_POLICY
+type StaticPageName = keyof typeof STATIC_PAGE_SEO_POLICY
 
 export type StaticPageLocalization = {
   authored: boolean

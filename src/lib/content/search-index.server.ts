@@ -13,11 +13,3 @@ export function createSearchIndex<T>(items: T[]): SearchIndex<T> {
 
   return { version: SEARCH_INDEX_VERSION, revision, items }
 }
-
-export function versionedSearchIndexUrl(
-  locale: string,
-  surface: 'blog' | 'notes',
-  revision: string,
-): string {
-  return `/${locale}/search/${surface}.json?v=${revision}`
-}

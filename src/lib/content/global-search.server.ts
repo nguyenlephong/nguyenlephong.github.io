@@ -6,10 +6,7 @@ import {
   type BlogSearchItem,
   type GlobalSearchConfig,
 } from '@/lib/content/search-index'
-import {
-  createSearchIndex,
-  versionedSearchIndexUrl,
-} from '@/lib/content/search-index.server'
+import { createSearchIndex } from '@/lib/content/search-index.server'
 
 /**
  * Blog index items. The curated start-here posts carry their rank inside the
@@ -23,18 +20,26 @@ export function blogSearchItems(locale: string): BlogSearchItem[] {
   })
 }
 
+export const notesSearchItems = (locale: string) => listNotes(locale).map(toNoteSearchItem)
+
+/** The revision hashes the items the search route serves, so page and index always match. */
+export function searchIndexUrl(surface: 'blog' | 'notes', locale: string): string {
+  const { revision } = createSearchIndex<unknown>(
+    surface === 'blog' ? blogSearchItems(locale) : notesSearchItems(locale),
+  )
+  return `/${locale}/search/${surface}.json?v=${revision}`
+}
+
 /**
  * URLs of the existing static indexes plus section names. Only strings reach
  * the client; the indexes themselves load on the first open of the dialog.
  */
 export function globalSearchConfig(uiLocale: string): GlobalSearchConfig {
   const locale = uiLocale === 'vi' ? 'vi' : 'en'
-  const blog = createSearchIndex(blogSearchItems(locale))
-  const notes = createSearchIndex(listNotes(locale).map(toNoteSearchItem))
   return {
     locale,
-    blogIndexUrl: versionedSearchIndexUrl(locale, 'blog', blog.revision),
-    notesIndexUrl: versionedSearchIndexUrl(locale, 'notes', notes.revision),
+    blogIndexUrl: searchIndexUrl('blog', locale),
+    notesIndexUrl: searchIndexUrl('notes', locale),
     blogSections: Object.fromEntries(
       listCategories(locale).map((category) => [category.slug, category.title]),
     ),

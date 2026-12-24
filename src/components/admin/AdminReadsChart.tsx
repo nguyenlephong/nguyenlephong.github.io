@@ -1,7 +1,7 @@
 'use client'
 
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
-import type { AdminPostRow } from '@/lib/admin/insights.mjs'
+import type { AdminPostRow } from '@/lib/admin/insights'
 import { categoryStyle } from './admin-format'
 import { Rich, slot } from './AdminRich'
 import { useAdminText } from './admin-i18n'

@@ -1,6 +1,6 @@
 // The plain-text brief a recruiter forwards to a hiring manager. Pure, with no imports, so tests load it.
 
-export interface BriefInput {
+interface BriefInput {
   name: string
   /** "Lead Software Engineer @ Zalo PC", one per current role. */
   roles: string[]

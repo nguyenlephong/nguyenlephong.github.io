@@ -14,7 +14,7 @@ export type { AdminLocale }
 
 type Count = (n: string) => string
 
-export interface AdminDictionary {
+interface AdminDictionary {
   brandArea: string
   signOut: string
   language: string
@@ -359,7 +359,7 @@ const vi: AdminDictionary = {
 
 export const ADMIN_DICTIONARIES: Record<AdminLocale, AdminDictionary> = { en, vi }
 
-export interface AdminFormat {
+interface AdminFormat {
   number: (value: number) => string
   /** 9,999 in full, then 12.3K (12,3K in Vietnamese). */
   compact: (value: number) => string

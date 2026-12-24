@@ -8,7 +8,7 @@ type PostHogCaptureResult = {
  * This function is intentionally self-contained because its source is embedded
  * into the official PostHog loader's `before_send` callback.
  */
-export function sanitizePostHogCaptureResult(
+function sanitizePostHogCaptureResult(
   captureResult: PostHogCaptureResult | null | undefined,
   removeLocationFields = false,
 ): PostHogCaptureResult | null | undefined {

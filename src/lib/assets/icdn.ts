@@ -56,7 +56,7 @@ export function icdnAssetUrl(
   return resolver.resolve(path);
 }
 
-export function localContentAssetToIcdn(
+function localContentAssetToIcdn(
   path: string,
   resolver: MediaUrlResolver = mediaUrlResolver,
 ): string {
@@ -76,7 +76,7 @@ export function localContentAssetToIcdn(
   return icdnAssetUrl(semanticPath, resolver);
 }
 
-export function rewriteContentAssetUrls(
+function rewriteContentAssetUrls(
   value: string,
   resolver: MediaUrlResolver = mediaUrlResolver,
 ): string {

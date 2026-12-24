@@ -43,10 +43,10 @@ export function checklistMarkdown(checklist: StudioWorkflowChecklist, useWhenLab
 }
 
 export type StudioMapBox = { x: number; y: number; width: number; height: number };
-export type StudioMapZone = StudioMapBox & { id: string; title: string; detail: string };
-export type StudioMapNode = StudioMapBox & { id: string; title: string; detail: string; badge: string; zoneId: string };
-export type StudioMapEdge = { id: string; points: [number, number, number, number]; label: string };
-export type StudioMapView = {
+type StudioMapZone = StudioMapBox & { id: string; title: string; detail: string };
+type StudioMapNode = StudioMapBox & { id: string; title: string; detail: string; badge: string; zoneId: string };
+type StudioMapEdge = { id: string; points: [number, number, number, number]; label: string };
+type StudioMapView = {
   id: string;
   title: string;
   description: string;

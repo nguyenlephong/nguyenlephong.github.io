@@ -103,7 +103,7 @@ export const FIT_PRESETS: Record<string, string[]> = {
   manager: ['leadership', 'hiring', 'mentoring', 'process', 'crossTeam', 'ownership', 'product', 'reliability', 'observability', 'terraform'],
 }
 
-export interface FitResult {
+interface FitResult {
   /** Terms with proof on the page, in the order the description first mentions them. */
   matched: FitTerm[]
   /** Terms the description asks for that the page has no proof of. */
@@ -111,7 +111,7 @@ export interface FitResult {
 }
 
 /** Lowercase, Vietnamese diacritics removed, punctuation other than + # . / - turned into spaces. */
-export function normalizeText(text: string): string {
+function normalizeText(text: string): string {
   return text
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')

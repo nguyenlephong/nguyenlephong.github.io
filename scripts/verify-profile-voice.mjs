@@ -9,7 +9,7 @@ import path from 'node:path'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // Dotted entries reach a nested namespace, e.g. the gallery copy under Pages.
-export const PROFILE_NAMESPACES = ['Hero', 'Sections', 'Summary', 'Experience', 'Projects', 'CTA', 'About', 'SEO', 'Author', 'Footer', 'Pages.gallery']
+const PROFILE_NAMESPACES = ['Hero', 'Sections', 'Summary', 'Experience', 'Projects', 'CTA', 'About', 'SEO', 'Author', 'Footer', 'Pages.gallery']
 export const LOCALES = ['en', 'vi', 'fr', 'ja', 'ko', 'zh']
 
 const EM_DASH_RULE = { id: 'em-dash', re: /—/, why: 'no em dashes anywhere' }
@@ -30,7 +30,7 @@ const ALL_LOCALE_RULES = [EM_DASH_RULE, ...CLAIM_RULES]
 const OG_RULES = [{ id: 'og-80m', re: /\b80\s?(M\b|million|triệu)/i, why: 'OG card: use the Zalo PC 18M+ MAU figure' }]
 
 // Profile surfaces outside messages/*.json: file -> rules on the raw text.
-export const SOURCE_SURFACES = {
+const SOURCE_SURFACES = {
   'README.md': ALL_LOCALE_RULES,
   'src/lib/seo/profile-schema.ts': ALL_LOCALE_RULES,
   'src/content/experience.ts': ALL_LOCALE_RULES,

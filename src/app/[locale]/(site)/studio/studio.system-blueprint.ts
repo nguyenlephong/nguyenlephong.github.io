@@ -10,14 +10,14 @@ export type StudioFlowArchitectureNodeSpec = {
   compact?: boolean;
 };
 
-export type StudioFlowArchitectureEdgeSpec = {
+type StudioFlowArchitectureEdgeSpec = {
   id: string;
   source: string;
   target: string;
   label: string;
 };
 
-export type StudioFlowArchitectureViewSpec = {
+type StudioFlowArchitectureViewSpec = {
   id: string;
   title: string;
   description: string;

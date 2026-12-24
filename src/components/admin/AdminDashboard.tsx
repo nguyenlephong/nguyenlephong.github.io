@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from 'react'
 import { LuRefreshCw, LuSearch } from 'react-icons/lu'
-import { buildContentCatalog, buildFirestoreInsights, type AdminInsights } from '@/lib/admin/insights.mjs'
+import { buildContentCatalog, buildFirestoreInsights, type AdminInsights } from '@/lib/admin/insights'
 import { fetchAllPostStats, type PostStatsLoad } from '@/lib/admin/post-stats-repository'
 import {
   filterAndSort,
@@ -12,7 +12,7 @@ import {
   tableReducer,
   type TableAction,
   type TableState,
-} from '@/lib/admin/post-table.mjs'
+} from '@/lib/admin/post-table'
 import AdminAllPosts from './AdminAllPosts'
 import AdminReadsChart from './AdminReadsChart'
 import { AdminLeaderboard, AdminNeedsLove, AdminReactionList } from './AdminSections'

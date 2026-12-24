@@ -13,7 +13,7 @@ export interface FeedItem {
   categories: readonly string[]
 }
 
-export interface FeedChannel {
+interface FeedChannel {
   title: string
   description: string
   /** Absolute URL of the HTML page this feed mirrors. */

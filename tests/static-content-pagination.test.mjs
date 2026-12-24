@@ -340,7 +340,7 @@ test('archive routes and explorers keep pagination crawlable and search progress
 
   assert.match(blogSearchRoute, /return routing\.locales\.map/)
   assert.match(notesSearchRoute, /return NOTE_CONTENT_LOCALES\.map/)
-  assert.match(notesSearchRoute, /listNotes\(locale\)/)
+  assert.match(notesSearchRoute, /notesSearchItems\(locale\)/)
   assert.doesNotMatch(notesSearchRoute, /return routing\.locales\.map/)
 
   for (const collection of [blogCollection, notesCollection]) {
@@ -358,7 +358,7 @@ test('archive routes and explorers keep pagination crawlable and search progress
 
   assert.match(notesCollection, /const archiveLocale = notesArchiveLocale\(locale\)/)
   assert.match(notesCollection, /archiveLocale=\{archiveLocale\}/)
-  assert.match(notesCollection, /versionedSearchIndexUrl\(\s*archiveLocale,\s*'notes'/)
+  assert.match(notesCollection, /searchIndexUrl\('notes', archiveLocale\)/)
   assert.match(notesExplorer, /linkLocale: archiveLocale/)
   assert.match(notesExplorer, /contentLocale=\{archiveLocale\}/)
 

@@ -1,4 +1,4 @@
-export type WebVitalSurface = "site" | "studio";
+type WebVitalSurface = "site" | "studio";
 
 export function resolveWebVitalSurface(pathname: string): WebVitalSurface {
   const [pathOnly] = pathname.split(/[?#]/, 1);

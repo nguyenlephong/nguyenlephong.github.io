@@ -1,7 +1,7 @@
 import type { AdminLocale } from './admin-locale'
 
 /** One catalog entry, trimmed at build time to what the dashboard shows. */
-export interface AdminCatalogPost {
+interface AdminCatalogPost {
   slug: string
   category: string
   title: string
@@ -11,7 +11,7 @@ export interface AdminCatalogPost {
 }
 
 /** Vietnamese titles from the vi indexes, keyed by postStats id (`category__slug`) and category slug. */
-export interface AdminCatalogVi {
+interface AdminCatalogVi {
   titles: Record<string, string>
   categories: Record<string, string>
 }

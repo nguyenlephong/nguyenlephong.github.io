@@ -1,79 +1,18 @@
-import type { BookSource, EditorialMetadata, Faq } from '@/lib/content/types'
-import type { ContentPublicationStatus } from '@/lib/content/publication'
-import type { Locale } from '@/i18n/routing'
+import type { z } from 'zod'
+import type {
+  accentSchema,
+  blogIndexSchema,
+  blogPostSchema,
+  categorySchema,
+  indexedPostMetaSchema,
+  seriesSchema,
+} from './schema'
 
-export type BlogAccent = 'ocean' | 'gold' | 'violet' | 'dark' | 'light'
-
-export interface BlogCategoryMeta {
-  /** URL segment, e.g. "architecture" */
-  slug: string
-  /** Display name, e.g. "Source & Architecture" */
-  title: string
-  /** Short one-liner shown under the title */
-  tagline: string
-  /** Longer paragraph for the category landing page + meta description */
-  description: string
-  /** OG theme + UI accent family */
-  accent: BlogAccent
-  /** Lower numbers sort first */
-  order: number
-}
-
-export interface BlogSeriesMeta {
-  /** Stable route/catalog identifier shared with `BlogPostMeta.series`. */
-  id: string
-  title: string
-  intro: string
-  /** Explicit editorial order; lower numbers appear first. */
-  order: number
-}
-
-export interface BlogPostMeta extends EditorialMetadata {
-  slug: string
-  /** Owning category slug */
-  category: string
-  title: string
-  summary: string
-  /** ISO date (yyyy-mm-dd) */
-  date: string
-  /** ISO date of last meaningful update */
-  updated?: string
-  /** Optional embargo date; defaults to `date`. */
-  publishAt?: string
-  /** Missing means published; drafts never enter a public build. */
-  status?: ContentPublicationStatus
-  /** Estimated reading time in minutes */
-  readingMinutes: number
-  tags: string[]
-  author: string
-  /** Locales that contain an authored article body for this slug. */
-  locales: Locale[]
-  featured?: boolean
-  /** Series identifier (e.g. "foundations"); groups related posts */
-  series?: string
-  /** 1-based position within the series */
-  seriesOrder?: number
-}
-
-export interface BlogPost extends BlogPostMeta {
-  /** Pre-rendered HTML body (server-trusted, authored in-repo) */
-  html: string
-  /** Optional source book metadata for book reflections. */
-  book?: BookSource
-  /** Optional FAQ — rendered as a section and emitted as FAQPage JSON-LD */
-  faqs?: Faq[]
-}
-
-/** Curated reading entry point shown above the blog archive. */
-export interface BlogStartHereEntry {
-  slug: string
-  /** One line, written natively per locale: why this post is worth reading first. */
-  reason: string
-}
-
-export interface BlogIndexFile {
-  series: BlogSeriesMeta[]
-  categories: BlogCategoryMeta[]
-  posts: BlogPostMeta[]
-  startHere: BlogStartHereEntry[]
-}
+// Field notes live on the schemas, which are the only place a field is declared.
+export type BlogAccent = z.infer<typeof accentSchema>
+export type BlogCategoryMeta = z.infer<typeof categorySchema>
+export type BlogSeriesMeta = z.infer<typeof seriesSchema>
+export type BlogPostMeta = z.infer<typeof indexedPostMetaSchema>
+export type BlogIndexFile = z.infer<typeof blogIndexSchema>
+/** A post file plus the locales from its index entry. */
+export type BlogPost = z.infer<typeof blogPostSchema> & Pick<BlogPostMeta, 'locales'>

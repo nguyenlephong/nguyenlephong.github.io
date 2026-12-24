@@ -6,7 +6,7 @@ import { CONTENT_HUB_LOCALES, type ContentHubLocale } from '@/lib/content/route-
 import { buildListingMetadata } from '@/lib/seo/listing-metadata'
 import { sectionOgImages } from '@/lib/seo/section-og-image'
 
-export interface ContentHubRoute<Locale extends string, HubId extends string> {
+interface ContentHubRoute<Locale extends string, HubId extends string> {
   hubId: HubId
   page: number
   locales: Locale[]

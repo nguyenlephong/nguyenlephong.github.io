@@ -1,16 +1,12 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuCheck, LuCopy } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
 import { email, social } from '@/content/social'
 import { track } from '@/lib/analytics'
 import { BriefButton, FitButton } from '@/components/fit/FitTrigger'
-
-type CopyState = 'idle' | 'copied' | 'failed'
-
-// Failed stays longer so the manual-copy instruction can be read.
-const RESET_MS = { copied: 2000, failed: 4000 } as const
+import { useCopyEmail } from '@/components/useCopyEmail'
 
 interface ContactCTAProps {
   /** Passed from the server page so the number never ships in a client chunk. */
@@ -19,37 +15,8 @@ interface ContactCTAProps {
 
 export default function ContactCTA({ phone }: ContactCTAProps) {
   const t = useTranslations('CTA')
-  const [copyState, setCopyState] = useState<CopyState>('idle')
   const addressRef = useRef<HTMLAnchorElement>(null)
-  const resetTimer = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(resetTimer.current), [])
-
-  // Clipboard can be missing (http, old WebView) or denied; then select the address so it can be copied by hand.
-  const selectAddress = () => {
-    const node = addressRef.current
-    const selection = window.getSelection()
-    if (!node || !selection) return
-    const range = document.createRange()
-    range.selectNodeContents(node)
-    selection.removeAllRanges()
-    selection.addRange(range)
-  }
-
-  const copyEmail = async () => {
-    let next: keyof typeof RESET_MS = 'copied'
-    try {
-      await navigator.clipboard.writeText(email)
-    } catch {
-      next = 'failed'
-      selectAddress()
-    }
-    // Cleared after the await so overlapping clicks never leave an orphan timer; the last click wins.
-    window.clearTimeout(resetTimer.current)
-    resetTimer.current = window.setTimeout(() => setCopyState('idle'), RESET_MS[next])
-    setCopyState(next)
-    track('cv_email_copy', { source: 'cta', result: next })
-  }
+  const [copyState, copyEmail] = useCopyEmail(email, 'cta', () => addressRef.current)
 
   return (
     <section className="cta" aria-labelledby="cta-title" data-copy={copyState}>

@@ -17,6 +17,7 @@ import {
   isNotesSearchIndex,
   toNoteSearchItem
 } from "../src/lib/content/search-index.ts";
+import "./helpers/project-modules.mjs";
 import { readArticleSource } from "./helpers/article-sources.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
@@ -263,15 +264,23 @@ test("recent searches stay on the device, newest first, five at most", () => {
   }
 });
 
-test("every blog search index URL hashes the same items as the blog.json route", () => {
+test("search index URLs carry the revision of the items their route serves", async () => {
   // A revision built from different items makes the explorer reject the index as stale.
-  for (const file of [
-    "src/app/[locale]/(site)/search/blog.json/route.ts",
-    "src/components/blog/BlogCollectionPage.tsx",
-    "src/lib/content/global-search.server.ts",
+  const { blogSearchItems, notesSearchItems, searchIndexUrl } = await import("../src/lib/content/global-search.server.ts");
+  const { createSearchIndex } = await import("../src/lib/content/search-index.server.ts");
+  for (const [surface, items] of [["blog", blogSearchItems], ["notes", notesSearchItems]]) {
+    for (const locale of ["en", "vi"]) {
+      const index = createSearchIndex(items(locale));
+      assert.ok(index.items.length > 100, `${surface} ${locale} items`);
+      assert.equal(searchIndexUrl(surface, locale), `/${locale}/search/${surface}.json?v=${index.revision}`);
+    }
+    const route = read(`src/app/[locale]/(site)/search/${surface}.json/route.ts`);
+    assert.match(route, new RegExp(`createSearchIndex\\(${surface}SearchItems\\(locale\\)\\)`));
+  }
+  for (const [file, call] of [
+    ["src/components/blog/BlogCollectionPage.tsx", "searchIndexUrl('blog', locale)"],
+    ["src/components/notes/NotesCollectionPage.tsx", "searchIndexUrl('notes', archiveLocale)"],
   ]) {
-    const source = read(file);
-    assert.match(source, /createSearchIndex\(blogSearchItems\(locale\)\)/, file);
-    assert.doesNotMatch(source, /createSearchIndex\([^)]*toBlogSearchItem/, file);
+    assert.ok(read(file).includes(call), file);
   }
 });

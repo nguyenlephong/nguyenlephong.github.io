@@ -593,10 +593,7 @@ button.at-node:focus-visible {
   [data-reveal='in'] .admin-glow-bar__fill,
   [data-reveal='in'] .admin-band__fill { animation: admin-grow 700ms var(--ease) calc(min(var(--i, 0), 9) * 40ms) backwards; }
 }
-@keyframes at-draw-y { from { clip-path: inset(0 0 100% 0); } }
 @keyframes at-draw-x { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px 0 -8px -8px); } }
-@keyframes admin-fade { from { opacity: 0; } }
-@keyframes admin-rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes admin-grow { from { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) {
