@@ -76,9 +76,9 @@ export default function BlogReadingTracker({
       referrer: typeof document !== 'undefined' ? document.referrer || null : null,
     })
 
-    const accumulateVisible = (): void => {
+    const accumulateVisible = (wasVisible = document.visibilityState === 'visible'): void => {
       const now = Date.now()
-      if (document.visibilityState === 'visible') {
+      if (wasVisible) {
         visibleMsRef.current += now - lastVisibleAtRef.current
         lastVisibleAtRef.current = now
       }
@@ -114,7 +114,8 @@ export default function BlogReadingTracker({
 
     const onVisibility = (): void => {
       if (document.visibilityState === 'hidden') {
-        accumulateVisible()
+        // The page was visible until this event, though the state already says hidden.
+        accumulateVisible(true)
         reportTime('visibility_hidden')
       } else {
         lastVisibleAtRef.current = Date.now()

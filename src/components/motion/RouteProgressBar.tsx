@@ -56,11 +56,8 @@ function findNavigableLink(target: EventTarget | null): HTMLAnchorElement | null
   const url = new URL(anchor.href, window.location.href)
   if (url.origin !== window.location.origin) return null
 
-  const currentUrl = new URL(window.location.href)
-  const isSamePageHash =
-    url.pathname === currentUrl.pathname && url.search === currentUrl.search && url.hash
-
-  if (isSamePageHash || url.href === currentUrl.href) return null
+  // Only a new pathname finishes the bar, so nothing else may start it.
+  if (url.pathname === window.location.pathname) return null
 
   return anchor
 }
@@ -70,6 +67,7 @@ export default function RouteProgressBar() {
   const [phase, setPhase] = useState<ProgressPhase>('idle')
   const [progress, setProgress] = useState(0)
   const isFirstPath = useRef(true)
+  const lastPath = useRef(pathname)
   const finishTimer = useRef<number | null>(null)
   const resetTimer = useRef<number | null>(null)
   const progressResetTimer = useRef<number | null>(null)
@@ -127,13 +125,18 @@ export default function RouteProgressBar() {
       if (findNavigableLink(event.target)) start()
     }
 
+    // Back from an in-page anchor keeps the pathname.
+    const handlePopState = () => {
+      if (window.location.pathname !== lastPath.current) start()
+    }
+
     document.addEventListener('click', handleClick, true)
-    window.addEventListener('popstate', start)
+    window.addEventListener('popstate', handlePopState)
     window.addEventListener('pageshow', finish)
 
     return () => {
       document.removeEventListener('click', handleClick, true)
-      window.removeEventListener('popstate', start)
+      window.removeEventListener('popstate', handlePopState)
       window.removeEventListener('pageshow', finish)
       clearTimer(finishTimer)
       clearTimer(resetTimer)
@@ -144,6 +147,7 @@ export default function RouteProgressBar() {
   }, [clearAdvanceTimers, finish, start])
 
   useEffect(() => {
+    lastPath.current = pathname
     if (isFirstPath.current) {
       isFirstPath.current = false
       return

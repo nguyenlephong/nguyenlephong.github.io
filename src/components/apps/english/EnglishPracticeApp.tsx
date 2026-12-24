@@ -281,12 +281,14 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
         target instanceof HTMLSelectElement
-      if (isTyping) return
+      if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return
 
       if (event.key.toLowerCase() === 's') {
         shuffleSession()
       }
-      if (event.key === ' ') {
+      // Space on a focused control presses that control.
+      const onControl = target instanceof Element && target.closest('button, a, summary, [role="button"]')
+      if (event.key === ' ' && !onControl) {
         event.preventDefault()
         revealAnswer()
       }
