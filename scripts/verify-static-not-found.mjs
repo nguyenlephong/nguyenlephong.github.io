@@ -428,6 +428,12 @@ async function verifyBrowserBehavior(origin) {
       });
     }
 
+    // Doubled slashes would crash the app's history call; the page must land on the plain address instead.
+    await page.goto(`${origin}//ja//blog/old-link?x=1`);
+    await page.waitForURL(`${origin}/ja/blog/old-link?x=1`);
+    await page.locator('[data-not-found-ready="true"]').waitFor();
+    assert.equal(await page.locator("main").getAttribute("data-not-found-locale"), "ja");
+
     const noScriptContext = await browser.newContext({
       javaScriptEnabled: false
     });

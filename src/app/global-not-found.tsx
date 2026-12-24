@@ -12,6 +12,10 @@ export const metadata: Metadata = {
     "The requested page is not available. Continue to Nguyen Le Phong's profile, résumé, writing or notes."
 };
 
+// An address like //vi/blog (a base URL glued to a path) reads as another host, so the app's own history call throws
+// and the page dies. Retry with single slashes before the app starts.
+const COLLAPSE_SLASHES = `if(/\\/\\//.test(location.pathname))location.replace(location.pathname.replace(/\\/+/g,"/")+location.search+location.hash)`;
+
 export default function GlobalNotFound() {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -19,6 +23,7 @@ export default function GlobalNotFound() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: COLLAPSE_SLASHES }} />
         {/* Same pre-paint script as the site, so a stored Light/Dark choice applies here too. */}
         <ThemeScript />
         <link rel="preconnect" href="https://us.i.posthog.com" crossOrigin="" />

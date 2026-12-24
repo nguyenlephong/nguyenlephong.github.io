@@ -93,3 +93,5 @@ behavior are verified by this change.
   prerender manifest.
 - **AC-404-008:** A mistyped, cut-off, or moved article address lists the real
   article first; the requested address never enters an analytics event.
+- **AC-404-009:** An address with doubled slashes (`//vi/blog`) retries with
+  single slashes instead of failing to load.
