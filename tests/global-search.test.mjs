@@ -17,6 +17,7 @@ import {
   isNotesSearchIndex,
   toNoteSearchItem
 } from "../src/lib/content/search-index.ts";
+import { readArticleSource } from "./helpers/article-sources.mjs";
 
 const read = (path) => readFileSync(path, "utf8");
 const messages = Object.fromEntries(
@@ -187,7 +188,8 @@ test("Vietnamese notes carry Vietnamese tags and no tag that repeats the topic",
 test("article tags on notes are archive filter links and any tag deep-links", () => {
   const page = read("src/app/[locale]/(site)/notes/[slug]/page.tsx");
   assert.match(page, /articleTagLinks\(note\.tags, topic \? \[topic\.label\] : \[\], "\/notes"\)/);
-  assert.match(page, /data-tag-link=\{tag\}/);
+  assert.match(page, /<ArticleTags locale=\{locale\} links=\{tagLinks\} \/>/);
+  assert.match(readArticleSource("notes"), /data-tag-link=\{tag\}/);
   const hook = read("src/components/explorer/useExplorer.ts");
   assert.match(hook, /tag: tg\?\.trim\(\) \|\| null/);
   assert.doesNotMatch(hook, /popularTags\.includes/);

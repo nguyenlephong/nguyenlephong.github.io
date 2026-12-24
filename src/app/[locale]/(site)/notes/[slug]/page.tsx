@@ -13,10 +13,7 @@ import {
   reviewedPageLd
 } from "@/lib/seo/article-seo";
 import { canonicalFor, resolveContentLocale } from "@/lib/seo/locale";
-import {
-  extractArticleReferenceCitations,
-  localizeArticleHtmlLinks
-} from "@/lib/content/article-html";
+import { extractArticleReferenceCitations } from "@/lib/content/article-html";
 import {
   buildArticleOutline,
   MIN_OUTLINE_ITEMS,
@@ -37,6 +34,7 @@ import {
 } from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
 import { getRelatedNotes } from "@/lib/notes/related";
+import type { NoteMeta } from "@/lib/notes/types";
 import { resolveNoteAuthorIdentity } from "@/lib/notes/authorship";
 import { noteOgImageUrl } from "@/lib/og/static-images";
 import BlogContent from "@/components/blog/BlogContent";
@@ -45,7 +43,6 @@ import ArticleReaderTools from "@/components/blog/ArticleReaderTools";
 import IntentPrefetchLink from "@/components/navigation/IntentPrefetchLink";
 import BlogViewCount from "@/components/blog/BlogViewCount";
 import BlogShareDock from "@/components/blog/BlogShareDock";
-import BlogReactions from "@/components/blog/BlogReactions";
 import BlogReadingTracker from "@/components/blog/BlogReadingTracker";
 import ContentHubReadingTracker from "@/components/blog/ContentHubReadingTracker";
 import { EngagementProvider } from "@/components/blog/EngagementProvider";
@@ -56,6 +53,12 @@ import {
   ArticleAuthorBox,
   ArticleByline
 } from "@/components/content/ArticleAuthor";
+import {
+  ArticleFaq,
+  ArticlePrevNext,
+  ArticleReactions,
+  ArticleTags
+} from "@/components/content/ArticleParts";
 import "../notes.css";
 import "../../blog/blog.css";
 import { formatContentDate } from "@/lib/content/format-date";
@@ -84,6 +87,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     imageUrl: noteOgImageUrl(slug),
     authors: profileUrl ? [profileUrl] : undefined
   });
+}
+
+function neighborLink({ slug, title }: NoteMeta) {
+  return { href: `/notes/${slug}`, title, category: "notes", slug };
 }
 
 export default async function NotePage({ params }: Props) {
@@ -393,59 +400,21 @@ export default async function NotePage({ params }: Props) {
                     jumpLabel={tReader("jumpToContents")}
                   />
                 )}
-                {tagLinks.length > 0 && (
-                  <ul className="blog-article__tags blog-article__tags--links">
-                    {tagLinks.map(({ tag, href }) => (
-                      <li key={tag}>
-                        <a href={`/${locale}${href}`} data-tag-link={tag}>
-                          {tag}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <ArticleTags locale={locale} links={tagLinks} />
               </header>
 
               <BlogContent html={outline.html} locale={locale} />
 
-              {note.faqs && note.faqs.length > 0 && (
-                <section
-                  className="blog-faq"
-                  aria-labelledby="notes-faq-heading"
-                >
-                  <h2 id="notes-faq-heading" className="blog-faq__heading">
-                    {t("faqHeading")}
-                  </h2>
-                  <dl className="blog-faq__list">
-                    {note.faqs.map((f, i) => (
-                      <div className="blog-faq__item" key={i}>
-                        <dt className="blog-faq__q">{f.q}</dt>
-                        <dd
-                          className="blog-faq__a"
-                          dangerouslySetInnerHTML={{
-                            __html: localizeArticleHtmlLinks(f.a, locale)
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
+              <ArticleFaq
+                headingId="notes-faq-heading"
+                heading={t("faqHeading")}
+                faqs={note.faqs}
+                locale={locale}
+              />
 
               {bookSourceCard}
 
-              <BlogReactions
-                prompt={t("engagement.reactionsPrompt")}
-                surface="notes"
-                category="notes"
-                slug={slug}
-                reactionLabels={{
-                  like: t("engagement.reactions.like"),
-                  love: t("engagement.reactions.love"),
-                  insightful: t("engagement.reactions.insightful"),
-                  clap: t("engagement.reactions.clap")
-                }}
-              />
+              <ArticleReactions t={t} surface="notes" category="notes" slug={slug} />
 
               {authorIdentity?.profileUrl && (
                 <ArticleAuthorBox locale={locale} name={authorIdentity.name} feed="notes" />
@@ -459,50 +428,18 @@ export default async function NotePage({ params }: Props) {
             items={relatedItems}
           />
 
-          {topicReading && (topicReading.prev || topicReading.next) && (
-            <nav
-              className="blog-series-nav"
-              aria-label={
+          {topicReading && (
+            <ArticlePrevNext
+              label={
                 topicReading.scope === "topic" && topicReading.topic
                   ? topicReading.topic.label
                   : t("title")
               }
-            >
-              {topicReading.prev ? (
-                <IntentPrefetchLink
-                  href={`/notes/${topicReading.prev.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--prev"
-                  data-related-link="prev"
-                  data-related-target-category="notes"
-                  data-related-target-slug={topicReading.prev.slug}
-                >
-                  <span className="blog-series-nav__dir">
-                    ← {t("previously")}
-                  </span>
-                  <span className="blog-series-nav__title">
-                    {topicReading.prev.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-              {topicReading.next ? (
-                <IntentPrefetchLink
-                  href={`/notes/${topicReading.next.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--next"
-                  data-related-link="next"
-                  data-related-target-category="notes"
-                  data-related-target-slug={topicReading.next.slug}
-                >
-                  <span className="blog-series-nav__dir">{t("nextUp")} →</span>
-                  <span className="blog-series-nav__title">
-                    {topicReading.next.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-            </nav>
+              previousLabel={t("previously")}
+              nextLabel={t("nextUp")}
+              prev={topicReading.prev && neighborLink(topicReading.prev)}
+              next={topicReading.next && neighborLink(topicReading.next)}
+            />
           )}
 
           <footer className="blog-article__footer">

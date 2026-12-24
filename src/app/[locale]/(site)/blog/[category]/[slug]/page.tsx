@@ -26,11 +26,11 @@ import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
 import { getRelatedPosts } from '@/lib/blog/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
+import type { BlogPostMeta } from '@/lib/blog/types'
 import {
   articleDek,
   articleTagLinks,
 } from '@/lib/blog/article-header'
-import { localizeArticleHtmlLinks } from '@/lib/content/article-html'
 import { buildArticleOutline, MIN_OUTLINE_ITEMS } from '@/lib/content/article-outline'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
 import { blogPostOgImageUrl } from '@/lib/og/static-images'
@@ -43,9 +43,14 @@ import ContentHubReadingTracker from '@/components/blog/ContentHubReadingTracker
 import { EngagementProvider } from '@/components/blog/EngagementProvider'
 import BlogViewCount from '@/components/blog/BlogViewCount'
 import BlogShareDock from '@/components/blog/BlogShareDock'
-import BlogReactions from '@/components/blog/BlogReactions'
 import ArticleRelatedLinks from '@/components/content/ArticleRelatedLinks'
 import { ArticleAuthorBox, ArticleByline } from '@/components/content/ArticleAuthor'
+import {
+  ArticleFaq,
+  ArticlePrevNext,
+  ArticleReactions,
+  ArticleTags,
+} from '@/components/content/ArticleParts'
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
 import JsonLd from '@/components/seo/JsonLd'
 import '../../blog.css'
@@ -91,6 +96,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         }
       : {}),
   }
+}
+
+function neighborLink({ category, slug, title }: BlogPostMeta) {
+  return { href: `/blog/${category}/${slug}`, title, category, slug }
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -389,51 +398,16 @@ export default async function BlogPostPage({ params }: Props) {
 
               <BlogContent html={outline.html} locale={locale} />
 
-              {tagLinks.length > 0 && (
-                <ul className="blog-article__tags blog-article__tags--links">
-                  {tagLinks.map(({ tag, href }) => (
-                    <li key={tag}>
-                      <a href={`/${locale}${href}`} data-tag-link={tag}>
-                        {tag}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ArticleTags locale={locale} links={tagLinks} />
 
-              <BlogReactions
-                prompt={t('engagement.reactionsPrompt')}
-                surface="blog"
-                category={category}
-                slug={slug}
-                reactionLabels={{
-                  like: t('engagement.reactions.like'),
-                  love: t('engagement.reactions.love'),
-                  insightful: t('engagement.reactions.insightful'),
-                  clap: t('engagement.reactions.clap'),
-                }}
+              <ArticleReactions t={t} surface="blog" category={category} slug={slug} />
+
+              <ArticleFaq
+                headingId="blog-faq-heading"
+                heading={t('faqHeading')}
+                faqs={post.faqs}
+                locale={locale}
               />
-
-              {post.faqs && post.faqs.length > 0 && (
-                <section className="blog-faq" aria-labelledby="blog-faq-heading">
-                  <h2 id="blog-faq-heading" className="blog-faq__heading">
-                    {t('faqHeading')}
-                  </h2>
-                  <dl className="blog-faq__list">
-                    {post.faqs.map((f, i) => (
-                      <div className="blog-faq__item" key={i}>
-                        <dt className="blog-faq__q">{f.q}</dt>
-                        <dd
-                          className="blog-faq__a"
-                          dangerouslySetInnerHTML={{
-                            __html: localizeArticleHtmlLinks(f.a, locale),
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              )}
 
               {isSiteOwner && (
                 <ArticleAuthorBox locale={locale} name={post.author} feed="blog" />
@@ -447,49 +421,13 @@ export default async function BlogPostPage({ params }: Props) {
             items={relatedItems}
           />
 
-          {(neighbors.prev || neighbors.next) && (
-            <nav
-              className="blog-series-nav"
-              aria-label={seriesLabel ?? cat?.title ?? category}
-            >
-              {neighbors.prev ? (
-                <IntentPrefetchLink
-                  href={`/blog/${neighbors.prev.category}/${neighbors.prev.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--prev"
-                  data-related-link="prev"
-                  data-related-target-category={neighbors.prev.category}
-                  data-related-target-slug={neighbors.prev.slug}
-                >
-                  <span className="blog-series-nav__dir">
-                    ← {t('previously')}
-                  </span>
-                  <span className="blog-series-nav__title">
-                    {neighbors.prev.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-              {neighbors.next ? (
-                <IntentPrefetchLink
-                  href={`/blog/${neighbors.next.category}/${neighbors.next.slug}`}
-                  className="blog-series-nav__link blog-series-nav__link--next"
-                  data-related-link="next"
-                  data-related-target-category={neighbors.next.category}
-                  data-related-target-slug={neighbors.next.slug}
-                >
-                  <span className="blog-series-nav__dir">
-                    {t('nextUp')} →
-                  </span>
-                  <span className="blog-series-nav__title">
-                    {neighbors.next.title}
-                  </span>
-                </IntentPrefetchLink>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
+          <ArticlePrevNext
+            label={seriesLabel ?? cat?.title ?? category}
+            previousLabel={t('previously')}
+            nextLabel={t('nextUp')}
+            prev={neighbors.prev && neighborLink(neighbors.prev)}
+            next={neighbors.next && neighborLink(neighbors.next)}
+          />
 
           <footer className="blog-article__footer">
             <IntentPrefetchLink href={`/blog/${category}`} className="blog-back">
