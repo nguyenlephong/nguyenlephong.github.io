@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
+import { postSearchFields } from '@/lib/content/search'
 import { postStatsId } from '@/lib/firebase/postStats'
 import BlogPostCard from './BlogPostCard'
 import { useBlogCardClickTracking } from './BlogCardClickTracker'
@@ -103,11 +104,7 @@ export default function BlogExplorer({
       key: (c) => c.post.slug,
       filterId: (c) => c.post.category,
       tags: (c) => c.post.tags,
-      searchFields: (c) => ({
-        title: c.post.title,
-        meta: [c.categoryTitle, ...c.post.tags, c.post.slug].join(' '),
-        summary: c.post.summary,
-      }),
+      searchFields: (c) => postSearchFields(c.categoryTitle, c.post, c.post.summary),
     },
     {
       filterParam: 'cat',

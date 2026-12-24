@@ -12,7 +12,7 @@ import {
   systemBlueprintDemo,
   type StudioFlowArchitectureNodeSpec
 } from "./studio.system-blueprint";
-import type { StudioContentLocale } from "./studio-static-content";
+import { formatStudioLabel, type StudioContentLocale, type StudioStaticContent } from "./studio-static-content";
 
 /** Server-side readers for the text and geometry the Studio pages render. */
 
@@ -20,8 +20,12 @@ export function getStudioDeliveryChecklists(locale: StudioContentLocale): Studio
   return selectStudioDeliveryChecklists(getLocalizedStudioWorkflowChecklists(locale));
 }
 
-export function countChecklistSteps(steps: readonly StudioChecklistStep[]): number {
-  return steps.reduce((total, step) => total + 1 + countChecklistSteps(step.children ?? []), 0);
+function countSteps(steps: readonly StudioChecklistStep[]): number {
+  return steps.reduce((total, step) => total + 1 + countSteps(step.children ?? []), 0);
+}
+
+export function countChecklistSteps(checklist: StudioWorkflowChecklist): number {
+  return checklist.sections.reduce((total, section) => total + countSteps(section.steps), 0);
 }
 
 function checklistStepMarkdown(step: StudioChecklistStep, depth = 0): string {
@@ -45,12 +49,11 @@ export function checklistMarkdown(checklist: StudioWorkflowChecklist, useWhenLab
 export type StudioMapBox = { x: number; y: number; width: number; height: number };
 type StudioMapZone = StudioMapBox & { id: string; title: string; detail: string };
 type StudioMapNode = StudioMapBox & { id: string; title: string; detail: string; badge: string; zoneId: string };
-type StudioMapEdge = { id: string; points: [number, number, number, number]; label: string };
+type StudioMapEdge = { id: string; points: [number, number, number, number] };
 type StudioMapView = {
   id: string;
   title: string;
   description: string;
-  notes: string[];
   bounds: StudioMapBox;
   zoneIds: string[];
   nodeIds: string[];
@@ -121,33 +124,32 @@ export function getStudioSystemMap(locale: StudioContentLocale): StudioSystemMap
     if (!source || !target) return [];
     const [x1, y1] = exitPoint(source, target.x + target.width / 2, target.y + target.height / 2);
     const [x2, y2] = exitPoint(target, source.x + source.width / 2, source.y + source.height / 2);
-    return [{ id: edge.id, points: [x1, y1, x2, y2], label: edge.label }];
+    return [{ id: edge.id, points: [x1, y1, x2, y2] }];
   });
 
-  const views: StudioMapView[] = demo.views
-    .filter((view) => view.id !== demo.defaultViewId)
-    .map((view) => {
-      const ids = new Set(view.nodeIds);
-      const viewZones = zones.filter((zone) => ids.has(zone.id));
-      return {
-        id: view.id,
-        title: view.title,
-        description: view.description,
-        notes: view.notes,
-        bounds: union(viewZones.length ? viewZones : nodes.filter((node) => ids.has(node.id)), MAP_PADDING / 2),
-        zoneIds: viewZones.map((zone) => zone.id),
-        nodeIds: nodes.filter((node) => ids.has(node.id)).map((node) => node.id)
-      };
-    });
+  const views: StudioMapView[] = demo.views.map((view) => {
+    const ids = new Set(view.nodeIds);
+    const viewZones = zones.filter((zone) => ids.has(zone.id));
+    return {
+      id: view.id,
+      title: view.title,
+      description: view.description,
+      bounds: union(viewZones.length ? viewZones : nodes.filter((node) => ids.has(node.id)), MAP_PADDING / 2),
+      zoneIds: viewZones.map((zone) => zone.id),
+      nodeIds: nodes.filter((node) => ids.has(node.id)).map((node) => node.id)
+    };
+  });
 
   return { bounds: union([...zones, ...nodes], MAP_PADDING), zones, nodes, edges, views };
 }
 
-export function getStudioAiSetup(locale: StudioContentLocale): {
+type StudioAiSetup = {
   workflowSteps: StudioAiWorkflowStep[];
   notes: StudioAiSetupNote[];
   skills: Pick<StudioAiSkill, "id" | "title" | "summary" | "category" | "markdown">[];
-} {
+};
+
+export function getStudioAiSetup(locale: StudioContentLocale): StudioAiSetup {
   return {
     workflowSteps: studioAiWorkflowStepsByLocale[locale],
     notes: studioAiSetupNotesByLocale[locale],
@@ -155,4 +157,28 @@ export function getStudioAiSetup(locale: StudioContentLocale): {
       id, title, summary, category, markdown
     }))
   };
+}
+
+// The index and each module page show the same meta line and the same parts.
+type StudioUi = StudioStaticContent["ui"];
+
+export function checklistsMeta(ui: StudioUi, checklists: readonly StudioWorkflowChecklist[]): string {
+  const steps = checklists.reduce((total, checklist) => total + countChecklistSteps(checklist), 0);
+  return formatStudioLabel(ui.checklistMeta, { count: checklists.length, steps });
+}
+
+export function systemMapMeta(ui: StudioUi, { zones, nodes }: StudioSystemMap): string {
+  return formatStudioLabel(ui.mapMeta, { zones: zones.length, nodes: nodes.length });
+}
+
+export function aiSetupMeta(ui: StudioUi, { workflowSteps, notes, skills }: StudioAiSetup): string {
+  return formatStudioLabel(ui.aiMeta, { steps: workflowSteps.length, notes: notes.length, skills: skills.length });
+}
+
+export function aiSetupParts({ ui, aiWorkflowHeading, aiNotesHeading }: StudioStaticContent) {
+  return [
+    { id: "ai-workflow", stage: ui.aiStages.workflow, title: aiWorkflowHeading },
+    { id: "ai-notes", stage: ui.aiStages.notes, title: aiNotesHeading },
+    { id: "ai-skills", stage: ui.aiStages.skills, title: ui.aiSkillsHeading }
+  ];
 }

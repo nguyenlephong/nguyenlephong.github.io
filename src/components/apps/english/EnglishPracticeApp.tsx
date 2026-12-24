@@ -302,6 +302,31 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeEntry.id, activeIndex, mode, sessionOrder, showAnswer])
 
+  const choiceGrid = (selected: string | null, source: 'choice' | 'listen') => (
+    <div className="english-choice-grid">
+      {choiceOptions.map((term) => {
+        const isSelected = selected === term
+        const isCorrect = term === activeEntry.term
+        const stateClass =
+          selected && isCorrect
+            ? 'is-correct'
+            : isSelected && !isCorrect
+              ? 'is-wrong'
+              : ''
+        return (
+          <button
+            key={term}
+            type="button"
+            className={stateClass}
+            onClick={() => chooseTerm(term, source)}
+          >
+            {term}
+          </button>
+        )
+      })}
+    </div>
+  )
+
   return (
     <section className="english-console" aria-label="E-Slang English practice app">
       <header className="english-hero">
@@ -545,28 +570,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             {mode === 'choice' && (
               <div className="english-practice-block">
                 <p className="english-practice-question">{activeEntry.meaning}</p>
-                <div className="english-choice-grid">
-                  {choiceOptions.map((term) => {
-                    const isSelected = selectedChoice === term
-                    const isCorrect = term === activeEntry.term
-                    const stateClass =
-                      selectedChoice && isCorrect
-                        ? 'is-correct'
-                        : isSelected && !isCorrect
-                          ? 'is-wrong'
-                          : ''
-                    return (
-                      <button
-                        key={term}
-                        type="button"
-                        className={stateClass}
-                        onClick={() => chooseTerm(term, 'choice')}
-                      >
-                        {term}
-                      </button>
-                    )
-                  })}
-                </div>
+                {choiceGrid(selectedChoice, 'choice')}
               </div>
             )}
 
@@ -577,28 +581,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   <LuHeadphones aria-hidden="true" />
                   Phát câu
                 </button>
-                <div className="english-choice-grid">
-                  {choiceOptions.map((term) => {
-                    const isSelected = listenChoice === term
-                    const isCorrect = term === activeEntry.term
-                    const stateClass =
-                      listenChoice && isCorrect
-                        ? 'is-correct'
-                        : isSelected && !isCorrect
-                          ? 'is-wrong'
-                          : ''
-                    return (
-                      <button
-                        key={term}
-                        type="button"
-                        className={stateClass}
-                        onClick={() => chooseTerm(term, 'listen')}
-                      >
-                        {term}
-                      </button>
-                    )
-                  })}
-                </div>
+                {choiceGrid(listenChoice, 'listen')}
                 {speechStatus && <p className="english-speech-status">{speechStatus}</p>}
               </div>
             )}

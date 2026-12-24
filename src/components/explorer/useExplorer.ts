@@ -7,7 +7,7 @@ import {
   indexSearchFields,
   parseSearchQuery,
   readUrlParam,
-  scoreSearch,
+  topMatches,
   type SearchFields,
 } from '@/lib/content/search'
 
@@ -189,12 +189,7 @@ export function useExplorer<T>(
         .filter(({ item }) => !view.filter || accessors.filterId(item) === view.filter)
         .filter(({ item }) => !view.tag || accessors.tags(item).includes(view.tag as string))
       if (!queryTerms.length) return narrowed.map(({ item }) => item)
-      // Stable sort: equal scores keep the incoming newest-first order.
-      return narrowed
-        .map(({ item, index }) => ({ item, score: scoreSearch(index, queryTerms) }))
-        .filter(({ score }) => score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map(({ item }) => item)
+      return topMatches(narrowed, queryTerms, Infinity).map(({ item }) => item)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [isStaticBrowsing, items, searchable, view.filter, view.tag, queryTerms],

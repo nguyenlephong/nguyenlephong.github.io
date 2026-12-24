@@ -1,9 +1,10 @@
 'use client'
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useTransition } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter, usePathname } from '@/i18n/navigation'
 import { routing, LOCALE_LABELS, type Locale } from '@/i18n/routing'
 import { LuCheck, LuChevronDown } from 'react-icons/lu'
+import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
 import { track } from '@/lib/analytics'
 import {
   localeSwitchPath,
@@ -44,10 +45,9 @@ export default function LocaleSwitcher({
   const router = useRouter()
   const pathname = usePathname()
   const currentLocale = useLocale() as Locale
-  const [open, setOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
-  const rootRef = useRef<HTMLDivElement | null>(null)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
+  const { ref: rootRef, open, setOpen } = useDismissibleMenu(() => triggerRef.current?.focus())
 
   useEffect(() => {
     if (!root()[FOCUS_FLAG]) return
@@ -66,26 +66,6 @@ export default function LocaleSwitcher({
     })
     return () => cancelAnimationFrame(frame)
   }, [currentLocale])
-
-  useEffect(() => {
-    if (!open) return
-    function onPointer(event: MouseEvent) {
-      if (!rootRef.current) return
-      if (!rootRef.current.contains(event.target as Node)) setOpen(false)
-    }
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setOpen(false)
-        triggerRef.current?.focus()
-      }
-    }
-    document.addEventListener('mousedown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
 
   function selectLocale(nextLocale: Locale) {
     if (nextLocale === currentLocale) {

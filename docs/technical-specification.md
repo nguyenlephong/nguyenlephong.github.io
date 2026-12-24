@@ -67,7 +67,7 @@ The locale prefix is always present in public URLs.
 | Static hosting          | GitHub Pages                              | Main deployment target for the `out/` static export.                                                     |
 | Optional hosting config | Firebase Hosting                          | `firebase.json` also points hosting at `out/`.                                                           |
 | Quality gates           | ESLint 9, TypeScript, Node test runner    | PR CI type-checks, lints, runs tests, then performs a full static production build with artifact and runtime gates. |
-| Package tooling         | npm, Bun scripts                          | npm is used for install and CI. Some deploy scripts call `bun run`.                                      |
+| Package tooling         | npm                                       | npm is used for install, scripts, and CI.                                                                |
 
 ## 4. High-Level Architecture
 
@@ -115,7 +115,7 @@ It must either be built ahead of time or handled by client-side JavaScript.
 | `content/notes-data`   | Build-only canonical notes metadata/posts and Vietnamese overrides.                         |
 | `content/thoughts-data` | Authored thought notes, kept as source content; no route or component reads them.           |
 | `public/og-cache`      | Cached generated OpenGraph PNGs.                                                            |
-| `scripts`              | Build helpers for OG generation, post-build rewriting, version bumping, favicon generation. |
+| `scripts`              | Build helpers for OG generation, post-build rewriting, artifact verification, favicon generation. |
 | `tests`                | Node test-runner tests for schemas, route/UI contracts, privacy rules, and OG targeting.    |
 | `.github/workflows`    | CI and GitHub Pages deployment workflows.                                                   |
 
@@ -186,11 +186,11 @@ See [C4 Content Component Diagram](./diagrams/c4-component-content.puml).
 
 Profile-style pages use TypeScript modules under `src/content`:
 
-- `profile.ts` for contact, social links, and education
+- `profile.ts` for contact and education
 - `experience.ts` for career experience
 - `projects.ts` for selected project history
 - `gallery.ts` for certificates, awards, projects, and activities
-- `media.ts` for video/media data
+- `social.ts` for social links and the public email
 
 Pages import these modules directly. Client components import only what they
 render (`social` or `contact`), so no profile data object ships to the browser.
@@ -361,7 +361,7 @@ locale layout's broad keyword meta instead of inheriting it. The artifact
 verifier also requires generic and Googlebot robots directives to agree and
 rejects even an empty keyword tag. A source test keeps policy configuration
 equal to the runtime definition and requires every Gallery locale to own the
-same complete 32-leaf visible message shape.
+same complete 35-leaf visible message shape.
 
 The artifact verifier works against the generated `out/` directory rather than
 source-code patterns. Its sitemap URL set must exactly equal the exported,
@@ -393,16 +393,12 @@ They use self-canonicals, localized descriptions, `CollectionPage`, page-local
 pagination, and article links. Their hreflang clusters contain only `en`, `vi`,
 and an English `x-default`; no other locale exports those routes. With
 `CONTENT_BUILD_DATE=2026-07-19`, the 16 Blog series URLs and 36 Notes hub URLs
-add exactly 52 entries. About is authored in all six locales, so only the four
+add hub entries. About is authored in all six locales, so only the four
 un-authored Apps fallbacks are omitted. Studio contributes eight URLs: the
 overview and three module pages in `en` and `vi`; their `zh`, `ja`, `ko`, and
-`fr` routes are noindex fallbacks outside the sitemap. With those rules the
-fixed-date source sitemap (`buildSitemap()` with that date) contains 951 unique
-URLs. The former English article URL remains only as a `noindex` compatibility
-artifact that canonical/meta-refreshes to its authored Vietnamese variant and
-is absent from sitemap and hreflang output. This total is a fixed-date
-regression assertion, not a permanent sitemap floor; artifact parity remains
-the general rule as content changes.
+`fr` routes are noindex fallbacks outside the sitemap. URL totals are asserted
+in `tests/content-hubs.test.mjs`; artifact parity remains the general rule as
+content changes.
 
 ### OpenGraph Build Flow
 
@@ -817,12 +813,12 @@ remain hard gates. The current configured gates are:
 | Average of 24 localized Home/Blog/Notes/Studio RSC samples | Hard limit: 47,104 bytes |
 | Largest localized Home RSC sample | Hard limit: 67,584 bytes |
 | Largest localized Blog RSC sample | Hard limit: 50,176 bytes |
-| Largest localized Notes RSC sample | Hard limit: 43,008 bytes |
+| Largest localized Notes RSC sample | Hard limit: 43,520 bytes |
 | Largest localized Studio RSC sample | Hard limit: 36,864 bytes |
 
-The verifier also hard-gates Gzip HTML for English Home (34,304 bytes), Blog
-archive (21,120), Notes archive (18,944), one Blog article (18,432), and one
-Notes article (22,528), while reporting raw and Brotli bytes for comparison.
+The verifier also hard-gates Gzip HTML for English Home (35,840 bytes), Blog
+archive (21,120), Notes archive (18,944), one Blog article (27,648), and one
+Notes article (26,624), while reporting raw and Brotli bytes for comparison.
 
 Rebase of 2026-11-13 (homepage CV revamp). Initial JavaScript no longer counts
 `<script nomodule>` tags: the Next legacy polyfill (about 39.5 KiB Gzip) is never
@@ -1087,7 +1083,7 @@ decision to change them:
 
 ### Add a New Public Page
 
-1. Add a route under `src/app/[locale]`.
+1. Add a route under `src/app/[locale]/(site)`.
 2. Add `generateStaticParams()` for all supported locales.
 3. Add `generateMetadata()` with canonical and OpenGraph data.
 4. Add sitemap and robots behavior if needed.

@@ -81,7 +81,6 @@
   opacity: 0.86;
   mix-blend-mode: multiply;
 }
-.admin-header,
 .admin-content {
   position: relative;
   z-index: 1;
@@ -429,7 +428,6 @@ html[data-admin-lang='vi'] .admin-showcase[data-phase='checking'] :is(.admin-con
   grid-template-columns: subgrid;
   align-items: start;
   padding-block: var(--pad);
-  transition: opacity var(--d-base) var(--ease);
 }
 .at.is-idle .at-row { --c: var(--idle); }
 .at-row::before,

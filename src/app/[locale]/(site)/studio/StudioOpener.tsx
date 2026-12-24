@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 type StudioLineStop = {
   id: string;
   stage: string;
@@ -15,11 +13,10 @@ type StudioOpenerProps = {
   crumb?: { href: string; label: string; current: string };
   notice?: string;
   noticeLang?: string;
-  children?: ReactNode;
 };
 
 /** The chapter opener: title on the left, the reader's question and a meta line on the right. */
-export function StudioOpener({ title, question, meta, crumb, notice, noticeLang, children }: StudioOpenerProps) {
+export function StudioOpener({ title, question, meta, crumb, notice, noticeLang }: StudioOpenerProps) {
   return (
     <header className="studio-opener">
       {crumb && (
@@ -42,7 +39,6 @@ export function StudioOpener({ title, question, meta, crumb, notice, noticeLang,
           <p className="studio-opener__meta">{meta}</p>
         </div>
       </div>
-      {children}
     </header>
   );
 }

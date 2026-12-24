@@ -11,34 +11,24 @@ type LocalizedNodeCopy = {
 type LocalizedViewCopy = {
   title: string;
   description: string;
-  notes: string[];
 };
 
 const blueprintViewCopies: Record<string, LocalizedViewCopy> = {
-  "blueprint-full": {
-    title: "Bản thiết kế hệ thống đầy đủ",
-    description: "Sơ đồ dày thông tin theo phong cách production, gom DNS, edge policy, load balancing, backend services, cache, database, media processing, queue và fan-out services trên một canvas React Flow.",
-    notes: ["Canvas lớn gồm nhiều vùng", "Kết hợp nhiều hình dạng nút và ranh giới nhóm", "Đường bất đồng bộ có chuyển động, nhãn, marker, MiniMap, bộ điều khiển và chế độ toàn màn hình"]
-  },
   "blueprint-dns-request": {
     title: "Từ DNS đến luồng yêu cầu",
-    description: "Đi sâu vào cách một lần tra cứu domain trở thành yêu cầu tại lớp biên, đi qua kiểm tra chính sách, metadata của yêu cầu và metadata của phản hồi.",
-    notes: ["Các bước truy vấn DNS resolver", "Ranh giới CDN và gateway", "Ghi chú bảo mật và observability nằm gần luồng yêu cầu"]
+    description: "Đi sâu vào cách một lần tra cứu domain trở thành yêu cầu tại lớp biên, đi qua kiểm tra chính sách, metadata của yêu cầu và metadata của phản hồi."
   },
   "blueprint-runtime": {
     title: "Vận hành và cân bằng tải",
-    description: "Tập trung vào traffic từ API Gateway qua load balancer, frontend servers, CDN/Edge, backend cluster, message dispatcher và connection state.",
-    notes: ["Chiến lược cân bằng tải là một phần chính của sơ đồ", "Trách nhiệm của frontend và backend được trình bày rõ", "Bảng kết nối và đường điều phối tách khỏi điểm nhận yêu cầu"]
+    description: "Tập trung vào traffic từ API Gateway qua load balancer, frontend servers, CDN/Edge, backend cluster, message dispatcher và connection state."
   },
   "blueprint-storage": {
     title: "Lưu trữ, cache và phối hợp",
-    description: "Xem độ ổn định khi backend ghi dữ liệu, distributed ID, lock, metadata, primary data, shard, replica, cold storage và cache policy.",
-    notes: ["Cơ chế coordination nằm cạnh storage", "Lựa chọn cache không bị giấu sau database", "Metadata table hiện rõ như một thành phần routing"]
+    description: "Xem độ ổn định khi backend ghi dữ liệu, distributed ID, lock, metadata, primary data, shard, replica, cold storage và cache policy."
   },
   "blueprint-media-fanout": {
     title: "Tải tệp và fan-out",
-    description: "Theo dõi từng raw chunk qua queue validation, processing workers, encoded media storage và các fan-out service như notification, search, analytics và payment.",
-    notes: ["Xử lý tệp dựa trên queue", "Chi phí tiến trình xử lý và tín hiệu retry", "Các dịch vụ phía sau được thể hiện như những bên nhận fan-out"]
+    description: "Theo dõi từng raw chunk qua queue validation, processing workers, encoded media storage và các fan-out service như notification, search, analytics và payment."
   }
 };
 
@@ -245,57 +235,15 @@ const blueprintNodeCopies: Record<string, LocalizedNodeCopy> = {
   }
 };
 
-const blueprintEdgeCopies: Record<string, string> = {
-  "client-resolver": "tra cứu domain",
-  "resolver-root": "máy chủ gốc?",
-  "root-tld": "TLD NS",
-  "tld-auth": "ANS",
-  "auth-ip": "12.34.56.78",
-  "ip-cdn": "kết nối",
-  "request-cdn": "yêu cầu",
-  "cdn-gateway": "không có trong cache gốc",
-  "gateway-response": "phản hồi",
-  "security-gateway": "chính sách",
-  "gateway-metrics": "telemetry",
-  "gateway-lb": "định tuyến",
-  "lb-frontend": "đích đạt health check",
-  "frontend-edge-static": "tài nguyên tĩnh / luồng",
-  "frontend-backend": "lời gọi API",
-  "backend-dispatcher": "điều phối",
-  "dispatcher-state": "máy chủ giữ kết nối",
-  "backend-id": "ID mới",
-  "backend-lock": "bảo vệ thao tác ghi",
-  "backend-metadata": "bản ghi phần dữ liệu",
-  "backend-primary": "giao dịch",
-  "primary-shards": "phân vùng",
-  "primary-replicas": "tạo bản sao",
-  "primary-cold": "lưu trữ",
-  "backend-cache": "dữ liệu đọc thường xuyên",
-  "cache-distributed": "vô hiệu hóa",
-  "metadata-object": "con trỏ đối tượng",
-  "object-queue": "sự kiện phần dữ liệu",
-  "queue-workers": "nhận xử lý",
-  "workers-storage": "tệp đã xử lý",
-  "workers-cost": "chỉ số chi phí",
-  "encoded-pubsub": "fan-out",
-  "pubsub-notify": "thông báo",
-  "pubsub-reco": "gợi ý",
-  "pubsub-log": "log",
-  "pubsub-search": "lập chỉ mục",
-  "pubsub-analytics": "sự kiện",
-  "pubsub-payment": "thu tiền"
-};
-
 function localizeNode(node: StudioFlowArchitectureNodeSpec): StudioFlowArchitectureNodeSpec {
   return { ...node, ...blueprintNodeCopies[node.id] };
 }
 
-/** The system blueprint with Vietnamese titles, details and edge labels. */
+/** The system blueprint with Vietnamese titles and details. */
 export function localizeStudioBlueprint(demo: StudioFlowArchitectureDemo): StudioFlowArchitectureDemo {
   return {
     ...demo,
     nodes: demo.nodes.map(localizeNode),
-    edges: demo.edges.map((edge) => ({ ...edge, label: blueprintEdgeCopies[edge.id] ?? edge.label })),
     views: demo.views.map((view) => ({ ...view, ...blueprintViewCopies[view.id] }))
   };
 }

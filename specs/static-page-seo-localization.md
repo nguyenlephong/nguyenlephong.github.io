@@ -93,7 +93,7 @@ phone target in the CrUX field-data monitor; missing field data remains
 - **AC-SPS-003:** No fallback Apps or Studio URL appears in a sitemap location,
   HTML `hreflang`, sitemap alternate, or alternate Open Graph locale.
 - **AC-SPS-004:** Gallery has real localized metadata and visible copy for all
-  six locales. Every catalog owns the complete 32-leaf visible Gallery message
+  six locales. Every catalog owns the complete 35-leaf visible Gallery message
   shape; every variant is indexable, self-canonical, and belongs to the
   complete six-locale plus `x-default` cluster.
 - **AC-SPS-005:** Document title, meta description, Open Graph title and

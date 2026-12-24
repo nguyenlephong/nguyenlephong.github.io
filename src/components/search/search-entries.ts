@@ -1,4 +1,4 @@
-import { indexSearchFields, type SearchFieldIndex } from '@/lib/content/search'
+import { indexSearchFields, postSearchFields, type SearchFieldIndex } from '@/lib/content/search'
 import {
   fetchVersionedSearchIndex,
   isBlogSearchIndex,
@@ -42,11 +42,7 @@ async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | 
       minutes: post.readingMinutes,
       tags: post.tags,
       pick: post.pick,
-      index: indexSearchFields({
-        title: post.title,
-        meta: [section, ...post.tags, post.slug].join(' '),
-        summary: post.summary,
-      }),
+      index: indexSearchFields(postSearchFields(section, post, post.summary)),
     }
   })
   const noteEntries = (notes?.items ?? []).map((note): SearchEntry => {
@@ -60,11 +56,7 @@ async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | 
       section,
       minutes: note.readingMinutes,
       tags: note.tags,
-      index: indexSearchFields({
-        title: note.title,
-        meta: [section, ...note.tags, note.slug].join(' '),
-        summary: note.cardSummary,
-      }),
+      index: indexSearchFields(postSearchFields(section, note, note.cardSummary)),
     }
   })
   return [...blogEntries, ...noteEntries]

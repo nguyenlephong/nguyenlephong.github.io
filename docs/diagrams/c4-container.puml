@@ -11,7 +11,7 @@ Person(owner, "Site Owner", "Maintains content, code, and deployment configurati
 System_Boundary(system, "nguyenlephong.github.io") {
   Container(static_app, "Static Next.js App", "Next.js 16, React 19, TypeScript", "Pre-rendered localized pages, route metadata, JSON-LD, static assets, and hydrated client widgets.")
   ContainerDb(content_files, "Repository Content Files", "TypeScript modules and JSON files", "Profile data, blog posts, notes, translated messages, gallery media references, and cached OG images.")
-  Container(client_widgets, "Client Enhancements", "React client components", "Theme/font/background preferences, explorers, reader tools, route progress, PDF viewer, analytics emitters, and engagement UI.")
+  Container(client_widgets, "Client Enhancements", "React client components", "Theme/font/background preferences, explorers, reader tools, route progress, analytics emitters, and engagement UI.")
   Container(og_pipeline, "OpenGraph Build Pipeline", "Next ImageResponse and Node scripts", "Generates social images, caches PNGs, renames extensionless image routes, and rewrites exported HTML.")
 }
 

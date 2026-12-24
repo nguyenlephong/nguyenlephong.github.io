@@ -56,7 +56,10 @@ async function main() {
   const { all, dryRun, sinceDays } = readArgs(process.argv.slice(2))
   const sitemap = await fetch(`${SITE_ORIGIN}/sitemap.xml`, { cache: 'no-store' })
   if (!sitemap.ok) throw new Error(`sitemap.xml returned ${sitemap.status}`)
-  const urls = selectUrls(parseSitemap(await sitemap.text()), { all, sinceDays })
+  const entries = parseSitemap(await sitemap.text())
+  // No recent URL is normal; no URL at all means the sitemap format or the domain changed.
+  if (!selectUrls(entries, { all: true }).length) throw new Error('sitemap.xml has no URL for this site')
+  const urls = selectUrls(entries, { all, sinceDays })
   console.log(`[indexnow] ${urls.length} URL(s) selected (${all ? 'all' : `lastmod within ${sinceDays} day(s)`})`)
   if (!urls.length || dryRun) {
     if (dryRun) urls.forEach((url) => console.log(url))

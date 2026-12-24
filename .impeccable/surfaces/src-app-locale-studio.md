@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "src-app-locale-studio"
-primary_target: "src/app/[locale]/studio"
+primary_target: "src/app/[locale]/(site)/studio"
 related_targets: []
 ---
 

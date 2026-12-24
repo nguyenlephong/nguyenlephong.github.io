@@ -89,10 +89,7 @@ test("Vietnamese system blueprint keeps its structure and technical labels and l
   assert.notEqual(vietnameseDemo.nodes[0].detail, englishDemo.nodes[0].detail);
 
   const title = (demo, id) => demo.nodes.find((node) => node.id === id)?.title;
-  const label = (demo, id) => demo.edges.find((edge) => edge.id === id)?.label;
   assert.equal(title(englishDemo, "api-gateway-blueprint"), "API Gateway");
   assert.equal(title(vietnameseDemo, "api-gateway-blueprint"), "API Gateway");
   assert.equal(title(vietnameseDemo, "client-phone"), "Di động / Trình duyệt");
-  assert.equal(label(englishDemo, "lb-frontend"), "healthy target");
-  assert.equal(label(vietnameseDemo, "lb-frontend"), "đích đạt health check");
 });

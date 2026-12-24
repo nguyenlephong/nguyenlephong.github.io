@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type Dispatch, type RefObject, type SetStateAction } from 'react'
 
 /** Open state of a small menu that closes on Escape or a click outside `ref`. */
-export function useDismissibleMenu(): {
+export function useDismissibleMenu(onEscape?: () => void): {
   ref: RefObject<HTMLDivElement | null>
   open: boolean
   setOpen: Dispatch<SetStateAction<boolean>>
@@ -17,7 +17,9 @@ export function useDismissibleMenu(): {
       if (!ref.current?.contains(e.target as Node)) setOpen(false)
     }
     const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      onEscape?.()
     }
     document.addEventListener('mousedown', onDocClick)
     document.addEventListener('keydown', onEsc)
@@ -25,7 +27,7 @@ export function useDismissibleMenu(): {
       document.removeEventListener('mousedown', onDocClick)
       document.removeEventListener('keydown', onEsc)
     }
-  }, [open])
+  }, [open, onEscape])
 
   return { ref, open, setOpen }
 }

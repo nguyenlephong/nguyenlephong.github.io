@@ -333,8 +333,6 @@ function inspectNavigationImports(
   return { importCount: imports.length, imports, namespaces: [] };
 }
 
-const inspectNavigationClientImports = inspectNavigationImports;
-
 function inspectIntlProviderPlacement(source, fileName = "fixture.tsx") {
   const normalizedFile = normalizeFileName(fileName);
   const sourceFile = parseTypeScriptSource(source, normalizedFile);
@@ -769,7 +767,6 @@ export {
   hasUseClientDirective,
   inspectNavigationRuntimeExports,
   inspectNavigationImports,
-  inspectNavigationClientImports,
   inspectIntlProviderPlacement,
   inspectNextIntlClientHooks,
   validateClientProviderConsumer

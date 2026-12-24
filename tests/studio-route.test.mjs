@@ -193,18 +193,12 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     assert.match(localizedContent, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
-  for (const expected of [
-    "Sơ đồ dày thông tin theo phong cách production"
-  ]) {
-    assert.match(localizedDemos, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  }
-
+  assert.match(localizedDemos, /Từ DNS đến luồng yêu cầu/);
   assert.match(localizedContent, /title:\s*"Design system và chất lượng UI"/);
 
 
   for (const expected of [
     "systemBlueprintDemo",
-    "Full system blueprint",
     "DNS resolution",
     "Client request and edge policy",
     "Load balancing and runtime",
@@ -221,8 +215,7 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
     "Processing Workers",
     "Message Queue",
     "Notification Service",
-    "Payment Charge",
-    "defaultViewId: \"blueprint-full\""
+    "Payment Charge"
   ]) {
     assert.match(systemBlueprintDemo, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
