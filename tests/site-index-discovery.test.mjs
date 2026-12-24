@@ -32,6 +32,7 @@ test('RSS renderer escapes text and emits the required item fields', () => {
         date: '2026-03-02',
         description: 'Summary with <tag>',
         categories: ['Culture', '', 'tag-1'],
+        image: 'https://example.com/a.jpg?w=1&h=2',
       },
     ],
   })
@@ -48,6 +49,7 @@ test('RSS renderer escapes text and emits the required item fields', () => {
   assert.match(xml, /<pubDate>Mon, 02 Mar 2026 00:00:00 GMT<\/pubDate>/)
   assert.match(xml, /<description>Summary with &lt;tag&gt;<\/description>/)
   assert.equal((xml.match(/<category>/g) ?? []).length, 2)
+  assert.match(xml, /<media:content url="https:\/\/example.com\/a.jpg\?w=1&amp;h=2" medium="image" \/>/)
   assert.doesNotMatch(xml, /<tag>/)
 })
 

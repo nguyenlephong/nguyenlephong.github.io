@@ -12,6 +12,7 @@ import {
   faqLd,
   reviewedPageLd,
 } from '@/lib/seo/article-seo'
+import { feedAlternateTypes } from '@/lib/seo/content-feeds'
 import { canonicalFor, resolveContentLocale } from '@/lib/seo/locale'
 import {
   getCategory,
@@ -85,6 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       contentLocales,
       hasLocalizedContent,
       authors: [SITE_URL],
+      feedTypes: await feedAlternateTypes('blog', canonicalLocale),
     }),
     // Only meta-refresh redirects are noindex. Other fallbacks, including hidden
     // translations (MEP-91), consolidate through the canonical to the authored URL.

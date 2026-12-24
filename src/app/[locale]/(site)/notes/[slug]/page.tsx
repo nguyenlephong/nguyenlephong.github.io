@@ -12,6 +12,7 @@ import {
   faqLd,
   reviewedPageLd
 } from "@/lib/seo/article-seo";
+import { feedAlternateTypes } from "@/lib/seo/content-feeds";
 import { canonicalFor, resolveContentLocale } from "@/lib/seo/locale";
 import { extractArticleReferenceCitations } from "@/lib/content/article-html";
 import {
@@ -88,7 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     canonicalLocale,
     contentLocales,
     hasLocalizedContent,
-    authors: profileUrl ? [profileUrl] : undefined
+    authors: profileUrl ? [profileUrl] : undefined,
+    feedTypes: await feedAlternateTypes("notes", canonicalLocale)
   });
 }
 

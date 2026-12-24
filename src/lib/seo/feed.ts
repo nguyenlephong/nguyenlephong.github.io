@@ -11,6 +11,8 @@ export interface FeedItem {
   date: string
   description: string
   categories: readonly string[]
+  /** Absolute URL of the picture a feed app shows beside the title. */
+  image?: string
 }
 
 interface FeedChannel {
@@ -60,6 +62,7 @@ function renderItem(item: FeedItem): string {
     `      <guid isPermaLink="true">${escapeXml(item.link)}</guid>`,
     ...(pubDate ? [`      <pubDate>${pubDate}</pubDate>`] : []),
     `      <description>${escapeXml(item.description)}</description>`,
+    ...(item.image ? [`      <media:content url="${escapeXml(item.image)}" medium="image" />`] : []),
     ...uniqueFeedCategories(item.categories).map(
       (category) => `      <category>${escapeXml(category)}</category>`,
     ),
@@ -84,7 +87,7 @@ export function renderRssFeed(channel: FeedChannel): string {
     .find((value): value is string => value !== null)
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
     '  <channel>',
     `    <title>${escapeXml(channel.title)}</title>`,
     `    <link>${escapeXml(channel.link)}</link>`,

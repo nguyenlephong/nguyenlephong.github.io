@@ -25,6 +25,8 @@ interface ArticleMetadataInput {
   hasLocalizedContent: boolean
   /** Author profile URLs for Open Graph. */
   authors?: string[]
+  /** `alternates.types` naming the feed this article comes out in, so a feed app finds it from any article. */
+  feedTypes: NonNullable<Metadata['alternates']>['types']
 }
 
 export function buildArticleMetadata({
@@ -34,6 +36,7 @@ export function buildArticleMetadata({
   contentLocales,
   hasLocalizedContent,
   authors,
+  feedTypes,
 }: ArticleMetadataInput): Metadata {
   const title = article.seoTitle ?? article.title
   const description =
@@ -48,6 +51,7 @@ export function buildArticleMetadata({
     alternates: {
       canonical,
       ...(hasLocalizedContent ? { languages: localeAlternates(path, contentLocales) } : {}),
+      types: feedTypes,
     },
     openGraph: {
       type: 'article',
