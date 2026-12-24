@@ -571,6 +571,10 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   border-radius: var(--radius-pill);
   transition: color var(--d-fast), background var(--d-fast);
 }
+/* High-contrast modes drop our background colours, so a chosen control gets a line instead. */
+@media (forced-colors: active) {
+  :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 /* 28px tall visually, 44px to a thumb: the hit area grows up and down, never into a neighbour. */
 .theme-toggle-btn { position: relative; }
 .theme-toggle-btn::before { content: ''; position: absolute; inset: -8px 0; }
