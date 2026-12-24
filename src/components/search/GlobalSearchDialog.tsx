@@ -311,7 +311,7 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
           <nav className="gsearch__more" aria-label={t('results', { count: total })}>
             {groups.map(({ surface, items, total: count }) =>
               count > items.length ? (
-                // A full page load, so the archive reads `q` even when it is the current page.
+                // A plain link: on the archive itself it loads the page again, so the list reads the new `q`.
                 <a
                   key={surface}
                   className="gsearch__see-all"
