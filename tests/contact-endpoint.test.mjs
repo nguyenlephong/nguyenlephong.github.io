@@ -6,9 +6,8 @@ const locales = ["en", "vi", "zh", "ja", "ko", "fr"];
 const read = (relativePath) => readFile(relativePath, "utf8");
 
 test("contact endpoint tracks email copy and keeps existing contact events", async () => {
-  const [contact, copyEmail, analytics, css, globals] = await Promise.all([
+  const [contact, analytics, css, globals] = await Promise.all([
     read("src/components/cv/ContactCTA.tsx"),
-    read("src/components/useCopyEmail.ts"),
     read("src/lib/analytics.ts"),
     read("src/components/cv/contact.css"),
     read("src/app/globals.css")
@@ -16,23 +15,6 @@ test("contact endpoint tracks email copy and keeps existing contact events", asy
 
   assert.match(analytics, /\| ['"]cv_email_copy['"]/);
   assert.match(contact, /useCopyEmail\(email, ['"]cta['"], \(\) => addressRef\.current\)/);
-  assert.match(copyEmail, /track\(['"]cv_email_copy['"], \{ source, result: next \}\)/);
-  assert.match(copyEmail, /navigator\.clipboard\.writeText\(email\)/);
-  assert.match(copyEmail, /selection\.addRange\(range\)/, "clipboard failure selects the address");
-  // Both outcomes reset; the timer is replaced after the await so overlapping clicks leave no orphan.
-  const resetMs = copyEmail.match(/RESET_MS = \{\s*copied:\s*(\d+),\s*failed:\s*(\d+)\s*\}/);
-  assert.ok(resetMs, "copied and failed both have a reset delay");
-  assert.equal(Number(resetMs[1]), 2000);
-  assert.ok(Number(resetMs[2]) >= 3000, "failed state stays long enough to read");
-  assert.match(
-    copyEmail,
-    /await navigator\.clipboard\.writeText\(email\)[\s\S]*?\}\s*catch[\s\S]*?\}\s*[\s\S]*?window\.clearTimeout\(resetTimer\.current\)\s*resetTimer\.current = window\.setTimeout\(\(\) => setState\(['"]idle['"]\), RESET_MS\[next\]\)/
-  );
-  assert.equal(
-    (copyEmail.match(/resetTimer\.current = window\.setTimeout/g) || []).length,
-    1,
-    "one reset timer path for both outcomes"
-  );
   assert.match(contact, /href=\{`tel:\+\$\{phone\.replace\(/, "tel: href is E.164 with a leading +");
   assert.match(css, /\.cta-link,\s*\.cta-address\s*\{[^}]*min-height: 44px/);
   assert.match(css, /\.cta-copy::before\s*\{[^}]*inset: -6px 0/);

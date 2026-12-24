@@ -203,8 +203,9 @@ export default function GlanceDemo({ demo, hint, hotkeyHint, replaceLabel }: Rea
         </p>
       </div>
 
-      {/* The live region stays mounted; only the inner panel remounts to replay its entrance. */}
-      <div className="glance-panel-live" aria-live="polite">
+      {/* The live region stays mounted; only the inner panel remounts to replay its entrance.
+          Autoplay is not announced: a screen reader would hear a new phrase every few seconds. */}
+      <div className="glance-panel-live" aria-live={auto ? 'off' : 'polite'}>
         <div key={shown} className="glance-panel">
           <div className="glance-panel-head">
             <span className="glance-panel-name">

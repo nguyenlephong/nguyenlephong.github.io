@@ -143,6 +143,19 @@ test('long queries may miss one word in three, and full matches rank first', () 
   assert.deepEqual(rank('zzz breaker'), [])
 })
 
+test('asking words do not outrank the thing asked about', () => {
+  const words = (query) => parseSearchQuery(query, 'vi').map(({ base }) => base).join(' ')
+  assert.equal(words('What is a pull request?'), 'pull request')
+  assert.equal(words("what's the saga pattern"), 'saga pattern')
+  assert.equal(words('Pull request là gì?'), 'pull request')
+  assert.equal(words('senior la gi'), 'senior')
+  assert.equal(words('là gì'), 'la gi')
+  assert.equal(words('what is'), 'what is')
+  assert.equal(words('what changes'), 'what changes')
+  assert.equal(words('what is ai'), 'ai')
+  for (const half of ['what is a', 'what is the', 'what is t', 'what is the d']) assert.equal(words(half), half)
+})
+
 test('title openings and title phrases decide close ties', () => {
   assert.deepEqual(rank('rag'), ['rag-basics', 'rag-compare'])
   assert.deepEqual(rank('lam phat', 'vi').slice(0, 2), ['lam-phat-va-suc-mua', 'lam-chu'])
@@ -156,6 +169,14 @@ test('a Vietnamese reader finds posts filed under English words, an English read
   assert.equal(find('nghe nghiep', 'vi'), true)
   assert.equal(find('kiệt sức', 'vi'), false)
   assert.equal(find('bao mat', 'en'), false)
+})
+
+test('"burn out" and "unit test" find the posts that say burnout and TDD', () => {
+  const find = (query, title) =>
+    scoreSearch(indexSearchFields(postSearchFields('', { title, tags: ['Testing'], slug: 'x' }, '', 'en')), parseSearchQuery(query, 'en')) > 0
+  assert.equal(find('burn out', 'Catch Burnout Early'), true)
+  assert.equal(find('unit testing', 'Is TDD Worth It?'), true)
+  assert.equal(find('unit testing', 'Testing in Production'), false)
 })
 
 test('a Vietnamese query lights the English word it found', () => {

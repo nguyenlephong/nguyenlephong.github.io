@@ -14,6 +14,7 @@ import { LuArrowRight, LuSearch, LuX } from 'react-icons/lu'
 import SettledStatus from '@/components/explorer/SettledStatus'
 import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
+import { isPlainClick } from '@/components/navigation/plain-link'
 import { useRouter } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
@@ -183,9 +184,15 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
     }
   }
 
+  // Cmd or Ctrl click opens a result in a new tab: the list stays for the next one.
+  const newTab = useRef(false)
+  const leave = () => {
+    if (!newTab.current) onClose()
+  }
+
   const onSuggestion = (kind: SuggestionKind, position?: number) => {
     track('global_search_suggestion_click', position ? { kind, position } : { kind })
-    if (kind !== 'recent') onClose()
+    if (kind !== 'recent') leave()
   }
 
   let status: string
@@ -202,6 +209,9 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
       aria-label={t('dialogLabel')}
       aria-modal="true"
       onClose={onClose}
+      onClickCapture={(event) => {
+        newTab.current = !isPlainClick(event)
+      }}
       onKeyDown={(event) => {
         // The dialog's own cancel closes it; the open mobile menu beneath must not see this Escape.
         if (event.key === 'Escape') event.stopPropagation()
@@ -278,7 +288,7 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
                             query_length: trimmed.length,
                           })
                           setRecent(saveRecentSearch(trimmed))
-                          onClose()
+                          leave()
                         }}
                       >
                         <span className="gsearch__title">

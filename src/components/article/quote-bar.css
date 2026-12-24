@@ -1,6 +1,9 @@
 /* Selected-passage share bar (QuoteShareBar.tsx). Lazy: ships with the dynamic chunk only. */
 .quote-bar {
+  /* Centred on the passage, but never past a screen edge: a percentage here is the bar's own width. */
+  --quote-x: clamp(8px, calc(var(--quote-center) - 50%), calc(100vw - 100% - 8px));
   position: fixed;
+  left: 0;
   z-index: 63;
   display: flex;
   align-items: center;
@@ -10,10 +13,10 @@
   background: var(--fg);
   box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
   color: var(--bg);
-  transform: translate(-50%, -100%);
+  transform: translate(var(--quote-x), -100%);
 }
 .quote-bar--below {
-  transform: translate(-50%, 0);
+  transform: translate(var(--quote-x), 0);
 }
 .quote-bar__btn {
   display: inline-flex;

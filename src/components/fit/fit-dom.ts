@@ -19,7 +19,8 @@ export function resolveRef(ref: string): HTMLElement | null {
   }
   if (kind === 'case') {
     const file = document.getElementById(`case-${key}`)
-    if (part === 'ctx') return file?.querySelector<HTMLElement>('.case-row dd') ?? null
+    // The row of public links is not a sentence to quote. It comes first when the project detail is hidden.
+    if (part === 'ctx') return file?.querySelector<HTMLElement>('.case-row:not(:has(.case-links)) dd') ?? null
     // A story quotes its first paragraph: the problem and the call.
     if (part.startsWith('s')) return nth(file, '.case-story dd > p:first-child', Number(part.slice(1)))
     return nth(file, part.startsWith('d') ? '.case-decisions > li' : '.case-outcome > li', Number(part.slice(1)))
@@ -57,6 +58,9 @@ export function reveal(el: HTMLElement): void {
     if (node instanceof HTMLDetailsElement) node.open = true
   }
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // The keyboard follows the eye: without this the next Tab goes back to the button that opened the dialog.
+  el.tabIndex = -1
+  el.focus({ preventScroll: true })
   el.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' })
   // Removed first and re-added a frame later, so the mark restarts when the same proof is shown twice.
   el.classList.remove('fit-flash')
@@ -66,8 +70,8 @@ export function reveal(el: HTMLElement): void {
   })
 }
 
-/** Proof shown first in a brief that follows no fit check: the three largest results on the page. */
-export const DEFAULT_BRIEF_REFS = ['xp:zaloLead:0', 'xp:zaloLead:1', 'case:bonbon:o1']
+/** Proof for a brief that follows no fit check: the first three of these the page shows. */
+export const DEFAULT_BRIEF_REFS = ['xp:zaloLead:0', 'xp:zaloLead:1', 'case:bonbon:o1', 'xp:ndsvn:1']
 
 export function composeBrief(words: FitWords, refs: string[], fit?: string): string {
   const body = document.querySelector('main')?.innerText ?? ''

@@ -24,8 +24,6 @@ export interface ExplorerFilterOption {
 
 /** How to read filter/search/tag data off an arbitrary card item. */
 interface ExplorerAccessors<T> {
-  /** Stable key (slug). */
-  key: (item: T) => string
   /** Owning filter id (category slug / topic id), or null/undefined. */
   filterId: (item: T) => string | null | undefined
   /** Tags used by the tag filter. */

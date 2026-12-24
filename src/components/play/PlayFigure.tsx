@@ -163,7 +163,17 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
               words={words}
             />
             {!quiz && (
-              <a href={`/${locale}/guess`} data-cross-link data-source="play_more">
+              // Article pages mount no PageTracker, so `data-cross-link` would never be counted here.
+              <a
+                href={`/${locale}/guess`}
+                onClick={() =>
+                  track('content_cross_link_click', {
+                    page_type: 'article',
+                    source: 'play_more',
+                    destination: `/${locale}/guess`,
+                  })
+                }
+              >
                 {fill(words.more, { n: String(Object.keys(FIGURES).length - 1) })}
               </a>
             )}

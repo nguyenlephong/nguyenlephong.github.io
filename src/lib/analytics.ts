@@ -351,6 +351,15 @@ export function track(
   }
 }
 
+/** The PostHog bootstrap runs once per document, so a language switch inside the app has to say so itself. */
+export function registerLocale(locale: string): void {
+  try {
+    ensurePostHogClient().register({ locale })
+  } catch {
+    // ignore
+  }
+}
+
 /** Register superproperties that ride along every event on this page. */
 export function registerPageContext(props: Record<string, unknown>): void {
   if (typeof window === 'undefined') return

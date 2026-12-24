@@ -133,7 +133,10 @@ test("back to top is one tap and floating controls step aside at the footer", ()
     assert.match(rule(css, hidden), /visibility: hidden;[\s\S]*opacity (0\.\d+s)[\s\S]*visibility \1;/);
     assert.match(rule(css, shown), /visibility: visible;/);
   }
-  assert.match(rule(readerCss, ".blog-reader-tools.blog-reader-tools--at-footer"), /visibility: hidden;/);
+  // At the footer the reader tools only fade: they are last in the tab order, and keyboard focus shows them again.
+  const atFooter = rule(readerCss, ".blog-reader-tools--at-footer:not(:has(:focus-visible))".replace(/[()]/g, "\\$&"));
+  assert.match(atFooter, /opacity: 0;\s*pointer-events: none;/);
+  assert.doesNotMatch(atFooter, /visibility/);
 });
 
 test("one reader cluster below 1280px: the share rail never floats (MEP-38)", () => {

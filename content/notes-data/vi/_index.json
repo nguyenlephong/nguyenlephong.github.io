@@ -545,14 +545,14 @@
         "Kỹ thuật phần mềm"
       ],
       "date": "2026-09-15",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "know-your-work-rights",
       "title": "Nghỉ việc, chuyển việc cần biết gì về báo trước, BHXH, trợ cấp thất nghiệp và thuế",
       "summary": "Nghỉ việc cần báo trước bao lâu, lấy giấy tờ gì, trợ cấp thất nghiệp 2026, rút BHXH 1 lần và quyết toán thuế TNCN khi đổi việc, theo luật đang áp dụng.",
       "readingMinutes": 15,
-      "cardSummary": "Nghỉ việc đúng luật: báo trước bao lâu, giấy tờ cần cầm về, BHTN, BHXH và thuế.",
+      "cardSummary": "Nghỉ việc, nhảy việc đúng luật: báo trước bao lâu, giấy tờ cần cầm về, BHTN, BHXH và thuế.",
       "tags": [
         "Quyền lợi người lao động",
         "Bảo hiểm xã hội",
@@ -1014,7 +1014,7 @@
         "Cố vấn"
       ],
       "date": "2026-06-22",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "software-engineering-fatigue",

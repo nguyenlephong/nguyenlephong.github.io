@@ -161,6 +161,8 @@ export default async function BlogPostPage({ params }: Props) {
   const tReader = await getTranslations({ locale, namespace: 'ReaderTools' })
   const tSite = await getTranslations({ locale, namespace: 'SiteIndex' })
   const outline = buildArticleOutline(post.html)
+  // The FAQ renders after the body, so the contents list has to be told about it.
+  if (post.faqs?.length) outline.items.push({ id: 'blog-faq-heading', text: t('faqHeading'), level: 2 })
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS
   const seriesLabel = series
     ? seriesMeta?.title ?? t(`seriesNames.${series.series}`)
@@ -300,6 +302,16 @@ export default async function BlogPostPage({ params }: Props) {
     { name: post.title, item: canonical },
   ]
 
+  const prevNext = (
+    <ArticlePrevNext
+      label={seriesLabel ?? cat?.title ?? category}
+      previousLabel={t('previously')}
+      nextLabel={t('nextUp')}
+      prev={neighbors.prev && neighborLink(neighbors.prev)}
+      next={neighbors.next && neighborLink(neighbors.next)}
+    />
+  )
+
   return (
     <EngagementProvider category={category} slug={slug}>
       <main
@@ -428,6 +440,9 @@ export default async function BlogPostPage({ params }: Props) {
 
           <ArticlePathNav slug={slug} locale={locale} />
 
+          {/* Part 2 is what a reader of part 1 came for; outside a series the neighbours are only the next by date. */}
+          {seriesLabel && prevNext}
+
           <ArticleMentions heading={t('mentionsHeading')} items={mentions} />
 
           <ArticleRelatedLinks
@@ -436,13 +451,7 @@ export default async function BlogPostPage({ params }: Props) {
             items={relatedItems}
           />
 
-          <ArticlePrevNext
-            label={seriesLabel ?? cat?.title ?? category}
-            previousLabel={t('previously')}
-            nextLabel={t('nextUp')}
-            prev={neighbors.prev && neighborLink(neighbors.prev)}
-            next={neighbors.next && neighborLink(neighbors.next)}
-          />
+          {!seriesLabel && prevNext}
 
           <footer className="blog-article__footer">
             <IntentPrefetchLink href={`/blog/${category}`} className="blog-back">

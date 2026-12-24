@@ -142,6 +142,8 @@ export default async function NotePage({ params }: Props) {
   const tSite = await getTranslations({ locale, namespace: "SiteIndex" });
   const canonical = canonicalFor(canonicalLocale, `/notes/${slug}`);
   const outline = buildArticleOutline(note.html);
+  // The FAQ renders after the body, so the contents list has to be told about it.
+  if (note.faqs?.length) outline.items.push({ id: "notes-faq-heading", text: t("faqHeading"), level: 2 });
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS;
   const share = {
     url: canonical,

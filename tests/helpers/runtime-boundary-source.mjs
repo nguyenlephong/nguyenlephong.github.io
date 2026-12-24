@@ -8,6 +8,7 @@ export function readRuntimeBoundarySource() {
     "scripts/lib/runtime-content-hubs.mjs",
     "scripts/lib/runtime-page-back.mjs",
     "scripts/lib/runtime-reader.mjs",
+    "scripts/lib/runtime-visitor.mjs",
     "scripts/lib/runtime-rendering.mjs",
     "scripts/lib/runtime-section-links.mjs",
     "scripts/lib/runtime-studio-navigation.mjs",

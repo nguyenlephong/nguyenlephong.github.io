@@ -1699,7 +1699,7 @@
       "title": "Saga pattern là gì: gỡ lại một lượt checkout hỏng giữa chừng",
       "summary": "Saga chia một giao dịch qua nhiều service thành các bước commit riêng, bước nào cũng có đường lui. Vì sao 2PC không hợp, đặt pivot ở đâu, điều phối kiểu nào.",
       "date": "2026-08-04",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 14,
       "tags": [
         "Software Architecture",
@@ -2041,7 +2041,7 @@
       "title": "Kiến trúc hướng sự kiện là gì: lúc nào gọi, lúc nào bắn event",
       "summary": "Event-driven gồm những gì: gọi hay phát event, command hay event, notification hay state transfer, queue hay stream, và viết consumer chịu được message trùng.",
       "date": "2026-06-18",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 15,
       "tags": [
         "Software Architecture",
@@ -2904,7 +2904,7 @@
       "title": "Cách viết pull request tốt: template và ví dụ trước, sau",
       "summary": "Cách viết pull request tốt: mỗi PR một việc, title nói rõ làm gì, description ghi vì sao, cách test, rủi ro. Kèm template copy được và ví dụ thật của Google.",
       "date": "2026-05-31",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 13,
       "tags": [
         "Văn hoá kỹ thuật",

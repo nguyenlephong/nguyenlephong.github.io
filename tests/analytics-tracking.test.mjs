@@ -11,11 +11,18 @@ async function readSources(paths) {
 }
 
 test("posthog initialization uses the current sdk host contract", async () => {
-  const [layout, bootstrap, privacy] = await Promise.all([
+  const [layout, bootstrap, privacy, reporter] = await Promise.all([
     readFile("src/app/[locale]/layout.tsx", "utf8"),
     readFile("src/components/analytics/PostHogBootstrap.tsx", "utf8"),
-    readFile("src/lib/posthog-privacy.ts", "utf8")
+    readFile("src/lib/posthog-privacy.ts", "utf8"),
+    readFile("src/components/analytics/WebVitalsReporter.tsx", "utf8")
   ]);
+
+  // next/script runs the bootstrap once, so a language switch has to register the new locale.
+  assert.match(
+    reporter,
+    /useEffect\(\(\) => registerLocale\(locale\), \[locale\]\)/
+  );
 
   assert.match(layout, /https:\/\/us\.i\.posthog\.com/);
   assert.match(layout, /https:\/\/us-assets\.i\.posthog\.com/);

@@ -23,7 +23,7 @@ views, shares, and reactions.
 
 ## 2. Product Scope
 
-The current application source has seven public-facing surfaces. Private family
+The current application source has ten public-facing surfaces. Private family
 data is excluded from the current source tree and every newly generated GitHub
 Pages artifact.
 
@@ -36,6 +36,12 @@ Pages artifact.
 | Blog              | `/{locale}/blog` and nested post routes  | Engineering articles with SEO metadata, categories, related posts, and engagement widgets.                          |
 | Notes             | `/{locale}/notes` and nested note routes | Personal notes and book reflections with bilingual content behavior.                                                |
 | Studio            | `/{locale}/studio` and three module pages | Server-rendered reading pages: delivery checklists, system maps, and AI setup, inside the site layout.              |
+| Reading paths     | `/{locale}/paths`                        | Ordered reading lists across blog posts and notes, one per goal.                                                    |
+| Guess quiz        | `/{locale}/guess`                        | The guess-first figures from the articles, one after another, with a score.                                         |
+| Site map          | `/{locale}/sitemap`                      | A page listing the site for people. The XML sitemap comes from `src/app/sitemap.ts`.                                |
+
+`/{locale}/offline` is not a surface: the service worker shows it when a page is
+not cached, and it is `noindex`.
 
 `/` is a static redirect page to `/en`. It still includes metadata so crawlers
 can read the canonical profile information before following the redirect.
@@ -62,7 +68,7 @@ The locale prefix is always present in public URLs.
 | Styling                 | Global CSS, CSS variables, `next/font`    | Theme system, reading backgrounds, responsive layout, typography.                                        |
 | Motion                  | CSS transitions, `useReducedMotion`       | No `LazyMotion` provider; CV sections use the local `useReducedMotion` hook; GSAP loads lazily.         |
 | Icons                   | `react-icons`                             | Navigation, cards, controls, app visuals.                                                                |
-| Analytics               | PostHog, Google Analytics, Google AdSense | Page views, scroll depth, read time, outbound clicks, app interactions, ads script.                      |
+| Analytics               | PostHog                                   | Page views, scroll depth, read time, outbound clicks, app interactions. Google Analytics and AdSense are paused and load only in a build with `GOOGLE_THIRD_PARTY=on`. |
 | Engagement storage      | Firebase Firestore                        | Public article counters for views, shares, and reactions.                                                |
 | Static hosting          | GitHub Pages                              | Main deployment target for the `out/` static export.                                                     |
 | Optional hosting config | Firebase Hosting                          | `firebase.json` also points hosting at `out/`.                                                           |
@@ -130,8 +136,8 @@ It does not load Google Analytics or AdSense, mount
 
 `src/app/[locale]/(site)/layout.tsx` is the public-site boundary. It runs the
 theme, font, and reading-background prepaint scripts on every public route,
-then mounts Google Analytics and AdSense resources, the scoped site message
-provider, header, footer, route progress, and offline support.
+then mounts the Google Analytics and AdSense resources (only when the build has
+`GOOGLE_THIRD_PARTY=on`), the scoped site message provider, header, footer, route progress, and offline support.
 No route mounts a motion provider.
 `ArticleReaderTools` is mounted only by the nested Blog and Notes article
 layouts. Home, Blog, Notes, and Gallery add a second provider only around their
@@ -899,7 +905,7 @@ Firestore rules are not part of the Pages workflow. After changing
 
 | Workflow                            | Trigger                           | Responsibility                                                      |
 |-------------------------------------|-----------------------------------|---------------------------------------------------------------------|
-| `.github/workflows/ci-frontend.yml` | Pull requests                     | Type-check, lint, tests, one full production build, share-image check with scheduled articles, artifact/SEO verification, and offline browser verification. |
+| `.github/workflows/ci-frontend.yml` | Pull requests                     | Three parallel jobs: type-check, lint and tests with the concurrent dev-server check; Firestore security rules in the emulator; and one full production build, share-image check with scheduled articles, artifact/SEO verification, and offline browser verification. |
 | `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, one full build, share-image check, artifact/SEO/offline verification, official Pages artifact upload and deployment. IndexNow runs on the daily schedule or a manual run, not on pushes. |
 
 ## 13. Deployment View

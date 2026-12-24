@@ -229,6 +229,8 @@ function ReaderTools({ labels, share }: BlogReaderToolsProps) {
     }
     const onEsc = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return
+      // An open font, background or language list takes the first Escape.
+      if (ref.current?.querySelector('[aria-expanded="true"]:not(.blog-reader-tools__trigger)')) return
       setExpanded(false)
       triggerRef.current?.focus({ preventScroll: true })
     }

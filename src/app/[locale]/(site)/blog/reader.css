@@ -169,11 +169,11 @@ html[data-reading-background='night'] {
   pointer-events: auto;
   visibility: visible;
 }
-/* Step aside while the site footer is on screen so nothing sits on its links. */
-.blog-reader-tools.blog-reader-tools--at-footer {
+/* Step aside while the site footer is on screen so nothing sits on its links. The controls come last in the
+   tab order, where the footer is always on screen: they stay focusable, and keyboard focus shows them. */
+.blog-reader-tools--at-footer:not(:has(:focus-visible)) {
   opacity: 0;
   pointer-events: none;
-  visibility: hidden;
 }
 /* Where the discs would sit on the text column (<900px), they tuck away while
    the reader scrolls down and return on scroll up. They stay focusable, and

@@ -100,12 +100,15 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
     }
     const unsubscribe = subscribeWindowScroll(onScroll)
     document.addEventListener('visibilitychange', onHide)
+    // A link tapped right after a scroll leaves before the timer; by cleanup it is too late to measure.
+    document.addEventListener('click', save, true)
     window.addEventListener('pagehide', save)
     return () => {
       window.clearTimeout(offerTimer)
       save()
       unsubscribe()
       document.removeEventListener('visibilitychange', onHide)
+      document.removeEventListener('click', save, true)
       window.removeEventListener('pagehide', save)
     }
   }, [kind, title, minutes])

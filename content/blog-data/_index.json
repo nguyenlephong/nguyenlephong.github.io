@@ -2051,7 +2051,7 @@
       "title": "Saga Pattern in Microservices: How to Undo Half a Checkout",
       "summary": "A saga splits a checkout across services into local commits, each with a planned way back. Why 2PC fits poorly, where the pivot goes, choreography vs orchestration.",
       "date": "2026-08-04",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 12,
       "tags": [
         "Software Architecture",
@@ -2469,7 +2469,7 @@
       "title": "Event-Driven Architecture: Events vs Requests, Queues vs Streams",
       "summary": "What people mean by event-driven: events vs requests, commands vs events, event notification vs state transfer, queues vs streams, and consumers that survive duplicates.",
       "date": "2026-06-18",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 13,
       "tags": [
         "Software Architecture",
@@ -3548,7 +3548,7 @@
       "title": "How to Write a Good Pull Request (Template and Examples)",
       "summary": "How to write a good pull request: one change per PR, a title that says what it does, and a description with the why, how to test and the risks. Template included.",
       "date": "2026-05-31",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 13,
       "tags": [
         "Engineering Culture",
