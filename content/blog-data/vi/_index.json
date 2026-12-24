@@ -2041,7 +2041,7 @@
       "title": "Kiến trúc hướng sự kiện là gì: lúc nào gọi, lúc nào bắn event",
       "summary": "Event-driven gồm những gì: gọi hay phát event, command hay event, notification hay state transfer, queue hay stream, và viết consumer chịu được message trùng.",
       "date": "2026-06-18",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 15,
       "tags": [
         "Software Architecture",

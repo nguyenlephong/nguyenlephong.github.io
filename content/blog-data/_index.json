@@ -2469,7 +2469,7 @@
       "title": "Event-Driven Architecture: Events vs Requests, Queues vs Streams",
       "summary": "What people mean by event-driven: events vs requests, commands vs events, event notification vs state transfer, queues vs streams, and consumers that survive duplicates.",
       "date": "2026-06-18",
-      "updated": "2026-12-22",
+      "updated": "2026-12-25",
       "readingMinutes": 13,
       "tags": [
         "Software Architecture",
