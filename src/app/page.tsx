@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { shareCard } from '@/lib/og/share-card'
+import { READER_LOCALE_JS } from '@/i18n/reader-locale'
 import { routing } from '@/i18n/routing'
 import { SITE, SITE_URL } from '@/app/seo.config'
 import enMessages from '../../messages/en.json'
@@ -12,8 +13,7 @@ import { SITE_SECTIONS, sectionUrl } from '@/lib/seo/site-sections'
 
 const DEFAULT = `/${routing.defaultLocale}`
 
-// A language the reader chose here before (next-intl's cookie) wins over English.
-const OPEN_HOME = `window.location.replace("/"+((document.cookie.match(/NEXT_LOCALE=(${routing.locales.join('|')})\\b/)||[])[1]||"${routing.defaultLocale}")+location.search+location.hash);`
+const OPEN_HOME = `window.location.replace("/"+${READER_LOCALE_JS}+location.search+location.hash);`
 
 // Read from the same messages SEO.home as /en, so the stub and the page it hands
 // off to never disagree about what the site is called (MEP-61).
