@@ -9,6 +9,8 @@ import { measureOfflineShell } from '../scripts/lib/offline-shell-budget.mjs'
 import { generateOfflineArtifacts, installRequiredShell } from '../scripts/postbuild-offline.mjs'
 
 const ORIGIN = 'https://site.test'
+/** Slow-network tests run this many times faster than the worker's own clock. */
+const CLOCK = 100
 const LOCALES = ['en', 'vi', 'zh', 'ja', 'ko', 'fr']
 
 async function buildFixture(t) {
@@ -60,7 +62,7 @@ class FakeCache {
   }
 }
 
-function createWorker({ source, outDir, clientUrls = [], store = new Map(), stallNetwork = false }) {
+function createWorker({ source, outDir, clientUrls = [], store = new Map(), stallNetwork = false, slowMs = 0 }) {
   const handlers = {}
   const fetchLog = []
   const caches = {
@@ -83,6 +85,12 @@ function createWorker({ source, outDir, clientUrls = [], store = new Map(), stal
     const url = new URL(typeof input === 'string' ? input : input.url, ORIGIN)
     fetchLog.push({ path: url.pathname + url.search, cache: options.cache ?? null })
     if (stallNetwork) return new Promise(() => {})
+    if (slowMs) {
+      await new Promise((resolve, reject) => {
+        setTimeout(resolve, slowMs / CLOCK)
+        options.signal?.addEventListener('abort', () => reject(new Error('aborted')))
+      })
+    }
     try {
       const body = await fs.readFile(path.join(outDir, decodeURIComponent(url.pathname).slice(1)))
       return new Response(body, { status: 200 })
@@ -108,7 +116,7 @@ function createWorker({ source, outDir, clientUrls = [], store = new Map(), stal
     Response,
     URL,
     AbortController,
-    setTimeout,
+    setTimeout: (callback, ms) => setTimeout(callback, slowMs ? ms / CLOCK : ms),
     clearTimeout,
     encodeURIComponent,
     decodeURIComponent,
@@ -195,6 +203,19 @@ test('cached navigations return without waiting for a stalled network', async (t
   assert.match(await response.text(), /en home/)
   assert.ok(elapsed < 100, `cached navigation took ${elapsed.toFixed(1)} ms`)
   assert.equal(stalled.fetchLog.length, 0, 'a cache hit must not touch the network')
+})
+
+test('a page that is slow to answer opens; one that never answers falls back to the offline page', async (t) => {
+  const { outDir, source } = await buildFixture(t)
+  const online = createWorker({ source, outDir, clientUrls: ['/en'] })
+  await online.dispatch('install', {})
+  await online.dispatch('activate', {})
+  const open = async (slowMs) => {
+    const worker = createWorker({ source, outDir, store: new Map(online.store), slowMs })
+    return (await worker.dispatch('fetch', navigate('/en/about.html'))).text()
+  }
+  assert.match(await open(8_000), /en about/)
+  assert.match(await open(60_000), /offline/)
 })
 
 test('activation keeps exactly one previous generation for open tabs on the old build', async (t) => {

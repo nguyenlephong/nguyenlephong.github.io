@@ -135,6 +135,8 @@ const OWNED_SAME_ORIGIN_PATHS = new Set(${JSON.stringify(ownedSameOriginPaths)})
 const OWNED_REMOTE_URLS = new Set(${JSON.stringify(ownedRemoteUrls)});
 const PAGE_VERSION_PARAM = ${JSON.stringify(PAGE_VERSION_PARAM)};
 const NETWORK_TIMEOUT_MS = 5000;
+// With no saved copy to show, a slow answer still beats the offline page.
+const ONLY_NETWORK_TIMEOUT_MS = 20000;
 let manifestPromise = null;
 
 ${hasPrivateOrSignedRemoteMediaQuery.toString()}
@@ -504,7 +506,7 @@ async function handleNavigation(request, url) {
   const cachedPage = await matchNavigationCache(manifest, url.pathname);
   if (cachedPage) return cachedPage;
   try {
-    const fresh = await fetchWithTimeout(url.pathname + url.search, { cache: 'reload' });
+    const fresh = await fetchWithTimeout(url.pathname + url.search, { cache: 'reload' }, ONLY_NETWORK_TIMEOUT_MS);
     if (fresh?.ok) {
       try {
         if (await isCurrentBuildPage(fresh, manifest)) {
@@ -594,9 +596,9 @@ async function cacheFirst(request, cacheName, cacheKey = request, fallbackCacheN
   return response;
 }
 
-async function fetchWithTimeout(request, options = {}) {
+async function fetchWithTimeout(request, options = {}, timeoutMs = NETWORK_TIMEOUT_MS) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     return await fetch(request, { ...options, signal: controller.signal });
   } finally {
@@ -605,14 +607,14 @@ async function fetchWithTimeout(request, options = {}) {
 }
 
 async function networkFirst(request, cacheName, cacheKey = request) {
+  const cached = await matchRuntimeCache(cacheName, cacheKey);
   try {
-    const response = await fetchWithTimeout(request);
+    const response = await fetchWithTimeout(request, {}, cached ? NETWORK_TIMEOUT_MS : ONLY_NETWORK_TIMEOUT_MS);
     if (response?.ok) await putRuntimeResponse(cacheName, cacheKey, response);
     if (response) return response;
   } catch {
     // Fall through to the current manifest version's offline copy.
   }
-  const cached = await matchRuntimeCache(cacheName, cacheKey);
   if (cached) return cached;
   throw new Error('network unavailable');
 }
