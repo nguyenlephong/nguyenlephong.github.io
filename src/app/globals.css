@@ -375,6 +375,10 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   position: fixed;
   top: 72px; left: 0; right: 0;
   z-index: 48;
+  /* Taller than a small or sideways phone once the language list opens. */
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   /* Solid: large hero type showed through any translucency. */
   background: var(--bg);
   border-bottom: 1px solid var(--divider);
@@ -422,20 +426,15 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   padding: 0.75rem 0.875rem 0;
   border-top: 1px solid var(--divider);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
 }
 /* Same 34px as the theme toggle beside it. */
 .nav-mobile-footer .locale-menu-trigger { min-height: 34px; }
-/* The trigger sits at the panel's left edge, so the list opens from there at every width. */
-.nav-mobile-footer .locale-menu--down .locale-menu-list {
-  right: auto;
-  left: 0;
-  transform-origin: top left;
-  transform: translateY(-6px) scale(0.97);
-}
-.nav-mobile-footer .locale-menu--down.is-open .locale-menu-list { transform: none; }
+/* The list opens in the flow under its button, so the panel can scroll to its end. */
+#mobile-nav .locale-menu-list { position: static; margin-top: 0.5rem; transform: none; }
+#mobile-nav .locale-menu:not(.is-open) .locale-menu-list { display: none; }
 
 .nav-mobile-backdrop {
   position: fixed;
