@@ -1,10 +1,10 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { LuCheck, LuPalette } from 'react-icons/lu'
+import { LuPalette } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
-import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
+import ReaderMenu from '@/components/reading/ReaderMenu'
 import {
   READING_BACKGROUNDS,
   READING_BACKGROUND_STORAGE_KEY,
@@ -33,69 +33,28 @@ function storedBackground(): ReadingBackground {
 export default function ReadingBackgroundSwitcher() {
   const t = useTranslations('Nav.background')
   const [current, setCurrent] = useState(storedBackground)
-  const triggerRef = useRef<HTMLButtonElement>(null)
-  const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
-  const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
 
   const handlePick = (background: ReadingBackground) => {
     setCurrent(background)
     applyBackground(background)
-    setOpen(false)
-    focusTrigger()
     track('reading_background_change', { background })
   }
 
-  const ariaLabel = `${t('label')}: ${t(current)}`
-
   return (
-    <div
-      className="reading-background-switcher"
-      ref={ref}
+    <ReaderMenu
+      icon={<LuPalette size={16} aria-hidden="true" />}
+      title={t('label')}
+      options={READING_BACKGROUNDS}
+      current={current}
+      currentName={t(current)}
+      onPick={handlePick}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        className="reading-background-switcher__trigger"
-        aria-label={ariaLabel}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <LuPalette size={16} aria-hidden="true" />
-      </button>
-
-      {open && (
-        <div role="menu" className="reading-background-switcher__menu">
-          <p className="reading-background-switcher__title">{t('label')}</p>
-          <ul className="reading-background-switcher__list">
-            {READING_BACKGROUNDS.map((id) => {
-              const active = id === current
-              return (
-                <li key={id}>
-                  <button
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={active}
-                    className={`reading-background-switcher__option${
-                      active ? ' is-active' : ''
-                    }`}
-                    onClick={() => handlePick(id)}
-                  >
-                    <span
-                      className={`reading-background-switcher__swatch reading-background-switcher__swatch--${id}`}
-                      aria-hidden="true"
-                    />
-                    <span className="reading-background-switcher__name">
-                      {t(id)}
-                    </span>
-                    {active && <LuCheck size={14} aria-hidden="true" />}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+      {(id) => (
+        <>
+          <span className={`reader-menu__swatch reader-menu__swatch--${id}`} aria-hidden="true" />
+          <span className="reader-menu__name">{t(id)}</span>
+        </>
       )}
-    </div>
+    </ReaderMenu>
   )
 }

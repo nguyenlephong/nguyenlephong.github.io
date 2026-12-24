@@ -23,5 +23,5 @@ test("Inter is the self-hosted default font and notes follow the reader's choice
 
   assert.match(notesCss, /--notes-font: var\(--font-sans\);/);
   assert.doesNotMatch(notesCss, /var\(--serif\)/);
-  assert.match(switcher, /fontFamily: "'Inter', system-ui, sans-serif"/);
+  assert.match(switcher, /family: "'Inter', system-ui, sans-serif"/);
 });

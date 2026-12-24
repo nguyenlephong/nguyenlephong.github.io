@@ -1,65 +1,34 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { LuType, LuCheck } from 'react-icons/lu'
+import { LuType } from 'react-icons/lu'
 import { FONT_STORAGE_KEY, READING_FONTS, type ReadingFont } from './FontScript'
 import { track } from '@/lib/analytics'
-import { useDismissibleMenu } from '@/components/reading/useDismissibleMenu'
+import ReaderMenu from '@/components/reading/ReaderMenu'
 
 interface FontMeta {
-  id: ReadingFont
   label: string
-  sampleStyle: React.CSSProperties
   kind: 'sans' | 'serif'
+  family: string
 }
 
-const FONTS: FontMeta[] = [
-  {
-    id: 'inter',
-    label: 'Inter',
-    kind: 'sans',
-    sampleStyle: { fontFamily: "'Inter', system-ui, sans-serif" },
-  },
-  {
-    id: 'source',
-    label: 'Source Sans 3',
-    kind: 'sans',
-    sampleStyle: {
-      fontFamily: 'var(--font-reading-source), system-ui, sans-serif',
-    },
-  },
-  {
-    id: 'plex',
-    label: 'IBM Plex Sans',
-    kind: 'sans',
-    sampleStyle: {
-      fontFamily: 'var(--font-reading-plex), system-ui, sans-serif',
-    },
-  },
-  {
-    id: 'atkinson',
+const FONTS: Record<ReadingFont, FontMeta> = {
+  inter: { label: 'Inter', kind: 'sans', family: "'Inter', system-ui, sans-serif" },
+  source: { label: 'Source Sans 3', kind: 'sans', family: 'var(--font-reading-source), system-ui, sans-serif' },
+  plex: { label: 'IBM Plex Sans', kind: 'sans', family: 'var(--font-reading-plex), system-ui, sans-serif' },
+  atkinson: {
     label: 'Atkinson Hyperlegible',
     kind: 'sans',
-    sampleStyle: {
-      fontFamily: 'var(--font-reading-atkinson), system-ui, sans-serif',
-    },
+    family: 'var(--font-reading-atkinson), system-ui, sans-serif',
   },
-  {
-    id: 'lora',
-    label: 'Lora',
-    kind: 'serif',
-    sampleStyle: { fontFamily: 'var(--font-reading-lora), Georgia, serif' },
-  },
-  {
-    id: 'be-vietnam',
+  lora: { label: 'Lora', kind: 'serif', family: 'var(--font-reading-lora), Georgia, serif' },
+  'be-vietnam': {
     label: 'Be Vietnam Pro + Fraunces',
     kind: 'sans',
-    sampleStyle: {
-      fontFamily: 'var(--font-reading-be-vietnam), system-ui, sans-serif',
-    },
+    family: 'var(--font-reading-be-vietnam), system-ui, sans-serif',
   },
-]
+}
 
 function applyFont(font: ReadingFont) {
   document.documentElement.setAttribute('data-reading-font', font)
@@ -83,73 +52,33 @@ function storedFont(): ReadingFont {
 export default function FontSwitcher() {
   const t = useTranslations('Nav.font')
   const [current, setCurrent] = useState(storedFont)
-  const triggerRef = useRef<HTMLButtonElement>(null)
-  const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
-  const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
 
   const handlePick = (font: ReadingFont) => {
     setCurrent(font)
     applyFont(font)
-    setOpen(false)
-    focusTrigger()
     track('reading_font_change', { font })
   }
 
-  const currentMeta = FONTS.find((f) => f.id === current) ?? FONTS[0]
-  const ariaLabel = `${t('label')}: ${currentMeta.label}`
-
   return (
-    <div
-      className="font-switcher"
-      ref={ref}
+    <ReaderMenu
+      icon={<LuType size={16} aria-hidden="true" />}
+      title={t('label')}
+      options={READING_FONTS}
+      current={current}
+      currentName={FONTS[current].label}
+      onPick={handlePick}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        className="font-switcher__trigger"
-        aria-label={ariaLabel}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <LuType size={16} aria-hidden="true" />
-      </button>
-
-      {open && (
-        <div role="menu" className="font-switcher__menu">
-          <p className="font-switcher__title">{t('label')}</p>
-          <ul className="font-switcher__list">
-            {FONTS.map((f) => {
-              const active = f.id === current
-              return (
-                <li key={f.id}>
-                  <button
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={active}
-                    className={`font-switcher__option${active ? ' is-active' : ''}`}
-                    onClick={() => handlePick(f.id)}
-                  >
-                    <span className="font-switcher__option-meta">
-                      <span className="font-switcher__option-name">{f.label}</span>
-                      <span className="font-switcher__option-kind">
-                        {f.kind === 'serif' ? t('serif') : t('sans')}
-                      </span>
-                    </span>
-                    <span
-                      className="font-switcher__option-sample"
-                      style={f.sampleStyle}
-                    >
-                      Aa Bg
-                    </span>
-                    {active && <LuCheck size={14} aria-hidden="true" />}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+      {(id) => (
+        <>
+          <span className="reader-menu__name">
+            {FONTS[id].label}
+            <span className="reader-menu__kind">{FONTS[id].kind === 'serif' ? t('serif') : t('sans')}</span>
+          </span>
+          <span className="reader-menu__sample" style={{ fontFamily: FONTS[id].family }}>
+            Aa Bg
+          </span>
+        </>
       )}
-    </div>
+    </ReaderMenu>
   )
 }

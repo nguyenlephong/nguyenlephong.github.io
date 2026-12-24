@@ -303,7 +303,7 @@ test("article reader styles retain reader-only behavior", async () => {
   }
   assert.match(readerCss, /data-reading-background='parchment'/);
   assert.match(readerCss, /\.blog-reader-tools__controls\s*\{/);
-  assert.match(readerCss, /\.font-switcher__menu,/);
+  assert.match(readerCss, /\.reader-menu__menu \{/);
 });
 
 test("globals keeps shared chrome and excludes route-owned rules", async () => {

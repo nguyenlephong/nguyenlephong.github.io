@@ -351,8 +351,7 @@ html[data-reading-background='night'] {
 .blog-reader-tools__item {
   display: inline-flex;
 }
-.blog-reader-tools .font-switcher__trigger,
-.blog-reader-tools .reading-background-switcher__trigger,
+.blog-reader-tools .reader-menu__trigger,
 .blog-reader-tools .locale-menu-trigger {
   width: var(--reader-tool-size);
   height: var(--reader-tool-size);
@@ -363,8 +362,7 @@ html[data-reading-background='night'] {
   color: var(--fg-muted);
   box-shadow: none;
 }
-.blog-reader-tools .font-switcher__trigger:hover,
-.blog-reader-tools .reading-background-switcher__trigger:hover,
+.blog-reader-tools .reader-menu__trigger:hover,
 .blog-reader-tools .locale-menu-trigger:hover {
   border-color: transparent;
   background: var(--reader-tool-accent-soft);
@@ -381,8 +379,7 @@ html[data-reading-background='night'] {
   position: static;
 }
 .blog-reader-tools .locale-menu-list,
-.font-switcher__menu,
-.reading-background-switcher__menu {
+.reader-menu__menu {
   z-index: 80;
   right: 0;
   bottom: calc(var(--reader-tool-size) + 1.2rem);
@@ -454,9 +451,8 @@ html[data-reading-background='night'] {
   }
 }
 
-/* === FontSwitcher and ReadingBackgroundSwitcher: same trigger, menu and options === */
-.reading-background-switcher__trigger,
-.font-switcher__trigger {
+/* === ReaderMenu: the font and background choices === */
+.reader-menu__trigger {
   display: inline-flex;
   align-items: center;
   border: 1px solid;
@@ -464,13 +460,11 @@ html[data-reading-background='night'] {
   cursor: pointer;
   transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
 }
-.reading-background-switcher__trigger:focus-visible,
-.font-switcher__trigger:focus-visible {
+.reader-menu__trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.reading-background-switcher__menu,
-.font-switcher__menu {
+.reader-menu__menu {
   position: absolute;
   min-width: 244px;
   padding: 0.5rem;
@@ -479,8 +473,7 @@ html[data-reading-background='night'] {
   border-radius: 12px;
   box-shadow: var(--shadow-lg);
 }
-.reading-background-switcher__title,
-.font-switcher__title {
+.reader-menu__title {
   margin: 0.25rem 0.5rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -488,16 +481,14 @@ html[data-reading-background='night'] {
   text-transform: uppercase;
   color: var(--fg-subtle);
 }
-.reading-background-switcher__list,
-.font-switcher__list {
+.reader-menu__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 2px;
 }
-.reading-background-switcher__option,
-.font-switcher__option {
+.reader-menu__option {
   width: 100%;
   display: flex;
   align-items: center;
@@ -511,50 +502,35 @@ html[data-reading-background='night'] {
   cursor: pointer;
   transition: background 120ms ease;
 }
-.reading-background-switcher__option:hover,
-.font-switcher__option:hover {
+.reader-menu__option:hover {
   background: var(--bg-muted);
 }
-.reading-background-switcher__option.is-active,
-.font-switcher__option.is-active {
+.reader-menu__option.is-active {
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
-.font-switcher__option-meta {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.font-switcher__option-name {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.font-switcher__option-kind {
+.reader-menu__kind {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.65rem;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fg-subtle);
 }
-.font-switcher__option-sample {
+.reader-menu__sample {
   flex: 0 0 auto;
   font-size: 1rem;
   color: var(--fg-muted);
   min-width: 3rem;
   text-align: right;
 }
-.font-switcher__option.is-active .font-switcher__option-kind,
-.font-switcher__option.is-active .font-switcher__option-sample {
+.reader-menu__option.is-active .reader-menu__kind,
+.reader-menu__option.is-active .reader-menu__sample {
   color: var(--accent-strong);
 }
 
-/* === ReadingBackgroundSwitcher swatches === */
-.reading-background-switcher__swatch {
+.reader-menu__swatch {
   flex: 0 0 auto;
   width: 1.35rem;
   height: 1.35rem;
@@ -562,34 +538,34 @@ html[data-reading-background='night'] {
   border-radius: 999px;
   box-shadow: inset 0 0 0 2px color-mix(in oklab, white 52%, transparent);
 }
-.reading-background-switcher__swatch--plain {
+.reader-menu__swatch--plain {
   background: linear-gradient(135deg, #fbfbfc, #eef1f5);
 }
-.reading-background-switcher__swatch--parchment {
+.reader-menu__swatch--parchment {
   background:
     radial-gradient(circle at 30% 20%, #fff7df, transparent 45%),
     linear-gradient(135deg, #f9edcf, #dec99a);
 }
-.reading-background-switcher__swatch--linen {
+.reader-menu__swatch--linen {
   background:
     linear-gradient(90deg, rgba(90, 72, 52, 0.16) 1px, transparent 1px),
     linear-gradient(0deg, rgba(90, 72, 52, 0.14) 1px, transparent 1px),
     #f6f1e5;
   background-size: 6px 6px;
 }
-.reading-background-switcher__swatch--sepia {
+.reader-menu__swatch--sepia {
   background: linear-gradient(135deg, #eed9b5, #c59a66);
 }
-.reading-background-switcher__swatch--sage {
+.reader-menu__swatch--sage {
   background: linear-gradient(135deg, #edf4df, #a9bf91);
 }
-.reading-background-switcher__swatch--mist {
+.reader-menu__swatch--mist {
   background: linear-gradient(135deg, #f0f7fa, #9db9c7);
 }
-.reading-background-switcher__swatch--night {
+.reader-menu__swatch--night {
   background: linear-gradient(135deg, #272018, #0f0e0c);
 }
-.reading-background-switcher__name {
+.reader-menu__name {
   flex: 1 1 auto;
   min-width: 0;
   font-size: var(--text-sm);
