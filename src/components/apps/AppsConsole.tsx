@@ -8,7 +8,7 @@ import type {
   AppShowcaseItem,
   AppsCopyLocale,
   AppsPageCopy,
-} from '@/app/[locale]/(site)/apps/apps.data'
+} from '@/content/apps'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import dynamic from 'next/dynamic'

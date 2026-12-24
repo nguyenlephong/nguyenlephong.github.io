@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { GlanceDemo as GlanceDemoData } from '@/app/[locale]/(site)/apps/apps.data'
+import type { GlanceDemo as GlanceDemoData } from '@/content/apps'
 import { track } from '@/lib/analytics'
 
 interface GlanceDemoProps {
