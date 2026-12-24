@@ -63,6 +63,8 @@ export default async function GalleryPage({ params }: Props) {
     // srcSet is resolved here so the variant manifest never ships to the client.
     items: gallery[id].map((photo) => ({
       ...photo,
+      // The written descriptions are English; other languages are better served by their own caption.
+      alt: localization.contentLocale === 'en' ? photo.alt : t(`captions.${photo.id}`),
       srcSet: responsiveSrcSet(photo.src, mediaUrlResolver.baseUrl) ?? undefined,
     })),
   }))
