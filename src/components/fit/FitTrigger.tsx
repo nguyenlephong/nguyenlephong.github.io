@@ -44,12 +44,14 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
 
   const copy = async () => {
     let next: 'copied' | 'failed' = 'copied'
+    const text = loadBrief().then(([dom, { fitWords }]) => dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS))
     try {
-      // The write starts inside the click and waits for the text: Safari refuses one that starts after a download.
-      const text = loadBrief().then(
-        ([dom, { fitWords }]) => new Blob([dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS)], { type: 'text/plain' }),
-      )
-      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })])
+      if (typeof ClipboardItem === 'undefined') await navigator.clipboard.writeText(await text)
+      else {
+        // The write starts inside the click and waits for the text: Safari refuses one that starts after a download.
+        const blob = text.then((words) => new Blob([words], { type: 'text/plain' }))
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+      }
     } catch {
       next = 'failed'
     }

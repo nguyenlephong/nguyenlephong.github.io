@@ -25,6 +25,8 @@ const DRAG_START_PX = 6;
 
 function zoomBox(box: StudioMapBox, factor: number, limit: StudioMapBox): StudioMapBox {
   const width = Math.min(limit.width, Math.max(limit.width / 8, box.width / factor));
+  // Fully zoomed out is the whole map, wherever a drag had moved the view.
+  if (width === limit.width) return limit;
   const height = (box.height * width) / box.width;
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
@@ -87,7 +89,7 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
     const start = performance.now();
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / DURATION);
-      const e = 1 - Math.pow(2, -10 * t);
+      const e = t < 1 ? 1 - Math.pow(2, -10 * t) : 1;
       const next = {
         x: from.x + (target.x - from.x) * e,
         y: from.y + (target.y - from.y) * e,
@@ -111,7 +113,7 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
       setSelection({ viewId, nodeId });
       const view = map.views.find((candidate) => candidate.id === viewId);
       const focus = map.nodes.find((candidate) => candidate.id === (nodeId ?? view?.nodeIds[0]));
-      const screenWidth = svg.current?.clientWidth || map.bounds.width;
+      const screenWidth = svg.current?.getBoundingClientRect().width || map.bounds.width;
       animateTo(view ? readableBox(fitAspect(view.bounds, aspect), screenWidth, focus) : map.bounds);
       track("studio_part_select", { module: "system-maps", part: nodeId ?? viewId ?? "whole-map", source });
     },
@@ -152,7 +154,7 @@ export default function StudioSystemMapViewer({ map, labels }: Readonly<{ map: S
       cancelAnimationFrame(frame.current);
       event.currentTarget.setPointerCapture(event.pointerId);
     }
-    const unitsPerPx = from.box.width / event.currentTarget.clientWidth;
+    const unitsPerPx = from.box.width / event.currentTarget.getBoundingClientRect().width;
     boxRef.current = moveBox(from.box, -dx * unitsPerPx, -dy * unitsPerPx, map.bounds);
     setBox(boxRef.current);
   };

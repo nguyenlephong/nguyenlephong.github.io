@@ -35,10 +35,10 @@ export async function verifyPageState(browser, origin) {
 
     // Blog in the header leaves the search; Back returns to it.
     const search = page.locator(".blog-search__input");
+    // The open phone menu keeps the page inert until the wider window closes it; typing before that goes nowhere.
+    await page.locator("main:not([inert] *, [inert])").waitFor();
     await search.fill("kafka");
-    // Polled: waitForURL can hang on an address that only history.replaceState changed.
-    for (let i = 0; i < 100 && !page.url().endsWith("?q=kafka"); i += 1) await page.waitForTimeout(50);
-    assert.ok(page.url().endsWith("?q=kafka"), "the search never reached the address");
+    await page.waitForURL((url) => url.searchParams.get("q") === "kafka");
     await page.locator('.nav-link[href="/en/blog"]').click();
     await page.locator(".blog-explorer:not([data-filtered])").waitFor();
     assert.equal(await search.inputValue(), "", "Blog in the header kept the old search");

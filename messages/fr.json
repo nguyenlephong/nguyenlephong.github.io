@@ -200,7 +200,7 @@
       "zaloLead": {
         "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core de deux personnes : plateforme, sécurité, connexion et UI partagée.",
         "contributions": {
-          "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026). D'abord, noter où et pourquoi chaque sync échouait. La plus grosse erreur côté PC, la liste des conversations qui ne se chargeait pas, a ensuite été divisée par près de 10.",
+          "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026). Nous avons d'abord noté où et pourquoi chaque sync échouait. La plus grosse erreur côté PC, la liste des conversations qui ne se chargeait pas, a ensuite été divisée par près de 10.",
           "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68.",
           "2": "Conception et réalisation de la <b>sauvegarde des messages PC</b> avec restauration sur mobile. Ouverte à tous six semaines après la version interne (août 2026).",
           "3": "Le revenu zCloud issu des bannières a presque <b>triplé</b> le mois suivant le lancement (oct. à nov. 2026, chiffres produit). Canal de bannières piloté par le serveur, partagé par zCloud et zBiz, avec suivi des vues, clics et achats.",

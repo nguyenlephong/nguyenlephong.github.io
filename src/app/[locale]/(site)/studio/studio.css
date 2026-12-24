@@ -384,7 +384,7 @@
 .studio-map__tools button:disabled { color: var(--fg-subtle); cursor: default; }
 .studio-map__tools svg { width: 15px; height: 15px; }
 .studio-map__svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8.6; }
-.studio-map__svg[data-zoomed] { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.studio-map__svg[data-zoomed] { cursor: grab; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; }
 .studio-map__zone { cursor: pointer; }
 .studio-map__zone rect {
   fill: color-mix(in oklch, var(--accent-soft) 55%, transparent);
