@@ -13,6 +13,17 @@ const HOST = "127.0.0.1";
 const REQUESTED_PORT = Number(process.env.NOT_FOUND_VERIFY_PORT ?? "0");
 const SENSITIVE_PATH_SENTINEL = "nf-private-token-7d8c3a";
 const SENSITIVE_EMAIL_SENTINEL = "nf-private-owner@example.test";
+// No automatic capture, recordings, surveys, flags, cookies, storage or person profiles.
+const POSTHOG_PRIVACY_OPTIONS = [
+  "autocapture: false",
+  "disable_session_recording: true",
+  "respect_dnt: true",
+  "disable_surveys: true",
+  "advanced_disable_flags: true",
+  "cookieless_mode: 'always'",
+  "person_profiles: 'never'",
+  "persistence: 'memory'"
+];
 
 async function startStaticServer() {
   const notFoundBody = await fs.readFile(path.join(OUT_DIR, "404.html"));
@@ -49,7 +60,7 @@ async function startStaticServer() {
   return { server, origin: `http://${HOST}:${address.port}` };
 }
 
-async function assertRawArtifact() {
+export async function assertRawArtifact() {
   const entries = await fs.readdir(OUT_DIR, { recursive: true });
   const notFoundArtifacts = entries.filter(
     (entry) => entry === "404.html" || entry.endsWith(`${path.sep}404.html`)
@@ -96,6 +107,11 @@ async function assertRawArtifact() {
     /captureResult, false/,
     "normal pages must preserve route identity while stripping URL secrets"
   );
+  for (const [file, source] of [["404.html", html], ["en.html", localeHtml]]) {
+    for (const option of POSTHOG_PRIVACY_OPTIONS) {
+      assert.ok(source.includes(option), `${file} must start PostHog with ${option}`);
+    }
+  }
 }
 
 async function verifyCommonPrivacyCase(page, origin) {
