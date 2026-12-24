@@ -4,7 +4,8 @@
 import {
   clamp,
   createParticleProgram,
-  drawParticleFrame
+  drawParticleFrame,
+  seededRandom
 } from "../particle-gl";
 import { TARGET_FRAME_MS, type ParticleSceneFactory } from "../particle-engine";
 
@@ -300,17 +301,6 @@ type ParticleGrid = {
   bands: number;
   skipRate: number;
 };
-
-function seededRandom(seed: number) {
-  let value = seed >>> 0;
-  return () => {
-    value += 0x6d2b79f5;
-    let next = value;
-    next = Math.imul(next ^ (next >>> 15), next | 1);
-    next ^= next + Math.imul(next ^ (next >>> 7), next | 61);
-    return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function resolveParticleGrid(width: number): ParticleGrid {
   if (width < 720) return { segments: 82, bands: 42, skipRate: 0.1 };

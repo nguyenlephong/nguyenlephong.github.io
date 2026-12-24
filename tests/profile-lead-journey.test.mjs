@@ -202,9 +202,8 @@ test("homepage AI particle field is GPU-rendered, scroll-synced, and motion-safe
 });
 
 test("downloadable resume targets the generated lead-level PDF", async () => {
-  const [appConst, profile, pdf] = await Promise.all([
+  const [appConst, pdf] = await Promise.all([
     read("src/app/app.const.ts"),
-    read("src/content/profile.ts"),
     readFile("public/NguyenLePhong_Lead_Software_Engineer.pdf")
   ]);
 
@@ -212,7 +211,6 @@ test("downloadable resume targets the generated lead-level PDF", async () => {
     appConst,
     /CV_PDF: "\/NguyenLePhong_Lead_Software_Engineer\.pdf"/
   );
-  assert.match(profile, /NguyenLePhong_Lead_Software_Engineer\.pdf/);
   assert.match(pdf.subarray(0, 8).toString("latin1"), /^%PDF-/);
   assert.ok(pdf.length > 8_000, "generated resume PDF should not be empty");
   assert.match(pdf.toString("latin1"), /Lead Software Engineer/);

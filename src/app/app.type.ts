@@ -32,6 +32,5 @@ export type ProjectType = {
   brand?: {
     href: string
     label: string
-    logo: string
   }
 }

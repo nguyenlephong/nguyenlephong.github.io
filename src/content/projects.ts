@@ -57,8 +57,7 @@ export const projects = [
     ],
     {
       href: "https://bonbon.com.vn/",
-      label: "bonbon.com.vn",
-      logo: "/brand/bonbon-mark.png"
+      label: "bonbon.com.vn"
     }
   ),
   {

@@ -163,11 +163,6 @@ export default function CaseFile({ id, project }: Props) {
   const outcome = lines('outcome')
   const stories: string[] = []
   while (projects.has(`${id}.stories.${stories.length}.title`)) stories.push(`stories.${stories.length}`)
-  const paragraphs = (key: string) => {
-    const out: string[] = []
-    while (projects.has(`${id}.${key}.${out.length}`)) out.push(`${key}.${out.length}`)
-    return out
-  }
 
   return (
     <article ref={articleRef} id={caseFileId(id)} className="case-file" aria-labelledby={`${caseFileId(id)}-title`}>
@@ -210,7 +205,7 @@ export default function CaseFile({ id, project }: Props) {
                     <div key={story} className="case-row case-story">
                       <dt data-cue={i === CUES[id].index ? '' : undefined}>{t(`${story}.title`)}</dt>
                       <dd>
-                        {paragraphs(`${story}.body`).map((p) => (
+                        {lines(`${story}.body`).map((p) => (
                           <p key={p}>{rich(p)}</p>
                         ))}
                       </dd>

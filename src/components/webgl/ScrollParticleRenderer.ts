@@ -15,22 +15,7 @@ import type {
   ParticleWorkerResponse
 } from "./particle-worker-host";
 import { clamp } from "./particle-gl";
-
-export {
-  clamp,
-  createParticleProgram,
-  drawParticleFrame,
-  type ParticleCanvas,
-  type ParticleFrame,
-  type ParticlePalette,
-  type ParticleProgram
-} from "./particle-gl";
-export {
-  ACTIVE_SCROLL_MS,
-  TARGET_FRAME_MS,
-  type ParticlePointerSample,
-  type ScrollParticleScene
-} from "./particle-engine";
+import { whenIdle } from "@/components/motion/loadGsap";
 
 type RendererOptions = {
   rootSelector: string;
@@ -248,31 +233,13 @@ export function mountScrollParticleRenderer(
 }
 
 export function deferRendererMount(mount: () => () => void) {
-  const idleApi = window as unknown as {
-    requestIdleCallback?: (
-      callback: IdleRequestCallback,
-      options?: IdleRequestOptions
-    ) => number;
-    cancelIdleCallback?: (handle: number) => void;
-  };
-  let destroyed = false;
   let cleanupRenderer: () => void = () => undefined;
-  let fallbackTimer = 0;
-  let idleCallback = 0;
-  const start = () => {
-    if (!destroyed) cleanupRenderer = mount();
-  };
-
-  if (idleApi.requestIdleCallback) {
-    idleCallback = idleApi.requestIdleCallback(start, { timeout: 700 });
-  } else {
-    fallbackTimer = window.setTimeout(start, 160);
-  }
+  const cancelStart = whenIdle(() => {
+    cleanupRenderer = mount();
+  }, 700, 160);
 
   return () => {
-    destroyed = true;
-    if (idleCallback) idleApi.cancelIdleCallback?.(idleCallback);
-    if (fallbackTimer) window.clearTimeout(fallbackTimer);
+    cancelStart();
     cleanupRenderer();
   };
 }

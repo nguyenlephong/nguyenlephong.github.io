@@ -15,8 +15,11 @@ export function loadGsap(): Promise<GsapBundle> {
   return bundle
 }
 
-/** Runs `cb` when the browser is idle, or after `timeout` ms at the latest. Returns a cancel function. */
-export function whenIdle(cb: () => void, timeout = 1500): () => void {
+/**
+ * Runs `cb` when the browser is idle, or after `timeout` ms at the latest. Returns a cancel function.
+ * `fallbackDelay` is for browsers without requestIdleCallback (Safari).
+ */
+export function whenIdle(cb: () => void, timeout = 1500, fallbackDelay = 300): () => void {
   const w = window as Window & {
     requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
     cancelIdleCallback?: (id: number) => void
@@ -25,7 +28,7 @@ export function whenIdle(cb: () => void, timeout = 1500): () => void {
     const id = w.requestIdleCallback(cb, { timeout })
     return () => w.cancelIdleCallback?.(id)
   }
-  const id = window.setTimeout(cb, 300)
+  const id = window.setTimeout(cb, fallbackDelay)
   return () => window.clearTimeout(id)
 }
 

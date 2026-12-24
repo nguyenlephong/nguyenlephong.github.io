@@ -217,7 +217,6 @@ export default function CapabilityMap() {
               onSelect={(key) => select(key, "map")}
               figures={figures}
               // Packets always render so SSR and client markup match; CSS hides them for reduced motion.
-              animate
             />
           </svg>
         </div>
