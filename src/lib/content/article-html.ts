@@ -345,6 +345,9 @@ function hasFigure(html: string, attribute: string): boolean {
   return found;
 }
 
+/** True when the article has a picture the reader can open large. */
+export const hasArticlePicture = (html: string) => html.includes('class="blog-figure');
+
 /** True when the article has an authored diagram figure that the zoom viewer enhances. */
 export const hasArticleDiagram = (html: string) => hasFigure(html, "data-blog-diagram");
 

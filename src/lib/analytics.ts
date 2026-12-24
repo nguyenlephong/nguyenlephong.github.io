@@ -129,7 +129,7 @@ export type AnalyticsEvent =
   | 'blog_related_click'
   // Article tag row linking back into the archive filter or search
   | 'blog_tag_click'
-  // Diagram viewer on articles with <figure data-blog-diagram>: open { diagram, source: button | figure | node },
+  // Picture viewer on articles: open { diagram: its id or file name, source: button | figure | node },
   // select { diagram, node, source: tap | open }, switch { diagram, from, source: tab | drill }
   | 'blog_diagram_open'
   | 'blog_diagram_select'

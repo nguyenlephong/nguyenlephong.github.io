@@ -1,6 +1,7 @@
 import {
   enhanceArticleTables,
   hasArticleDiagram,
+  hasArticlePicture,
   hasArticleDiagramSteps,
   localizeArticleHtmlLinks
 } from "@/lib/content/article-html";
@@ -26,6 +27,7 @@ export default function BlogContent({ html, locale }: BlogContentProps) {
     locale
   );
   const code = localizedHtml.includes("<pre");
+  const pictures = hasArticlePicture(localizedHtml);
   const diagram = hasArticleDiagram(localizedHtml);
   const steps = hasArticleDiagramSteps(localizedHtml);
 
@@ -46,8 +48,8 @@ export default function BlogContent({ html, locale }: BlogContentProps) {
           dangerouslySetInnerHTML={{ __html: localizedHtml }}
         />
       )}
-      {(code || diagram || steps) && (
-        <ArticleEnhancers locale={locale} code={code} diagram={diagram} steps={steps} />
+      {(pictures || code || diagram || steps) && (
+        <ArticleEnhancers locale={locale} pictures={pictures} code={code} diagram={diagram} steps={steps} />
       )}
     </>
   );
