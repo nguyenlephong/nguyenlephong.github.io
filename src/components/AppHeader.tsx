@@ -18,6 +18,8 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuState, setMenuState] = useState({ pathname, open: false });
+  // Leaving the page closes the menu for good: coming back to the same address must not find it open.
+  if (menuState.pathname !== pathname) setMenuState({ pathname, open: false });
   const menuOpen = menuState.pathname === pathname && menuState.open;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => {
