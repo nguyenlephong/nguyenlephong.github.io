@@ -1,24 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
-async function importTypeScriptModule(path) {
-  const source = await readFile(path, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  });
-  const encoded = Buffer.from(outputText).toString("base64");
-  return import(`data:text/javascript;base64,${encoded}`);
-}
-
 test("intent prefetch stays disabled until a link receives intent", async () => {
-  const { resolveIntentPrefetch } = await importTypeScriptModule(
-    "src/components/navigation/intent-prefetch.ts"
+  const { resolveIntentPrefetch } = await import(
+    "../src/components/navigation/intent-prefetch.ts"
   );
 
   assert.equal(resolveIntentPrefetch(false), false);

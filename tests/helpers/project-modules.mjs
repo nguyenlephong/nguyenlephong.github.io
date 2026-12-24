@@ -19,7 +19,7 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     let url = null;
     if (specifier.startsWith("@/")) url = new URL(specifier.slice(2), SRC);
-    else if (/^\.\.?\//.test(specifier) && context.parentURL?.startsWith("file:")) {
+    else if (/^\.\.?\//.test(specifier) && context.parentURL?.startsWith(SRC.href)) {
       url = new URL(specifier, context.parentURL);
     }
     const resolved = url && resolveWithExtension(url);
