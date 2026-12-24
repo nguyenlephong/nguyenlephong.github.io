@@ -647,7 +647,8 @@ html[data-reading-background='night'] {
   @page {
     margin: 16mm 18mm;
   }
-  :is(.skip-link, .route-progress, .app-nav, .nav-mobile-panel, .app-footer),
+  /* Next keeps this file loaded after the reader moves on, so the site chrome is hidden for articles only. */
+  body:has(.blog-article) :is(.skip-link, .route-progress, .app-nav, .nav-mobile-panel, .app-footer),
   :is(.blog-article__toc, .blog-toc-inline, .blog-share-dock, .blog-reader-tools, .blog-reactions),
   :is(.blog-breadcrumb, .blog-related, .blog-series-nav, .path-nav, .blog-article__footer, .blog-article__tags),
   .blog-article button,
@@ -656,13 +657,16 @@ html[data-reading-background='night'] {
   .blog-article::after {
     display: none !important;
   }
-  body {
+  body:has(.blog-article) {
     background: none !important;
   }
   .blog-article {
     --fg: #000 !important;
     --fg-muted: #333 !important;
     --fg-subtle: #444 !important;
+    --ink: #000 !important;
+    --ink-soft: #333 !important;
+    --ink-faint: #444 !important;
     --border: #ccc !important;
     --border-strong: #999 !important;
     --bg: #fff !important;
