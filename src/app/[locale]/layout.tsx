@@ -4,6 +4,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { PROFILE_URL, SITE, SITE_URL, displayName } from '@/app/seo.config'
 import { shareCard } from '@/lib/og/share-card'
+import { webManifestPath } from '@/lib/web-manifest'
 import PostHogBootstrap from '@/components/analytics/PostHogBootstrap'
 import WebVitalsReporter from '@/components/analytics/WebVitalsReporter'
 import { routing, type Locale } from '@/i18n/routing'
@@ -56,8 +57,6 @@ export async function generateMetadata({
     // iPhone Safari reads "08/2025 – 03/2026" as a phone number and rewrites the HTML before React hydrates it.
     formatDetection: { telephone: false },
     authors: [{ name: 'Nguyen Le Phong', url: PROFILE_URL }],
-    creator: 'Nguyen Le Phong',
-    publisher: 'Nguyen Le Phong',
     keywords: [
       'Nguyen Le Phong',
       'Nguyễn Lê Phong',
@@ -86,7 +85,6 @@ export async function generateMetadata({
       canonical: `/${locale}`,
       languages,
     },
-    category: 'technology',
     robots: {
       index: true,
       follow: true,
@@ -110,7 +108,7 @@ export async function generateMetadata({
       description,
       creator: '@nguyenlephong17',
     },
-    manifest: '/manifest.webmanifest',
+    manifest: webManifestPath(locale),
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },

@@ -4,7 +4,7 @@ import BlogCollectionPage, {
   blogCollectionMetadata,
 } from '@/components/blog/BlogCollectionPage'
 import { feedAlternateTypes } from '@/lib/seo/content-feeds'
-import './blog.css'
+import './archive.css'
 
 type Props = { params: Promise<{ locale: string }> }
 

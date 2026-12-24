@@ -271,10 +271,8 @@ used as `dateModified`. The existing `updated` field remains the source for
 `dateModified`. These fields stay optional and are added only after an
 individual editorial review.
 
-The Notes author-quality contract backfills 24 confirmed canonical authors and
-keeps `chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet` as the one exact unresolved
-slug. Index and body author values must agree; the unresolved value must not be
-inferred from neighboring content.
+Every note names its author: the index schema requires one, and index and body
+values must agree.
 
 ### Trusted HTML Boundary
 
@@ -780,10 +778,10 @@ export after the Wishjar stage) and hard gates:
 | Apps | 3 | 43,447 | 10,060 | 10,368 |
 | English practice | 3 | 38,627 | 8,022 | 8,320 |
 | Offline | 3 | 27,042 | 6,410 | 6,656 |
-| Blog archive | 3 | 82,035 | 14,426 | 14,464 |
-| Notes archive | 4 | 86,418 | 15,969 | 16,512 |
-| Blog article | 4 | 101,003 | 18,406 | 19,072 |
-| Notes article | 5 | 108,830 | 20,408 | 21,120 |
+| Blog archive | 4 | 51,781 | 10,709 | 11,136 |
+| Notes archive | 5 | 62,323 | 13,375 | 13,824 |
+| Blog article | 5 | 72,815 | 15,573 | 16,128 |
+| Notes article | 6 | 83,357 | 18,239 | 18,816 |
 The stylesheet-count column is also the hard per-route maximum. The extra file
 on route-owned pages and articles is accepted only with the measured transfer
 reduction; future request or Brotli growth fails the artifact gate.

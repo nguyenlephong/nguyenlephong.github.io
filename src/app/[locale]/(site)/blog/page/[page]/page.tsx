@@ -6,7 +6,7 @@ import BlogCollectionPage, {
   blogPageCount,
 } from '@/components/blog/BlogCollectionPage'
 import { parsePageNumber } from '@/lib/content/pagination'
-import '../../blog.css'
+import '../../archive.css'
 
 type Props = { params: Promise<{ locale: string; page: string }> }
 

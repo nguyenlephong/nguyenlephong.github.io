@@ -374,12 +374,12 @@ test("localized indexes cannot override canonical publication lifecycle fields",
     publishAt: "2020-01-01",
     status: "published",
     readingMinutes: 1,
-    tags: []
+    tags: [],
+    author: "Nguyen Le Phong"
   };
   const blogMetadata = {
     ...publicationMetadata,
-    category: "architecture",
-    author: "Nguyen Le Phong"
+    category: "architecture"
   };
   const noteMetadata = {
     ...publicationMetadata,
@@ -733,6 +733,7 @@ test("a single-locale note is listed only in its own language", async () => {
     date: "2020-01-01",
     readingMinutes: 1,
     tags: [],
+    author: "Nguyen Le Phong",
     baseLocale: locale,
     locales: [locale]
   }));

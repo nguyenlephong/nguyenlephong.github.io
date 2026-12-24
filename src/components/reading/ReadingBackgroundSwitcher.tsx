@@ -10,33 +10,18 @@ import {
   READING_BACKGROUND_STORAGE_KEY,
   type ReadingBackground,
 } from './ReadingBackgroundScript'
-
-function applyBackground(background: ReadingBackground) {
-  document.documentElement.setAttribute('data-reading-background', background)
-  try {
-    localStorage.setItem(READING_BACKGROUND_STORAGE_KEY, background)
-  } catch {
-    // ignore
-  }
-}
-
-/** Safe as an initial state: the reader sheet mounts this only after a tap, never on the server. */
-function storedBackground(): ReadingBackground {
-  try {
-    const stored = localStorage.getItem(READING_BACKGROUND_STORAGE_KEY)
-    return READING_BACKGROUNDS.find((background) => background === stored) ?? 'plain'
-  } catch {
-    return 'plain'
-  }
-}
+import { saveChoice, storedChoice } from './reader-choice'
 
 export default function ReadingBackgroundSwitcher() {
   const t = useTranslations('Nav.background')
-  const [current, setCurrent] = useState(storedBackground)
+  // Safe as an initial state: the reader sheet mounts this only after a tap, never on the server.
+  const [current, setCurrent] = useState(
+    () => storedChoice(READING_BACKGROUND_STORAGE_KEY, READING_BACKGROUNDS) ?? 'plain',
+  )
 
   const handlePick = (background: ReadingBackground) => {
     setCurrent(background)
-    applyBackground(background)
+    saveChoice('data-reading-background', READING_BACKGROUND_STORAGE_KEY, background)
     track('reading_background_change', { background })
   }
 

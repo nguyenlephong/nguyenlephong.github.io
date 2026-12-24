@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { LOCALE_LABELS, type Locale } from '@/i18n/routing'
+import { listStartHere } from '@/lib/blog/data'
 import { BLOG_CONTENT_LOCALES } from '@/lib/blog/locale-visibility'
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
 
@@ -13,7 +14,7 @@ interface HiddenBlogLocaleNoticeProps {
   accent?: string
 }
 
-/** Blog collections in a hidden locale (MEP-91): a short notice with EN/VI links, never an empty list. */
+/** Blog collections in a hidden locale (MEP-91): a short notice with EN/VI links and the "start here" picks, never an empty list. */
 export default async function HiddenBlogLocaleNotice({
   locale,
   path,
@@ -37,6 +38,15 @@ export default async function HiddenBlogLocaleNotice({
       surface="blog"
       title={title ?? blogT('title')}
       titleLocale={locale}
+      starters={{
+        heading: blogT('startHereHeading'),
+        items: listStartHere(BLOG_CONTENT_LOCALES[0]).map(({ post }) => ({
+          href: `/blog/${post.category}/${post.slug}`,
+          slug: post.slug,
+          title: post.title,
+          minutes: blogT('readingTime', { minutes: post.readingMinutes }),
+        })),
+      }}
       labels={{
         description: fallbackT('description'),
         eyebrow: fallbackT('eyebrow'),

@@ -13,6 +13,7 @@ import {
   READING_BACKGROUND_STORAGE_KEY,
   READING_BACKGROUNDS,
 } from '@/components/reading/ReadingBackgroundScript'
+import { storedChoice } from '@/components/reading/reader-choice'
 
 function applyStoredPreferences(): void {
   try {
@@ -31,13 +32,14 @@ function applyStoredPreferences(): void {
 }
 
 function applyStoredChoice(attribute: string, key: string, allowed: readonly string[]): void {
-  const stored = localStorage.getItem(key)
-  if (stored && allowed.includes(stored)) document.documentElement.setAttribute(attribute, stored)
+  const stored = storedChoice(key, allowed)
+  if (stored) document.documentElement.setAttribute(attribute, stored)
 }
 
 /**
  * Re-applies the reader's theme, font and background after a locale or route
  * change: switching language renders a new <html> without those attributes.
+ * A choice made in another tab arrives as a storage event and applies here too.
  */
 export default function ThemeSync() {
   const locale = useLocale()
@@ -46,6 +48,11 @@ export default function ThemeSync() {
   useEffect(() => {
     applyStoredPreferences()
   }, [locale, pathname])
+
+  useEffect(() => {
+    window.addEventListener('storage', applyStoredPreferences)
+    return () => window.removeEventListener('storage', applyStoredPreferences)
+  }, [])
 
   return null
 }

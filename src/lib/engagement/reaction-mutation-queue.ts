@@ -76,6 +76,11 @@ export class ReactionMutationQueue {
     return version
   }
 
+  /** Another tab changed the reader's reaction: later intents start from there. */
+  adopt(committed: ReactionKey | null): void {
+    this.committed = committed
+  }
+
   /** Exposed for deterministic tests and graceful callers that need draining. */
   async whenIdle(): Promise<void> {
     await this.tail

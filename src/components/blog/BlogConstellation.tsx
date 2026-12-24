@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { loadGsap, MOTION_OK, whenIdle } from "@/components/motion/loadGsap";
+import { isPlainClick } from "@/components/navigation/plain-link";
 import { track } from "@/lib/analytics";
 import type { BlogAccent } from "@/lib/blog/types";
 import { ignite, initMap, type ConstellationApi } from "./constellationMotion";
@@ -44,9 +45,6 @@ const DEPTHS = [0, 1, 2] as const;
 
 const pct = (n: number, of: number): string =>
   `${Math.round((n / of) * 1000) / 10}%`;
-
-const isPlainLeftClick = (e: ReactMouseEvent): boolean =>
-  e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
 // Every article as a star, grouped by category. It only decorates the list below (which carries every
 // link), so it is hidden from assistive tech and its links stay out of the tab order.
@@ -157,7 +155,7 @@ export default function BlogConstellation({
       source: "constellation"
     });
     const api = apiRef.current;
-    if (!api || e.defaultPrevented || !isPlainLeftClick(e)) return;
+    if (!api || e.defaultPrevented || !isPlainClick(e)) return;
     e.preventDefault();
     setHover(null);
     api.warp(star, () => router.push(`/blog/${star.category}/${star.slug}`));

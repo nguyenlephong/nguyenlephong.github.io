@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl'
 import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 
+const loadBrief = () => Promise.all([import('./fit-dom'), import('./fit-words')])
 const FitDialog = dynamic(() => import('./FitDialog').catch(missingChunk), { ssr: false })
 
 interface FitButtonProps {
@@ -42,11 +43,19 @@ export function BriefButton({ className, label, copied, failed }: Readonly<Brief
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const copy = async () => {
-    const [dom, { fitWords }] = await Promise.all([import('./fit-dom'), import('./fit-words')])
-    const brief = dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS)
-    const result = await dom.sendBrief(brief, false)
-    track('cv_brief_copy', { source: 'contact', method: 'copy', result })
-    const next = result === 'copied' ? 'copied' : 'failed'
+    let next: 'copied' | 'failed' = 'copied'
+    const text = loadBrief().then(([dom, { fitWords }]) => dom.composeBrief(fitWords(locale), dom.DEFAULT_BRIEF_REFS))
+    try {
+      if (typeof ClipboardItem === 'undefined') await navigator.clipboard.writeText(await text)
+      else {
+        // The write starts inside the click and waits for the text: Safari refuses one that starts after a download.
+        const blob = text.then((words) => new Blob([words], { type: 'text/plain' }))
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })])
+      }
+    } catch {
+      next = 'failed'
+    }
+    track('cv_brief_copy', { source: 'contact', method: 'copy', result: next })
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setState('idle'), next === 'copied' ? 2000 : 4000)
     setState(next)

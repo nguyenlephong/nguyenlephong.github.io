@@ -4,7 +4,6 @@
     "about": "Giới thiệu",
     "experience": "Kinh nghiệm",
     "projects": "Dự án",
-    "contact": "Liên hệ",
     "gallery": "Bộ sưu tập",
     "apps": "Ứng dụng",
     "resume": "CV",
@@ -17,7 +16,6 @@
       "system": "Theo hệ thống",
       "dark": "Giao diện tối"
     },
-    "studio": "Studio",
     "font": {
       "label": "Font đọc",
       "sans": "Sans-serif",
@@ -360,9 +358,9 @@
     "resumePdf": "CV (PDF)",
     "teamLabel": "Gửi cho team",
     "fitCheck": "Xem tôi hợp với vị trí của bạn tới đâu",
-    "copyBrief": "Copy tóm tắt để chuyển tiếp",
-    "briefCopied": "Đã copy tóm tắt",
-    "briefFailed": "Trình duyệt chặn copy."
+    "copyBrief": "Sao chép tóm tắt để chuyển tiếp",
+    "briefCopied": "Đã sao chép tóm tắt",
+    "briefFailed": "Chưa sao chép được. Bạn bấm lại thử nhé."
   },
   "SEO": {
     "home": {
@@ -375,7 +373,7 @@
     },
     "apps": {
       "title": "Ứng dụng tôi tự làm: Ăn Gì, Wishjar, Glance | Nguyễn Lê Phong",
-      "description": "Công cụ Nguyễn Lê Phong tự xây cho việc lặp lại: Ăn Gì chọn giùm quán ăn gần bạn, Wishjar tìm lời chúc đúng xưng hô, Glance dịch chữ đang chọn trên macOS."
+      "description": "Công cụ Nguyễn Lê Phong tự làm: Ăn Gì chọn giùm quán ăn gần bạn, Wishjar tìm lời chúc đúng xưng hô, Glance dịch chữ đang chọn trên macOS."
     },
     "blog": {
       "title": "Blog kiến trúc phần mềm, AI và làm việc nhóm | Nguyễn Lê Phong",
@@ -402,7 +400,7 @@
     "page": {
       "eyebrow": "Mất kết nối",
       "title": "Đọc offline",
-      "body": "Trang này vẫn chưa được lưu cho chế độ đọc offline. Những danh sách và bài viết bạn đã mở trước đó trong ngôn ngữ này vẫn nên đọc được.",
+      "body": "Trang này chưa được lưu để đọc offline. Các danh sách và bài viết bạn đã mở bằng ngôn ngữ này thì vẫn đọc được.",
       "hint": "Khi có mạng trở lại, chỉ cần mở trang này một lần để lưu cho lần đọc sau.",
       "actionsLabel": "Lối tắt khi đọc offline",
       "home": "Trang chủ",
@@ -412,17 +410,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "Về tôi"
-    },
-    "apps": {
-      "heading": "Ứng dụng"
-    },
-    "studio": {
-      "eyebrow": "Bàn làm việc kỹ thuật",
-      "title": "Studio",
-      "intro": "Không gian công khai tập hợp ghi chú, checklists và system flows tôi dùng để review architecture, chuẩn bị release, setup công cụ và làm việc với AI có trách nhiệm."
-    },
     "gallery": {
       "title": "Ảnh và chứng nhận",
       "sub": "Giải thưởng, chứng chỉ và vài khoảnh khắc trong công việc. Bấm vào ảnh để mở bản gốc hoặc nguồn xác nhận.",
@@ -484,18 +471,11 @@
       },
       "startLine": {
         "heading": "Một câu để bắt đầu",
-        "next": "Câu khác"
+        "next": "Câu khác",
+        "nextFailed": "Chưa tải được, bấm để thử lại"
       },
       "backToNotes": "Quay lại Ghi chép",
       "onThisPage": "Trong bài này",
-      "readerTools": {
-        "label": "Công cụ đọc",
-        "scrollTop": "Lên đầu bài",
-        "scrollBottom": "Xuống cuối bài",
-        "font": "Đổi font đọc",
-        "background": "Đổi nền đọc",
-        "language": "Đổi ngôn ngữ"
-      },
       "faqHeading": "Câu hỏi thường gặp",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
@@ -540,7 +520,6 @@
         "share": "Chia sẻ",
         "copyLink": "Sao chép liên kết",
         "copied": "Đã sao chép!",
-        "close": "Đóng",
         "reactions": {
           "like": "Thích",
           "love": "Yêu thích",
@@ -563,7 +542,7 @@
         "popularTags": "Thẻ phổ biến",
         "clear": "Xóa bộ lọc",
         "results": "{count, plural, =0 {Không có bài viết} other {# bài viết}}",
-        "noResults": "Không có bài viết nào khớp với tìm kiếm của bạn.",
+        "noResults": "Không có bài nào khớp. Thử một từ ngắn hơn, hoặc bỏ bớt bộ lọc.",
         "searchUnavailable": "Hiện chưa thể tải tìm kiếm. Bạn vẫn có thể tiếp tục đọc các trang bên dưới.",
         "searching": "Đang tìm…",
         "pagination": {
@@ -588,20 +567,12 @@
       "readingTime": "{minutes} phút đọc",
       "articleCount": "{count, plural, other {# bài viết}}",
       "onThisPage": "Trong bài này",
-      "readerTools": {
-        "label": "Công cụ đọc",
-        "scrollTop": "Lên đầu bài",
-        "scrollBottom": "Xuống cuối bài",
-        "font": "Đổi font đọc",
-        "background": "Đổi nền đọc",
-        "language": "Đổi ngôn ngữ"
-      },
       "partOf": "Phần {part}/{total}",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
       "mentionsHeading": "Bài khác có nhắc tới bài này",
       "relatedHeading": "Bài liên quan",
-      "relatedIntro": "Một vài bài gần chủ đề này để bạn đọc tiếp mạch suy nghĩ với nhiều ngữ cảnh hơn.",
+      "relatedIntro": "Vài bài gần chủ đề này, đọc thêm để hiểu rõ hơn.",
       "seriesNames": {
         "foundations": "Software Architecture Foundations",
         "ways-of-working": "Ways of Working",
@@ -620,8 +591,7 @@
           "love": "Yêu thích",
           "insightful": "Sâu sắc",
           "clap": "Tuyệt vời"
-        },
-        "close": "Đóng"
+        }
       }
     }
   },
@@ -676,7 +646,7 @@
           "dates": "2026–nay",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, startup của mình, SaaS B2B",
-          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026. Tôi phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core 2 người. Cùng team Mobile và Server, chúng tôi nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên <b>73,1%</b> trong tháng 8 đến 12/2026. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
+          "body": "Zalo nhận tôi quay lại làm Lead từ tháng 3/2026. Tôi phụ trách sync, sao lưu và lưu trữ trên app desktop, từ tháng 11/2026 dẫn thêm team Core 2 người. Từ tháng 8 đến tháng 12/2026, tôi cùng team Mobile và Server nâng tỷ lệ sync v2 thành công trên PC từ 43,7% lên <b>73,1%</b>. Ngoài Zalo, tôi đồng sáng lập BonBon Mobility. BonBon thắng Wash3000 của Tasco Foundry giữa khoảng 100 hồ sơ và nhận vòng pre-seed <b>500.000 USD</b> do Tasco dẫn dắt. Ở LogiUP, một SaaS logistics multi-tenant, tôi là Tech Lead kiêm system architect của team bốn người.",
           "shift": "Ở vai trò này, phần lớn việc của tôi là ra quyết định: tách kiến trúc thế nào, cái gì ship ở trạng thái tắt sẵn, đối tác review bảo mật thì chấp nhận được tới đâu.",
           "measure": "pre-seed 500.000 USD"
         }
@@ -742,10 +712,10 @@
     "copyFailed": "Chưa sao chép được. Liên kết đã được bôi đen sẵn.",
     "jumpToContents": "Tới mục lục",
     "quote": {
-      "copy": "Copy link tới đoạn này",
-      "copied": "Đã copy link",
+      "copy": "Sao chép liên kết tới đoạn này",
+      "copied": "Đã sao chép liên kết",
       "share": "Chia sẻ đoạn này",
-      "failed": "Không copy được"
+      "failed": "Chưa sao chép được"
     }
   },
   "Author": {
@@ -753,7 +723,8 @@
     "heading": "Người viết",
     "cvLink": "Xem kinh nghiệm và CV",
     "followBlog": "Theo dõi bài mới:",
-    "followNotes": "Theo dõi ghi chép mới:"
+    "followNotes": "Theo dõi ghi chép mới:",
+    "updated": "cập nhật {date}"
   },
   "ArticleRelated": {
     "mentionsHeading": "Bài khác có nhắc tới bài này",

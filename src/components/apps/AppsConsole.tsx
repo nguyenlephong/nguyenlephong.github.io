@@ -219,6 +219,7 @@ function AppStage({ app, position, copy, copyLocale }: Readonly<AppStageProps>) 
           <GlanceDemo
             demo={app.glanceDemo}
             hint={copy.glanceHint}
+            hotkeyHint={copy.glanceHotkeyHint}
             replaceLabel={app.hotkeys[1]?.action[copyLocale] ?? ''}
           />
         </div>

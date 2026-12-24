@@ -11,12 +11,14 @@ import {
 } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuArrowRight, LuSearch, LuX } from 'react-icons/lu'
+import SettledStatus from '@/components/explorer/SettledStatus'
 import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { useRouter } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
   highlightParts,
+  highlightTerms,
   parseSearchQuery,
   scoreSearch,
   topMatches,
@@ -112,6 +114,7 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
   }, [open])
 
   const terms = useMemo(() => parseSearchQuery(query, config.locale), [config.locale, query])
+  const lit = useMemo(() => highlightTerms(terms, config.locale), [config.locale, terms])
   const groups = useMemo(() => {
     const ranked = (['blog', 'notes'] as const).map((surface: Surface) => {
       const all =
@@ -186,8 +189,8 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
   }
 
   let status: string
-  if (failed) status = t('error')
-  else if (!entries) status = t('loading')
+  // A failed refresh does not matter while an earlier load still answers.
+  if (!entries) status = failed ? t('error') : t('loading')
   else if (!trimmed) status = t('hint')
   else if (!hasResults) status = t('empty', { query: trimmed })
   else status = t('results', { count: total })
@@ -235,9 +238,10 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
           <LuX aria-hidden="true" />
         </button>
       </div>
-      <p className="gsearch__status" role="status">
+      <p className="gsearch__status" aria-hidden="true">
         {status}
       </p>
+      <SettledStatus text={status} />
       <div
         className="gsearch__list"
         onTouchMove={() => {
@@ -278,18 +282,18 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
                         }}
                       >
                         <span className="gsearch__title">
-                          <Highlight text={entry.title} terms={terms} />
+                          <Highlight text={entry.title} terms={lit} />
                         </span>
                         {entry.summary && (
                           <span className="gsearch__summary">
-                            <Highlight text={entry.summary} terms={terms} />
+                            <Highlight text={entry.summary} terms={lit} />
                           </span>
                         )}
                         <span className="gsearch__section">
                           {[
                             entry.section,
                             // Says why a post with no visible match is here.
-                            matchedTag(entry, terms),
+                            matchedTag(entry, lit),
                             t('minutes', { count: entry.minutes }),
                           ]
                             .filter(Boolean)
@@ -307,7 +311,7 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
           <nav className="gsearch__more" aria-label={t('results', { count: total })}>
             {groups.map(({ surface, items, total: count }) =>
               count > items.length ? (
-                // A full page load, so the archive reads `q` even when it is the current page.
+                // A plain link: on the archive itself it loads the page again, so the list reads the new `q`.
                 <a
                   key={surface}
                   className="gsearch__see-all"

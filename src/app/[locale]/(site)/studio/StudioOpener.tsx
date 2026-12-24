@@ -10,7 +10,7 @@ type StudioOpenerProps = {
   question: string;
   meta: string;
   /** Module pages link back to the Studio index; the index itself has none. */
-  crumb?: { href: string; label: string; current: string };
+  crumb?: { href: string; navLabel: string; label: string; current: string };
   notice?: string;
   noticeLang?: string;
 };
@@ -20,7 +20,7 @@ export function StudioOpener({ title, question, meta, crumb, notice, noticeLang 
   return (
     <header className="studio-opener">
       {crumb && (
-        <nav className="studio-crumb" aria-label="Breadcrumb">
+        <nav className="studio-crumb" aria-label={crumb.navLabel}>
           <ol>
             <li>
               <a href={crumb.href} data-track="studio_module_open" data-track-target="index" data-track-source="crumb">

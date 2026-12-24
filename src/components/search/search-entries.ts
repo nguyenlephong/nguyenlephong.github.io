@@ -47,7 +47,7 @@ async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | 
       minutes: post.readingMinutes,
       tags: post.tags,
       pick: post.pick,
-      index: indexSearchFields(postSearchFields(section, post, post.summary)),
+      index: indexSearchFields(postSearchFields(section, post, post.summary, config.locale)),
     }
   })
   const noteEntries = (notes?.items ?? []).map((note): SearchEntry => {
@@ -61,7 +61,7 @@ async function loadEntries(config: GlobalSearchConfig): Promise<SearchEntry[] | 
       section,
       minutes: note.readingMinutes,
       tags: note.tags,
-      index: indexSearchFields(postSearchFields(section, note, note.cardSummary)),
+      index: indexSearchFields(postSearchFields(section, note, note.cardSummary, config.locale)),
     }
   })
   return [...blogEntries, ...noteEntries]

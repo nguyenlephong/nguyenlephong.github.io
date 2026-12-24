@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { focusHeading } from '@/components/navigation/focus-heading'
 import { track } from '@/lib/analytics'
 import type { ArticleOutlineItem } from '@/lib/content/article-outline'
 
@@ -20,16 +21,6 @@ interface BlogTocProps {
   jumpLabel?: string
 }
 
-/** Move focus to the heading the reader jumped to, without a second scroll. */
-export function focusHeading(id: string) {
-  window.requestAnimationFrame(() => {
-    const heading = document.getElementById(id)
-    if (!heading) return
-    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
-    heading.focus({ preventScroll: true })
-  })
-}
-
 export function TocList({
   items,
   activeId,
@@ -44,7 +35,7 @@ export function TocList({
       {items.map((item) => (
         <li
           key={item.id}
-          className={`blog-toc__item blog-toc__item--l${item.level}${
+          className={`blog-toc__item${item.level === 3 ? ' blog-toc__item--l3' : ''}${
             activeId === item.id ? ' is-active' : ''
           }`}
         >

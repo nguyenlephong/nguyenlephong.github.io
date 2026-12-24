@@ -30,6 +30,9 @@ function clipEnd(text: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '')} …`
 }
 
+/** Slug of every article the body links to, bare lists of links included. */
+export const linkedSlugs = (html: string) => Array.from(html.matchAll(ARTICLE_LINK), ([, slug]) => slug)
+
 /** Slug of each article the body links to, with the first sentence that does. */
 export function findMentions(html: string): Map<string, MentionText> {
   const found = new Map<string, MentionText>()

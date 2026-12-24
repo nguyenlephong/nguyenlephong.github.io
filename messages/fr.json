@@ -4,7 +4,6 @@
     "about": "À propos",
     "experience": "Expérience",
     "projects": "Projets",
-    "contact": "Contact",
     "gallery": "Galerie",
     "apps": "Applications",
     "resume": "CV",
@@ -155,7 +154,7 @@
         "figure": "Gtel · Napas",
         "figureLabel": "intégrations partenaires en mTLS",
         "title": "Des intégrations partenaires qu'on peut relancer sans risque",
-        "body": "Les liaisons avec Gtel et Napas utilisent un handshake RSA-4096, des payloads AES-256 et l'épinglage de certificats. Les contrats sont idempotents : un message rejoué depuis la file de retry ne cause aucun dégât, et le monitoring s'appuie sur les ACK."
+        "body": "Chez NDSVN, j'ai intégré Gtel et Napas en mTLS avec certificats épinglés. Chaque contrat était idempotent : un message rejoué par la file de retry n'était jamais appliqué deux fois. Le monitoring suivait les ACK."
       }
     },
     "stack": {
@@ -201,11 +200,11 @@
       "zaloLead": {
         "scope": "Réembauché comme Lead en mars 2026, sept mois après mon départ pour NDSVN. Je porte la synchro multi-appareils, la sauvegarde et le stockage de l'app desktop (18M+ MAU), et depuis novembre 2026 je dirige aussi l'équipe Core de deux personnes : plateforme, sécurité, connexion et UI partagée.",
         "contributions": {
-          "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026), et sur Web de 67,7 % à 82,0 %. Cause et côté de chaque échec enregistrés, puis la plus grosse erreur côté PC corrigée en premier : divisée par près de 10.",
+          "0": "Avec les équipes Mobile et Server, taux de réussite de <b>sync v2</b> sur PC passé de 43,7 % à <b>73,1 %</b> (août à déc. 2026). Nous avons d'abord noté où et pourquoi chaque sync échouait. La plus grosse erreur côté PC, la liste des conversations qui ne se chargeait pas, a ensuite été divisée par près de 10.",
           "1": "<b>zCloud offload</b> refait autour d'une règle : un fichier ne quitte le disque que si zCloud peut le rendre. Runs terminés : de 21,7 % à <b>93,5 %</b>, 17 minutes par run au lieu de 68.",
           "2": "Conception et réalisation de la <b>sauvegarde des messages PC</b> avec restauration sur mobile. Ouverte à tous six semaines après la version interne (août 2026).",
           "3": "Le revenu zCloud issu des bannières a presque <b>triplé</b> le mois suivant le lancement (oct. à nov. 2026, chiffres produit). Canal de bannières piloté par le serveur, partagé par zCloud et zBiz, avec suivi des vues, clics et achats.",
-          "4": "Taux d'envoi des logs passé de 10 % à <b>87 %</b> : 14 fois plus de logs utilisateurs arrivent chaque jour. Rapports de santé quotidiens pour 9 fonctionnalités, pour corriger d'abord ce qui touche le plus d'utilisateurs."
+          "4": "Taux d'envoi des logs passé de 10 % à <b>87 %</b>, surtout grâce à la réparation du bouton « Envoyer le log » de l'écran de connexion, en panne depuis juin 2025. Un rapport quotidien par fonctionnalité montre aussi quel bug touche le plus d'utilisateurs."
         }
       },
       "ndsvn": {
@@ -224,8 +223,8 @@
         "scope": "Ingénieur clé du client Zalo PC (Web, macOS, Windows ; 18M+ MAU), plus des fonctionnalités pour Zalo Android (~80M d'utilisateurs).",
         "contributions": {
           "0": "Pilotage du design system Storybook utilisé par <b>50+ développeurs</b>.",
-          "1": "<b>10+ fonctionnalités client</b> livrées, dont mode sombre, thèmes dynamiques, module de téléchargement et bot Kiki.",
-          "2": "Maintenance de 3+ fonctionnalités de Zalo Android, axée sur la stabilité et la performance.",
+          "1": "Fonctionnalités client livrées, dont le mode sombre, les thèmes dynamiques, le module de téléchargement et le bot Kiki.",
+          "2": "Maintenance de fonctionnalités de Zalo Android, surtout sur la stabilité et la performance.",
           "3": "Parcours promotionnel avec son propre suivi et monitoring.",
           "4": "Logs et suivi comportemental ajoutés au client desktop."
         }
@@ -234,9 +233,9 @@
         "scope": "CDxP, une plateforme de données clients qui réunit les données de systèmes séparés en un profil par personne, utilisée par plus de 10 entreprises dont Canifa, Dien May Cho Lon, Carpla, Aristino et 30Shine. J'en ai construit le front-end à partir de zéro et dirigé l'équipe front-end de 4 personnes.",
         "contributions": {
           "0": "CDxP du premier commit au premier client en production en <b>3 mois</b> : profils clients à 360°, segments, analytics et campaign builder, sur une seule base de code configurée par tenant via les droits d'accès.",
-          "1": "SDK de tracking web et mobile qui envoient environ <b>100 000 événements par jour</b> à la plateforme. Le SDK JS reste sous 200 KB, charge en moins de 150 ms et coordonne les onglets avec web et service workers.",
+          "1": "SDK de tracking web et mobile, qui envoient environ <b>100 000 événements par jour</b> à la plateforme.",
           "2": "Démos sur Magento, WordPress et une app bancaire pour que les prospects voient CDxP tourner sur une stack proche de la leur. Environ <b>80 %</b> des clients ayant vu une démo ont signé.",
-          "3": "Suite BDD et E2E servant de garde-fou avant chaque release, <b>100+ scénarios</b> et plus de 1 000 cas de test sur les fonctions clés, plus des feature flags runtime pour l'A/B testing et les segments.",
+          "3": "Mise en place de la suite BDD et E2E que chaque release devait passer, plus des feature flags runtime pour les tests A/B et les groupes de segments.",
           "4": "Élu Most Valuable Employee en août 2020, un mois après mon arrivée, puis responsable de l'équipe front-end dès mars 2022."
         }
       },
@@ -330,11 +329,11 @@
     "fitCheck": "Comparer avec une offre d'emploi",
     "copyBrief": "Copier un résumé à transmettre",
     "briefCopied": "Résumé copié",
-    "briefFailed": "Votre navigateur a bloqué la copie."
+    "briefFailed": "La copie a échoué. Réessayez."
   },
   "About": {
     "title": "J'écris encore les parties difficiles, et j'organise l'équipe pour que les décisions ne m'attendent pas.",
-    "lede": "Je livre du logiciel depuis 2018 : dans une startup à ses débuts, une agence de sous-traitance, un éditeur de produit, chez Zalo, puis dans une entreprise en plein changement de CTO. En mars 2026, Zalo m'a réembauché comme Lead, et la même année j'ai cofondé une startup. Chaque étape a changé ma façon de travailler. Deux habitudes sont restées : livrer par petites étapes, chacune réversible, et faire confiance à l'équipe par défaut.",
+    "lede": "Je livre du logiciel depuis 2018 : startups, agence de sous-traitance, éditeur de produit, big tech, et une entreprise en plein changement de CTO. Je suis Lead chez Zalo PC, responsable de la sync, de la sauvegarde et du stockage d'un client desktop à plus de 18 millions de MAU, et cofondateur de BonBon Mobility. Chaque étape a changé ma façon de travailler. Deux habitudes sont restées : livrer les changements risqués par petites étapes réversibles, et faire confiance à l'équipe par défaut.",
     "arc": {
       "label": "Parcours depuis 2018",
       "early": "Startup, agence",
@@ -359,9 +358,9 @@
           "dates": "2020–2024",
           "where": "PrimeData",
           "env": "Startup produit B2B",
-          "body": "Près de quatre ans sur un seul produit, CDxP, une plateforme de données clients. J'ai dirigé son équipe front-end de quatre personnes, gardé le SDK de tracking sous <b>200 KB</b> et construit mes premiers feature flags runtime.",
+          "body": "J'ai construit le front-end de CDxP à partir de zéro, mis le premier client en production au bout de trois mois, puis dirigé l'équipe front-end de quatre personnes à partir de mars 2022. CDxP réunit les données clients de systèmes séparés en un seul profil par personne, pour plus de 10 entreprises, dont Canifa, Dien May Cho Lon et 30Shine. J'ai travaillé sur toute la chaîne : des SDK qui captent environ <b>100 000 événements par jour</b>, le profil client à 360 degrés, les segments, et un campaign builder qui agit sur ces segments.",
           "shift": "Rester sur un produit, c'est vivre avec ses propres décisions. Feature flags, budgets de taille et tests avant chaque release sont devenus des réflexes.",
-          "measure": "équipe front-end de 4"
+          "measure": "10+ entreprises clientes"
         },
         "scale": {
           "dates": "2024–2025",
@@ -383,7 +382,7 @@
           "dates": "2026–aujourd'hui",
           "where": "Zalo PC, BonBon Mobility, LogiUP",
           "env": "Big tech, ma startup, SaaS B2B",
-          "body": "Zalo m'a réembauché comme Lead en mars 2026 : je dirige la messagerie multi-appareils et le stockage côté client, dont la sauvegarde des messages sur PC avec restauration sur mobile. En dehors de Zalo, j'ai cofondé BonBon Mobility, lauréat de Wash3000 de Tasco Foundry parmi environ 100 candidatures, avec une levée pre-seed de <b>500 k$</b> menée par Tasco. Chez LogiUP, un SaaS logistique multi-tenant, je suis Tech Lead et architecte système d'une équipe de quatre.",
+          "body": "Zalo m'a réembauché comme Lead en mars 2026. Je suis responsable de la sync, de la sauvegarde et du stockage du client desktop, et depuis novembre 2026 je dirige aussi l'équipe Core, deux personnes. Avec les équipes Mobile et Server, nous avons fait passer le taux de réussite de sync v2 sur PC de 43,7 % à <b>73,1 %</b> entre août et décembre 2026. En dehors de Zalo, j'ai cofondé BonBon Mobility, lauréat de Wash3000 de Tasco Foundry parmi environ 100 candidatures, avec une levée pre-seed de <b>500 k$</b> menée par Tasco. Chez LogiUP, un SaaS logistique multi-tenant, je suis Tech Lead et architecte système d'une équipe de quatre.",
           "shift": "Dans ce rôle, mon travail consiste surtout à décider : comment découper l'architecture, ce qui part désactivé par défaut, ce qu'acceptera la revue de sécurité d'un partenaire.",
           "measure": "pre-seed de 500 000 $"
         }
@@ -499,12 +498,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "À propos de moi"
-    },
-    "apps": {
-      "heading": "Applications"
-    },
     "gallery": {
       "title": "Photos et certificats",
       "sub": "Prix, certificats et quelques moments de travail. Chaque image ouvre l'original ou la source qui la confirme.",
@@ -559,14 +552,6 @@
       "empty": "Aucune note pour l'instant — la première arrive bientôt.",
       "backToNotes": "Retour aux notes",
       "onThisPage": "Sur cette page",
-      "readerTools": {
-        "label": "Outils de lecture",
-        "scrollTop": "Remonter en haut",
-        "scrollBottom": "Aller en bas",
-        "font": "Changer la police de lecture",
-        "background": "Changer le fond de lecture",
-        "language": "Changer de langue"
-      },
       "faqHeading": "Questions fréquentes",
       "nextUp": "Note suivante",
       "previously": "Note précédente",
@@ -601,7 +586,6 @@
         "share": "Partager",
         "copyLink": "Copier le lien",
         "copied": "Copié !",
-        "close": "Fermer",
         "reactions": {
           "like": "J'aime",
           "love": "Adoré",
@@ -649,14 +633,6 @@
       "readingTime": "{minutes} min de lecture",
       "articleCount": "{count, plural, one {# article} other {# articles}}",
       "onThisPage": "Sur cette page",
-      "readerTools": {
-        "label": "Outils de lecture",
-        "scrollTop": "Remonter en haut",
-        "scrollBottom": "Aller en bas",
-        "font": "Changer la police de lecture",
-        "background": "Changer le fond de lecture",
-        "language": "Changer de langue"
-      },
       "partOf": "Partie {part} sur {total}",
       "nextUp": "À suivre",
       "previously": "Précédemment",
@@ -681,8 +657,7 @@
           "love": "Adoré",
           "insightful": "Pertinent",
           "clap": "Bravo"
-        },
-        "close": "Fermer"
+        }
       }
     }
   },
@@ -691,7 +666,8 @@
     "heading": "À propos de l'auteur",
     "cvLink": "Voir mon parcours et mon CV",
     "followBlog": "Suivre les nouveaux articles :",
-    "followNotes": "Suivre les nouvelles notes :"
+    "followNotes": "Suivre les nouvelles notes :",
+    "updated": "mis à jour le {date}"
   },
   "ArticleRelated": {
     "mentionsHeading": "Articles qui citent celui-ci",

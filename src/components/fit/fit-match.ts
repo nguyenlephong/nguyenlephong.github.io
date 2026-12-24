@@ -21,8 +21,8 @@ export interface FitTerm {
 export const FIT_TERMS: FitTerm[] = [
   // Leading people and delivery
   { id: 'leadership', label: 'Team leadership', phrases: ['tech lead', 'team lead', 'technical lead', 'lead engineer', 'leadership', 'lead a team', 'leading a team', 'lead the team', 'people management', 'engineering manager', 'manage a team', 'managing a team', 'head of engineering', 'truong nhom', 'quan ly team', 'quan ly doi', 'quan ly nhom', 'dan dat', 'lanh dao'], refs: ['xp:ndsvn:scope', 'xp:zaloLead:scope', 'xp:primedata:4', 'case:logiup:ctx'] },
-  { id: 'hiring', label: 'Hiring and interviews', phrases: ['hiring', 'recruiting', 'recruitment', 'interview', 'tuyen dung', 'phong van'], refs: ['xp:ndsvn:0'] },
-  { id: 'mentoring', label: 'Mentoring and growing engineers', phrases: ['mentor', 'mentoring', 'coaching', 'coach', 'career growth', 'grow engineers', 'competency', 'kem cap', 'dao tao', 'huong dan'], refs: ['xp:ndsvn:0', 'pm:Vietnam Australia Center', 'xp:zaloSenior:0'] },
+  { id: 'hiring', label: 'Hiring and interviews', phrases: ['hiring', 'recruiting', 'recruitment', 'interview', 'interviews', 'interviewing', 'tuyen dung', 'phong van'], refs: ['xp:ndsvn:0'] },
+  { id: 'mentoring', label: 'Mentoring and growing engineers', phrases: ['mentor', 'mentoring', 'coaching', 'coach', 'grow engineers', 'competency', 'kem cap', 'dao tao', 'huong dan'], refs: ['xp:ndsvn:0', 'pm:Vietnam Australia Center', 'xp:zaloSenior:0'] },
   { id: 'process', label: 'Engineering process', phrases: ['agile', 'scrum', 'kanban', 'engineering process', 'development process', 'release management', 'rfc', 'runbook', 'playbook', 'sdlc', 'quy trinh'], refs: ['xp:ndsvn:0'] },
   { id: 'crossTeam', label: 'Working across teams', phrases: ['cross functional', 'cross team', 'stakeholder', 'stakeholders', 'collaborate with product', 'work closely with', 'phoi hop', 'lam viec voi cac team', 'lam viec voi nhieu team'], refs: ['xp:zaloLead:0', 'case:bonbon:ctx'] },
   { id: 'ownership', label: 'Ownership end to end', phrases: ['ownership', 'end to end', 'end-to-end', 'take ownership', 'own the', 'chiu trach nhiem', 'lam chu'], refs: ['xp:zaloLead:scope', 'xp:ndsvn:4', 'case:logiup:ctx'] },
@@ -121,6 +121,38 @@ function normalizeText(text: string): string {
     .replace(/\s+/g, ' ')
 }
 
+// Wording nearly every job ad has, in which a skill's name means something else. Removed before matching,
+// so nobody reads "React" out of "react quickly" or "Hiring" out of the ad's own interview steps.
+const NOT_SKILLS = new RegExp(
+  `(?<![a-z0-9])(?:${[
+    'react (?:quickly|fast|calmly|well|to (?:changes?|changing|new|feedback|incidents?|issues|customers?|users?|market))',
+    'express (?:yourself|themselves|your|their|an?|ideas?|thoughts|opinions?|interest|complex|clearly|written)',
+    '(?:the )?rest of|take a rest',
+    '(?:in |start |this |next )?spring (?:19|20)\\d\\d',
+    'swift (?:delivery|decisions?|actions?|response|resolution)',
+    '(?:gender|sexual|racial|cultural|brand) identity',
+    'performance (?:review|reviews|bonus|bonuses|appraisal|based|related|management)',
+    '(?:social|job|financial) security',
+    'bank (?:holidays?|transfer)|your bank account',
+    'at the helm',
+    'scale (?:the|our|your|their) (?:business|company|team|organi[sz]ation)',
+    '(?:paid|free|on the job|onboarding) training',
+    'mobile (?:phone|allowance)',
+    'time zones?',
+    'container of',
+    'we (?:design|improve|build|run|keep) our interview process|(?<!(?:lead|leading|run|running|own|owning|design|improve|build|shape) (?:the |our |an? )?)interview (?:process|steps?|stages?|rounds?)|our (?:hiring|recruitment|recruiting) (?:process|team)',
+    '(?:first|second|final|phone|online|onsite) interview',
+    'interviews? (?:is|are|will|takes?)|(?<!(?:(?:run|runn|conduct|lead|own|support)(?:ing)?|part in|participat(?:e|ing) in|help(?:ing)?(?: with)?) (?:[a-z]+ ){0,2})interviews? (?:via|on|at)',
+    '(?:quy trinh|dia diem|lich|vong|hinh thuc|thoi gian|buoi) phong van',
+    'phong van (?:online|truc tiep|vong|tai)',
+    '(?:duoc|chuong trinh|co) (?:dao tao|huong dan)(?: va huong dan)?(?! (?:(?:cho|cac|ban) )*(?:junior|fresher|intern|thanh vien|team|dev))',
+    '(?:qua|tai khoan) ngan hang',
+    '(?:thuong|danh gia) hieu (?:suat|nang)',
+    '(?:moi truong|cong viec|thu nhap|luong) (?:lam viec )?on dinh',
+  ].join('|')})(?![a-z0-9])`,
+  'g',
+)
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, String.raw`\$&`)
 
 // A phrase counts only as a whole word: "ts" must not fire inside "results", "js" not inside "node.js".
@@ -137,7 +169,7 @@ const firstIndex = (text: string, term: FitTerm): number => {
 }
 
 export function matchJob(description: string): FitResult {
-  const text = ` ${normalizeText(description)} `
+  const text = ` ${normalizeText(description)} `.replace(NOT_SKILLS, ' , ')
   const hits = FIT_TERMS.map((term) => ({ term, at: firstIndex(text, term) }))
     .filter((hit) => hit.at >= 0)
     .sort((a, b) => a.at - b.at)

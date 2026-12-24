@@ -3,6 +3,7 @@ import { SITE_URL } from "@/app/seo.config";
 import PostHogBootstrap from "@/components/analytics/PostHogBootstrap";
 import NotFoundRecovery from "@/components/not-found/NotFoundRecovery";
 import ThemeScript from "@/components/theme/ThemeScript";
+import { READER_LOCALE_JS } from "@/i18n/reader-locale";
 import { globalSearchConfig } from "@/lib/content/global-search.server";
 
 export const metadata: Metadata = {
@@ -12,6 +13,11 @@ export const metadata: Metadata = {
     "The requested page is not available. Continue to Nguyen Le Phong's profile, résumé, writing or notes."
 };
 
+// Addresses that can be repaired are retried before the app starts:
+// - //vi/blog (a base URL glued to a path) reads as another host, so the app's own history call would throw;
+// - /blog or /about, typed without a language, opens in the reader's language (/notes is another site on this host).
+const REPAIR_ADDRESS = `(function(p){var q=p.replace(/\\/+/g,"/");if(/^\\/(about|apps|blog|gallery|guess|paths|sitemap|studio)(\\/|$)/.test(q))q="/"+${READER_LOCALE_JS}+q;if(q!==p)location.replace(q+location.search+location.hash)})(location.pathname)`;
+
 export default function GlobalNotFound() {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -19,6 +25,7 @@ export default function GlobalNotFound() {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: REPAIR_ADDRESS }} />
         {/* Same pre-paint script as the site, so a stored Light/Dark choice applies here too. */}
         <ThemeScript />
         <link rel="preconnect" href="https://us.i.posthog.com" crossOrigin="" />

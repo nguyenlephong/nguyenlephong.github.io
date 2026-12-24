@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Blog — shared tokens
+   ========================================================================== */
+.blog-home,
+.blog-category,
+.blog-article,
+.content-hub {
+  --blog-accent: var(--accent);
+  --blog-accent-soft: color-mix(in oklab, var(--blog-accent) 14%, transparent);
+  --blog-accent-line: color-mix(in oklab, var(--blog-accent) 32%, transparent);
+  --blog-accent-ink: color-mix(in oklab, var(--blog-accent) 55%, var(--fg));
+  color: var(--fg);
+}
+
+/* accent families. The bright accent is for bars, dots and fills only; text
+   and focus rings use --blog-accent-ink, the accent pulled toward --fg, which
+   stays at 4.5:1 or more on every light and dark reader background. */
+.blog-home,
+.blog-cat-card--ocean,
+.blog-card--ocean,
+.blog-category--ocean,
+.blog-article--ocean {
+  --blog-accent: #0ea5a4;
+}
+.blog-cat-card--gold,
+.blog-card--gold,
+.blog-category--gold,
+.blog-article--gold {
+  --blog-accent: #d08700;
+}
+.blog-cat-card--violet,
+.blog-card--violet,
+.blog-category--violet,
+.blog-article--violet {
+  --blog-accent: #7c5cff;
+}
+.blog-cat-card--light,
+.blog-card--light,
+.blog-category--light,
+.blog-article--light {
+  --blog-accent: #2563eb;
+}
+.blog-cat-card--dark,
+.blog-card--dark,
+.blog-category--dark,
+.blog-article--dark {
+  --blog-accent: #64748b;
+}
+
+.blog-cat-card,
+.blog-card,
+.blog-category,
+.blog-article,
+.blog-explorer,
+.blog-command__option {
+  --blog-accent-soft: color-mix(in oklab, var(--blog-accent) 14%, transparent);
+  --blog-accent-line: color-mix(in oklab, var(--blog-accent) 32%, transparent);
+  /* Re-derived wherever --blog-accent changes; a custom property resolves var() where it is declared. */
+  --blog-accent-ink: color-mix(in oklab, var(--blog-accent) 55%, var(--fg));
+}
+
+/* ==========================================================================
+   Shared bits
+   ========================================================================== */
+.blog-back {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  text-decoration: none;
+  display: inline-block;
+}
+.blog-back:hover {
+  color: var(--blog-accent-ink);
+}
+
+/* A locale URL without an authored body stays useful without duplicating the article. */
+.blog-locale-fallback {
+  width: min(100% - 2rem, 46rem);
+  margin: clamp(4rem, 12vh, 8rem) auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.blog-locale-fallback__eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--blog-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.blog-locale-fallback__title {
+  margin: 0;
+  color: var(--fg);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.12;
+}
+.blog-locale-fallback__description {
+  max-width: 60ch;
+  margin: 1rem 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+.blog-locale-fallback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-locale-fallback__link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--blog-accent) 38%, var(--border));
+  border-radius: 999px;
+  color: var(--blog-accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.blog-locale-fallback__link:hover {
+  background: color-mix(in srgb, var(--blog-accent) 9%, transparent);
+}
+.blog-locale-fallback__link:focus-visible {
+  outline: 2px solid var(--blog-accent-ink);
+  outline-offset: 3px;
+}
+.blog-locale-fallback__starters {
+  margin: 2rem 0 0;
+  font-size: var(--text-lg);
+}
+.blog-locale-fallback__starters + ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-locale-fallback__starters + ul a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--blog-accent-ink);
+  font-weight: 600;
+}
+.blog-locale-fallback__starters + ul span {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}

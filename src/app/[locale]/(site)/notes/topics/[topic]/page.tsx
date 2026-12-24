@@ -4,7 +4,7 @@ import NotesTopicCollectionPage, {
   notesTopicMetadata,
 } from '@/components/notes/NotesTopicCollectionPage'
 import '../../notes.css'
-import '../../../blog/blog.css'
+import '../../../blog/archive.css'
 
 type Props = { params: Promise<{ locale: string; topic: string }> }
 

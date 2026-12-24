@@ -7,7 +7,9 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
+import { isPlainClick, siteLink } from '@/components/navigation/plain-link'
+import { routing } from '@/i18n/routing'
 
 type ProgressPhase = 'idle' | 'loading' | 'finishing'
 
@@ -30,40 +32,19 @@ function clearTimer(timer: { current: number | null }) {
   }
 }
 
-function isPlainLeftClick(event: MouseEvent): boolean {
-  return (
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.altKey &&
-    !event.ctrlKey &&
-    !event.shiftKey
-  )
+// Only a new pathname finishes the bar, so nothing else may start it.
+function linkToOtherPage(target: EventTarget | null): HTMLAnchorElement | null {
+  const link = siteLink(target)
+  return link && link.pathname !== window.location.pathname ? link : null
 }
 
-function findNavigableLink(target: EventTarget | null): HTMLAnchorElement | null {
-  if (!(target instanceof Element)) return null
-
-  const anchor = target.closest('a[href]')
-  if (!(anchor instanceof HTMLAnchorElement)) return null
-  if (anchor.target && anchor.target !== '_self') return null
-  if (anchor.hasAttribute('download')) return null
-
-  const rawHref = anchor.getAttribute('href')
-  if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
-    return null
-  }
-
-  const url = new URL(anchor.href, window.location.href)
-  if (url.origin !== window.location.origin) return null
-
-  // Only a new pathname finishes the bar, so nothing else may start it.
-  if (url.pathname === window.location.pathname) return null
-
-  return anchor
-}
+// Pages of this site. Files (/x.pdf, feed.xml), other sites on the host and Studio, which starts from a clean
+// document on purpose, keep their normal load.
+const SITE_PAGE = new RegExp(`^/(${routing.locales.join('|')})(?!/studio(/|$))(/[^.]*)?$`)
 
 export default function RouteProgressBar() {
   const pathname = usePathname()
+  const router = useRouter()
   const [phase, setPhase] = useState<ProgressPhase>('idle')
   const [progress, setProgress] = useState(0)
   const isFirstPath = useRef(true)
@@ -121,8 +102,8 @@ export default function RouteProgressBar() {
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || !isPlainLeftClick(event)) return
-      if (findNavigableLink(event.target)) start()
+      if (event.defaultPrevented || !isPlainClick(event)) return
+      if (linkToOtherPage(event.target)) start()
     }
 
     // Back from an in-page anchor keeps the pathname.
@@ -130,12 +111,24 @@ export default function RouteProgressBar() {
       if (window.location.pathname !== lastPath.current) start()
     }
 
+    // Links written as plain HTML (article text, lists, the site index) move within the app like every other link.
+    // On window, so React links and the click trackers on document have had their turn.
+    const handlePlainLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || !isPlainClick(event)) return
+      const link = linkToOtherPage(event.target)
+      if (!link || !SITE_PAGE.test(link.pathname)) return
+      event.preventDefault()
+      router.push(link.pathname + link.search + link.hash)
+    }
+
     document.addEventListener('click', handleClick, true)
+    window.addEventListener('click', handlePlainLink)
     window.addEventListener('popstate', handlePopState)
     window.addEventListener('pageshow', finish)
 
     return () => {
       document.removeEventListener('click', handleClick, true)
+      window.removeEventListener('click', handlePlainLink)
       window.removeEventListener('popstate', handlePopState)
       window.removeEventListener('pageshow', finish)
       clearTimer(finishTimer)
@@ -144,7 +137,7 @@ export default function RouteProgressBar() {
       clearTimer(failsafeTimer)
       clearAdvanceTimers()
     }
-  }, [clearAdvanceTimers, finish, start])
+  }, [clearAdvanceTimers, finish, router, start])
 
   useEffect(() => {
     lastPath.current = pathname

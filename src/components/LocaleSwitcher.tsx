@@ -84,7 +84,9 @@ export default function LocaleSwitcher({
     const href = target === pathname ? `${target}${window.location.search}${hash}` : target
     setFocusDue(true)
     startTransition(() => {
-      router.replace(href, { locale: nextLocale, scroll: !reading })
+      // An article without this language sends the reader elsewhere: keep it one Back away.
+      if (target === pathname) router.replace(href, { locale: nextLocale, scroll: !reading })
+      else router.push(href, { locale: nextLocale })
     })
   }
 
@@ -107,7 +109,6 @@ export default function LocaleSwitcher({
         ref={triggerRef}
         type="button"
         className="locale-menu-trigger"
-        aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t('language')}
         title={t('language')}
@@ -118,21 +119,17 @@ export default function LocaleSwitcher({
         <LuChevronDown size={14} className="locale-caret" aria-hidden="true" />
       </button>
 
-      <ul
-        className="locale-menu-list"
-        role="listbox"
-        aria-label={t('language')}
-        tabIndex={-1}
-      >
+      {/* Plain buttons, not a listbox: Tab moves between them, so no arrow keys are promised. */}
+      <ul className="locale-menu-list" aria-label={t('language')}>
         {routing.locales.map((loc) => {
           const isActive = loc === currentLocale
           const meta = LOCALE_LABELS[loc]
           return (
-            <li key={loc} role="none">
+            <li key={loc}>
               <button
                 type="button"
-                role="option"
-                aria-selected={isActive}
+                lang={loc}
+                aria-current={isActive ? 'true' : undefined}
                 className={`locale-menu-item${isActive ? ' is-active' : ''}`}
                 onClick={() => selectLocale(loc)}
               >

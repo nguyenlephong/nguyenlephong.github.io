@@ -15,6 +15,46 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-25',
+    title: 'Mở bài nhanh hơn, tìm kiếm hiểu tiếng Việt và xem ảnh dễ hơn trên điện thoại',
+    pulls: [145, 145],
+    changes: {
+      feature: [
+        'Link trong bài, trong danh sách và ở trang chủ mở ngay, không còn tải lại cả trang.',
+        'Tìm bằng từ tiếng Việt như "bảo mật", "kiệt sức", "triển khai" cũng ra bài gắn thẻ tiếng Anh, và có ghi vì sao bài đó khớp.',
+        'Trang Ảnh: vuốt để chuyển ảnh, nút Back đóng ảnh đang xem, bộ lọc còn nguyên khi tải lại hoặc gửi link.',
+        'Bài viết ghi ngày cập nhật.',
+        'Link RSS có ở mọi bài, mỗi mục trong RSS có ảnh.',
+        'Bảng rộng trên điện thoại mờ dần ở mép để biết còn cột phía sau.',
+        'Điện thoại xoay ngang thì bài viết dùng trọn màn hình.',
+        'Vào trang gốc sẽ mở đúng ngôn ngữ đã chọn lần trước. App cài về máy cũng vậy.',
+        'Cuối bài chỉ gợi ý những bài chưa được nhắc trong bài đó.',
+        'Trang blog bằng tiếng Pháp, Nhật, Hàn, Trung có sáu bài nên đọc trước.',
+        'Bản đồ hệ thống trong Studio đọc được và kéo được trên điện thoại.',
+      ],
+      content: [
+        'CV tiếng Pháp, Nhật, Hàn, Trung khớp số liệu với bản tiếng Anh và tiếng Việt.',
+        'Viết lại câu chữ ở trang trống, trang mất mạng và trang 404 để biết bước tiếp theo.',
+      ],
+      fix: [
+        'Gõ /blog hoặc /about thiếu ngôn ngữ, hoặc địa chỉ có hai dấu gạch chéo, không còn báo lỗi.',
+        'Trang không còn trắng khi trình dịch của trình duyệt đổi chữ trên trang.',
+        'Mở một bài ở hai tab không còn đếm hai lượt thả tim.',
+        'Màu, font và nền đọc chọn ở tab này áp dụng luôn cho các tab khác.',
+        'Mạng chậm không còn bị báo nhầm là mất mạng.',
+        'Menu điện thoại đóng lại khi quay về trang, và cuộn được tới cuối trên màn hình nhỏ.',
+        'Phần so mô tả công việc không còn nhận nhầm từ thường ngày thành kỹ năng.',
+        'Code đủ rõ trên cả bảy nền đọc.',
+        'Trang Ảnh trả lại bộ nhớ khi rời đi.',
+        'Dùng bàn phím không còn mất chỗ sau khi lọc, chuyển trang hoặc bấm link tới một mục.',
+      ],
+      base: [
+        'Trang danh sách và trang bài nhẹ hơn khoảng 3,4 KB CSS mỗi trang.',
+        'Mọi ghi chép đều bắt buộc có tên tác giả.',
+      ],
+    },
+  },
+  {
     date: '2026-12-24',
     title: 'Đoán số, lộ trình đọc và ảnh chia sẻ riêng cho từng trang',
     pulls: [128, 144],

@@ -591,10 +591,40 @@ html[data-reading-background='night'] {
   color: var(--fg-muted);
 }
 
-/* More columns scroll sideways on phones; the 460px base left them one word wide.
+/* A phone on its side: the bar would cover a fifth of the text, so it scrolls away. */
+@media (max-height: 32rem) {
+  html:has(.blog-article) {
+    scroll-padding-top: 0;
+    /* The menu hangs from the bar, so the bar comes back while it is open. */
+    .app-nav:not(:has([aria-expanded='true'])) {
+      position: absolute;
+    }
+  }
+}
+
+/* Two columns fit a phone and wrap; more columns scroll sideways.
    Lives here because only article pages have tables. */
-.blog-content table:has(th:nth-child(3)) {
+.blog-content table:has(tr > :nth-child(3)) {
   min-width: 640px;
+}
+.blog-content table:has(tr > :nth-child(3)) th {
+  white-space: nowrap;
+}
+/* The right edge fades while columns are hidden past it, and clears at the last one.
+   Off on focus: the mask would cut the focus ring. */
+@supports (animation-timeline: scroll()) {
+  .blog-table-wrap:not(:focus-visible) {
+    animation: table-more linear both;
+    /* A cue, not motion: the reduced-motion reset would jump it to the end. */
+    animation-duration: auto !important;
+    animation-timeline: scroll(self x);
+    mask: linear-gradient(to left, #0003, #000 4rem) 0 / calc(100% + 4rem) no-repeat;
+  }
+}
+@keyframes table-more {
+  from {
+    mask-size: 100%;
+  }
 }
 
 /* On paper: the article alone, black on white whatever the theme, with nothing cut off or on top of it. */

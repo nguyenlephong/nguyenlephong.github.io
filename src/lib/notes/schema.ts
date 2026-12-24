@@ -71,6 +71,8 @@ export const noteMetaSchema = z.object({
 }).strict()
 
 const indexedNoteMeta = noteMetaSchema.extend({
+  /** Every note names its author; the body must repeat the same one. */
+  author: z.string().trim().min(1),
   baseLocale: contentLocale,
   locales: z
     .array(contentLocale)

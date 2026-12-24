@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { LuSun, LuMoon, LuMonitor } from 'react-icons/lu'
 import { useTranslations } from 'next-intl'
 import { track } from '@/lib/analytics'
@@ -12,26 +12,58 @@ import {
   type ThemeSetting,
 } from './theme-preference'
 
-function applyTheme(setting: ThemeSetting): void {
+/** The choice of this page while storage is blocked or full. */
+let unsaved: ThemeSetting | null = null
+
+function showTheme(setting: ThemeSetting): boolean {
   const prefersDark = window.matchMedia(THEME_MEDIA_QUERY).matches
-  const resolved = resolveTheme(setting, prefersDark)
-  document.documentElement.setAttribute('data-theme', resolved)
+  document.documentElement.setAttribute('data-theme', resolveTheme(setting, prefersDark))
+  return prefersDark
+}
+
+function applyTheme(setting: ThemeSetting): void {
+  const prefersDark = showTheme(setting)
   try {
     localStorage.setItem(
       THEME_STORAGE_KEY,
       serializeThemePreference(setting, prefersDark),
     )
+    unsaved = null
   } catch {
-    // storage is blocked or full: the choice lasts for this page
+    unsaved = setting
   }
 }
 
-function readStoredSetting(): ThemeSetting {
+function currentSetting(): ThemeSetting {
+  if (unsaved) return unsaved
   try {
     return parseThemeSetting(localStorage.getItem(THEME_STORAGE_KEY))
   } catch {
     return 'system'
   }
+}
+
+// The header mounts two toggles, desktop and phone menu: a choice in one redraws the other.
+const toggles = new Set<() => void>()
+const settingBeforeHydration = () => null
+
+function subscribe(onChange: () => void): () => void {
+  // A choice made in another tab. /admin has no ThemeSync, so the page itself is updated here too.
+  const onStorage = (): void => {
+    showTheme(currentSetting())
+    onChange()
+  }
+  toggles.add(onChange)
+  window.addEventListener('storage', onStorage)
+  return () => {
+    toggles.delete(onChange)
+    window.removeEventListener('storage', onStorage)
+  }
+}
+
+function choose(next: ThemeSetting): void {
+  applyTheme(next)
+  toggles.forEach((onChange) => onChange())
 }
 
 const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
@@ -50,42 +82,23 @@ export default function ThemeToggle() {
 }
 
 export function ThemeToggleControl({ labels }: { labels: ThemeToggleLabels }) {
-  const [mounted, setMounted] = useState(false)
-  const [setting, setSetting] = useState<ThemeSetting>('system')
-
-  useEffect(() => {
-    let cancelled = false
-    const frame = window.requestAnimationFrame(() => {
-      if (cancelled) return
-      setMounted(true)
-      setSetting(readStoredSetting())
-    })
-    return () => {
-      cancelled = true
-      window.cancelAnimationFrame(frame)
-    }
-  }, [])
+  const setting = useSyncExternalStore(subscribe, currentSetting, settingBeforeHydration)
 
   useEffect(() => {
     if (setting !== 'system') return
     const mq = window.matchMedia(THEME_MEDIA_QUERY)
-    const handler = () => {
-      // The header mounts two toggles; the other one may have stored a choice since.
-      const stored = readStoredSetting()
-      if (stored === 'system') applyTheme('system')
-      else setSetting(stored)
-    }
+    // Another tab may have stored a choice since: then this page and its toggles take that one.
+    const handler = () => choose(currentSetting())
     mq.addEventListener('change', handler)
     return () => mq.removeEventListener('change', handler)
   }, [setting])
 
   const handleChange = (next: ThemeSetting): void => {
-    setSetting(next)
-    applyTheme(next)
+    choose(next)
     track('cv_theme_toggle', { from: setting, to: next })
   }
 
-  if (!mounted) {
+  if (!setting) {
     return <div className="theme-toggle" aria-hidden="true" />
   }
 

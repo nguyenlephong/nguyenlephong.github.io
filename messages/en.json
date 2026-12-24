@@ -4,12 +4,10 @@
     "about": "About",
     "experience": "Experience",
     "projects": "Projects",
-    "contact": "Contact",
     "gallery": "Gallery",
     "apps": "Apps",
     "blog": "Blog",
     "notes": "Notes",
-    "studio": "Studio",
     "resume": "Résumé",
     "mainNav": "Main navigation",
     "menuOpen": "Open menu",
@@ -362,7 +360,7 @@
     "fitCheck": "Check the fit with your role",
     "copyBrief": "Copy a brief to forward",
     "briefCopied": "Brief copied",
-    "briefFailed": "Your browser blocked copying."
+    "briefFailed": "Couldn't copy it. Try again."
   },
   "SEO": {
     "home": {
@@ -412,17 +410,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "About me"
-    },
-    "apps": {
-      "heading": "Apps"
-    },
-    "studio": {
-      "eyebrow": "Engineering workbench",
-      "title": "Studio",
-      "intro": "A public workspace for the notes, checklists, and visual flows I use to review architecture, prepare releases, set up tools, and work with AI responsibly."
-    },
     "gallery": {
       "title": "Photos and certificates",
       "sub": "Awards, certificates and a few moments from work. Each one opens the original image or the source that confirms it.",
@@ -484,18 +471,11 @@
       },
       "startLine": {
         "heading": "One line to start",
-        "next": "Another line"
+        "next": "Another line",
+        "nextFailed": "Couldn't load it, try again"
       },
       "backToNotes": "Back to notes",
       "onThisPage": "On this page",
-      "readerTools": {
-        "label": "Reader tools",
-        "scrollTop": "Scroll to top",
-        "scrollBottom": "Scroll to bottom",
-        "font": "Change reading font",
-        "background": "Change reading background",
-        "language": "Change language"
-      },
       "faqHeading": "Frequently asked questions",
       "nextUp": "Next note",
       "previously": "Previous note",
@@ -540,7 +520,6 @@
         "share": "Share",
         "copyLink": "Copy link",
         "copied": "Copied!",
-        "close": "Close",
         "reactions": {
           "like": "Like",
           "love": "Love",
@@ -563,7 +542,7 @@
         "popularTags": "Popular tags",
         "clear": "Clear filters",
         "results": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
-        "noResults": "No articles match your search.",
+        "noResults": "No articles match. Try a shorter word, or clear a filter.",
         "searchUnavailable": "Search is temporarily unavailable. You can continue browsing the pages below.",
         "searching": "Searching…",
         "pagination": {
@@ -588,20 +567,12 @@
       "readingTime": "{minutes} min read",
       "articleCount": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
       "onThisPage": "On this page",
-      "readerTools": {
-        "label": "Reader tools",
-        "scrollTop": "Scroll to top",
-        "scrollBottom": "Scroll to bottom",
-        "font": "Change reading font",
-        "background": "Change reading background",
-        "language": "Change language"
-      },
       "partOf": "Part {part} of {total}",
       "nextUp": "Next up",
       "previously": "Previously",
       "mentionsHeading": "Where else this comes up",
       "relatedHeading": "Related reading",
-      "relatedIntro": "A few nearby pieces to keep following the same thread with more context.",
+      "relatedIntro": "A few pieces close to this topic.",
       "faqHeading": "Frequently asked questions",
       "seriesNames": {
         "foundations": "Foundations of Software Architecture",
@@ -620,8 +591,7 @@
           "love": "Love",
           "insightful": "Insightful",
           "clap": "Celebrate"
-        },
-        "close": "Close"
+        }
       }
     }
   },
@@ -753,7 +723,8 @@
     "heading": "About the author",
     "cvLink": "See my work and résumé",
     "followBlog": "Follow new posts:",
-    "followNotes": "Follow new notes:"
+    "followNotes": "Follow new notes:",
+    "updated": "updated {date}"
   },
   "ArticleRelated": {
     "mentionsHeading": "Where else this comes up",

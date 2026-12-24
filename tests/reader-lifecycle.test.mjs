@@ -22,7 +22,7 @@ test("a touch scroll, which ends in pointercancel, does not block the quote bar"
 });
 
 test("phone styles hide pager names and the result count from the eye only", () => {
-  const css = read("src/app/[locale]/(site)/blog/blog.css");
+  const css = read("src/app/[locale]/(site)/blog/archive.css");
   assert.doesNotMatch(css, /\.blog-pager__edge-text \{\s*display: none/);
   assert.doesNotMatch(css, /\.blog-command__count \{\s*display: none/);
 });

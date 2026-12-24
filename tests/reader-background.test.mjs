@@ -66,12 +66,11 @@ test("reader background inherits active theme until the reader chooses a materia
   assert.doesNotMatch(script, /value = allowed\.indexOf\(stored\) >= 0 \? stored : 'plain'/);
 });
 
-test("reader background labels exist for blog and notes in every locale", () => {
+test("reader background labels exist in every locale", () => {
   for (const locale of ["en", "vi", "fr", "ja", "ko", "zh"]) {
     const messages = JSON.parse(read(`messages/${locale}.json`));
 
     assert.equal(typeof messages.Nav.background.label, "string");
-    assert.equal(typeof messages.Pages.blog.readerTools.background, "string");
-    assert.equal(typeof messages.Pages.notes.readerTools.background, "string");
+    assert.equal(typeof messages.ReaderTools.background, "string");
   }
 });

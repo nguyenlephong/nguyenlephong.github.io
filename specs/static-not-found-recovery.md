@@ -24,7 +24,8 @@ behavior are verified by this change.
   selects the copy and updates the document language and title. A missing blog
   or notes URL keeps that surface as the primary recovery link.
 - Unsupported or absent locale segments fall back to English. The page never
-  redirects and never reconstructs an unknown content URL.
+  guesses a content URL. It only repairs the address itself: doubled or trailing
+  slashes and a missing language.
 - When the last part of the address looks like an article slug, the page loads
   the existing search indexes and lists up to three articles whose slugs come
   closest. The comparison runs in the browser, only published articles can
@@ -93,3 +94,7 @@ behavior are verified by this change.
   prerender manifest.
 - **AC-404-008:** A mistyped, cut-off, or moved article address lists the real
   article first; the requested address never enters an analytics event.
+- **AC-404-009:** An address with doubled slashes (`//vi/blog`) retries with
+  single slashes instead of failing to load.
+- **AC-404-010:** A public section typed without a language (`/blog`, `/about`)
+  opens in the language chosen here before, else in English.

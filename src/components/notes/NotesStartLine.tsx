@@ -32,6 +32,8 @@ interface NotesStartLineProps {
   labels: {
     heading: string
     next: string
+    /** Replaces `next` after a failed load; pressing again retries. */
+    nextFailed: string
     /** The notes reading-time message with its {minutes} placeholder left in. */
     readingTime: string
   }
@@ -86,7 +88,7 @@ export default function NotesStartLine({ initial, archiveLocale, searchIndexUrl,
   const [line, setLine] = useState(initial)
   const [leaving, setLeaving] = useState(false)
   const [turns, setTurns] = useState(0)
-  const [unavailable, setUnavailable] = useState(false)
+  const [failed, setFailed] = useState(false)
   const deck = useRef<{ lines: StartLine[]; next: number } | null>(null)
   const busy = useRef(false)
 
@@ -142,18 +144,20 @@ export default function NotesStartLine({ initial, archiveLocale, searchIndexUrl,
     busy.current = true
     setTurns((n) => n + 1)
     try {
-      deck.current ??= { lines: playOrder(await loadDeck(archiveLocale, searchIndexUrl), initial.slug), next: 0 }
-      const { lines } = deck.current
-      if (lines.length < 2) {
-        setUnavailable(true)
-        return
+      if (!deck.current) {
+        const loaded = await loadDeck(archiveLocale, searchIndexUrl)
+        // Offline or a failed download: nothing is kept, so the next press loads again.
+        setFailed(loaded.length === 0)
+        if (loaded.length === 0) return
+        deck.current = { lines: playOrder(loaded, initial.slug), next: 0 }
       }
+      const { lines } = deck.current
       const next = lines[deck.current.next % lines.length]!
       deck.current.next += 1
       track('notes_start_line_shuffle', { content_surface: 'notes', content_slug: next.slug, source: 'click' })
       await swapTo(next, false)
     } catch {
-      setUnavailable(true)
+      setFailed(true)
     } finally {
       busy.current = false
     }
@@ -195,36 +199,34 @@ export default function NotesStartLine({ initial, archiveLocale, searchIndexUrl,
           </figcaption>
         </div>
       </figure>
-      {unavailable ? null : (
-        <button
-          type="button"
-          className="notes-line__next"
-          aria-controls="notes-line-figure"
-          onClick={() => {
-            void showAnother()
-          }}
+      <button
+        type="button"
+        className="notes-line__next"
+        aria-controls="notes-line-figure"
+        onClick={() => {
+          void showAnother()
+        }}
+      >
+        <svg
+          className="notes-line__turn"
+          style={{ transform: `rotate(${turns * -180}deg)` }}
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
         >
-          <svg
-            className="notes-line__turn"
-            style={{ transform: `rotate(${turns * -180}deg)` }}
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          {labels.next}
-        </button>
-      )}
+          <path
+            d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span aria-live="polite">{failed ? labels.nextFailed : labels.next}</span>
+      </button>
     </section>
   )
 }

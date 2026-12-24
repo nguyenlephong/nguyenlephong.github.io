@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
+  highlightParts,
+  highlightTerms,
   indexSearchFields,
+  postSearchFields,
   parseSearchQuery,
   scoreSearch,
 } from '../src/lib/content/search.ts'
@@ -143,4 +146,27 @@ test('long queries may miss one word in three, and full matches rank first', () 
 test('title openings and title phrases decide close ties', () => {
   assert.deepEqual(rank('rag'), ['rag-basics', 'rag-compare'])
   assert.deepEqual(rank('lam phat', 'vi').slice(0, 2), ['lam-phat-va-suc-mua', 'lam-chu'])
+})
+
+test('a Vietnamese reader finds posts filed under English words, an English reader is untouched', () => {
+  const post = { title: 'Shift-left là gì?', tags: ['Security', 'Career Growth'], slug: 'shift-left' }
+  const find = (query, locale) =>
+    scoreSearch(indexSearchFields(postSearchFields('Delivery', post, '', locale)), parseSearchQuery(query, locale)) > 0
+  assert.equal(find('bảo mật', 'vi'), true)
+  assert.equal(find('nghe nghiep', 'vi'), true)
+  assert.equal(find('kiệt sức', 'vi'), false)
+  assert.equal(find('bao mat', 'en'), false)
+})
+
+test('a Vietnamese query lights the English word it found', () => {
+  const lit = (query, text, locale = 'vi') =>
+    highlightParts(text, highlightTerms(parseSearchQuery(query, locale), locale)).filter(([, hit]) => hit).map(([run]) => run)
+  assert.deepEqual(lit('bảo mật', 'Security và bảo mật'), ['Security', 'bảo', 'mật'])
+  assert.deepEqual(lit('bảo mật api', 'Security'), ['Security'])
+  assert.deepEqual(lit('góp ý cho sếp', 'Feedback'), ['Feedback'])
+  assert.deepEqual(lit('sự cố', 'Incident, Career'), ['Incident'])
+  assert.deepEqual(lit('làm việc nhóm', 'Remote work'), [])
+  assert.deepEqual(lit('kỹ thuật phần mềm', 'Technical debt'), [])
+  assert.deepEqual(lit('bảo hiểm', 'Security'), [])
+  assert.deepEqual(lit('bảo mật', 'Security', 'en'), [])
 })

@@ -107,7 +107,7 @@ export default function BlogExplorer({
       filterId: (c) => c.post.category,
       tags: (c) => c.post.tags,
       minutes: (c) => c.post.readingMinutes,
-      searchFields: (c) => postSearchFields(c.categoryTitle, c.post, c.post.summary),
+      searchFields: (c) => postSearchFields(c.categoryTitle, c.post, c.post.summary, locale),
     },
     {
       filterParam: 'cat',

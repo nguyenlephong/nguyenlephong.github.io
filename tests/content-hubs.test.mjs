@@ -18,7 +18,6 @@ const [
   pagination,
   blogSchemas,
   notesSchemas,
-  quality,
   notesAuthorship,
   hubPage,
   articleSeo,
@@ -30,7 +29,6 @@ const [
   import(new URL("../src/lib/content/pagination.ts", import.meta.url)),
   import(new URL("../src/lib/blog/schema.ts", import.meta.url)),
   import(new URL("../src/lib/notes/schema.ts", import.meta.url)),
-  import(new URL("../src/lib/notes/content-quality.ts", import.meta.url)),
   import(new URL("../src/lib/notes/authorship.ts", import.meta.url)),
   import(new URL("../src/lib/content/hub-page.ts", import.meta.url)),
   import(new URL("../src/lib/seo/article-seo.ts", import.meta.url)),
@@ -542,19 +540,9 @@ test("editorial metadata remains optional and route collisions fail schema valid
   }
 });
 
-test("notes author quality has one exact unresolved slug and consistent explicit authors elsewhere", () => {
+test("every note names one author, the same in both languages", () => {
   const index = readJson("../content/notes-data/_index.json");
   const viIndex = readJson("../content/notes-data/vi/_index.json");
-  const unresolved = new Set(quality.UNRESOLVED_NOTE_AUTHOR_SLUGS);
-  assert.deepEqual(quality.UNRESOLVED_NOTE_AUTHOR_SLUGS, [
-    "chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet"
-  ]);
-  assert.deepEqual(
-    index.posts
-      .filter((note) => !note.author?.trim())
-      .map((note) => note.slug),
-    quality.UNRESOLVED_NOTE_AUTHOR_SLUGS
-  );
 
   for (const note of index.posts) {
     const body = readJson(`../content/notes-data/posts/${note.slug}.json`);
@@ -571,24 +559,20 @@ test("notes author quality has one exact unresolved slug and consistent explicit
       viBody?.author
     ].filter((author) => author !== undefined);
 
-    if (unresolved.has(note.slug)) {
-      assert.deepEqual(declaredAuthors, [], `${note.slug} unresolved author`);
-    } else {
-      assert.equal(typeof note.author, "string", `${note.slug} index author`);
-      assert.equal(typeof body.author, "string", `${note.slug} body author`);
-      for (const author of declaredAuthors) {
-        assert.equal(typeof author, "string", `${note.slug} author type`);
-        assert.ok(author.trim().length > 0, `${note.slug} empty author`);
-      }
-      assert.equal(
-        new Set(declaredAuthors).size,
-        1,
-        `${note.slug} localized author parity`
-      );
+    assert.equal(typeof note.author, "string", `${note.slug} index author`);
+    assert.equal(typeof body.author, "string", `${note.slug} body author`);
+    for (const author of declaredAuthors) {
+      assert.equal(typeof author, "string", `${note.slug} author type`);
+      assert.ok(author.trim().length > 0, `${note.slug} empty author`);
     }
+    assert.equal(
+      new Set(declaredAuthors).size,
+      1,
+      `${note.slug} localized author parity`
+    );
   }
 
-  const resolved = index.posts.find((note) => !unresolved.has(note.slug));
+  const [resolved] = index.posts;
   const resolvedBody = readJson(
     `../content/notes-data/posts/${resolved.slug}.json`
   );

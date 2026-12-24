@@ -1,9 +1,11 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import { type CSSProperties, type ReactNode } from 'react'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
 import BlogPagination from '@/components/explorer/BlogPagination'
+import AddressFollower from '@/components/navigation/AddressFollower'
 import { track, type AnalyticsEvent } from '@/lib/analytics'
+import SettledStatus from './SettledStatus'
 import { READING_TIMES, type ReadingTime } from './reading-time'
 import type { ExplorerApi, ExplorerFilterOption } from './useExplorer'
 
@@ -23,7 +25,7 @@ export interface ExplorerLabels {
   results: (count: number) => string
   /** Shown instead of the static total while the search index loads. */
   searching: string
-  pagination: { label: string; prev: string; next: string; goToPage: string }
+  pagination: { label: string; prev: string; next: string; goToPage: string; page: string }
 }
 
 interface ExplorerShellProps<T> {
@@ -42,7 +44,7 @@ interface ExplorerShellProps<T> {
   renderItem: (item: T) => ReactNode
   /** Shown between the controls and the list only while no search or filter is active. */
   lead?: ReactNode
-  /** Between the lead and the list; a search moves it below the results (blog.css). */
+  /** Between the lead and the list; a search moves it below the results (archive.css). */
   map?: ReactNode
   /** Names the unfiltered list. */
   listHeading?: ReactNode
@@ -83,12 +85,14 @@ export function ExplorerShell<T>({
     paletteOpen,
     palettePlacement,
     commandRef,
+    toggleRef,
     listTopRef,
     hasFilters,
     activeFilter,
     activeColor,
     isStaticBrowsing,
     staticPagination,
+    followUrl,
     onSearch,
     closePalette,
     togglePaletteVisibility,
@@ -114,6 +118,10 @@ export function ExplorerShell<T>({
     })
   }
 
+  // The static total is not an answer to a query; never show it as one.
+  const countText =
+    hasFilters && isStaticBrowsing && searchStatus !== 'error' ? labels.searching : labels.results(count)
+
   return (
     <div
       className={['blog-explorer', className].filter(Boolean).join(' ')}
@@ -124,6 +132,7 @@ export function ExplorerShell<T>({
       data-search-status={searchStatus}
       data-filtered={hasFilters || undefined}
     >
+      <AddressFollower onChange={followUrl} />
       <div className="blog-explorer__controls">
         <div
           className={`blog-command is-${palettePlacement}${paletteOpen ? ' is-open' : ''}`}
@@ -153,19 +162,18 @@ export function ExplorerShell<T>({
               aria-label={labels.searchLabel}
               autoComplete="off"
             />
-            <p className="blog-command__count" aria-live="polite">
-              {/* The static total is not an answer to a query; never show it as one. */}
-              {hasFilters && isStaticBrowsing && searchStatus !== 'error'
-                ? labels.searching
-                : labels.results(count)}
+            <p className="blog-command__count" aria-hidden="true">
+              {countText}
             </p>
+            <SettledStatus text={countText} />
             {view.query && (
               <button
                 type="button"
                 className="blog-search__clear"
-                onClick={() => {
+                onClick={(event) => {
                   trackExplorer('explorer_clear', { clear_kind: 'search' })
                   onSearch('')
+                  event.currentTarget.parentElement?.querySelector('input')?.focus()
                 }}
                 aria-label={labels.clearSearch}
               >
@@ -173,6 +181,7 @@ export function ExplorerShell<T>({
               </button>
             )}
             <button
+              ref={toggleRef}
               type="button"
               className="blog-command__toggle"
               onClick={() => {
@@ -355,7 +364,16 @@ export function ExplorerShell<T>({
       {map}
       {hasFilters ? null : listHeading}
 
-      <div ref={listTopRef} className="blog-explorer__scroll-anchor" />
+      {/* A page change lands here, for the eye and for the keyboard. */}
+      <div
+        ref={listTopRef}
+        className="blog-explorer__scroll-anchor"
+        role="group"
+        tabIndex={-1}
+        aria-label={labels.pagination.page
+          .replace('{page}', String(safePage))
+          .replace('{total}', String(totalPages))}
+      />
 
       {pageItems.length > 0 ? (
         <>

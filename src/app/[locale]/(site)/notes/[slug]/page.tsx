@@ -12,6 +12,7 @@ import {
   faqLd,
   reviewedPageLd
 } from "@/lib/seo/article-seo";
+import { feedAlternateTypes } from "@/lib/seo/content-feeds";
 import { canonicalFor, resolveContentLocale } from "@/lib/seo/locale";
 import { extractArticleReferenceCitations } from "@/lib/content/article-html";
 import {
@@ -33,6 +34,7 @@ import {
   FALLBACK_TOPIC_COLOR
 } from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
+import { linkedSlugs } from "@/lib/content/mention-text";
 import { listMentions } from "@/lib/content/mentions";
 import { rankRelated } from "@/lib/content/related";
 import { isContentHubLocale } from "@/lib/content/route-contract";
@@ -65,7 +67,7 @@ import {
 } from "@/components/content/ArticleParts";
 import "../notes.css";
 import "../../blog/blog.css";
-import { formatContentDate } from "@/lib/content/format-date";
+import ArticleDates from "@/components/content/ArticleDates";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -88,7 +90,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     canonicalLocale,
     contentLocales,
     hasLocalizedContent,
-    authors: profileUrl ? [profileUrl] : undefined
+    authors: profileUrl ? [profileUrl] : undefined,
+    feedTypes: await feedAlternateTypes("notes", canonicalLocale)
   });
 }
 
@@ -120,7 +123,7 @@ export default async function NotePage({ params }: Props) {
           }),
           locale: contentLocale
         }))}
-        className="blog-article blog-article--ocean notes-accent notes-reading"
+        className="blog-article blog-article--ocean notes-reading"
         requestedLocale={locale}
         slug={slug}
         surface="notes"
@@ -136,6 +139,7 @@ export default async function NotePage({ params }: Props) {
 
   const t = await getTranslations({ locale, namespace: "Pages.notes" });
   const tReader = await getTranslations({ locale, namespace: "ReaderTools" });
+  const tSite = await getTranslations({ locale, namespace: "SiteIndex" });
   const canonical = canonicalFor(canonicalLocale, `/notes/${slug}`);
   const outline = buildArticleOutline(note.html);
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS;
@@ -179,7 +183,8 @@ export default async function NotePage({ params }: Props) {
     ? rankRelated(currentMeta, visibleNotes, {
         exclude: new Set([
           ...adjacentSlugs,
-          ...mentions.map((mention) => mention.slug)
+          ...mentions.map((mention) => mention.slug),
+          ...linkedSlugs(note.html)
         ])
       })
     : [];
@@ -319,7 +324,7 @@ export default async function NotePage({ params }: Props) {
   return (
     <EngagementProvider category="notes" slug={slug}>
       <main
-        className={`blog-article blog-article--ocean notes-accent notes-reading${
+        className={`blog-article blog-article--ocean notes-reading${
           hasToc ? " blog-article--with-toc" : ""
         }`}
         data-no-dropcap={opensWithPunctuation(note.html) ? "" : undefined}
@@ -353,7 +358,7 @@ export default async function NotePage({ params }: Props) {
           <div className="blog-article__reader">
             <BlogShareDock {...share} />
             <div className="blog-article__reader-content">
-              <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+              <nav className="blog-breadcrumb" aria-label={tSite("breadcrumbLabel")}>
                 <IntentPrefetchLink href="/notes">{t("title")}</IntentPrefetchLink>
                 {topic && (
                   <>
@@ -391,9 +396,7 @@ export default async function NotePage({ params }: Props) {
                       <span aria-hidden="true">·</span>
                     </>
                   )}
-                  <time dateTime={note.date}>
-                    {formatContentDate(note.date, locale, "long")}
-                  </time>
+                  <ArticleDates locale={locale} date={note.date} updated={note.updated} />
                   <span aria-hidden="true">·</span>
                   <span>
                     {t("readingTime", { minutes: note.readingMinutes })}

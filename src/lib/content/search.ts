@@ -106,13 +106,47 @@ function indexField(value: string, withJoined: boolean): FieldIndex {
   return { words, joined }
 }
 
+/** Vietnamese posts keep many English tags and title words; this is what their readers type instead. */
+const VIETNAMESE_FOR: ReadonlyMap<string, string> = new Map([
+  ['architecture', 'kiến trúc'],
+  ['burnout', 'kiệt sức'],
+  ['career', 'nghề nghiệp, sự nghiệp'],
+  ['communication', 'giao tiếp'],
+  ['culture', 'văn hoá'],
+  ['database', 'cơ sở dữ liệu'],
+  ['debt', 'nợ kỹ thuật'],
+  ['decision', 'quyết định'],
+  ['deployment', 'triển khai'],
+  ['documentation', 'tài liệu'],
+  ['estimate', 'ước lượng'],
+  ['estimation', 'ước lượng'],
+  ['feedback', 'phản hồi, góp ý'],
+  ['hiring', 'tuyển dụng'],
+  ['incident', 'sự cố'],
+  ['interview', 'phỏng vấn'],
+  ['leadership', 'lãnh đạo'],
+  ['management', 'quản lý'],
+  ['privacy', 'quyền riêng tư'],
+  ['productivity', 'năng suất'],
+  ['remote', 'làm việc từ xa'],
+  ['rollout', 'triển khai'],
+  ['security', 'bảo mật'],
+  ['startup', 'khởi nghiệp'],
+  ['testing', 'kiểm thử'],
+])
+
 /** What the archive explorers and the header dialog search in a post, so their counts agree. */
 export function postSearchFields(
   section: string,
   post: { title: string; tags: string[]; slug: string },
   summary: string,
+  locale: string,
 ): SearchFields {
-  return { title: post.title, meta: [section, ...post.tags, post.slug].join(' '), summary }
+  const meta = [section, ...post.tags, post.slug]
+  if (locale === 'vi') {
+    for (const word of new Set(splitRaw([post.title, ...post.tags].join(' ')))) meta.push(VIETNAMESE_FOR.get(word) ?? '')
+  }
+  return { title: post.title, meta: meta.join(' '), summary }
 }
 
 export function indexSearchFields(fields: SearchFields): SearchFieldIndex {
@@ -268,6 +302,24 @@ export function highlightParts(text: string, terms: SearchTerm[]): [string, bool
     push(piece.slice(length), false)
   }
   return parts
+}
+
+/**
+ * The terms to light up: a Vietnamese query also lights the English word it found ("bảo mật api" lights "Security").
+ * A longer query must hold the whole meaning: "làm việc nhóm" is not "remote" ("làm việc từ xa").
+ */
+export function highlightTerms(terms: SearchTerm[], locale: string): SearchTerm[] {
+  if (locale !== 'vi' || !terms.length) return terms
+  const words = [...VIETNAMESE_FOR].filter(([, meaning]) => {
+    const field = indexField(meaning, false)
+    return (
+      terms.every((term) => fieldMatch(field, term)) ||
+      meaning.split(', ').some((phrase) =>
+        indexField(phrase, false).words.every((word) => terms.some((term) => matchWord(word, term))),
+      )
+    )
+  })
+  return [...terms, ...words.flatMap(([word]) => parseSearchQuery(word))]
 }
 
 /** The `limit` best entries for the terms, best first; ties keep input order. */

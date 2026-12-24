@@ -4,6 +4,8 @@ export const routing = defineRouting({
   locales: ['en', 'vi', 'zh', 'ja', 'ko', 'fr'] as const,
   defaultLocale: 'en',
   localePrefix: 'always',
+  // Written only when a reader switches language; `/` opens that language next time.
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
 })
 
 export type Locale = (typeof routing.locales)[number]

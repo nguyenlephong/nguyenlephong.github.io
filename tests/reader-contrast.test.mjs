@@ -5,7 +5,7 @@ import { contrastRatio, mixOklab, parseColor } from './helpers/contrast.mjs'
 
 const css = (path) => readFileSync(new URL(`../src/app/[locale]/(site)/${path}`, import.meta.url), 'utf8')
 const readerCss = css('blog/reader.css')
-const blogCss = css('blog/blog.css')
+const blogCss = ['shared', 'blog', 'archive'].map((name) => css(`blog/${name}.css`)).join('')
 const notesCss = css('notes/notes.css')
 
 /** Top-level rule blocks that declare all of the given custom properties. */
@@ -34,6 +34,16 @@ test('every reader material keeps meta text at 4.5:1 on its own backgrounds', ()
   }
 })
 
+test('strings in code stay at 4.5:1 on the code box of every reader material', () => {
+  const rule = blogCss.match(/pre \.str \{\s*color: color-mix\(in oklab, (#[0-9a-f]{6}) (\d+)%, var\(--fg\)\)/)
+  assert.ok(rule, '.str mixes a fixed colour into --fg')
+  for (const { selector, tokens } of tokenBlocks(readerCss, ['reader-bg-muted', 'reader-fg'])) {
+    const color = mixOklab(parseColor(rule[1]), Number(rule[2]) / 100, parseColor(tokens['reader-fg']))
+    const ratio = contrastRatio(color, parseColor(tokens['reader-bg-muted']))
+    assert.ok(ratio >= 4.5, `${selector}: .str is ${ratio.toFixed(2)}`)
+  }
+})
+
 test('notes archive palette keeps faint and gilt text at 4.5:1 on paper', () => {
   const palettes = tokenBlocks(notesCss, ['paper', 'paper-2', 'ink-faint', 'gilt'])
   assert.ok(palettes.length >= 2)
@@ -49,7 +59,7 @@ test('notes archive palette keeps faint and gilt text at 4.5:1 on paper', () => 
 
 test('accent ink stays text-safe for every accent family and notes topic', () => {
   const ink = blogCss.match(/--blog-accent-ink: color-mix\(in oklab, var\(--blog-accent\) (\d+)%, var\(--fg\)\)/)
-  assert.ok(ink, 'blog.css derives --blog-accent-ink from --blog-accent and --fg')
+  assert.ok(ink, 'shared.css derives --blog-accent-ink from --blog-accent and --fg')
   const share = Number(ink[1]) / 100
   const families = [...blogCss.matchAll(/--blog-accent: (#[0-9a-f]{6});/g)].map((m) => m[1])
   const topics = JSON.parse(
@@ -73,7 +83,7 @@ test('accent ink stays text-safe for every accent family and notes topic', () =>
 })
 
 test('text and focus rings never use the bright accent directly', () => {
-  for (const [name, source] of [['blog.css', blogCss], ['notes.css', notesCss]]) {
+  for (const [name, source] of [['the blog stylesheets', blogCss], ['notes.css', notesCss]]) {
     assert.doesNotMatch(source, /(?:^|[\s;{])color: var\(--blog-accent\);/m, `${name} text uses the bright accent`)
     assert.doesNotMatch(source, /outline: [^;]*var\(--blog-accent\)[;\s]/, `${name} focus ring uses the bright accent`)
   }

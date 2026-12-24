@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing'
 import { listCategories, listPosts } from '@/lib/blog/data'
 import { BLOG_CONTENT_LOCALES } from '@/lib/blog/locale-visibility'
 import { listNotes, listTopics, NOTE_CONTENT_LOCALES } from '@/lib/notes/data'
+import { shareCard } from '@/lib/og/share-card'
 import { FEED_ITEM_LIMIT, renderRssFeed, type FeedItem } from '@/lib/seo/feed'
 import { canonicalFor } from '@/lib/seo/locale'
 
@@ -55,6 +56,7 @@ async function collectItems(kind: FeedKind, locale: string): Promise<FeedItem[]>
           categories.get(post.category) ?? post.category,
           ...post.tags.slice(0, FEED_TAG_LIMIT),
         ],
+        image: shareCard(locale, `/blog/${post.category}/${post.slug}`, post.title).url,
       }))
   }
 
@@ -70,6 +72,7 @@ async function collectItems(kind: FeedKind, locale: string): Promise<FeedItem[]>
         ...(note.topic ? [topics.get(note.topic) ?? note.topic] : []),
         ...note.tags.slice(0, FEED_TAG_LIMIT),
       ],
+      image: shareCard(locale, `/notes/${note.slug}`, note.title).url,
     }))
 }
 

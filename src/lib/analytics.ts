@@ -81,7 +81,7 @@ export type AnalyticsEvent =
   // filter: all | bonbon | recognition | education | outside | earlier (MEP-29; was certificates/awards/projects/activities)
   | 'gallery_tab_click'
   | 'gallery_item_click'
-  // Lightbox prev/next: { direction: 'prev' | 'next', item_id, via: 'button' | 'key' }.
+  // Lightbox prev/next: { direction: 'prev' | 'next', item_id, via: 'button' | 'key' | 'swipe' }.
   | 'gallery_lightbox_nav'
   // About
   | 'about_view'

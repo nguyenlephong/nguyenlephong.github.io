@@ -186,11 +186,8 @@ The canonical Notes index and body files now agree on an explicit author for
 23. `phong-thuy-mua-nha-tieu-chi-can-biet`
 24. `mua-nha-nhung-dieu-can-biet`
 
-One slug remains intentionally unresolved:
-`chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet`. Its author must not be inferred
-from adjacent files, topic membership, or site ownership. The exact unresolved
-list is a quality gate: any new authorless note must be an explicit editorial
-decision.
+The owner confirmed the last one, `chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet`,
+on 2026-12-25. The index schema now requires an author for every note.
 
 ## Analytics contract
 
@@ -255,7 +252,7 @@ Track and the central property sanitizer.
 - **AC-CCH-010:** `reviewedAt` emits `WebPage.lastReviewed`; only `updated` may
   emit article `dateModified`.
 - **AC-CCH-011:** The 24 corrected Notes authors match between canonical index
-  and body, while the one exact unresolved slug remains authorless.
+  and body, and a note without an author fails the build.
 - **AC-CCH-012:** Hub interactions emit stable hub/page/position, source, and
   destination context while preserving the existing card and pagination event
   names.

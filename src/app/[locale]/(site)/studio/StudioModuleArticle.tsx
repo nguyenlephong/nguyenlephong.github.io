@@ -56,9 +56,7 @@ function Checklist({ checklist, content }: Readonly<{ checklist: StudioWorkflowC
       <div className="studio-part__main">
         <h2 id={`${checklist.id}-heading`}>{checklist.title}</h2>
         <p className="studio-lead">{checklist.summary}</p>
-        <p className="studio-when">
-          <span>{ui.useWhen}</span> {checklist.whenToUse}
-        </p>
+        <p className="studio-when">{checklist.whenToUse}</p>
         {checklist.sections.map((section) => (
           <section key={section.id} className="studio-gate" aria-labelledby={`${checklist.id}-${section.id}`}>
             <h3 id={`${checklist.id}-${section.id}`}>{section.title}</h3>
@@ -98,7 +96,7 @@ function Checklist({ checklist, content }: Readonly<{ checklist: StudioWorkflowC
           <br />
           {ui.tickNote}
         </p>
-        <pre id={sourceId} hidden>{checklistMarkdown(checklist, ui.useWhen)}</pre>
+        <pre id={sourceId} hidden>{checklistMarkdown(checklist)}</pre>
       </aside>
     </section>
   );
@@ -294,7 +292,7 @@ export default function StudioModuleArticle({ locale, module }: Readonly<{ local
         title={module.title}
         question={module.question}
         meta={meta}
-        crumb={{ href: `/${locale}/studio`, label: content.ui.breadcrumb, current: module.title }}
+        crumb={{ href: `/${locale}/studio`, navLabel: content.ui.breadcrumbNav, label: content.ui.breadcrumb, current: module.title }}
         notice={notice}
         noticeLang={locale}
       />

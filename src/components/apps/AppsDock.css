@@ -105,6 +105,10 @@
   .apps-dock-list { gap: 0.75rem; }
   .apps-dock-icon { width: 2.75rem; height: 2.75rem; border-radius: calc(2.75rem * 0.27); }
 }
+/* A phone held sideways: header and dock together would cover 40% of the screen, so the dock waits below the stages. */
+@media (max-height: 32rem) {
+  .apps-dock { position: static; }
+}
 @media print {
   .apps-dock { display: none; }
 }

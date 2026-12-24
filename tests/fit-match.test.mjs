@@ -29,6 +29,36 @@ test("short phrases only match whole words", () => {
   assert.deepEqual(ids(matchJob("C#, .NET 8 and Node.js, Next.js.").matched), ["dotnet", "node", "nextjs"]);
 });
 
+test("wording every job ad has is not read as a skill", () => {
+  for (const line of [
+    "You react quickly to customers, express ideas clearly and work with the rest of the team. Start date: Spring 2027.",
+    "Our interview process has three rounds. The first interview is a phone screen. We value swift decisions.",
+    "Annual performance review, social security, bank holidays off, regardless of gender identity.",
+    "Quy trình phỏng vấn gồm 2 vòng. Được đào tạo, thưởng hiệu suất, lương chuyển qua ngân hàng, môi trường ổn định.",
+    "Interview at our office in Hanoi or via Google Meet. We pay salary into your bank account. Có đào tạo khi vào làm.",
+    "We design our interview process with care. Please attend the interview via Google Meet. Có đào tạo và hướng dẫn."
+  ]) {
+    const { matched, gaps } = matchJob(line);
+    assert.deepEqual(ids([...matched, ...gaps]).filter((id) => id !== "process"), [], line);
+  }
+  // The same words as skills still count.
+  assert.deepEqual(ids(matchJob("React and Express, GraphQL and REST, Spring, web performance").matched), ["react", "node", "api", "java", "performance"]);
+  assert.deepEqual(ids(matchJob("Conduct technical interviews. Identity and access management.").matched), ["hiring", "auth"]);
+  assert.deepEqual(ids(matchJob("Swift and Kotlin").gaps), ["swift"]);
+  assert.deepEqual(ids(matchJob("Experience with React to build web apps").matched), ["react"]);
+  assert.deepEqual(ids(matchJob("Lead the interview process for engineers").matched), ["hiring"]);
+  assert.deepEqual(ids(matchJob("Run technical interviews via HackerRank").matched), ["hiring"]);
+  for (const duty of ["Lead coding interviews via Zoom", "Take part in interviews on a regular basis", "Lead technical coding interviews via Zoom", "Own interviews on Zoom", "Help with interviews on site", "Improve our interview process"]) {
+    assert.deepEqual(ids(matchJob(duty).matched), ["hiring"], duty);
+  }
+  for (const step of ["Technical interview via Zoom", "Step 2: interview via Google Meet", "- Interviews on site", "Candidates interview on Zoom"]) {
+    assert.deepEqual(ids(matchJob(step).matched), [], step);
+  }
+  for (const duty of ["Có hướng dẫn junior trong team", "Có hướng dẫn cho các bạn junior"]) {
+    assert.deepEqual(ids(matchJob(duty).matched), ["mentoring"], duty);
+  }
+});
+
 test("every ref uses the grammar the dialog resolves, and presets name real terms", () => {
   const grammar = /^(xp:[a-zA-Z]+:(\d+|scope|tech)|case:(logiup|bonbon):(d\d|o\d|s\d|ctx)|stack:\d|pm:.+)$/;
   for (const term of FIT_TERMS) for (const ref of term.refs) assert.match(ref, grammar, `${term.id}: ${ref}`);

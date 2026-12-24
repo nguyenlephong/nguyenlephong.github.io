@@ -77,6 +77,7 @@ export interface ExplorerApi<T> {
   paletteOpen: boolean
   palettePlacement: 'dropdown' | 'dropup'
   commandRef: RefObject<HTMLDivElement | null>
+  toggleRef: RefObject<HTMLButtonElement | null>
   listTopRef: RefObject<HTMLDivElement | null>
   hasFilters: boolean
   activeFilter: ExplorerFilterOption | null
@@ -84,6 +85,7 @@ export interface ExplorerApi<T> {
   isStaticBrowsing: boolean
   initialSearchIntent: boolean
   staticPagination: StaticPagination
+  followUrl: () => void
   onSearch: (value: string) => void
   closePalette: () => void
   togglePaletteVisibility: () => void
@@ -127,19 +129,22 @@ export function useExplorer<T>(
   const debouncedQuery = useDebouncedValue(view.query, 200)
   const deferredQuery = useDeferredValue(view.query)
   const commandRef = useRef<HTMLDivElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const listTopRef = useRef<HTMLDivElement>(null)
   const [urlStateRestored, setUrlStateRestored] = useState(false)
   const [initialSearchIntent, setInitialSearchIntent] = useState(false)
 
-  // Restore state from the URL on mount so deep links / bookmarks work.
-  useEffect(() => {
+  /** The search part of the address this view last wrote or followed. */
+  const writtenSearch = useRef<string | null>(null)
+
+  const viewFromUrl = (): ExplorerView => {
     const q = readUrlParam('q') ?? ''
     const f = readUrlParam(filterParam)
     const tg = readUrlParam('tag')
     const time = toReadingTime(readUrlParam('time'))
     const pg = Number(readUrlParam('page'))
     const hasSearchState = Boolean(q || f || tg || time)
-    const next: ExplorerView = {
+    return {
       query: q,
       filter: f && filters.some((x) => x.id === f) ? f : null,
       // Any tag deep-links (article tag rows), not just the popular chips;
@@ -148,6 +153,11 @@ export function useExplorer<T>(
       time,
       page: hasSearchState && Number.isInteger(pg) && pg > 1 ? pg : 1,
     }
+  }
+
+  // Restore state from the URL on mount so deep links / bookmarks work.
+  useEffect(() => {
+    const next = viewFromUrl()
     if (next.query || next.filter || next.tag || next.time || next.page > 1) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setView(next)
@@ -156,7 +166,6 @@ export function useExplorer<T>(
       setInitialSearchIntent(true)
       // A deep link (from site search or a tag) lands on the results, not the
       // hub cards above them, which push them below the fold on a phone.
-      // Instant: the page's smooth scrolling gets cut short while hydration renders.
       requestAnimationFrame(() => commandRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }))
     }
     // State readiness must change only after the incoming values have been
@@ -225,6 +234,7 @@ export function useExplorer<T>(
       time: view.time,
       page: hasFilters && clientSafePage > 1 ? String(clientSafePage) : null,
     }))
+    writtenSearch.current = window.location.search
   }, [
     debouncedQuery,
     view.query,
@@ -246,7 +256,9 @@ export function useExplorer<T>(
       setPaletteOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPaletteOpen(false)
+      if (event.key !== 'Escape') return
+      if (commandRef.current?.contains(document.activeElement)) toggleRef.current?.focus()
+      setPaletteOpen(false)
     }
     document.addEventListener('pointerdown', closeOnOutsidePointer)
     document.addEventListener('keydown', closeOnEscape)
@@ -256,8 +268,10 @@ export function useExplorer<T>(
     }
   }, [paletteOpen])
 
-  const scrollToTop = () =>
+  const scrollToTop = () => {
     listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    listTopRef.current?.focus({ preventScroll: true })
+  }
 
   const updatePalettePlacement = () => {
     const rect = commandRef.current?.getBoundingClientRect()
@@ -266,6 +280,14 @@ export function useExplorer<T>(
     setPalettePlacement(spaceBelow < 300 && rect.top > spaceBelow ? 'dropup' : 'dropdown')
   }
 
+  // A link to this same page (Blog in the header, Back) changes the address without a new mount.
+  const followUrl = () => {
+    if (!urlStateRestored || window.location.search === writtenSearch.current) return
+    writtenSearch.current = window.location.search
+    const next = viewFromUrl()
+    setView(next)
+    if (next.query || next.filter || next.tag || next.time) setInitialSearchIntent(true)
+  }
   const onSearch = (value: string) => setView((v) => ({ ...v, query: value, page: 1 }))
   const closePalette = () => setPaletteOpen(false)
   const togglePaletteVisibility = () => {
@@ -276,8 +298,15 @@ export function useExplorer<T>(
     setView((v) => ({ ...v, filter: v.filter === id ? null : id, page: 1 }))
   const toggleTag = (value: string) =>
     setView((v) => ({ ...v, tag: v.tag === value ? null : value, page: 1 }))
-  const clearTag = () => setView((v) => ({ ...v, tag: null, page: 1 }))
-  const clearAll = () => setView(INITIAL_VIEW)
+  // The pressed control goes away with its filter: the filter button, always there, takes the focus.
+  const clearTag = () => {
+    setView((v) => ({ ...v, tag: null, page: 1 }))
+    toggleRef.current?.focus()
+  }
+  const clearAll = () => {
+    setView(INITIAL_VIEW)
+    toggleRef.current?.focus()
+  }
   const changePage = (next: number) => {
     setView((v) => ({ ...v, page: next }))
     scrollToTop()
@@ -285,14 +314,17 @@ export function useExplorer<T>(
   const chooseAllFilters = () => {
     setView((v) => ({ ...v, filter: null, page: 1 }))
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
   const chooseFilter = (id: string) => {
     toggleFilter(id)
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
   const chooseTag = (value: string) => {
     toggleTag(value)
     setPaletteOpen(false)
+    toggleRef.current?.focus()
   }
 
   const chooseTime = (value: ReadingTime) =>
@@ -312,6 +344,7 @@ export function useExplorer<T>(
     paletteOpen,
     palettePlacement,
     commandRef,
+    toggleRef,
     listTopRef,
     hasFilters,
     activeFilter,
@@ -319,6 +352,7 @@ export function useExplorer<T>(
     isStaticBrowsing,
     initialSearchIntent,
     staticPagination,
+    followUrl,
     onSearch,
     closePalette,
     togglePaletteVisibility,

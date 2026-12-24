@@ -99,7 +99,7 @@ export default function NotesExplorer({
       filterId: (c) => c.note.topic,
       tags: (c) => c.note.tags,
       minutes: (c) => c.note.readingMinutes,
-      searchFields: (c) => postSearchFields(c.topicLabel, c.note, c.note.cardSummary),
+      searchFields: (c) => postSearchFields(c.topicLabel, c.note, c.note.cardSummary, locale),
     },
     {
       filterParam: 'topic',

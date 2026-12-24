@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const css = await readFile("src/app/[locale]/(site)/blog/blog.css", "utf8");
+const css = await readFile("src/app/[locale]/(site)/blog/archive.css", "utf8");
 const readerCss = await readFile(
   "src/app/[locale]/(site)/blog/reader.css",
   "utf8"

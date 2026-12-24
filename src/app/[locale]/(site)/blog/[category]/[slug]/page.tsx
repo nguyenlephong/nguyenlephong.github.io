@@ -12,6 +12,7 @@ import {
   faqLd,
   reviewedPageLd,
 } from '@/lib/seo/article-seo'
+import { feedAlternateTypes } from '@/lib/seo/content-feeds'
 import { canonicalFor, resolveContentLocale } from '@/lib/seo/locale'
 import {
   getCategory,
@@ -24,6 +25,7 @@ import {
 } from '@/lib/blog/data'
 import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
+import { linkedSlugs } from '@/lib/content/mention-text'
 import { listMentions } from '@/lib/content/mentions'
 import { rankRelated } from '@/lib/content/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
@@ -57,7 +59,7 @@ import {
 import LocalizedArticleFallback from '@/components/content/LocalizedArticleFallback'
 import JsonLd from '@/components/seo/JsonLd'
 import '../../blog.css'
-import { formatContentDate } from '@/lib/content/format-date'
+import ArticleDates from '@/components/content/ArticleDates'
 
 type Props = {
   params: Promise<{ locale: string; category: string; slug: string }>
@@ -85,6 +87,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       contentLocales,
       hasLocalizedContent,
       authors: [SITE_URL],
+      feedTypes: await feedAlternateTypes('blog', canonicalLocale),
     }),
     // Only meta-refresh redirects are noindex. Other fallbacks, including hidden
     // translations (MEP-91), consolidate through the canonical to the authored URL.
@@ -156,6 +159,7 @@ export default async function BlogPostPage({ params }: Props) {
       : null
   const t = await getTranslations({ locale, namespace: 'Pages.blog' })
   const tReader = await getTranslations({ locale, namespace: 'ReaderTools' })
+  const tSite = await getTranslations({ locale, namespace: 'SiteIndex' })
   const outline = buildArticleOutline(post.html)
   const hasToc = outline.items.length >= MIN_OUTLINE_ITEMS
   const seriesLabel = series
@@ -193,7 +197,8 @@ export default async function BlogPostPage({ params }: Props) {
   )
   const mentions = isContentHubLocale(locale) ? listMentions(slug, locale, adjacentSlugs) : []
   const relatedPosts = rankRelated(post, localePosts, {
-    exclude: new Set([...adjacentSlugs, ...mentions.map((mention) => mention.slug)]),
+    // The body's own links count too: a suggestion at the end should be one the reader has not met.
+    exclude: new Set([...adjacentSlugs, ...mentions.map((mention) => mention.slug), ...linkedSlugs(post.html)]),
   })
   const tagLinks = articleTagLinks(
     post.tags,
@@ -330,7 +335,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="blog-article__reader">
             <BlogShareDock {...share} />
             <div className="blog-article__reader-content">
-              <nav className="blog-breadcrumb" aria-label="Breadcrumb">
+              <nav className="blog-breadcrumb" aria-label={tSite('breadcrumbLabel')}>
                 <IntentPrefetchLink href="/blog">{t('title')}</IntentPrefetchLink>
                 <span aria-hidden="true">/</span>
                 {seriesMeta && seriesHubLocale ? (
@@ -385,7 +390,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <span>{post.author}</span>
                   )}
                   <span aria-hidden="true">·</span>
-                  <time dateTime={post.date}>{formatContentDate(post.date, locale, 'long')}</time>
+                  <ArticleDates locale={locale} date={post.date} updated={post.updated} />
                   <span aria-hidden="true">·</span>
                   <span>{t('readingTime', { minutes: post.readingMinutes })}</span>
                   <BlogViewCount label={t('engagement.views')} />

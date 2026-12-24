@@ -7,7 +7,7 @@ import NotesCollectionPage, {
 } from '@/components/notes/NotesCollectionPage'
 import { parsePageNumber } from '@/lib/content/pagination'
 import '../../notes.css'
-import '../../../blog/blog.css'
+import '../../../blog/archive.css'
 
 type Props = { params: Promise<{ locale: string; page: string }> }
 

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { APP_ROUTE } from "@/app/app.const";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import IntentPrefetchLink from "@/components/navigation/IntentPrefetchLink";
+import { focusHeading } from "@/components/navigation/focus-heading";
 import LinkPreviews from "@/components/article/LinkPreviews";
 import ReadMarks from "@/components/article/ReadMarks";
 import GlobalSearch from "@/components/search/GlobalSearch";
@@ -18,6 +19,8 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuState, setMenuState] = useState({ pathname, open: false });
+  // Leaving the page closes the menu for good: coming back to the same address must not find it open.
+  if (menuState.pathname !== pathname) setMenuState({ pathname, open: false });
   const menuOpen = menuState.pathname === pathname && menuState.open;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => {
@@ -91,6 +94,12 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
       ? ("page" as const)
       : undefined;
 
+  // On the homepage a section link only scrolls: move the reader's place too, so Tab goes on from that section.
+  const focusSection = (href: string) => {
+    const section = pathname === APP_ROUTE.HOME && href.split("#")[1];
+    if (section) focusHeading(`${section}-title`);
+  };
+
   return (
     <>
       <header className={`app-nav${scrolled ? " is-scrolled" : ""}`}>
@@ -119,7 +128,10 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
                 href={item.href}
                 className="nav-link"
                 aria-current={currentPage(item.href)}
-                onClick={() => track("cv_nav_click", { target: item.trackId })}
+                onClick={() => {
+                  track("cv_nav_click", { target: item.trackId });
+                  focusSection(item.href);
+                }}
               >
                 {item.label}
               </IntentPrefetchLink>
@@ -180,9 +192,8 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
               aria-current={currentPage(item.href)}
               onClick={() => {
                 track("cv_nav_click", { target: item.trackId });
-                // Same-page hash links remount nothing, so hand focus back to the toggle.
-                if (item.href.includes("#")) closeMenu();
-                else setMenuState({ pathname, open: false });
+                setMenuState({ pathname, open: false });
+                focusSection(item.href);
               }}
             >
               {item.label}
