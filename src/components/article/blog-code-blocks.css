@@ -1,0 +1,43 @@
+/* Loaded with blog-code-blocks.ts, only on articles that carry a <pre>. */
+.code-block {
+  position: relative;
+  margin: 1.75rem 0 1.5rem;
+}
+.blog-content .code-block pre {
+  margin: 0;
+}
+/* Sits on the top edge, so it never covers the first line of code. */
+.code-block__copy {
+  position: absolute;
+  top: 0;
+  right: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+/* The label is drawn, not text, so a quoted passage never picks it up. */
+.code-block__copy::before {
+  content: attr(aria-label);
+}
+.code-block__copy::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
+}
+.code-block__copy:hover,
+.code-block__copy[data-done] {
+  border-color: var(--blog-accent-ink);
+  color: var(--blog-accent-ink);
+}
+.code-block__copy:focus-visible {
+  outline: 2px solid var(--blog-accent-ink);
+  outline-offset: 2px;
+}

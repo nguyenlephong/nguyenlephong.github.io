@@ -6,7 +6,7 @@ import {
 } from "@/lib/content/article-html";
 import PlaySlot from "@/components/play/PlaySlot";
 import type { PlayId } from "@/components/play/figures";
-import ArticleDiagrams from "./ArticleDiagrams";
+import ArticleEnhancers from "./ArticleEnhancers";
 
 /** Where an article asks the reader to guess; one per article. */
 const PLAY_SLOT = /<div data-play="([a-z-]+)"><\/div>/;
@@ -25,6 +25,7 @@ export default function BlogContent({ html, locale }: BlogContentProps) {
     localizeArticleHtmlLinks(html, locale),
     locale
   );
+  const code = localizedHtml.includes("<pre");
   const diagram = hasArticleDiagram(localizedHtml);
   const steps = hasArticleDiagramSteps(localizedHtml);
 
@@ -45,8 +46,8 @@ export default function BlogContent({ html, locale }: BlogContentProps) {
           dangerouslySetInnerHTML={{ __html: localizedHtml }}
         />
       )}
-      {(diagram || steps) && (
-        <ArticleDiagrams locale={locale} diagram={diagram} steps={steps} />
+      {(code || diagram || steps) && (
+        <ArticleEnhancers locale={locale} code={code} diagram={diagram} steps={steps} />
       )}
     </>
   );

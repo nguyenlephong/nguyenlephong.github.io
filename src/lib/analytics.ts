@@ -161,6 +161,8 @@ export type AnalyticsEvent =
   | 'quote_share'
   // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high)
   | 'article_play'
+  // Copy button on a code block (result: copied | failed)
+  | 'code_copy'
   // Card shown on hover or focus of a link inside an article (target_surface, target_slug)
   | 'link_preview_open'
   // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`

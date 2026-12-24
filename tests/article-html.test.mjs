@@ -150,7 +150,7 @@ test("finds diagram figures by their attribute only", () => {
 test("keeps article HTML server-rendered and diagram code behind a second lazy boundary", () => {
   const content = readFileSync("src/components/article/BlogContent.tsx", "utf8");
   const enhancer = readFileSync(
-    "src/components/article/ArticleDiagrams.tsx",
+    "src/components/article/ArticleEnhancers.tsx",
     "utf8"
   );
   const blogPage = readFileSync(
@@ -167,7 +167,7 @@ test("keeps article HTML server-rendered and diagram code behind a second lazy b
   assert.match(content, /const diagram = hasArticleDiagram\(localizedHtml\)/);
   assert.match(
     content,
-    /\(diagram \|\| steps\) && \(\s*<ArticleDiagrams locale=\{locale\} diagram=\{diagram\} steps=\{steps\} \/>/
+    /\(code \|\| diagram \|\| steps\) && \(\s*<ArticleEnhancers locale=\{locale\} code=\{code\} diagram=\{diagram\} steps=\{steps\} \/>/
   );
   assert.match(enhancer, /^["']use client["']/m);
   assert.match(
@@ -175,7 +175,7 @@ test("keeps article HTML server-rendered and diagram code behind a second lazy b
     /import \{ usePathname \} from ["']next\/navigation["']/
   );
   assert.match(enhancer, /const pathname = usePathname\(\)/);
-  assert.match(enhancer, /\}, \[locale, pathname, diagram, steps\]\)/);
+  assert.match(enhancer, /\}, \[locale, pathname, code, diagram, steps\]\)/);
   assert.match(
     blogPage,
     /<BlogContent html=\{outline\.html\} locale=\{locale\} \/>/
