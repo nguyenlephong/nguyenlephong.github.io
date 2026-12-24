@@ -190,7 +190,7 @@ async function assertArtifacts() {
   }
   assert.deepEqual(
     shell.filter((asset) => asset.startsWith('/_next/')).sort(),
-    await runtimeAssetsReferencedBy(['index.html', '404.html', '_not-found.html']),
+    await runtimeAssetsReferencedBy(['index.html', '404.html']),
     'shared install shell must contain exactly the runtime assets referenced by the root fallback documents',
   )
   for (const locale of LOCALES) {

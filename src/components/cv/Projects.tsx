@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { ProjectType } from '@/app/app.type'
-import CaseFile, { bold, SHOW_PROJECT_DETAIL, trackProjectView, type CaseFileKey } from './CaseFile'
+import CaseFile, { bold, trackProjectView, type CaseFileKey } from './CaseFile'
+import { SHOW_PROJECT_DETAIL } from '@/content/project-detail'
 
 type Props = { data: ProjectType[] }
 

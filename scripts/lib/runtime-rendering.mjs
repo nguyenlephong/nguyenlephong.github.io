@@ -225,11 +225,14 @@ export async function verifyGalleryLcpCandidate(browser, origin) {
           imagePreloads: [...document.querySelectorAll('link[rel="preload"][as="image"]')].map((link) => ({
             href: link.getAttribute("href") ?? "",
             imageSrcset: link.getAttribute("imagesrcset") ?? "",
+            imageSizes: link.getAttribute("imagesizes") ?? "",
             fetchPriority: link.getAttribute("fetchpriority") ?? ""
           })),
           firstImageAttributes: {
-            href: first?.getAttribute("src") ?? "",
+            // With a srcset React leaves href out, so an old browser does not fetch the full picture too.
+            href: first?.hasAttribute("srcset") ? "" : first?.getAttribute("src") ?? "",
             imageSrcset: first?.getAttribute("srcset") ?? "",
+            imageSizes: first?.getAttribute("sizes") ?? "",
             fetchPriority: "high"
           },
           firstImageFetchPriority: first?.getAttribute("fetchpriority") ?? "",

@@ -1,28 +1,16 @@
 import { defineConfig } from "eslint/config";
 import next from "eslint-config-next";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
+import prettier from "eslint-config-prettier";
 
 export default defineConfig([{
     ignores: [
         ".next/**",
         "out/**",
         "node_modules/**",
-        "public/og-cache/**",
         "coverage/**",
         "src/lib/content/publication-contract.d.mts"
     ],
 }, {
-    extends: [...nextCoreWebVitals, ...next, ...compat.extends("prettier")],
+    extends: [...nextCoreWebVitals, ...next, prettier],
 }]);

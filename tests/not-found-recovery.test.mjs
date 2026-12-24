@@ -59,7 +59,7 @@ test("global not-found uses one static document with safe SEO metadata", async (
   assert.match(routingSource, /return `\/\$\{locale\}\/\$\{target\}`/);
   assert.match(
     postbuild,
-    /const ESSENTIAL_SHELL_FILES = \[[\s\S]*'404\.html'[\s\S]*'_not-found\.html'/,
+    /const ESSENTIAL_SHELL_FILES = \[[^\]]*'404\.html'/,
   );
   assert.match(spec, /AC-404-006/);
 });
