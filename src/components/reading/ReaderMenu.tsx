@@ -36,7 +36,6 @@ export default function ReaderMenu<T extends string>({
         type="button"
         className="reader-menu__trigger"
         aria-label={`${title}: ${currentName}`}
-        aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
@@ -44,7 +43,7 @@ export default function ReaderMenu<T extends string>({
       </button>
 
       {open && (
-        <div role="menu" className="reader-menu__menu">
+        <div className="reader-menu__menu">
           <p className="reader-menu__title">{title}</p>
           <ul className="reader-menu__list">
             {options.map((id) => {
@@ -53,8 +52,7 @@ export default function ReaderMenu<T extends string>({
                 <li key={id}>
                   <button
                     type="button"
-                    role="menuitemradio"
-                    aria-checked={active}
+                    aria-pressed={active}
                     className={`reader-menu__option${active ? ' is-active' : ''}`}
                     onClick={() => {
                       onPick(id)
