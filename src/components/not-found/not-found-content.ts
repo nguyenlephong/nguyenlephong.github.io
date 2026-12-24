@@ -6,6 +6,8 @@ type NotFoundCopy = {
   eyebrow: string;
   title: string;
   descriptions: Record<NotFoundSurface, string>;
+  /** Heading over the articles whose address comes closest to the broken one. */
+  closestTitle: string;
   recoveryLabel: string;
   actions: Record<RecoveryTarget, string>;
   languageTitle: string;
@@ -24,6 +26,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "The address may be old, incomplete, or no longer part of this site. The links below will take you somewhere useful."
     },
+    closestTitle: "Perhaps you were looking for",
     recoveryLabel: "Ways to continue",
     actions: {
       home: "Go to the home page",
@@ -47,6 +50,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "Địa chỉ này có thể đã cũ, chưa đầy đủ hoặc không còn thuộc website. Những liên kết bên dưới sẽ đưa bạn về nơi phù hợp."
     },
+    closestTitle: "Có phải bạn tìm bài này?",
     recoveryLabel: "Các hướng để tiếp tục",
     actions: {
       home: "Về trang chủ",
@@ -70,6 +74,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "这个地址可能已经过期、不完整，或不再属于本站。下面的链接可以带你回到可用的页面。"
     },
+    closestTitle: "你要找的可能是",
     recoveryLabel: "继续浏览",
     actions: {
       home: "返回首页",
@@ -93,6 +98,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "このアドレスは古い、不完全、または現在のサイトに存在しない可能性があります。下のリンクから利用できるページへ戻れます。"
     },
+    closestTitle: "お探しの記事はこちらですか",
     recoveryLabel: "次に進む方法",
     actions: {
       home: "ホームへ戻る",
@@ -116,6 +122,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "주소가 오래되었거나 완전하지 않거나 현재 사이트에 없는 경로일 수 있습니다. 아래 링크에서 이용 가능한 페이지로 돌아갈 수 있습니다."
     },
+    closestTitle: "혹시 이 글을 찾으셨나요?",
     recoveryLabel: "계속 둘러보기",
     actions: {
       home: "홈으로 돌아가기",
@@ -139,6 +146,7 @@ const contentByLocale: Record<Locale, NotFoundCopy> = {
       other:
         "Cette adresse est peut-être ancienne, incomplète ou absente du site actuel. Les liens ci-dessous vous ramèneront vers une page utile."
     },
+    closestTitle: "Vous cherchiez peut-être",
     recoveryLabel: "Continuer la visite",
     actions: {
       home: "Revenir à l’accueil",

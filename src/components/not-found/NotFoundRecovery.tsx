@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import PageTracker from "@/components/analytics/PageTracker";
 import { routing, LOCALE_LABELS, type Locale } from "@/i18n/routing";
+import type { SearchEntry } from "@/components/search/search-entries";
 import { track } from "@/lib/analytics";
+import type { GlobalSearchConfig } from "@/lib/content/search-index";
+import { closestArticles, requestedSlug } from "./closest-articles";
 import { getNotFoundCopy } from "./not-found-content";
 import {
   DEFAULT_NOT_FOUND_CONTEXT,
@@ -28,7 +31,13 @@ function getServerPathname() {
   return SERVER_PATHNAME;
 }
 
-export default function NotFoundRecovery() {
+interface NotFoundRecoveryProps {
+  /** Where the article indexes live, per content language. */
+  search: Record<GlobalSearchConfig["locale"], GlobalSearchConfig>;
+}
+
+export default function NotFoundRecovery({ search }: Readonly<NotFoundRecoveryProps>) {
+  const [closest, setClosest] = useState<readonly SearchEntry[]>([]);
   const pathname = useSyncExternalStore(
     subscribeToPathname,
     getBrowserPathname,
@@ -39,6 +48,7 @@ export default function NotFoundRecovery() {
     ? resolveNotFoundContext(pathname)
     : DEFAULT_NOT_FOUND_CONTEXT;
   const copy = getNotFoundCopy(context.locale);
+  const articles = search[context.locale === "vi" ? "vi" : "en"];
   const analyticsContext = useMemo(
     () => ({
       detected_locale: context.locale,
@@ -72,8 +82,25 @@ export default function NotFoundRecovery() {
     document.title = copy.metaTitle;
   }, [context.locale, copy.metaTitle, pathname, ready]);
 
+  useEffect(() => {
+    const slug = pathname.endsWith("/") ? null : requestedSlug(pathname);
+    if (!slug) return;
+    let active = true;
+    void import("@/components/search/search-entries")
+      .then(({ preloadSearch }) => preloadSearch(articles))
+      .then((entries) => {
+        if (active) setClosest(closestArticles(slug, entries ?? []));
+      })
+      .catch(() => {
+        // Without the index the links below still lead somewhere useful.
+      });
+    return () => {
+      active = false;
+    };
+  }, [articles, pathname]);
+
   const trackRecovery = (
-    target: RecoveryTarget | "language_home",
+    target: RecoveryTarget | "language_home" | "article",
     selectedLocale?: Locale
   ) => {
     track(
@@ -125,6 +152,27 @@ export default function NotFoundRecovery() {
             </a>
           ))}
         </nav>
+
+        {closest.length > 0 && (
+          <div className="not-found__closest">
+            <h2>{copy.closestTitle}</h2>
+            <ul>
+              {closest.map((article) => (
+                <li key={article.href}>
+                  <a
+                    href={`/${articles.locale}${article.href}`}
+                    hrefLang={articles.locale}
+                    lang={articles.locale}
+                    onClick={() => trackRecovery("article")}
+                  >
+                    {article.title}
+                  </a>
+                  <span lang={articles.locale}>{article.section}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <section

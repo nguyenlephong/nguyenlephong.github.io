@@ -25,6 +25,10 @@ behavior are verified by this change.
   or notes URL keeps that surface as the primary recovery link.
 - Unsupported or absent locale segments fall back to English. The page never
   redirects and never reconstructs an unknown content URL.
+- When the last part of the address looks like an article slug, the page loads
+  the existing search indexes and lists up to three articles whose slugs come
+  closest. The comparison runs in the browser, only published articles can
+  appear, and an address that resembles none of them lists nothing.
 - Recovery links point only to generated `/{locale}`, `/{locale}/blog`, and
   `/{locale}/notes` routes. They use ordinary anchors and do not prefetch.
 - The static 404 stays in the offline shell so an already cached site has the
@@ -87,3 +91,5 @@ behavior are verified by this change.
 - **AC-404-007:** Production remains a static export while clean-cache concurrent
   first hits in development return valid responses without corrupting the
   prerender manifest.
+- **AC-404-008:** A mistyped, cut-off, or moved article address lists the real
+  article first; the requested address never enters an analytics event.
