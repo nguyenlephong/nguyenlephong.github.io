@@ -95,7 +95,6 @@ export default function NotesExplorer({
     cards,
     filters,
     {
-      key: (c) => c.note.slug,
       filterId: (c) => c.note.topic,
       tags: (c) => c.note.tags,
       minutes: (c) => c.note.readingMinutes,

@@ -103,7 +103,6 @@ export default function BlogExplorer({
     cards,
     filters,
     {
-      key: (c) => c.post.slug,
       filterId: (c) => c.post.category,
       tags: (c) => c.post.tags,
       minutes: (c) => c.post.readingMinutes,
