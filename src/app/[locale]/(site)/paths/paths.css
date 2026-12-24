@@ -119,7 +119,7 @@
   color: var(--fg-on-splash);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  content: counter(stop);
+  content: var(--read-tick, counter(stop));
 }
 /* The track runs from one stop to the next, so it ends at the last one. */
 .paths__stop:not(:last-child)::after {
@@ -153,6 +153,13 @@
 .paths__minutes {
   color: var(--fg-subtle);
   font-size: var(--text-sm);
+}
+/* Set by ReadMarks on stops this reader has finished. */
+.paths__minutes::after {
+  color: var(--accent);
+  font-weight: 600;
+  content: var(--read, none);
+  margin-left: 0.75em;
 }
 .paths__sentence a:hover,
 .paths__link:hover {

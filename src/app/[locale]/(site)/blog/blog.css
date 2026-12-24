@@ -749,6 +749,12 @@
   font-size: var(--text-sm);
   color: var(--fg-subtle);
 }
+/* Set by ReadMarks on cards of articles this reader has finished. */
+.blog-card__meta::after {
+  color: var(--blog-accent-ink);
+  font-weight: 600;
+  content: var(--read, none);
+}
 .blog-card__meta time {
   font-variant-numeric: tabular-nums;
 }
