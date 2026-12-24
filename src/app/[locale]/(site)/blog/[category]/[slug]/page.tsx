@@ -24,7 +24,7 @@ import {
 } from '@/lib/blog/data'
 import { resolveNoteAuthorIdentity } from '@/lib/notes/authorship'
 import { getLegacyBlogLocaleFallback } from '@/lib/blog/legacy-locale-fallbacks'
-import { getRelatedPosts } from '@/lib/blog/related'
+import { rankRelated } from '@/lib/content/related'
 import { getCategoryNeighbors } from '@/lib/blog/neighbors'
 import type { BlogPostMeta } from '@/lib/blog/types'
 import {
@@ -33,7 +33,7 @@ import {
 } from '@/lib/blog/article-header'
 import { buildArticleOutline, MIN_OUTLINE_ITEMS } from '@/lib/content/article-outline'
 import { CONTENT_HUB_LOCALES } from '@/lib/content/route-contract'
-import { blogPostOgImageUrl } from '@/lib/og/static-images'
+import { blogPostCoverUrl } from '@/lib/og/article-cover'
 import BlogContent from '@/components/article/BlogContent'
 import BlogToc from '@/components/article/BlogToc'
 import ArticleReaderTools from '@/components/article/ArticleReaderTools'
@@ -81,7 +81,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonicalLocale,
       contentLocales,
       hasLocalizedContent,
-      imageUrl: blogPostOgImageUrl(slug),
       authors: [SITE_URL],
     }),
     // Only meta-refresh redirects are noindex. Other fallbacks, including hidden
@@ -160,7 +159,6 @@ export default async function BlogPostPage({ params }: Props) {
     ? seriesMeta?.title ?? t(`seriesNames.${series.series}`)
     : null
   const canonical = canonicalFor(canonicalLocale, `/blog/${category}/${slug}`)
-  const imageUrl = blogPostOgImageUrl(slug)
   const share = {
     url: canonical,
     title: post.title,
@@ -190,7 +188,7 @@ export default async function BlogPostPage({ params }: Props) {
       Boolean(value),
     ),
   )
-  const relatedPosts = getRelatedPosts(post, localePosts, 5, adjacentSlugs)
+  const relatedPosts = rankRelated(post, localePosts, { exclude: adjacentSlugs })
   const tagLinks = articleTagLinks(
     post.tags,
     [cat?.title, getCategory(category)?.title].filter(
@@ -215,7 +213,7 @@ export default async function BlogPostPage({ params }: Props) {
     description,
     inLanguage: canonicalLocale,
     url: canonical,
-    image: imageUrl,
+    image: blogPostCoverUrl(slug),
     mainEntityOfPage: canonical,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
@@ -231,7 +229,7 @@ export default async function BlogPostPage({ params }: Props) {
           .canonicalLocale,
         `/blog/${relatedPost.category}/${relatedPost.slug}`,
       ),
-      image: blogPostOgImageUrl(relatedPost.slug),
+      image: blogPostCoverUrl(relatedPost.slug),
     })),
     isPartOf: seriesMeta && seriesHubLocale
       ? {
@@ -256,7 +254,10 @@ export default async function BlogPostPage({ params }: Props) {
               name,
             })),
             publisher: post.book.publisher,
-            datePublished: post.book.published,
+            // Some editions carry words ("First e-book edition, April 2025"); schema.org wants a date.
+            datePublished: /^\d{4}(-\d\d){0,2}$/.test(post.book.published ?? '')
+              ? post.book.published
+              : undefined,
             isbn: post.book.isbn,
           },
         }

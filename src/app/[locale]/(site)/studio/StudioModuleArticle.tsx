@@ -286,7 +286,6 @@ export default function StudioModuleArticle({ locale, module }: Readonly<{ local
 
   return (
     <main
-      id="main-content"
       className="studio-page container"
       data-studio-module-page={module.id}
       lang={content.contentLocale === locale ? undefined : content.contentLocale}

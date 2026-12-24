@@ -38,7 +38,6 @@ export default function StudioStaticOverview({ locale }: Readonly<{ locale: stri
 
   return (
     <main
-      id="main-content"
       className="studio-page container"
       data-studio-static-overview="true"
       lang={content.contentLocale === locale ? undefined : content.contentLocale}

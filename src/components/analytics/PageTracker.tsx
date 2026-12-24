@@ -129,9 +129,8 @@ export default function PageTracker({
     }
 
     const reportTime = createOnceReporter((): void => {
-      // `pagehide` and `beforeunload` can both fire on the same navigation;
-      // React cleanup also runs on client-side navigation. The once wrapper
-      // keeps all three exit paths idempotent.
+      // Leaving the document fires `pagehide`; a client-side navigation runs the
+      // React cleanup. The once wrapper keeps the two from reporting twice.
       const now = Date.now()
       if (document.visibilityState === 'visible') {
         visibleMsRef.current += now - lastVisibleAtRef.current
@@ -169,7 +168,6 @@ export default function PageTracker({
     document.addEventListener('click', onCrossLinkClick)
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', reportTime)
-    window.addEventListener('beforeunload', reportTime)
 
     return () => {
       reportTime()
@@ -177,7 +175,6 @@ export default function PageTracker({
       document.removeEventListener('click', onCrossLinkClick)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', reportTime)
-      window.removeEventListener('beforeunload', reportTime)
     }
   }, [page, section, context, omitLocation, eventName])
 

@@ -5,6 +5,8 @@ import { formatCount } from '@/lib/firebase/postStats'
 interface CardBodyProps {
   /** Translated category or topic name shown as a chip */
   kicker: string
+  /** `h2` when the list sits right under the page title. */
+  heading?: 'h2' | 'h3'
   title: string
   summary: string
   date: string
@@ -21,6 +23,7 @@ interface CardBodyProps {
 /** Text of a blog or note card. No client code: `BlogPostCard` also renders on the server. */
 export default function CardBody({
   kicker,
+  heading: Heading = 'h3',
   title,
   summary,
   date,
@@ -32,7 +35,7 @@ export default function CardBody({
   return (
     <div className="blog-card__body">
       <span className="blog-card__kicker">{kicker}</span>
-      <h3 className="blog-card__title">{title}</h3>
+      <Heading className="blog-card__title">{title}</Heading>
       <p className="blog-card__summary">{summary}</p>
       <div className="blog-card__meta">
         <time dateTime={date}>{formatContentDate(date, locale)}</time>

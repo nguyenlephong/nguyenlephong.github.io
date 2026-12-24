@@ -76,11 +76,14 @@ const WRITING_LINKS = {
 
 const bold = (chunks: ReactNode) => <b>{chunks}</b>
 
-function writingLink(target: keyof typeof WRITING_LINKS) {
+/** The two articles exist in English and Vietnamese only; the index pages exist in every language. */
+function writingLink(target: keyof typeof WRITING_LINKS, locale: string) {
+  const isArticle = target === 'note' || target === 'post'
   function WritingLink(chunks: ReactNode) {
     return (
       <Link
         href={WRITING_LINKS[target]}
+        locale={isArticle ? (locale === 'vi' ? 'vi' : 'en') : undefined}
         prefetch={false}
         data-track="about_link_click"
         data-track-target={target}
@@ -339,10 +342,10 @@ export default async function AboutPage({ params }: Props) {
         </h2>
         <p>
           {t.rich('writing.body', {
-            blog: writingLink('blog'),
-            notes: writingLink('notes'),
-            note: writingLink('note'),
-            post: writingLink('post'),
+            blog: writingLink('blog', locale),
+            notes: writingLink('notes', locale),
+            note: writingLink('note', locale),
+            post: writingLink('post', locale),
           })}
         </p>
         <p>{t.rich('writing.teaching', { b: bold })}</p>

@@ -336,41 +336,20 @@ export function enhanceArticleTables(html: string, locale: string): string {
     });
 }
 
-/** Return true only when an authored article needs the optional canvas runtime. */
-export function hasArticleWorkflowCanvas(html: string): boolean {
+function hasFigure(html: string, attribute: string): boolean {
   let found = false;
   transformArticleStartTags(html, (tag, tagName) => {
-    if (tagName === "canvas" && tagHasAttribute(tag, "data-blog-workflow")) {
-      found = true;
-    }
+    if (tagName === "figure" && tagHasAttribute(tag, attribute)) found = true;
     return tag;
   });
   return found;
 }
 
 /** True when the article has an authored diagram figure that the zoom viewer enhances. */
-export function hasArticleDiagram(html: string): boolean {
-  let found = false;
-  transformArticleStartTags(html, (tag, tagName) => {
-    if (tagName === "figure" && tagHasAttribute(tag, "data-blog-diagram")) {
-      found = true;
-    }
-    return tag;
-  });
-  return found;
-}
+export const hasArticleDiagram = (html: string) => hasFigure(html, "data-blog-diagram");
 
 /** True when the article has a drawing whose steps play in order. */
-export function hasArticleDiagramSteps(html: string): boolean {
-  let found = false;
-  transformArticleStartTags(html, (tag, tagName) => {
-    if (tagName === "figure" && tagHasAttribute(tag, "data-dgm-play")) {
-      found = true;
-    }
-    return tag;
-  });
-  return found;
-}
+export const hasArticleDiagramSteps = (html: string) => hasFigure(html, "data-dgm-play");
 
 const REFERENCE_SECTION_IDS = new Set([
   "references",

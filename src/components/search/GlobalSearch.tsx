@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { createPortal } from 'react-dom'
 import { useTranslations } from 'next-intl'
 import { LuSearch } from 'react-icons/lu'
+import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
 
@@ -25,7 +26,7 @@ const KEYBOARD_PROXY_STYLE = {
 
 // The dialog, the matcher and both index fetches stay out of the header chunk
 // until the first open (MEP-48).
-const GlobalSearchDialog = dynamic(() => import('./GlobalSearchDialog'), {
+const GlobalSearchDialog = dynamic(() => import('./GlobalSearchDialog').catch(missingChunk), {
   ssr: false,
 })
 

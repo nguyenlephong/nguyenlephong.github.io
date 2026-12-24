@@ -12,7 +12,6 @@ import {
   seoTitleSchema,
 } from '@/lib/content/schema'
 import {
-  BLOG_RESERVED_ARTICLE_SEGMENTS,
   BLOG_RESERVED_CATEGORY_SEGMENTS,
   BLOG_RESERVED_SERIES_SEGMENTS,
 } from '@/lib/content/route-contract'
@@ -159,13 +158,6 @@ export const blogIndexSchema = z
     })
     const ordersBySeries = new Map<string, Map<number, number>>()
     index.posts.forEach((post, postIndex) => {
-      if (BLOG_RESERVED_ARTICLE_SEGMENTS.has(post.slug)) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['posts', postIndex, 'slug'],
-          message: `Post slug "${post.slug}" collides with a static Blog route`,
-        })
-      }
       if (!categories.has(post.category)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,

@@ -49,6 +49,18 @@ test('early bootstrap uses the same parser and resolver contract', () => {
   assert.equal(applied, 'dark')
 })
 
+test('early bootstrap follows the system when storage is blocked', () => {
+  for (const [matches, expected] of [[true, 'dark'], [false, 'light']]) {
+    let applied = null
+    vm.runInNewContext(createThemeBootstrapScript(), {
+      localStorage: { getItem: () => { throw new Error('blocked') } },
+      window: { matchMedia: () => ({ matches }) },
+      document: { documentElement: { setAttribute: (_name, value) => { applied = value } } },
+    })
+    assert.equal(applied, expected)
+  }
+})
+
 test('only the centralized active theme stack remains', async () => {
   const [script, sync, toggle] = await Promise.all([
     readFile('src/components/theme/ThemeScript.tsx', 'utf8'),

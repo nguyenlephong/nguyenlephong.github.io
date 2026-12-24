@@ -2,11 +2,12 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
+import { missingChunk } from '@/components/missing-chunk'
 import { track } from '@/lib/analytics'
 import { loadEntries, minutesLeft, saveEntry, isResumable, type ReadingEntry } from './reading-progress'
 import { subscribeWindowScroll } from './windowScroll'
 
-const ResumePill = dynamic(() => import('./ResumePill'), { ssr: false })
+const ResumePill = dynamic(() => import('./ResumePill').catch(missingChunk), { ssr: false })
 
 // On a blog post or note: remembers how far the reader got (this browser only) and, when they come
 // back to an article they left halfway, offers to jump back to that spot. A link from an index page

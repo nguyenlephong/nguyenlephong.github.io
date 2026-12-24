@@ -1,4 +1,4 @@
-// Runtime boundary gate: article reading font, reader tools, page controls and the optional workflow canvas.
+// Runtime boundary gate: article reading font, reader tools, page controls and the optional diagram viewer.
 import assert from "node:assert/strict";
 
 import { createArtifactIndex } from "./artifact-index.mjs";
@@ -6,23 +6,23 @@ import { OUT_DIR, installExternalRuntimeStubs, localRequestPath } from "./runtim
 
 const PUBLIC_ARTICLE = "/en/blog/culture/how-to-be-a-kind-engineer";
 const SECOND_ARTICLE = "/en/blog/culture/how-to-review-code-kindly";
-const WORKFLOW_RUNTIME_MARKERS = Object.freeze(["Small pace, real summit"]);
+const DIAGRAM_VIEWER_MARKER = "Tap a box to see what it does and why it is there.";
 
-export async function findWorkflowRuntimeChunks() {
+export async function findDiagramViewerChunks() {
   const index = await createArtifactIndex(OUT_DIR);
-  const workflowChunks = new Set();
+  const diagramChunks = new Set();
   for (const file of index.files()) {
     if (!file.endsWith(".js")) continue;
     const source = await index.readText(file);
-    if (WORKFLOW_RUNTIME_MARKERS.some((marker) => source.includes(marker))) {
-      workflowChunks.add(file);
+    if (source.includes(DIAGRAM_VIEWER_MARKER)) {
+      diagramChunks.add(file);
     }
   }
   assert.ok(
-    workflowChunks.size > 0,
-    "static artifact exposes no identifiable workflow-canvas runtime chunk"
+    diagramChunks.size > 0,
+    "static artifact exposes no identifiable diagram viewer chunk"
   );
-  return workflowChunks;
+  return diagramChunks;
 }
 
 export async function verifyPersistedReadingFont(browser, origin) {
@@ -208,22 +208,22 @@ export async function verifyReaderPathnameRemount(browser, origin) {
   }
 }
 
-export async function verifyOptionalArticleWorkflowBoundary(
+export async function verifyOptionalDiagramBoundary(
   browser,
   origin,
-  workflowChunks
+  diagramChunks
 ) {
   const context = await browser.newContext({ serviceWorkers: "block" });
   const pageErrors = [];
-  const requestedWorkflowChunks = [];
+  const requestedDiagramChunks = [];
   try {
     await installExternalRuntimeStubs(context);
     const page = await context.newPage();
     page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("request", (request) => {
       const localPath = localRequestPath(request.url(), origin);
-      if (localPath && workflowChunks.has(localPath)) {
-        requestedWorkflowChunks.push(localPath);
+      if (localPath && diagramChunks.has(localPath)) {
+        requestedDiagramChunks.push(localPath);
       }
     });
 
@@ -231,18 +231,18 @@ export async function verifyOptionalArticleWorkflowBoundary(
       waitUntil: "networkidle"
     });
     assert.equal(response?.status(), 200);
-    assert.equal(await page.locator("canvas[data-blog-workflow]").count(), 0);
+    assert.equal(await page.locator("figure[data-blog-diagram]").count(), 0);
     assert.deepEqual(
-      requestedWorkflowChunks,
+      requestedDiagramChunks,
       [],
-      "ordinary article downloaded the optional workflow-canvas runtime"
+      "ordinary article downloaded the optional diagram viewer"
     );
     assert.deepEqual(pageErrors, []);
 
     return {
       article: PUBLIC_ARTICLE,
-      emittedRuntimeChunks: workflowChunks.size,
-      requestedRuntimeChunks: requestedWorkflowChunks.length
+      emittedRuntimeChunks: diagramChunks.size,
+      requestedRuntimeChunks: requestedDiagramChunks.length
     };
   } finally {
     await context.close();

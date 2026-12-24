@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuCheck, LuPalette } from 'react-icons/lu'
 import { track } from '@/lib/analytics'
@@ -36,7 +36,9 @@ export default function ReadingBackgroundSwitcher({
   const t = useTranslations('Nav.background')
   const [mounted, setMounted] = useState(false)
   const [current, setCurrent] = useState<ReadingBackground>('plain')
-  const { ref, open, setOpen } = useDismissibleMenu()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
+  const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
 
   useEffect(() => {
     let cancelled = false
@@ -67,6 +69,7 @@ export default function ReadingBackgroundSwitcher({
     setCurrent(background)
     applyBackground(background)
     setOpen(false)
+    focusTrigger()
     track('reading_background_change', { background })
   }
 
@@ -79,6 +82,7 @@ export default function ReadingBackgroundSwitcher({
       ref={ref}
     >
       <button
+        ref={triggerRef}
         type="button"
         className="reading-background-switcher__trigger"
         aria-label={ariaLabel}

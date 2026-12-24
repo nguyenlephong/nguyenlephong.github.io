@@ -255,8 +255,7 @@ test("page exit reporting keeps the outgoing pathname exactly once", async (t) =
   try {
     for (const signals of [
       ["unmount"],
-      ["pagehide", "unmount"],
-      ["beforeunload", "pagehide", "unmount"]
+      ["pagehide", "unmount"]
     ]) {
       await t.test(signals.join(" then "), () => {
         window.posthog = undefined;
@@ -273,7 +272,6 @@ test("page exit reporting keeps the outgoing pathname exactly once", async (t) =
         });
         const exitHandlers = {
           pagehide: reportTime,
-          beforeunload: reportTime,
           unmount: reportTime
         };
 
@@ -321,7 +319,7 @@ test("page exit reporting keeps the outgoing pathname exactly once", async (t) =
   }
 });
 
-test("PageTracker wires the same final reporter to all three exit paths", async () => {
+test("PageTracker reports time on page once, on pagehide or when it unmounts", async () => {
   const pageTracker = await readFile(
     "src/components/analytics/PageTracker.tsx",
     "utf8"
@@ -330,7 +328,7 @@ test("PageTracker wires the same final reporter to all three exit paths", async 
   assert.match(pageTracker, /pathnameOverride: pagePathname/);
   assert.match(pageTracker, /const reportTime = createOnceReporter/);
   assert.match(pageTracker, /addEventListener\('pagehide', reportTime\)/);
-  assert.match(pageTracker, /addEventListener\('beforeunload', reportTime\)/);
+  assert.doesNotMatch(pageTracker, /beforeunload/);
   assert.match(pageTracker, /return \(\) => \{\s*reportTime\(\)/);
 });
 

@@ -12,13 +12,14 @@ import type {
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import dynamic from 'next/dynamic'
+import { missingChunk } from '@/components/missing-chunk'
 import DishReel from './DishReel'
 import GlanceDemo from './GlanceDemo'
 import WishJar from './WishJar'
 
 // Client-only: the dock and its CSS stay out of the first paint and the /apps CSS budget.
 // Without JavaScript the hero icons are plain jump links to each stage.
-const AppsDock = dynamic(() => import('./AppsDock'), { ssr: false })
+const AppsDock = dynamic(() => import('./AppsDock').catch(missingChunk), { ssr: false })
 
 type LinkKind = keyof AppLinks
 
@@ -247,6 +248,7 @@ function AppStage({ app, position, copy, copyLocale }: Readonly<AppStageProps>) 
               <Link
                 key={kind}
                 href={href}
+                locale={external ? undefined : copyLocale}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
                 prefetch={external ? undefined : false}

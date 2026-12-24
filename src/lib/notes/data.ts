@@ -88,8 +88,7 @@ export const invalidateNotesContentCatalog = catalogCache.invalidate;
 interface TopicReadingContext {
   topic: TopicMeta | null;
   scope: "topic" | "all";
-  part: number;
-  total: number;
+  /** The older note, as on the blog. */
   prev: NoteMeta | null;
   next: NoteMeta | null;
 }
@@ -364,10 +363,8 @@ export function getTopicReadingContext(
   return {
     topic,
     scope,
-    part: index + 1,
-    total: notes.length,
-    prev: notes[index - 1] ?? null,
-    next: notes[index + 1] ?? null
+    prev: notes[index + 1] ?? null,
+    next: notes[index - 1] ?? null
   };
 }
 

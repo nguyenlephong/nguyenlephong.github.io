@@ -15,8 +15,8 @@ import {
 import { verifyContentHubAnalytics } from "./lib/runtime-content-hubs.mjs";
 import { verifyPageBackNavigationBoundaries } from "./lib/runtime-page-back.mjs";
 import {
-  findWorkflowRuntimeChunks,
-  verifyOptionalArticleWorkflowBoundary,
+  findDiagramViewerChunks,
+  verifyOptionalDiagramBoundary,
   verifyPersistedReadingFont,
   verifyReaderControls,
   verifyReaderPathnameRemount
@@ -79,7 +79,7 @@ async function closeServer(server) {
 async function main() {
   await fs.access(OUT_DIR);
   const providerChunks = await findEngagementProviderChunks();
-  const workflowChunks = await findWorkflowRuntimeChunks();
+  const diagramChunks = await findDiagramViewerChunks();
   const { chromium } = await import("playwright");
   const { server, origin } = await startStaticServer();
   const browser = await chromium.launch({ headless: true });
@@ -97,10 +97,10 @@ async function main() {
     const persistedReadingFont = await verifyPersistedReadingFont(browser, origin);
     const readerRemount = await verifyReaderPathnameRemount(browser, origin);
     const readerControls = await verifyReaderControls(browser, origin);
-    const optionalArticleWorkflow = await verifyOptionalArticleWorkflowBoundary(
+    const optionalDiagram = await verifyOptionalDiagramBoundary(
       browser,
       origin,
-      workflowChunks
+      diagramChunks
     );
     const contentHubAnalytics = await verifyContentHubAnalytics(browser, origin);
     const archiveLoading = await verifyArchiveLoadingBoundaries(
@@ -129,7 +129,7 @@ async function main() {
           persistedReadingFont,
           readerRemount,
           readerControls,
-          optionalArticleWorkflow,
+          optionalDiagram,
           contentHubAnalytics,
           archiveLoading,
           restoredArchiveSearch,

@@ -1469,13 +1469,6 @@
   padding: 0.85rem 1rem 1rem;
   text-align: left;
 }
-.blog-workflow-canvas {
-  aspect-ratio: 16 / 7.25;
-  min-height: 260px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
-}
 
 /* diagram primitives (styled so SVGs adapt to light/dark) */
 .dgm-svg .dgm-surface {

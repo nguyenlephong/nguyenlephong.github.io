@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { getTopViewedPostStats } from '@/lib/firebase/postStats'
+import { missingChunk } from '@/components/missing-chunk'
 import {
   fetchVersionedSearchIndex,
   isBlogSearchIndex,
@@ -13,7 +14,7 @@ import {
 import ContinueReading from '@/components/article/ContinueReading'
 import { pickMostRead, type MostReadItem } from './most-read'
 
-const MostReadList = dynamic(() => import('./MostReadList'), { ssr: false })
+const MostReadList = dynamic(() => import('./MostReadList').catch(missingChunk), { ssr: false })
 
 // "Most read" on /blog and /notes, from the same Firestore view counters the cards show.
 // Nothing of it is in the page HTML (the notes archive is at its size budget): after the reader starts

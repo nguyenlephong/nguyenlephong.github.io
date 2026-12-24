@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuType, LuCheck } from 'react-icons/lu'
 import { FONT_STORAGE_KEY, READING_FONTS, type ReadingFont } from './FontScript'
@@ -79,7 +79,9 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
   const t = useTranslations('Nav.font')
   const [mounted, setMounted] = useState(false)
   const [current, setCurrent] = useState<ReadingFont>('inter')
-  const { ref, open, setOpen } = useDismissibleMenu()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const focusTrigger = useCallback(() => triggerRef.current?.focus(), [])
+  const { ref, open, setOpen } = useDismissibleMenu(focusTrigger)
 
   useEffect(() => {
     let cancelled = false
@@ -103,6 +105,7 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
     setCurrent(font)
     applyFont(font)
     setOpen(false)
+    focusTrigger()
     track('reading_font_change', { font })
   }
 
@@ -115,6 +118,7 @@ export default function FontSwitcher({ placement = 'down' }: FontSwitcherProps) 
       ref={ref}
     >
       <button
+        ref={triggerRef}
         type="button"
         className="font-switcher__trigger"
         aria-label={ariaLabel}

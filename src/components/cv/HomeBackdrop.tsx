@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { missingChunk } from "@/components/missing-chunk";
 
 const ArchitectureBackdrop = dynamic(
-  () => import("@/components/cv/ArchitectureBackdrop"),
+  () => import("@/components/cv/ArchitectureBackdrop").catch(missingChunk),
   { ssr: false }
 );
 

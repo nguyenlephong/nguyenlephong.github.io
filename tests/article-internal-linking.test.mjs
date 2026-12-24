@@ -4,9 +4,7 @@ import test from "node:test";
 import "./helpers/project-modules.mjs";
 
 const { rankRelated } = await import("../src/lib/content/related.ts");
-const { getRelatedPosts } = await import("../src/lib/blog/related.ts");
 const { getCategoryNeighbors } = await import("../src/lib/blog/neighbors.ts");
-const { getRelatedNotes } = await import("../src/lib/notes/related.ts");
 const { buildArticleDescription } = await import(
   "../src/lib/seo/article-description.ts"
 );
@@ -17,7 +15,7 @@ const item = (slug, date, tags, extra = {}) => ({ slug, date, tags, ...extra });
 
 test("rankRelated prefers series, then shared tags, then newest", () => {
   const current = item("a", "2026-01-01", ["Rust", "Testing"], {
-    group: "g1",
+    category: "g1",
     series: "s1",
     seriesOrder: 1
   });
@@ -25,7 +23,7 @@ test("rankRelated prefers series, then shared tags, then newest", () => {
     item("same-series", "2025-01-01", [], { series: "s1", seriesOrder: 2 }),
     item("shared-tag-new", "2026-05-01", ["rust"]),
     item("shared-tag-old", "2024-05-01", ["Rust"]),
-    item("same-group", "2026-06-01", [], { group: "g1" }),
+    item("same-group", "2026-06-01", [], { category: "g1" }),
     item("unrelated", "2026-07-01", ["other"])
   ];
   const slugs = rankRelated(current, pool, { limit: 4 }).map((r) => r.slug);
@@ -47,7 +45,6 @@ test("rankRelated tops up with newest items and honours exclude", () => {
   ];
   const slugs = rankRelated(current, pool, {
     limit: 5,
-    minimum: 3,
     exclude: new Set(["skip"])
   }).map((r) => r.slug);
   assert.deepEqual(slugs, ["new", "mid", "old"]);
@@ -99,7 +96,7 @@ test("every published blog post links to enough related posts per locale", () =>
         posts
       );
       const exclude = new Set([prev?.slug, next?.slug].filter(Boolean));
-      const related = getRelatedPosts(post, posts, 5, exclude);
+      const related = rankRelated(post, posts, { exclude });
       const expected = Math.min(3, posts.length - 1 - exclude.size);
       assert.ok(
         related.length >= expected,
@@ -111,6 +108,14 @@ test("every published blog post links to enough related posts per locale", () =>
   }
 });
 
+test("the previous note is never newer than the note, and the next one never older", () => {
+  for (const note of notesData.listNotes("en")) {
+    const { prev, next } = notesData.getTopicReadingContext(note.slug, "en");
+    if (prev) assert.ok(prev.date <= note.date, note.slug);
+    if (next) assert.ok(next.date >= note.date, note.slug);
+  }
+});
+
 test("every published note links to at least three related notes", () => {
   for (const locale of ["en", "vi"]) {
     const notes = notesData.listNotes(locale);
@@ -119,7 +124,7 @@ test("every published note links to at least three related notes", () => {
       const exclude = new Set(
         [context?.prev?.slug, context?.next?.slug].filter(Boolean)
       );
-      const related = getRelatedNotes(note, notes, 5, exclude);
+      const related = rankRelated(note, notes, { exclude });
       assert.ok(
         related.length >= 3,
         locale + "/" + note.slug + " has " + related.length + " related notes"
@@ -135,4 +140,17 @@ test("related blocks introduce no extra client component", async () => {
   );
   assert.doesNotMatch(component, /["']use client["']/);
   assert.match(component, /data-related-link="related"/);
+});
+
+test("a tag has one spelling, so its filter lists every article", () => {
+  for (const locale of ["en", "vi"]) {
+    for (const items of [blogData.listPosts(locale), notesData.listNotes(locale)]) {
+      const spellings = new Map();
+      for (const tag of items.flatMap((item) => item.tags)) {
+        const key = tag.toLowerCase().replaceAll("-", " ");
+        assert.equal(spellings.get(key) ?? tag, tag, `${locale}: ${tag}`);
+        spellings.set(key, tag);
+      }
+    }
+  }
 });

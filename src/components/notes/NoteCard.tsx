@@ -56,6 +56,7 @@ export default function NoteCard({
       >
         <CardBody
           kicker={topicLabel}
+          heading="h2"
           title={note.title}
           summary={note.cardSummary}
           date={note.date}
