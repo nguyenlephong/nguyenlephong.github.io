@@ -332,7 +332,6 @@ test("globals keeps shared chrome and excludes route-owned rules", async () => {
     ".eyebrow {",
     ".eyebrow-dot {",
     ".page-back {",
-    ".tech-chip {",
     ".app-footer {"
   ]) {
     assert.match(

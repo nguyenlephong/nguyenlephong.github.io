@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { track } from '@/lib/analytics'
+import { track, type AnalyticsEvent } from '@/lib/analytics'
 
 /**
  * Delegated click tracker for buttons/links with `data-track` attributes.
@@ -15,7 +15,8 @@ export default function AppsLinkTracker() {
       if (!(target instanceof Element)) return
       const el = target.closest<HTMLElement>('[data-track]')
       if (!el) return
-      const name = el.dataset['track']
+      // The DOM only gives a string; tests/analytics-tracking.test.mjs checks the names.
+      const name = el.dataset['track'] as AnalyticsEvent | undefined
       if (!name) return
       const props: Record<string, unknown> = {}
       for (const key in el.dataset) {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
 import { readArticleSource } from "./helpers/article-sources.mjs";
@@ -731,4 +731,19 @@ test("hero social row has only LinkedIn and GitHub, footer keeps the rest", asyn
   for (const platform of ["leetcode", "youtube"]) {
     assert.match(footer, new RegExp(`platform: '${platform}'`), platform);
   }
+});
+
+test("every data-track attribute names a known analytics event", async () => {
+  const union = (await readFile("src/lib/analytics.ts", "utf8")).match(
+    /export type AnalyticsEvent =([\s\S]*?)\n\nexport /
+  )[1];
+  const known = new Set([...union.matchAll(/\| '(\w+)'/g)].map((match) => match[1]));
+  const used = new Map();
+  for (const file of await readdir("src", { recursive: true })) {
+    if (!file.endsWith(".tsx")) continue;
+    const source = await readFile(`src/${file}`, "utf8");
+    for (const [, name] of source.matchAll(/data-track="([^"]*)"/g)) used.set(name, file);
+  }
+  assert.ok(used.size > 0);
+  assert.deepEqual([...used].filter(([name]) => !known.has(name)), []);
 });

@@ -1469,18 +1469,12 @@
   padding: 0.85rem 1rem 1rem;
   text-align: left;
 }
-.blog-workflow-figure {
-  padding: 1rem;
-}
 .blog-workflow-canvas {
   aspect-ratio: 16 / 7.25;
   min-height: 260px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg);
-}
-.blog-workflow-figure figcaption {
-  padding: 0 0.2rem;
 }
 
 /* diagram primitives (styled so SVGs adapt to light/dark) */
@@ -2490,8 +2484,7 @@
   flex-wrap: wrap;
   gap: 0.45rem;
 }
-.blog-chip,
-.blog-tag {
+.blog-chip {
   display: inline-flex;
   align-items: center;
   min-height: 2.25rem;
@@ -2505,7 +2498,6 @@
   border-radius: var(--radius-pill);
 }
 .blog-chip.is-active,
-.blog-tag.is-active,
 .blog-explorer__reset {
   color: var(--blog-active-fg);
   background: var(--blog-active-fill);

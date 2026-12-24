@@ -31,7 +31,6 @@ export type AnalyticsEvent =
   | 'cv_section_view'
   | 'cv_theme_toggle'
   | 'cv_nav_click'
-  | 'cv_external_link'
   | 'cv_experience_evidence_click'
   | 'cv_experience_expand'
   | 'cv_project_view'
@@ -68,7 +67,6 @@ export type AnalyticsEvent =
   // apps_app_select: the dock at the bottom of /apps, { app_id, position, source: 'apps_dock' } (was the MEP-57 picker).
   // apps_filter_click (search and platform filter) was deleted with those controls.
   | 'apps_app_select'
-  | 'apps_hotkey_view'
   | 'english_practice_select_slang'
   | 'english_practice_next'
   | 'english_practice_shuffle'
@@ -87,7 +85,6 @@ export type AnalyticsEvent =
   | 'gallery_lightbox_nav'
   // About
   | 'about_view'
-  | 'about_section_view'
   // target: arc (with period) | blog | notes | note | post
   | 'about_link_click'
   // Site index
@@ -190,8 +187,6 @@ export type AnalyticsEvent =
   | 'studio_checklist_copy'
   | 'studio_checklist_item_toggle'
   | 'studio_ai_skill_copy'
-  // Outbound
-  | 'outbound_click'
   // Password-gated /admin (MEP-90). Never carries the password or its hash;
   // the page sends no automatic pageview.
   // admin_opened: method session | password. admin_login_failed: reason wrong_password
@@ -307,7 +302,7 @@ function ensurePostHogClient(): PostHogClient {
 }
 
 export function track(
-  event: AnalyticsEvent | string,
+  event: AnalyticsEvent,
   props?: Record<string, unknown>,
   options?: TrackOptions,
 ): void {

@@ -638,22 +638,6 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
 }
-.tech-chip {
-  display: inline-flex; align-items: center;
-  padding: 0.25rem 0.625rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.02em;
-  color: var(--fg-muted);
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: transform var(--d-fast), border-color var(--d-fast);
-}
-.tech-chip:hover {
-  transform: translateY(-1px);
-  border-color: var(--border-strong);
-}
 /* =========================================================
    Footer
    ========================================================= */
