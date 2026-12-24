@@ -80,9 +80,12 @@ function splitRaw(value: string): string[] {
   return value.normalize('NFC').toLowerCase().split(WORD_SEPARATOR).filter(Boolean)
 }
 
+// "What is a pull request" and "pull request là gì" ask for the thing itself; the asking words only matched other titles.
+const ASKING = /^what(?:'s|’s| is| are) (?:an? |the )?(?=\S)|\s(?:là gì|la gi)[\s?]*$/giu
+
 /** `locale` is the reader's UI locale; only 'vi' treats a typed tone as a whole syllable. */
 export function parseSearchQuery(query: string, locale?: string): SearchTerm[] {
-  return splitRaw(query).map((raw) => {
+  return splitRaw(query.normalize('NFC').trim().replace(ASKING, '')).map((raw) => {
     const word = analyzeWord(raw)
     return {
       ...word,
