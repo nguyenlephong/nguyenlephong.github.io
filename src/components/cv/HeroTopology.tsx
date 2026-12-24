@@ -14,11 +14,13 @@ type HeroTopologyLabels = {
   logiupNote: string
   previousEdge: ReactNode
   previousNote: string
+  zaloFirstEdge: ReactNode
+  zaloFirstNote: string
   primedataEdge: ReactNode
   primedataNote: string
 }
 
-type NodeId = 'zalo_pc' | 'bonbon' | 'logiup' | 'ndsvn' | 'primedata'
+type NodeId = 'zalo_pc' | 'bonbon' | 'logiup' | 'ndsvn' | 'zalo_first' | 'primedata'
 
 type Edge = {
   id: NodeId
@@ -45,6 +47,14 @@ export default function HeroTopology({ labels }: { labels: HeroTopologyLabels })
       href: '#experience',
       edge: labels.previousEdge,
       note: labels.previousNote,
+      previous: true,
+    },
+    {
+      id: 'zalo_first',
+      name: 'Zalo PC',
+      href: '#experience',
+      edge: labels.zaloFirstEdge,
+      note: labels.zaloFirstNote,
       previous: true,
     },
     {

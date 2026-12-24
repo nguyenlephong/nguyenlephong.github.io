@@ -85,6 +85,9 @@
   background: var(--fg);
   border-color: var(--fg);
 }
+@media print {
+  .about-btn--primary { color: var(--fg); background: none; }
+}
 .about-btn--primary:hover {
   color: var(--fg-on-accent);
   background: var(--accent-strong);

@@ -123,6 +123,8 @@ export default function Hero() {
             logiupNote: t('topology.logiupNote'),
             previousEdge: t.rich('topology.previousMeta', { date }),
             previousNote: t('topology.previousNote'),
+            zaloFirstEdge: t.rich('topology.zaloFirstMeta', { date }),
+            zaloFirstNote: t('topology.zaloFirstNote'),
             primedataEdge: t.rich('topology.primedataMeta', { date }),
             primedataNote: t('topology.primedataNote'),
           }}

@@ -350,7 +350,7 @@ test("hero leads with both the Zalo PC role and the BonBon co-founder role", asy
   // Topology dates are mono date tokens in every locale.
   for (const locale of locales) {
     const topo = JSON.parse(await read(`messages/${locale}.json`)).Hero.topology;
-    for (const key of ["zaloMeta", "bonbonMeta", "logiupMeta", "previousMeta", "primedataMeta"]) assert.match(topo[key], /<date>.+<\/date>/);
+    for (const key of ["zaloMeta", "bonbonMeta", "logiupMeta", "previousMeta", "zaloFirstMeta", "primedataMeta"]) assert.match(topo[key], /<date>.+<\/date>/);
   }
   assert.match(analytics, /\| 'cv_hero_node_select'/);
   assert.match(hero, /track\('cv_announcement_click', \{ target: 'bonbon_pre_seed_note' \}\)/);
