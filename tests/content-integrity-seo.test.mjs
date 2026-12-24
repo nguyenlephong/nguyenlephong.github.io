@@ -80,6 +80,9 @@ const { absoluteUrl } = await import(
 const { canonicalFor, localeAlternates, ogLocaleFor, OG_LOCALE_MAP } = await import(
   new URL("../src/lib/seo/locale.ts", import.meta.url)
 );
+const { breadcrumbLd, buildArticleMetadata, faqLd, reviewedPageLd } = await import(
+  new URL("../src/lib/seo/article-seo.ts", import.meta.url)
+);
 const { serializeJsonLd } = await import(
   new URL("../src/lib/seo/json-ld.ts", import.meta.url)
 );
@@ -689,6 +692,56 @@ test("static pages resolve authored identity and Studio uses a published social 
   assert.equal(
     existsSync(new URL("../src/app/opengraph-image.tsx", import.meta.url)),
     true
+  );
+});
+
+test("article metadata and schema builders emit only what the article declares", () => {
+  const article = {
+    title: "Title",
+    summary: "Summary.",
+    html: "<p>Body</p>",
+    date: "2026-01-01",
+    tags: ["one"]
+  };
+  const input = {
+    article,
+    path: "/notes/a",
+    canonicalLocale: "en",
+    contentLocales: ["en", "vi"],
+    hasLocalizedContent: true,
+    imageUrl: "https://example.com/og.png"
+  };
+
+  const metadata = buildArticleMetadata(input);
+  assert.equal(metadata.alternates.canonical, canonicalFor("en", "/notes/a"));
+  assert.deepEqual(metadata.alternates.languages, localeAlternates("/notes/a", ["en", "vi"]));
+  assert.deepEqual(metadata.openGraph.alternateLocale, ["vi_VN"]);
+  for (const key of ["authors", "modifiedTime"]) assert.equal(key in metadata.openGraph, false, key);
+  // An explicit robots key, even undefined, would replace the layout's value.
+  assert.equal("robots" in metadata, false);
+
+  const fallback = buildArticleMetadata({
+    ...input,
+    article: { ...article, updated: "2026-01-03", seoTitle: "SEO", seoDescription: "Short" },
+    hasLocalizedContent: false,
+    authors: ["https://example.com/me"]
+  });
+  assert.equal("languages" in fallback.alternates, false);
+  assert.deepEqual(fallback.title, { absolute: "SEO" });
+  assert.equal(fallback.description, "Short");
+  assert.equal(fallback.openGraph.modifiedTime, "2026-01-03");
+  assert.deepEqual(fallback.openGraph.authors, ["https://example.com/me"]);
+
+  assert.equal(reviewedPageLd({ article, canonical: "c", description: "", locale: "en" }), null);
+  assert.equal(faqLd(undefined, "c"), null);
+  assert.equal(faqLd([], "c"), null);
+  assert.equal(faqLd([{ q: "Q", a: "<b>A</b>" }], "c").mainEntity[0].acceptedAnswer.text, "A");
+  assert.deepEqual(
+    breadcrumbLd([{ name: "A", item: "/a" }, { name: "B", item: "/b" }]).itemListElement,
+    [
+      { "@type": "ListItem", position: 1, name: "A", item: "/a" },
+      { "@type": "ListItem", position: 2, name: "B", item: "/b" }
+    ]
   );
 });
 

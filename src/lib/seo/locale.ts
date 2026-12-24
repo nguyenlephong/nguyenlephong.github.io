@@ -22,6 +22,17 @@ export function preferredContentLocale<T extends string>(locales: readonly T[]):
   return siteDefault ?? locales[0] ?? (routing.defaultLocale as T)
 }
 
+/** The locale an article is served in: the requested one when authored, else the stable default. */
+export function resolveContentLocale(requested: string, contentLocales: readonly Locale[]) {
+  const hasLocalizedContent = contentLocales.includes(requested as Locale)
+  return {
+    hasLocalizedContent,
+    canonicalLocale: hasLocalizedContent
+      ? (requested as Locale)
+      : preferredContentLocale(contentLocales),
+  }
+}
+
 export function canonicalFor(locale: string, pathAfterLocale: string): string {
   assertLocalizedPath(pathAfterLocale)
   return `${SITE_URL}/${locale}${pathAfterLocale}`

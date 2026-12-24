@@ -6,7 +6,7 @@ const PAGES = {
 };
 
 /** Files both article pages render through. */
-const SHARED = [];
+const SHARED = ["src/lib/seo/article-seo.ts", "src/components/seo/JsonLd.tsx"];
 
 /** One article page plus its shared files, so a check follows code that moves between them. */
 export function readArticleSource(surface) {

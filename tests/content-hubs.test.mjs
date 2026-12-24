@@ -65,6 +65,7 @@ const [
   quality,
   notesAuthorship,
   hubPage,
+  articleSeo,
   sitemapModule
 ] = await Promise.all([
   import(new URL("../src/lib/blog/data.ts", import.meta.url)),
@@ -76,6 +77,7 @@ const [
   import(new URL("../src/lib/notes/content-quality.ts", import.meta.url)),
   import(new URL("../src/lib/notes/authorship.ts", import.meta.url)),
   import(new URL("../src/lib/content/hub-page.ts", import.meta.url)),
+  import(new URL("../src/lib/seo/article-seo.ts", import.meta.url)),
   import(new URL("../src/app/sitemap.ts", import.meta.url))
 ]);
 
@@ -699,8 +701,16 @@ test("hub implementation stays static-first and reviewedAt never becomes dateMod
 
   for (const surface of ["blog", "notes"]) {
     const source = readArticleSource(surface);
-    assert.match(source, /lastReviewed:\s*(?:post|note)\.reviewedAt/);
+    assert.match(source, /reviewedPageLd\(\{ article: (?:post|note),/);
     assert.match(source, /dateModified:\s*(?:post|note)\.updated/);
     assert.doesNotMatch(source, /dateModified:[^,\n]*reviewedAt/);
   }
+  const reviewed = articleSeo.reviewedPageLd({
+    article: { title: "Title", reviewedAt: "2026-01-02" },
+    canonical: "https://example.com/a",
+    description: "",
+    locale: "en"
+  });
+  assert.equal(reviewed.lastReviewed, "2026-01-02");
+  assert.equal("dateModified" in reviewed, false);
 });

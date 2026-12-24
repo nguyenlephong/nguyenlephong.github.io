@@ -3,17 +3,16 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { LOCALE_LABELS, routing, type Locale } from "@/i18n/routing";
-import { PROFILE_URL, SITE, SITE_URL } from "@/app/seo.config";
-import { htmlToPlainText } from "@/lib/seo/html-text";
+import { LOCALE_LABELS, routing } from "@/i18n/routing";
+import { PROFILE_URL, SITE_URL } from "@/app/seo.config";
 import { buildArticleDescription } from "@/lib/seo/article-description";
 import {
-  OG_LOCALE_MAP,
-  canonicalFor,
-  localeAlternates,
-  preferredContentLocale
-} from "@/lib/seo/locale";
-import { serializeJsonLd } from "@/lib/seo/json-ld";
+  breadcrumbLd,
+  buildArticleMetadata,
+  faqLd,
+  reviewedPageLd
+} from "@/lib/seo/article-seo";
+import { canonicalFor, resolveContentLocale } from "@/lib/seo/locale";
 import {
   extractArticleReferenceCitations,
   localizeArticleHtmlLinks
@@ -51,6 +50,7 @@ import BlogReadingTracker from "@/components/blog/BlogReadingTracker";
 import ContentHubReadingTracker from "@/components/blog/ContentHubReadingTracker";
 import { EngagementProvider } from "@/components/blog/EngagementProvider";
 import LocalizedArticleFallback from "@/components/content/LocalizedArticleFallback";
+import JsonLd from "@/components/seo/JsonLd";
 import ArticleRelatedLinks from "@/components/content/ArticleRelatedLinks";
 import {
   ArticleAuthorBox,
@@ -70,57 +70,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const contentLocales = getNoteContentLocales(slug);
-  const hasLocalizedContent = contentLocales.includes(locale as Locale);
-  const canonicalLocale = hasLocalizedContent
-    ? (locale as Locale)
-    : preferredContentLocale(contentLocales);
+  const { canonicalLocale, hasLocalizedContent } = resolveContentLocale(locale, contentLocales);
   const note = loadNote(slug, canonicalLocale);
   if (!note) return { title: "Not found" };
 
-  const title = note.seoTitle ?? note.title;
-  const description =
-    note.seoDescription ??
-    buildArticleDescription(note.summary || note.html);
-  const canonical = canonicalFor(canonicalLocale, `/notes/${slug}`);
-  const imageUrl = noteOgImageUrl(slug);
-  const languages = localeAlternates(`/notes/${slug}`, contentLocales);
-  const authorIdentity = resolveNoteAuthorIdentity(note.author);
-
-  return {
-    title: { absolute: title },
-    description,
-    keywords: note.tags,
-    alternates: {
-      canonical,
-      ...(hasLocalizedContent ? { languages } : {})
-    },
-    openGraph: {
-      type: "article",
-      url: canonical,
-      title,
-      description,
-      siteName: SITE.name,
-      locale: OG_LOCALE_MAP[canonicalLocale as Locale] ?? OG_LOCALE_MAP.en,
-      alternateLocale: contentLocales
-        .filter((contentLocale) => contentLocale !== canonicalLocale)
-        .map((contentLocale) => OG_LOCALE_MAP[contentLocale]),
-      publishedTime: note.date,
-      ...(note.updated ? { modifiedTime: note.updated } : {}),
-      ...(authorIdentity?.profileUrl
-        ? { authors: [authorIdentity.profileUrl] }
-        : {}),
-      tags: note.tags,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }]
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      site: SITE.twitter,
-      creator: SITE.twitter,
-      images: [imageUrl]
-    }
-  };
+  const profileUrl = resolveNoteAuthorIdentity(note.author)?.profileUrl;
+  return buildArticleMetadata({
+    article: note,
+    path: `/notes/${slug}`,
+    canonicalLocale,
+    contentLocales,
+    hasLocalizedContent,
+    imageUrl: noteOgImageUrl(slug),
+    authors: profileUrl ? [profileUrl] : undefined
+  });
 }
 
 export default async function NotePage({ params }: Props) {
@@ -129,11 +92,7 @@ export default async function NotePage({ params }: Props) {
   setRequestLocale(locale);
 
   const contentLocales = getNoteContentLocales(slug);
-  const requestedLocale = locale as Locale;
-  const hasLocalizedContent = contentLocales.includes(requestedLocale);
-  const canonicalLocale = hasLocalizedContent
-    ? requestedLocale
-    : preferredContentLocale(contentLocales);
+  const { canonicalLocale, hasLocalizedContent } = resolveContentLocale(locale, contentLocales);
   const note = loadNote(slug, canonicalLocale);
   if (!note) notFound();
 
@@ -152,7 +111,7 @@ export default async function NotePage({ params }: Props) {
           locale: contentLocale
         }))}
         className="blog-article blog-article--ocean notes-accent notes-reading"
-        requestedLocale={requestedLocale}
+        requestedLocale={locale}
         slug={slug}
         surface="notes"
         title={note.title}
@@ -328,66 +287,18 @@ export default async function NotePage({ params }: Props) {
         }
   };
 
-  const reviewedPageLd = note.reviewedAt
-    ? {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": `${canonical}#webpage`,
-        url: canonical,
-        name: note.seoTitle ?? note.title,
-        description,
-        inLanguage: canonicalLocale,
-        lastReviewed: note.reviewedAt,
-        mainEntity: { "@id": `${canonical}#article` },
-        isPartOf: { "@id": `${SITE_URL}/#website` }
-      }
-    : null;
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: t("title"),
-        item: canonicalFor(canonicalLocale, "/notes")
-      },
-      ...(topicHub
-        ? [
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: topicHub.title,
-              item: canonicalFor(
-                canonicalLocale,
-                `/notes/topics/${topicHub.topic}`
-              )
-            }
-          ]
-        : []),
-      {
-        "@type": "ListItem",
-        position: topicHub ? 3 : 2,
-        name: note.title,
-        item: canonical
-      }
-    ]
-  };
-
-  const faqLd =
-    note.faqs && note.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "@id": canonical + "#faq",
-          mainEntity: note.faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: htmlToPlainText(f.a) }
-          }))
-        }
-      : null;
+  const breadcrumbs = [
+    { name: t("title"), item: canonicalFor(canonicalLocale, "/notes") },
+    ...(topicHub
+      ? [
+          {
+            name: topicHub.title,
+            item: canonicalFor(canonicalLocale, `/notes/topics/${topicHub.topic}`)
+          }
+        ]
+      : []),
+    { name: note.title, item: canonical }
+  ];
 
   return (
     <EngagementProvider category="notes" slug={slug}>
@@ -400,26 +311,12 @@ export default async function NotePage({ params }: Props) {
         data-content-locale-fallback="/notes"
         style={{ "--topic-color": topicColor } as React.CSSProperties}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleLd) }}
+        <JsonLd data={articleLd} />
+        <JsonLd
+          data={reviewedPageLd({ article: note, canonical, description, locale: canonicalLocale })}
         />
-        {reviewedPageLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewedPageLd) }}
-          />
-        )}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
-        />
-        {faqLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
-          />
-        )}
+        <JsonLd data={breadcrumbLd(breadcrumbs)} />
+        <JsonLd data={faqLd(note.faqs, canonical)} />
 
         {topicHub ? (
           <ContentHubReadingTracker
