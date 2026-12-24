@@ -302,6 +302,16 @@ export default async function BlogPostPage({ params }: Props) {
     { name: post.title, item: canonical },
   ]
 
+  const prevNext = (
+    <ArticlePrevNext
+      label={seriesLabel ?? cat?.title ?? category}
+      previousLabel={t('previously')}
+      nextLabel={t('nextUp')}
+      prev={neighbors.prev && neighborLink(neighbors.prev)}
+      next={neighbors.next && neighborLink(neighbors.next)}
+    />
+  )
+
   return (
     <EngagementProvider category={category} slug={slug}>
       <main
@@ -430,6 +440,9 @@ export default async function BlogPostPage({ params }: Props) {
 
           <ArticlePathNav slug={slug} locale={locale} />
 
+          {/* Part 2 is what a reader of part 1 came for; outside a series the neighbours are only the next by date. */}
+          {seriesLabel && prevNext}
+
           <ArticleMentions heading={t('mentionsHeading')} items={mentions} />
 
           <ArticleRelatedLinks
@@ -438,13 +451,7 @@ export default async function BlogPostPage({ params }: Props) {
             items={relatedItems}
           />
 
-          <ArticlePrevNext
-            label={seriesLabel ?? cat?.title ?? category}
-            previousLabel={t('previously')}
-            nextLabel={t('nextUp')}
-            prev={neighbors.prev && neighborLink(neighbors.prev)}
-            next={neighbors.next && neighborLink(neighbors.next)}
-          />
+          {!seriesLabel && prevNext}
 
           <footer className="blog-article__footer">
             <IntentPrefetchLink href={`/blog/${category}`} className="blog-back">
