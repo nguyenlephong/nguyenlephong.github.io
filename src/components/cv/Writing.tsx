@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import Section from './Section'
 import { listPosts, listStartHere } from '@/lib/blog/data'
 import { listNotes, notesArchiveLocale } from '@/lib/notes/data'
+import { guessCopy, GUESS_PATH } from '@/lib/content/guess-quiz'
 import { readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 
@@ -52,6 +53,13 @@ export default async function Writing({ locale }: Readonly<{ locale: string }>) 
           <li>
             <a href={`/${locale}${READING_PATHS_PATH}`} data-cross-link data-source="home_writing_paths">
               {readingPathCopy(locale).invite} →
+            </a>
+          </li>
+        )}
+        {isContentHubLocale(locale) && (
+          <li>
+            <a href={`/${locale}${GUESS_PATH}`} data-cross-link data-source="home_writing_guess">
+              {guessCopy(locale).invite} →
             </a>
           </li>
         )}

@@ -16,3 +16,9 @@ export const FIGURES: Record<PlayId, (locale: PlayLocale) => Figure> = {
   'lambda-even': lambdaEven,
   'meeting-hour': meetingHour,
 }
+
+/** The answer to the article's own question, to one decimal. */
+export function answerOf(id: PlayId, locale: PlayLocale): number {
+  const { run, start } = FIGURES[id](locale)
+  return Math.round(run(start).answer * 10) / 10
+}

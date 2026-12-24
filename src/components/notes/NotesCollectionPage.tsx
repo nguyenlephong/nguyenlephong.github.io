@@ -10,6 +10,7 @@ import { serializeJsonLd } from '@/lib/seo/json-ld'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { collectionPageTitle } from '@/lib/seo/collection-title'
 import { collectionPagePath, paginate } from '@/lib/content/pagination'
+import { guessCopy, GUESS_PATH } from '@/lib/content/guess-quiz'
 import { readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 import { toNoteSearchItem } from '@/lib/content/search-index'
@@ -220,6 +221,10 @@ export default async function NotesCollectionPage({
           <p className="notes-archive__subtitle">
             <a href={`/${locale}${READING_PATHS_PATH}`} className="content-cross-link" data-cross-link data-source="notes_paths">
               {readingPathCopy(locale).invite}
+            </a>
+            <br />
+            <a href={`/${locale}${GUESS_PATH}`} className="content-cross-link" data-cross-link data-source="notes_guess">
+              {guessCopy(locale).invite}
             </a>
           </p>
         )}

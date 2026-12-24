@@ -17,7 +17,11 @@
       "aboutYears": "about {n} years",
       "monthTick": "Month {n}",
       "minutes": "{n} minutes",
-      "days": "{n} days"
+      "days": "{n} days",
+      "send": "Send this question to a friend",
+      "sent": "Question and link copied",
+      "sendFailed": "Copying was blocked. Copy the link from the address bar.",
+      "more": "{n} more numbers to guess"
     },
     "card-minimum": {
       "question": "A $3,000 card balance at 24% a year. You never use the card again and pay only the minimum each month, 3% of what you owe. How long until it is gone?",
@@ -153,7 +157,7 @@
       "alt": "Lambda costs {per} per million calls and passes the server's {server} at {even} calls a month."
     },
     "meeting-hour": {
-      "question": "Suppose this team cuts both meetings and code review from an hour a day to half an hour. The roadmap had 151 days. How many does it have now?",
+      "question": "A team of six cuts both meetings and code review from an hour a day to half an hour each. The roadmap had 151 person-days this quarter. How many does it have now?",
       "lead": "{left} for the roadmap.",
       "short": "The roadmap asks for 200, so it is {gap} short.",
       "spare": "The roadmap asks for 200, so there are {gap} to spare.",
@@ -188,7 +192,11 @@
       "aboutYears": "khoảng {n} năm",
       "monthTick": "Tháng {n}",
       "minutes": "{n} phút",
-      "days": "{n} ngày"
+      "days": "{n} ngày",
+      "send": "Đố bạn bè câu này",
+      "sent": "Đã chép câu hỏi kèm link",
+      "sendFailed": "Trình duyệt không cho chép. Bạn chép link trên thanh địa chỉ nhé.",
+      "more": "Còn {n} con số nữa để đoán"
     },
     "card-minimum": {
       "question": "Thẻ tín dụng đang nợ 30 triệu, lãi 30% một năm. Bạn không quẹt thêm đồng nào, mỗi tháng trả đúng mức tối thiểu là 5% dư nợ. Bao lâu thì hết nợ?",
@@ -324,7 +332,7 @@
       "alt": "Lambda tốn {per} mỗi triệu lượt gọi và vượt mức {server} của server ở {even} lượt gọi một tháng."
     },
     "meeting-hour": {
-      "question": "Giả sử team này cắt cả họp lẫn review code từ một tiếng xuống nửa tiếng một ngày. Roadmap đang có 151 ngày, giờ có bao nhiêu?",
+      "question": "Một team sáu người cắt cả họp lẫn review code từ một tiếng xuống nửa tiếng một ngày. Quý này roadmap đang có 151 ngày công, giờ có bao nhiêu?",
       "lead": "{left} cho roadmap.",
       "short": "Roadmap cần 200 ngày, vậy là thiếu {gap} ngày.",
       "spare": "Roadmap cần 200 ngày, vậy là dư {gap} ngày.",

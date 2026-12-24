@@ -159,7 +159,7 @@ export type AnalyticsEvent =
   // A reader copied or shared a link to a selected passage (text fragment); length bucket only, never the text
   | 'quote_link_copy'
   | 'quote_share'
-  // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high)
+  // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high, place: article | quiz)
   | 'article_play'
   // Copy button on a code block (result: copied | failed)
   | 'code_copy'
@@ -167,6 +167,10 @@ export type AnalyticsEvent =
   | 'link_preview_open'
   // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`
   | 'paths_view'
+  // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }
+  | 'guess_view'
+  | 'guess_finish'
+  | 'question_send'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

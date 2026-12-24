@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { track } from '@/lib/analytics'
-import type { PlayId, PlayLocale } from './figure'
+import { fill, type PlayId, type PlayLocale } from './figure'
 import { FIGURES } from './figures'
+import { saveGuess } from './guesses'
 import text from './play-text.json'
+import SendButton from './SendButton'
 import './play.css'
 
 interface RangeProps {
@@ -41,16 +43,18 @@ function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<R
 interface PlayFigureProps {
   id: PlayId
   locale: PlayLocale
+  /** Set on the quiz page, where the article is a link away and an earlier guess may exist. */
+  quiz?: { href: string; given: number | undefined; onGuess: (guess: number) => void }
 }
 
 /** A question from the article: guess the answer, see it, then run the same sum on other numbers. */
-export default function PlayFigure({ id, locale }: Readonly<PlayFigureProps>) {
+export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProps>) {
   const figure = FIGURES[id](locale)
   const words = text[locale].common
   const base = useId()
-  const [guess, setGuess] = useState(figure.guess.start)
+  const [guess, setGuess] = useState(quiz?.given ?? figure.guess.start)
   const [values, setValues] = useState(figure.start)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(quiz?.given !== undefined)
   const [width, setWidth] = useState(0)
   const answerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<HTMLDivElement>(null)
@@ -85,7 +89,7 @@ export default function PlayFigure({ id, locale }: Readonly<PlayFigureProps>) {
   const changed = Object.entries(figure.start).some(([key, value]) => values[key] !== value)
 
   return (
-    <section className="play" aria-labelledby={`${base}-q`}>
+    <section className="play" id={quiz ? undefined : 'guess'} aria-labelledby={`${base}-q`}>
       <p className="play__question" id={`${base}-q`}>
         {figure.question}
       </p>
@@ -149,6 +153,22 @@ export default function PlayFigure({ id, locale }: Readonly<PlayFigureProps>) {
               </label>
             )}
           </div>
+
+          <div className="play__more">
+            <SendButton
+              what={id}
+              message={() => {
+                const page = quiz ? `/${locale}${quiz.href}` : window.location.pathname
+                return `${figure.question} ${window.location.origin}${page}#guess`
+              }}
+              words={words}
+            />
+            {!quiz && (
+              <a href={`/${locale}/guess`} data-cross-link data-source="play_more">
+                {fill(words.more, { n: String(Object.keys(FIGURES).length - 1) })}
+              </a>
+            )}
+          </div>
         </>
       ) : (
         <div className="play__ask">
@@ -167,7 +187,9 @@ export default function PlayFigure({ id, locale }: Readonly<PlayFigureProps>) {
             className="play__show"
             onClick={() => {
               setOpen(true)
-              track('article_play', { figure: id, action: 'guess', gap })
+              saveGuess(locale, id, guess)
+              quiz?.onGuess(guess)
+              track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article' })
             }}
           >
             {words.show}
