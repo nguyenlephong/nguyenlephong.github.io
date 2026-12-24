@@ -1,9 +1,7 @@
-import { LuEye } from 'react-icons/lu'
+import CardBody from '@/components/content/CardBody'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import type { BlogAccent } from '@/lib/blog/types'
 import type { BlogSearchItem } from '@/lib/content/search-index'
-import { formatCount } from '@/lib/firebase/postStats'
-import { formatContentDate } from '@/lib/content/format-date'
 
 interface BlogPostCardProps {
   post: BlogSearchItem
@@ -50,25 +48,16 @@ export default function BlogPostCard({
         data-blog-card-category={post.category}
         data-blog-card-source={source}
       >
-        <div className="blog-card__body">
-          <span className="blog-card__kicker">{categoryTitle}</span>
-          <h3 className="blog-card__title">{post.title}</h3>
-          <p className="blog-card__summary">{post.summary}</p>
-          <div className="blog-card__meta">
-            <time dateTime={post.date}>{formatContentDate(post.date, locale)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{readingLabel}</span>
-            {typeof viewCount === 'number' && viewCount >= 100 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="blog-card__views">
-                  <LuEye aria-hidden="true" />
-                  {formatCount(viewCount)}{viewsLabel ? ` ${viewsLabel}` : ''}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
+        <CardBody
+          kicker={categoryTitle}
+          title={post.title}
+          summary={post.summary}
+          date={post.date}
+          locale={locale}
+          readingLabel={readingLabel}
+          viewCount={viewCount}
+          viewsLabel={viewsLabel}
+        />
       </IntentPrefetchLink>
     </article>
   )

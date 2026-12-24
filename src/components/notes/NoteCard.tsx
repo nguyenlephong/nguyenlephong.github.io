@@ -1,11 +1,9 @@
 "use client";
 
-import { LuEye } from "react-icons/lu";
+import CardBody from "@/components/content/CardBody";
 import IntentPrefetchLink from "@/components/navigation/IntentPrefetchLink";
 import { track } from "@/lib/analytics";
-import { formatCount } from "@/lib/firebase/postStats";
 import type { NoteSearchItem } from "@/lib/content/search-index";
-import { formatContentDate } from "@/lib/content/format-date";
 
 interface NoteCardProps {
   note: NoteSearchItem;
@@ -56,26 +54,16 @@ export default function NoteCard({
           });
         }}
       >
-        <div className="blog-card__body">
-          <span className="blog-card__kicker">{topicLabel}</span>
-          <h3 className="blog-card__title">{note.title}</h3>
-          <p className="blog-card__summary">{note.cardSummary}</p>
-          <div className="blog-card__meta">
-            <time dateTime={note.date}>{formatContentDate(note.date, locale)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{readingLabel}</span>
-            {typeof viewCount === "number" && viewCount >= 100 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="blog-card__views">
-                  <LuEye aria-hidden="true" />
-                  {formatCount(viewCount)}
-                  {viewsLabel ? ` ${viewsLabel}` : ""}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
+        <CardBody
+          kicker={topicLabel}
+          title={note.title}
+          summary={note.cardSummary}
+          date={note.date}
+          locale={locale}
+          readingLabel={readingLabel}
+          viewCount={viewCount}
+          viewsLabel={viewsLabel}
+        />
       </IntentPrefetchLink>
     </article>
   );

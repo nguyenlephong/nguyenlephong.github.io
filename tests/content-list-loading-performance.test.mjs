@@ -53,6 +53,10 @@ test("public navigation and archive links use shared intent prefetch without los
   assert.match(blogCard, /IntentPrefetchLink/);
   assert.doesNotMatch(blogCard, /^['"]use client['"]/m);
   assert.doesNotMatch(blogCard, /onClick=/);
+  const cardBody = await readFile("src/components/content/CardBody.tsx", "utf8");
+  assert.match(blogCard, /<CardBody/);
+  assert.doesNotMatch(cardBody, /^['"]use client['"]/m);
+  assert.doesNotMatch(cardBody, /onClick=/);
   assert.match(blogCard, /data-blog-card=\{post\.slug\}/);
   assert.match(blogCard, /data-blog-card-category=\{post\.category\}/);
   assert.match(blogCard, /data-blog-card-source=\{source\}/);
