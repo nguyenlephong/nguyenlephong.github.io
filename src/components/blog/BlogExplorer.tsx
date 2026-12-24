@@ -9,7 +9,8 @@ import {
   useExplorer,
   type ExplorerFilterOption,
 } from '@/components/explorer/useExplorer'
-import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/ExplorerShell'
+import { ExplorerShell } from '@/components/explorer/ExplorerShell'
+import { explorerLabels } from '@/components/explorer/explorer-labels'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import type { BlogAccent } from '@/lib/blog/types'
@@ -152,25 +153,6 @@ export default function BlogExplorer({
     [explorer.isStaticBrowsing, explorer.filtered],
   )
 
-  const labels: ExplorerLabels = {
-    searchPlaceholder: t('controls.searchPlaceholder'),
-    searchLabel: t('controls.searchLabel'),
-    clearSearch: t('controls.clearSearch'),
-    filtersLabel: t('controls.filtersLabel'),
-    clear: t('controls.clear'),
-    allFilters: t('controls.allCategories'),
-    popularTags: t('controls.popularTags'),
-    noResults: t('controls.noResults'),
-    results: (count) => t('controls.results', { count }),
-    searching: t('controls.searching'),
-    pagination: {
-      label: t('controls.pagination.label'),
-      prev: t('controls.pagination.prev'),
-      next: t('controls.pagination.next'),
-      goToPage: t('controls.pagination.goToPage', { page: '{page}' }),
-    },
-  }
-
   return (
     <>
     {constellation && (
@@ -180,7 +162,7 @@ export default function BlogExplorer({
       explorer={explorer}
       filters={filters}
       popularTags={popularTags}
-      labels={labels}
+      labels={explorerLabels(t, t('controls.allCategories'))}
       paletteId="blog-command-palette"
       trackingSurface="blog"
       searchStatus={searchStatus}

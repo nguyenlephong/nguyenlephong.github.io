@@ -8,7 +8,8 @@ import {
   useExplorer,
   type ExplorerFilterOption,
 } from '@/components/explorer/useExplorer'
-import { ExplorerShell, type ExplorerLabels } from '@/components/explorer/ExplorerShell'
+import { ExplorerShell } from '@/components/explorer/ExplorerShell'
+import { explorerLabels } from '@/components/explorer/explorer-labels'
 import { useDeferredPostStats } from '@/components/explorer/useDeferredPostStats'
 import { useSearchIndex } from '@/components/explorer/useSearchIndex'
 import { CONTENT_PAGE_SIZE } from '@/lib/content/pagination'
@@ -135,31 +136,12 @@ export default function NotesExplorer({
     void loadSearchIndex()
   }, [explorer.initialSearchIntent, loadSearchIndex, signalBrowsingIntent])
 
-  const labels: ExplorerLabels = {
-    searchPlaceholder: t('controls.searchPlaceholder'),
-    searchLabel: t('controls.searchLabel'),
-    clearSearch: t('controls.clearSearch'),
-    filtersLabel: t('controls.filtersLabel'),
-    clear: t('controls.clear'),
-    allFilters: t('controls.allTopics'),
-    popularTags: t('controls.popularTags'),
-    noResults: t('controls.noResults'),
-    results: (count) => t('controls.results', { count }),
-    searching: t('controls.searching'),
-    pagination: {
-      label: t('controls.pagination.label'),
-      prev: t('controls.pagination.prev'),
-      next: t('controls.pagination.next'),
-      goToPage: t('controls.pagination.goToPage', { page: '{page}' }),
-    },
-  }
-
   return (
     <ExplorerShell<NoteCardMeta>
       explorer={explorer}
       filters={filters}
       popularTags={popularTags}
-      labels={labels}
+      labels={explorerLabels(t, t('controls.allTopics'))}
       paletteId="notes-command-palette"
       className="notes-explorer"
       trackingSurface="notes"
