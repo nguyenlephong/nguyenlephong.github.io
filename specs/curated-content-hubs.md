@@ -129,19 +129,14 @@ artifact parity rather than by forcing an outdated total.
 
 ## Authored-locale correction and legacy route
 
-`ai-ideas-bloom-inside-everyday-work` was introduced by a commit described as a
-Vietnamese article. Its canonical and Vietnamese title, summary, and body are
-the same Vietnamese content; no authored English source exists. Its locale
-contract is therefore `vi` only.
+`ai-ideas-bloom-inside-everyday-work` started as a Vietnamese article with no
+English source, so its locale contract was `vi` only and the English URL was a
+`noindex` redirect. An authored English version was published on 2026-12-24:
+the locale contract is now `en` and `vi`, both URLs are in the sitemap and the
+hreflang cluster, and the redirect allowlist is empty.
 
-The former English URL remains as one exact compatibility artifact so existing
-links do not end at a generic 404. It is not an English article: it is
-`noindex`, canonicalizes and immediately meta-refreshes to the Vietnamese URL,
-renders only the localized availability notice and link, marks the Vietnamese
-article title with `lang="vi"`, emits no Article
-JSON-LD, and stays out of the sitemap and hreflang cluster. The artifact
-verifier accepts this behavior only for an explicitly marked locale redirect
-whose refresh target equals its canonical URL.
+The artifact verifier still accepts a locale redirect only when it is
+explicitly marked and its refresh target equals its canonical URL.
 
 ## Editorial metadata
 
