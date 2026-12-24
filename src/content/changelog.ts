@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-24',
     title: 'Đoán số, lộ trình đọc và ảnh chia sẻ riêng cho từng trang',
-    pulls: [128, 143],
+    pulls: [128, 144],
     changes: {
       feature: [
         'Đoán số rồi tự chỉnh: 12 câu hỏi trong bài, đoán trước, xem đáp án rồi thay số để tính lại.',
@@ -33,6 +33,11 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Bản in chỉ còn bài viết, chữ đen trên nền trắng.',
         'Trang 404 gợi ý bài gần đúng khi địa chỉ gõ sai hoặc bị cắt.',
         'Mỗi trang có ảnh chia sẻ riêng, đúng ngôn ngữ của trang đó.',
+        'Bấm vào hình nào trong bài cũng phóng to được, kéo và zoom được trên điện thoại.',
+        'Mở mục lục ở bất cứ đoạn nào của bài trên điện thoại.',
+        'Cuối bài còn một gợi ý đọc tiếp, thay cho nhiều khối link trùng nhau.',
+        'Trang blog hiện bài ngay màn hình đầu. Tìm không ra thì có gợi ý lộ trình đọc.',
+        'Năm mảng trong sơ đồ năng lực trên CV có link tới bài viết về đúng việc đó.',
       ],
       content: [
         'Viết lại 22 bài blog cuối cùng còn theo khuôn mẫu, cả tiếng Việt lẫn tiếng Anh, thêm 8 hình vẽ.',
@@ -44,6 +49,12 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Giữ đúng giao diện sáng tối, font và nền đọc đã chọn.',
         'Tham số chiến dịch utm không còn mất khi vào từ trang gốc hoặc khi tìm kiếm.',
         'Một phần tải lỗi không còn làm trắng cả trang.',
+        'Bấm Kinh nghiệm hoặc Dự án trên header giờ dừng đúng mục, trước đây có lúc lệch tới 4.398px.',
+        'iPhone không còn biến các mốc thời gian trên CV thành link gọi điện.',
+        'Menu chọn font và nền đọc không còn lệch ra ngoài màn hình điện thoại.',
+        'Header và ô tìm kiếm không bị cắt khi trình duyệt đặt chữ cỡ rất lớn.',
+        'Tắt JavaScript vẫn thấy menu chính trên điện thoại.',
+        'Bản in CV đủ mọi gạch đầu dòng, chữ đậm, không còn tờ trắng cuối.',
       ],
       base: [
         '962 ảnh có thêm bản nhỏ cho điện thoại.',
