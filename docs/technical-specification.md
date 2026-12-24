@@ -733,8 +733,8 @@ previous clean `dom-pub` HEAD, quarantines deletions, rolls the complete tree
 back after partial failure, and enforces the contract's count and percentage
 caps. The tool does not commit or push the cross-repository change.
 
-PR CI and Pages run the live verifier with `--include-scheduled` before
-building. It requests bytes zero through three and uses a BYOB reader in the
+PR CI runs the live verifier with `--include-scheduled` before building; Pages
+checks released articles only, so a scheduled one cannot block a deploy. It requests bytes zero through three and uses a BYOB reader in the
 supported Node 22+ runtime to retain and inspect at most four decoded body
 bytes before cancelling the stream. This is not a four-byte network-transfer
 guarantee: a CDN that ignores `Range` and returns `200` may place additional
@@ -742,9 +742,7 @@ bytes in socket or Undici buffers before cancellation. A declared `200`
 `Content-Length` must be a safe integer no larger than 5 MiB; an absent length
 remains compatible with chunked CDN responses. Missing responses, redirects,
 non-BYOB bodies, wrong MIME types, invalid JPEG signatures, timeouts, and
-exhausted retries fail before the expensive export. The Pages post-build live verifier
-intentionally omits that flag and repeats the fail-closed check for released
-entries before artifact upload. Both jobs persist no checkout credentials,
+exhausted retries fail before the expensive export. Both jobs persist no checkout credentials,
 invoke no publisher, and receive no cross-repository write credential.
 
 `--remote-tree` remains an operator-only inventory mode. It accepts only exact
@@ -971,48 +969,25 @@ The authoritative deployment path is
 full production build, verifies the artifact, uploads it with the supported
 GitHub Pages artifact action, and then deploys that exact verified artifact.
 The live Pages API reports `build_type: workflow`, so GitHub Actions is already
-the active control-plane source. The API may still expose `gh-pages` under its
-legacy `source` field; that residual branch is retained only for rollback and
-does not replace the workflow deployment path.
+the active control-plane source.
 
-The old branch publisher remains available only as an explicit emergency
-fallback:
+`npm run fb-deploy` runs `verify:artifact` and `verify:performance-artifact`
+immediately before publishing `out/` to Firebase Hosting. CI and deployment both
+use npm and Node 22 (minimum 22.18.0).
 
-```bash
-npm run build
-npm run deploy:legacy
-```
+To roll back, revert the commit on `main` and let the workflow deploy it.
 
-`deploy:legacy` requires the opt-in set by its npm script and force-with-lease
-publishes the existing `out/` directory to `gh-pages`. After its final cleanup,
-the publisher runs both `verify:artifact` and
-`verify:performance-artifact` on that exact tree before staging and pushing it.
-The target branch is fixed: any `PAGES_BRANCH` environment override is
-rejected. It is not a normal release path.
-`deploy:legacy:build` additionally bumps `app-version.json` and performs the
-full build. `npm run fb-deploy` runs both verifiers immediately before
-publishing `out/` to Firebase Hosting. CI and deployment both use npm and Node
-22 (minimum 22.18.0).
-
-An emergency rollback is an explicit control-plane operation:
-
-1. Build and inspect `out/`, then run the guarded `deploy:legacy` publisher.
-2. Its lease pins the observed remote `gh-pages` SHA, or an empty expected SHA
-   when the branch does not exist, so a concurrent branch update is not silently
-   overwritten.
-3. Change **Settings → Pages → Build and deployment → Source** from
-   **GitHub Actions** to the `gh-pages` branch only when the rollback is required.
-4. Validate canonical URLs and `sitemap.xml`, then restore **GitHub Actions**
-   after the incident is resolved.
-5. Keep or delete `gh-pages` only through a deliberate rollback-policy change;
-   deleting it removes this recovery option.
+Firestore rules are not part of the Pages workflow. After changing
+`firestore.rules`, deploy them with
+`npx firebase deploy --only firestore:rules`; the project is set in
+`.firebaserc`.
 
 ### GitHub Actions
 
 | Workflow                            | Trigger                           | Responsibility                                                      |
 |-------------------------------------|-----------------------------------|---------------------------------------------------------------------|
 | `.github/workflows/ci-frontend.yml` | Pull requests                     | Type-check, lint, tests, public live released-plus-scheduled OG readiness, one full production build, artifact/SEO verification, and offline browser verification. |
-| `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, public live released-plus-scheduled OG readiness, one full build, released-only live OG and artifact/SEO/offline verification, official Pages artifact upload and deployment. |
+| `.github/workflows/nextjs.yml`      | Pushes, daily schedule, or manual dispatch on `main` | Source checks, public live released-only OG readiness, one full build, artifact/SEO/offline verification, official Pages artifact upload and deployment. IndexNow runs on the daily schedule or a manual run, not on pushes. |
 
 ## 13. Deployment View
 
