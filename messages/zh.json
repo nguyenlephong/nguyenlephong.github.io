@@ -4,7 +4,6 @@
     "about": "关于",
     "experience": "经验",
     "projects": "项目",
-    "contact": "联系",
     "gallery": "作品集",
     "apps": "应用",
     "resume": "简历",
@@ -499,12 +498,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "关于我"
-    },
-    "apps": {
-      "heading": "应用"
-    },
     "gallery": {
       "title": "照片与证书",
       "sub": "奖项、证书和一些工作中的瞬间。点开每张图，会看到原图或能佐证它的来源。",
@@ -559,14 +552,6 @@
       "empty": "还没有笔记 —— 第一篇即将到来。",
       "backToNotes": "返回笔记",
       "onThisPage": "本页内容",
-      "readerTools": {
-        "label": "阅读工具",
-        "scrollTop": "回到顶部",
-        "scrollBottom": "前往底部",
-        "font": "更改阅读字体",
-        "background": "更改阅读背景",
-        "language": "切换语言"
-      },
       "faqHeading": "常见问题",
       "nextUp": "下一篇笔记",
       "previously": "上一篇笔记",
@@ -601,7 +586,6 @@
         "share": "分享",
         "copyLink": "复制链接",
         "copied": "已复制！",
-        "close": "关闭",
         "reactions": {
           "like": "赞",
           "love": "喜欢",
@@ -649,14 +633,6 @@
       "readingTime": "{minutes} 分钟阅读",
       "articleCount": "{count, plural, other {# 篇文章}}",
       "onThisPage": "本页内容",
-      "readerTools": {
-        "label": "阅读工具",
-        "scrollTop": "回到顶部",
-        "scrollBottom": "前往底部",
-        "font": "更改阅读字体",
-        "background": "更改阅读背景",
-        "language": "切换语言"
-      },
       "partOf": "第 {part} 篇，共 {total} 篇",
       "nextUp": "下一篇",
       "previously": "上一篇",
@@ -681,8 +657,7 @@
           "love": "喜欢",
           "insightful": "有启发",
           "clap": "鼓掌"
-        },
-        "close": "关闭"
+        }
       }
     }
   },

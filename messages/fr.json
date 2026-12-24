@@ -4,7 +4,6 @@
     "about": "À propos",
     "experience": "Expérience",
     "projects": "Projets",
-    "contact": "Contact",
     "gallery": "Galerie",
     "apps": "Applications",
     "resume": "CV",
@@ -499,12 +498,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "À propos de moi"
-    },
-    "apps": {
-      "heading": "Applications"
-    },
     "gallery": {
       "title": "Photos et certificats",
       "sub": "Prix, certificats et quelques moments de travail. Chaque image ouvre l'original ou la source qui la confirme.",
@@ -559,14 +552,6 @@
       "empty": "Aucune note pour l'instant — la première arrive bientôt.",
       "backToNotes": "Retour aux notes",
       "onThisPage": "Sur cette page",
-      "readerTools": {
-        "label": "Outils de lecture",
-        "scrollTop": "Remonter en haut",
-        "scrollBottom": "Aller en bas",
-        "font": "Changer la police de lecture",
-        "background": "Changer le fond de lecture",
-        "language": "Changer de langue"
-      },
       "faqHeading": "Questions fréquentes",
       "nextUp": "Note suivante",
       "previously": "Note précédente",
@@ -601,7 +586,6 @@
         "share": "Partager",
         "copyLink": "Copier le lien",
         "copied": "Copié !",
-        "close": "Fermer",
         "reactions": {
           "like": "J'aime",
           "love": "Adoré",
@@ -649,14 +633,6 @@
       "readingTime": "{minutes} min de lecture",
       "articleCount": "{count, plural, one {# article} other {# articles}}",
       "onThisPage": "Sur cette page",
-      "readerTools": {
-        "label": "Outils de lecture",
-        "scrollTop": "Remonter en haut",
-        "scrollBottom": "Aller en bas",
-        "font": "Changer la police de lecture",
-        "background": "Changer le fond de lecture",
-        "language": "Changer de langue"
-      },
       "partOf": "Partie {part} sur {total}",
       "nextUp": "À suivre",
       "previously": "Précédemment",
@@ -681,8 +657,7 @@
           "love": "Adoré",
           "insightful": "Pertinent",
           "clap": "Bravo"
-        },
-        "close": "Fermer"
+        }
       }
     }
   },

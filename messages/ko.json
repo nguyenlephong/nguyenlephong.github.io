@@ -4,7 +4,6 @@
     "about": "소개",
     "experience": "경력",
     "projects": "프로젝트",
-    "contact": "연락처",
     "gallery": "갤러리",
     "apps": "앱",
     "resume": "이력서",
@@ -499,12 +498,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "소개"
-    },
-    "apps": {
-      "heading": "앱"
-    },
     "gallery": {
       "title": "사진과 증명서",
       "sub": "수상, 자격증, 그리고 일하면서 남긴 몇몇 장면입니다. 사진을 누르면 원본이나 내용을 확인해 주는 출처가 열립니다.",
@@ -559,14 +552,6 @@
       "empty": "아직 노트가 없습니다 — 첫 번째 글이 곧 올라옵니다.",
       "backToNotes": "노트로 돌아가기",
       "onThisPage": "이 페이지에서",
-      "readerTools": {
-        "label": "읽기 도구",
-        "scrollTop": "맨 위로 이동",
-        "scrollBottom": "맨 아래로 이동",
-        "font": "읽기 글꼴 변경",
-        "background": "읽기 배경 변경",
-        "language": "언어 변경"
-      },
       "faqHeading": "자주 묻는 질문",
       "nextUp": "다음 노트",
       "previously": "이전 노트",
@@ -601,7 +586,6 @@
         "share": "공유",
         "copyLink": "링크 복사",
         "copied": "복사됨!",
-        "close": "닫기",
         "reactions": {
           "like": "좋아요",
           "love": "사랑",
@@ -649,14 +633,6 @@
       "readingTime": "{minutes}분 읽기",
       "articleCount": "{count, plural, other {# 개의 글}}",
       "onThisPage": "목차",
-      "readerTools": {
-        "label": "읽기 도구",
-        "scrollTop": "맨 위로 이동",
-        "scrollBottom": "맨 아래로 이동",
-        "font": "읽기 글꼴 변경",
-        "background": "읽기 배경 변경",
-        "language": "언어 변경"
-      },
       "partOf": "{total}부 중 {part}부",
       "nextUp": "다음 글",
       "previously": "이전 글",
@@ -681,8 +657,7 @@
           "love": "최고예요",
           "insightful": "유익해요",
           "clap": "축하해요"
-        },
-        "close": "닫기"
+        }
       }
     }
   },

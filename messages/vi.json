@@ -4,7 +4,6 @@
     "about": "Giới thiệu",
     "experience": "Kinh nghiệm",
     "projects": "Dự án",
-    "contact": "Liên hệ",
     "gallery": "Bộ sưu tập",
     "apps": "Ứng dụng",
     "resume": "CV",
@@ -17,7 +16,6 @@
       "system": "Theo hệ thống",
       "dark": "Giao diện tối"
     },
-    "studio": "Studio",
     "font": {
       "label": "Font đọc",
       "sans": "Sans-serif",
@@ -412,17 +410,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "Về tôi"
-    },
-    "apps": {
-      "heading": "Ứng dụng"
-    },
-    "studio": {
-      "eyebrow": "Bàn làm việc kỹ thuật",
-      "title": "Studio",
-      "intro": "Không gian công khai tập hợp ghi chú, checklists và system flows tôi dùng để review architecture, chuẩn bị release, setup công cụ và làm việc với AI có trách nhiệm."
-    },
     "gallery": {
       "title": "Ảnh và chứng nhận",
       "sub": "Giải thưởng, chứng chỉ và vài khoảnh khắc trong công việc. Bấm vào ảnh để mở bản gốc hoặc nguồn xác nhận.",
@@ -489,14 +476,6 @@
       },
       "backToNotes": "Quay lại Ghi chép",
       "onThisPage": "Trong bài này",
-      "readerTools": {
-        "label": "Công cụ đọc",
-        "scrollTop": "Lên đầu bài",
-        "scrollBottom": "Xuống cuối bài",
-        "font": "Đổi font đọc",
-        "background": "Đổi nền đọc",
-        "language": "Đổi ngôn ngữ"
-      },
       "faqHeading": "Câu hỏi thường gặp",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
@@ -541,7 +520,6 @@
         "share": "Chia sẻ",
         "copyLink": "Sao chép liên kết",
         "copied": "Đã sao chép!",
-        "close": "Đóng",
         "reactions": {
           "like": "Thích",
           "love": "Yêu thích",
@@ -589,14 +567,6 @@
       "readingTime": "{minutes} phút đọc",
       "articleCount": "{count, plural, other {# bài viết}}",
       "onThisPage": "Trong bài này",
-      "readerTools": {
-        "label": "Công cụ đọc",
-        "scrollTop": "Lên đầu bài",
-        "scrollBottom": "Xuống cuối bài",
-        "font": "Đổi font đọc",
-        "background": "Đổi nền đọc",
-        "language": "Đổi ngôn ngữ"
-      },
       "partOf": "Phần {part}/{total}",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
@@ -621,8 +591,7 @@
           "love": "Yêu thích",
           "insightful": "Sâu sắc",
           "clap": "Tuyệt vời"
-        },
-        "close": "Đóng"
+        }
       }
     }
   },

@@ -4,7 +4,6 @@
     "about": "概要",
     "experience": "経歴",
     "projects": "プロジェクト",
-    "contact": "連絡先",
     "gallery": "ギャラリー",
     "apps": "アプリ",
     "resume": "履歴書",
@@ -499,12 +498,6 @@
     }
   },
   "Pages": {
-    "about": {
-      "heading": "私について"
-    },
-    "apps": {
-      "heading": "アプリ"
-    },
     "gallery": {
       "title": "写真と証明書",
       "sub": "受賞、資格、仕事のいくつかの場面です。各画像は元画像か、内容を裏付ける出典を開きます。",
@@ -559,14 +552,6 @@
       "empty": "まだノートがありません — 最初の一篇がもうすぐ。",
       "backToNotes": "ノートに戻る",
       "onThisPage": "このページの内容",
-      "readerTools": {
-        "label": "読書ツール",
-        "scrollTop": "先頭へ移動",
-        "scrollBottom": "末尾へ移動",
-        "font": "読書フォントを変更",
-        "background": "読書背景を変更",
-        "language": "言語を変更"
-      },
       "faqHeading": "よくある質問",
       "nextUp": "次のノート",
       "previously": "前のノート",
@@ -601,7 +586,6 @@
         "share": "シェア",
         "copyLink": "リンクをコピー",
         "copied": "コピーしました！",
-        "close": "閉じる",
         "reactions": {
           "like": "いいね",
           "love": "お気に入り",
@@ -649,14 +633,6 @@
       "readingTime": "{minutes} 分で読めます",
       "articleCount": "{count, plural, other {# 件の記事}}",
       "onThisPage": "目次",
-      "readerTools": {
-        "label": "読書ツール",
-        "scrollTop": "先頭へ移動",
-        "scrollBottom": "末尾へ移動",
-        "font": "読書フォントを変更",
-        "background": "読書背景を変更",
-        "language": "言語を変更"
-      },
       "partOf": "全 {total} 回中第 {part} 回",
       "nextUp": "次の記事",
       "previously": "前の記事",
@@ -681,8 +657,7 @@
           "love": "大好き",
           "insightful": "なるほど",
           "clap": "祝福"
-        },
-        "close": "閉じる"
+        }
       }
     }
   },
