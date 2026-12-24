@@ -1850,3 +1850,60 @@ test('requires deterministic Open Graph and Twitter images on content hubs', asy
   assert.match(failures, /content hub must emit exactly one og:image/)
   assert.match(failures, /content hub must emit exactly one twitter:image/)
 })
+
+test('rejects a language switch to a page the export does not have', async (t) => {
+  const { rootDir, outDir } = createFixture(t, { config: { seo: { locales: ['en', 'fr'] } } })
+  const page = (main) => `<!doctype html><html lang="en"><head><title>Page</title></head><body>${main}</body></html>`
+  mkdirSync(path.join(outDir, 'en/blog/series'), { recursive: true })
+  mkdirSync(path.join(outDir, 'fr'))
+  writeFileSync(path.join(outDir, 'en/blog.html'), page('<main></main>'))
+  writeFileSync(path.join(outDir, 'fr/blog.html'), page('<main></main>'))
+  const series = path.join(outDir, 'en/blog/series/foundations.html')
+  writeFileSync(series, page('<main data-content-locales="en" data-content-locale-fallback="/blog"></main>'))
+  const switchFailures = async () =>
+    (await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })).failures.filter((failure) =>
+      /language switch|fallback path/.test(failure),
+    )
+
+  assert.deepEqual(await switchFailures(), [])
+
+  writeFileSync(series, page('<main data-content-locales="en"></main>'))
+  assert.deepEqual(await switchFailures(), [
+    'en/blog/series/foundations.html lists its content locales without a fallback path',
+  ])
+
+  writeFileSync(series, page('<main></main>'))
+  assert.deepEqual(await switchFailures(), [
+    'en/blog/series/foundations.html language switch to /fr/blog/series/foundations is not exported',
+  ])
+
+  // A legacy locale stub redirects at once, so its switcher does not count.
+  writeFileSync(series, page('<main data-content-locale-redirect="true"></main>'))
+  assert.deepEqual(await switchFailures(), [])
+})
+
+test('rejects an indexable, shareable or listed /admin page', async (t) => {
+  const { rootDir, outDir } = createFixture(t)
+  const writeAdmin = (head) =>
+    writeFileSync(
+      path.join(outDir, 'admin.html'),
+      `<!doctype html><html lang="en"><head><title>Admin</title>${head}</head><body></body></html>`,
+    )
+  const failures = async () => (await verifyStaticArtifact({ rootDir, configPath: 'budgets.json' })).failures
+
+  writeAdmin('<meta name="robots" content="noindex, nofollow">')
+  assert.deepEqual(await failures(), [])
+
+  writeAdmin('<meta name="robots" content="noindex"><meta property="og:image" content="https://example.com/card.png">')
+  const broken = await failures()
+  assert.ok(broken.includes('admin.html must be noindex, nofollow'), broken.join('\n'))
+  assert.ok(broken.includes('admin.html must not have a social image'), broken.join('\n'))
+
+  writeAdmin('<meta name="robots" content="noindex, nofollow">')
+  const sitemapPath = path.join(outDir, 'sitemap.xml')
+  writeFileSync(
+    sitemapPath,
+    readFileSync(sitemapPath, 'utf8').replace('</urlset>', '<url><loc>https://example.com/admin</loc></url></urlset>'),
+  )
+  assert.ok((await failures()).includes('admin.html is listed in sitemap.xml but marked noindex'))
+})

@@ -16,6 +16,7 @@ import {
   relativeArtifactPath,
   artifactPathFromUrl,
 } from './artifact-html.mjs'
+import { localeSwitchPath } from '../../src/lib/content/locale-navigation.ts'
 
 export const SOCIAL_IMAGE_CONSUMER_EXTENSIONS = new Set([
   '.css',
@@ -252,6 +253,17 @@ function sameLanguageMap(left, right) {
   return true
 }
 
+/** The marker the header language switcher reads: which locales have this page, and where the others go. */
+function collectContentLocaleRoute(html) {
+  const tag = html.match(/<[^>]*\bdata-content-locales="[^"]*"[^>]*>/)?.[0]
+  if (!tag) return null
+  const attributes = attributesFromTag(tag)
+  return {
+    availableLocales: attributes.get('data-content-locales').split(/\s+/).filter(Boolean),
+    fallbackPath: attributes.get('data-content-locale-fallback'),
+  }
+}
+
 export function collectHtmlMetadata({ absolutePath, html, outDir }) {
   const canonicalUrls = []
   const alternateLanguages = {}
@@ -326,6 +338,7 @@ export function collectHtmlMetadata({ absolutePath, html, outDir }) {
     canonicalUrls,
     alternateLanguages,
     alternateOpenGraphLocales,
+    contentLocaleRoute: collectContentLocaleRoute(html),
     description: descriptions[0] ?? '',
     descriptions,
     hasContentLocaleFallback: /data-content-locale-fallback=["']true["']/i.test(html),
@@ -866,6 +879,35 @@ function verifyContentHubLanguageContracts({
       }
     }
   }
+}
+
+/** The header language switcher must never send a reader to a page that is not exported. */
+export function verifyLocaleSwitchTargets({ htmlMetadataByPath, locales = [], failures }) {
+  for (const [relativePath, metadata] of htmlMetadataByPath) {
+    const [, source, page] = relativePath.match(/^([^/]+)\/(.+)\.html$/) ?? []
+    // Legacy locale stubs meta-refresh away at 0s; the reader never sees their switcher.
+    if (!locales.includes(source) || metadata.hasContentLocaleRedirect) continue
+
+    const route = metadata.contentLocaleRoute
+    if (route && !route.fallbackPath) {
+      failures.push(`${relativePath} lists its content locales without a fallback path`)
+      continue
+    }
+    for (const target of locales) {
+      const next = target + localeSwitchPath(`/${page}`, target, route)
+      if (!htmlMetadataByPath.has(`${next}.html`)) {
+        failures.push(`${relativePath} language switch to /${next} is not exported`)
+      }
+    }
+  }
+}
+
+/** verifySitemapPage rejects a noindex page in sitemap.xml, so noindex keeps /admin out of it too. */
+export function verifyAdminPage({ htmlMetadataByPath, failures }) {
+  const metadata = htmlMetadataByPath.get('admin.html')
+  if (!metadata) return
+  if (!metadata.noindex || !metadata.nofollow) failures.push('admin.html must be noindex, nofollow')
+  if (metadata.openGraphImages.length > 0) failures.push('admin.html must not have a social image')
 }
 
 export function verifyStudioHtmlContracts({ htmlMetadataByPath, siteOrigin, failures }) {

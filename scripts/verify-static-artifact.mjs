@@ -33,6 +33,8 @@ import {
   verifyLocalSocialImages,
   verifyContentHubSocialMetadata,
   verifyStudioHtmlContracts,
+  verifyAdminPage,
+  verifyLocaleSwitchTargets,
   verifySitemap,
 } from './lib/artifact-seo.mjs'
 
@@ -278,6 +280,8 @@ export async function verifyStaticArtifact({
     failures,
   })
   verifyStudioHtmlContracts({ htmlMetadataByPath, siteOrigin, failures })
+  verifyAdminPage({ htmlMetadataByPath, failures })
+  verifyLocaleSwitchTargets({ htmlMetadataByPath, locales: config.seo?.locales, failures })
   verifyContentHubSocialMetadata({
     htmlMetadataByPath,
     siteOrigin,
