@@ -124,7 +124,7 @@ export type AnalyticsEvent =
   | 'blog_share'
   | 'blog_reaction'
   | 'blog_nav_jump'
-  // Collapsed outline under the header (<1080px); jumps report source: 'mobile' | 'rail'
+  // Collapsed outline under the header (<1080px); jumps report source: 'mobile' | 'rail' | 'sheet'
   | 'blog_toc_open'
   | 'blog_related_click'
   // Article tag row linking back into the archive filter or search

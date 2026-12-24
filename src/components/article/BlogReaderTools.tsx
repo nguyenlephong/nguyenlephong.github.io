@@ -15,6 +15,8 @@ import LocaleSwitcher from '@/components/LocaleSwitcher'
 import FontSwitcher from '@/components/font/FontSwitcher'
 import ReadingBackgroundSwitcher from '@/components/reading/ReadingBackgroundSwitcher'
 import { track } from '@/lib/analytics'
+import type { ArticleOutlineItem } from '@/lib/content/article-outline'
+import { TocList, focusHeading } from './BlogToc'
 import ShareCopyFallback from './ShareCopyFallback'
 import { useArticleShare, type ArticleShareProps } from './useArticleShare'
 import { useFooterInView } from './useFooterInView'
@@ -46,6 +48,51 @@ function scrollToY(top: number) {
       ? 'auto'
       : 'smooth',
   })
+}
+
+/** The outline under the header holds the same list; reading it there keeps a second copy out of the page. */
+function readContents(): { label: string; items: ArticleOutlineItem[] } {
+  const outline = document.querySelector('.blog-toc--inline')
+  const links = outline?.querySelectorAll<HTMLAnchorElement>('a') ?? []
+  return {
+    label: outline?.getAttribute('aria-label') ?? '',
+    items: [...links].map((link) => ({
+      id: decodeURIComponent(link.hash.slice(1)),
+      text: link.textContent ?? '',
+      level: link.parentElement?.classList.contains('blog-toc__item--l3') ? 3 : 2,
+    })),
+  }
+}
+
+/** Phones have no outline beside the text, so the sheet brings it to wherever the reader is. */
+function ContentsGroup({ surface, onDone }: Readonly<{ surface: 'blog' | 'notes'; onDone: () => void }>) {
+  const [{ label, items }] = useState(readContents)
+  if (items.length === 0) return null
+  // The section being read: the last heading above the upper third of the screen.
+  const current = items.findLast(
+    ({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight / 3,
+  )
+  return (
+    <nav className="blog-reader-tools__group blog-reader-tools__contents blog-toc" aria-label={label}>
+      <p className="blog-reader-tools__heading" aria-hidden="true">
+        {label}
+      </p>
+      <TocList
+        items={items}
+        activeId={current?.id}
+        onJump={(item) => {
+          track(surface === 'notes' ? 'notes_nav_jump' : 'blog_nav_jump', {
+            content_surface: surface,
+            target_id: item.id,
+            heading_level: item.level,
+            source: 'sheet',
+          })
+          onDone()
+          focusHeading(item.id)
+        }}
+      />
+    </nav>
+  )
 }
 
 function ShareGroup({ share, onDone }: { share: ArticleShareProps; onDone: () => void }) {
@@ -263,6 +310,7 @@ function ReaderTools({ labels, share }: BlogReaderToolsProps) {
 
       {expanded && (
         <div id="blog-reader-tools-panel" className="blog-reader-tools__controls">
+          <ContentsGroup surface={share?.surface ?? 'blog'} onDone={() => setExpanded(false)} />
           {share && <ShareGroup share={share} onDone={() => setExpanded(false)} />}
           <div className="blog-reader-tools__group" role="group" aria-label={labels.reading}>
             <p className="blog-reader-tools__heading" aria-hidden="true">
