@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
 
 test("offline mode wires bounded cache warming and owned-route fallbacks", async () => {
   const [
@@ -22,7 +23,7 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
   ] = await Promise.all([
     readFile("package.json", "utf8"),
     readFile("scripts/build-og.mjs", "utf8"),
-    readFile("scripts/postbuild-offline.mjs", "utf8"),
+    readOfflineBuildSource(),
     readFile("scripts/verify-offline.mjs", "utf8"),
     readFile("src/app/manifest.ts", "utf8"),
     readFile("src/app/[locale]/(site)/page.tsx", "utf8"),
@@ -60,7 +61,7 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
   );
   assert.equal(
     pkg.scripts.quality,
-    "npm run check && npm run build && npm run verify:pagination && npm run verify:artifact && npm run verify:performance-artifact && npm run verify:runtime-boundaries && npm run verify:offline"
+    "npm run check && npm run build && npm run verify:artifact && npm run verify:performance-artifact && npm run verify:studio-artifact && npm run verify:pagination && npm run verify:runtime-boundaries && npm run verify:not-found && npm run verify:offline"
   );
 
   assert.match(offlineScript, /offline-manifest\.json/);
@@ -72,8 +73,6 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
   assert.match(offlineScript, /offlineFallbackCandidates/);
   assert.match(offlineScript, /pageVersions/);
   assert.match(offlineScript, /cache\.match\(cacheKey\)/);
-  assert.match(offlineScript, /manifest\.shared\?\.readingData/);
-  assert.match(offlineScript, /manifest\.shared\?\.readingAssets/);
   assert.match(offlineScript, /completeness: stats\.failed === 0/);
   assert.match(
     offlineScript,

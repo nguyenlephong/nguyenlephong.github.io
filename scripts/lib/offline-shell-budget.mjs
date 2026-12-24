@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-import { extractDocumentAssetReferences } from '../postbuild-offline.mjs'
+import { extractDocumentAssetReferences } from './document-assets.mjs'
 
 /**
  * Gzip bytes the service worker downloads on a first visit to the locale home:
