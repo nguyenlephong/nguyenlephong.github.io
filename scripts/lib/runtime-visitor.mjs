@@ -110,6 +110,20 @@ export async function verifyVisitorActions(browser, origin) {
       });
     },
 
+    async "Tab reaches the reader tools at the end of an article"() {
+      await inPage(ARTICLE, {}, async (page) => {
+        await page.locator(".app-footer a").first().focus();
+        await page.locator(".blog-reader-tools--at-footer").waitFor({ state: "attached" });
+        await page.waitForTimeout(400);
+        await page.keyboard.press("Shift+Tab");
+        const trigger = page.locator(".blog-reader-tools__trigger:focus");
+        await trigger.waitFor({ timeout: 2000 });
+        await page.waitForFunction(() => getComputedStyle(document.querySelector(".blog-reader-tools")).opacity === "1");
+        await page.keyboard.press("Enter");
+        await page.locator("#blog-reader-tools-panel").waitFor();
+      });
+    },
+
     async "Next in the gallery shows the next picture"() {
       await inPage("/en/gallery", { viewport: { width: 1280, height: 900 } }, async (page) => {
         // Certificates link out to their issuer; only pictures open here.
