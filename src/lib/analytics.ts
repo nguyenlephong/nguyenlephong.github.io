@@ -97,6 +97,7 @@ export type AnalyticsEvent =
   | 'notes_card_click'
   | 'explorer_search'
   | 'explorer_filter_select'
+  | 'explorer_time_select'
   | 'explorer_tag_select'
   | 'explorer_page_change'
   | 'explorer_clear'

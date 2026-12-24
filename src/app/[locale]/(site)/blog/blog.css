@@ -2427,6 +2427,41 @@
   text-underline-offset: 0.2em;
 }
 
+/* ---- how long the reader has ---- */
+.blog-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0 1rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.blog-times button {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.blog-times button:hover,
+.blog-times button[aria-pressed='true'] {
+  text-decoration-color: currentColor;
+}
+.blog-times button[aria-pressed='true'] {
+  color: var(--fg);
+}
+.blog-times button:focus-visible {
+  outline: 2px solid var(--blog-control-focus);
+  outline-offset: -4px;
+}
+
 /* ---- filter palette ---- */
 .blog-command__palette {
   position: absolute;

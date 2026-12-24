@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
 import BlogPagination from '@/components/explorer/BlogPagination'
 import { track, type AnalyticsEvent } from '@/lib/analytics'
+import { READING_TIMES, type ReadingTime } from './reading-time'
 import type { ExplorerApi, ExplorerFilterOption } from './useExplorer'
 
 /** Pre-resolved control strings (shared keys, per-surface namespace). */
@@ -16,6 +17,8 @@ export interface ExplorerLabels {
   /** "All categories" / "All topics". */
   allFilters: string
   popularTags: string
+  timeLabel: string
+  times: Record<ReadingTime, string>
   noResults: string
   results: (count: number) => string
   /** Shown instead of the static total while the search index loads. */
@@ -89,6 +92,7 @@ export function ExplorerShell<T>({
     chooseAllFilters,
     chooseFilter,
     chooseTag,
+    chooseTime,
   } = explorer
 
   const trackExplorer = (event: AnalyticsEvent, props?: Record<string, unknown>) => {
@@ -98,6 +102,7 @@ export function ExplorerShell<T>({
       result_count: count,
       active_filter: view.filter || null,
       active_tag: view.tag || null,
+      active_time: view.time,
       page: safePage,
       ...props,
     })
@@ -176,7 +181,8 @@ export function ExplorerShell<T>({
             </button>
           </div>
 
-          {hasFilters && (
+          {/* A chosen time clears with a second press; a new row here would push it away from the finger. */}
+          {(view.query || view.filter || view.tag) && (
             <div className="blog-command__tokens">
               {activeFilter && (
                 <button
@@ -297,6 +303,24 @@ export function ExplorerShell<T>({
               </>
             )}
           </div>
+        </div>
+
+        <div className="blog-times" role="group" aria-label={labels.timeLabel}>
+          <span aria-hidden="true">{labels.timeLabel}</span>
+          {READING_TIMES.map((time) => (
+            <button
+              key={time}
+              type="button"
+              onClick={() => {
+                onSearchIntent()
+                trackExplorer('explorer_time_select', { time })
+                chooseTime(time)
+              }}
+              aria-pressed={view.time === time}
+            >
+              {labels.times[time]}
+            </button>
+          ))}
         </div>
 
         {/* Without JS only real pages help: topics and categories that have a
