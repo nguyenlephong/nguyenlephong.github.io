@@ -1,18 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
+import { pickMostRead } from "../src/components/most-read/most-read.ts";
 
-async function load() {
-  const source = await readFile("src/components/most-read/most-read.ts", "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  return import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
-}
-
-test("most read joins top counters with the locale index, in view order", async () => {
-  const { pickMostRead } = await load();
+test("most read joins top counters with the locale index, in view order", () => {
   const top = [
     { id: "architecture__outbox", views: 900 },
     { id: "notes__a", views: 800 },

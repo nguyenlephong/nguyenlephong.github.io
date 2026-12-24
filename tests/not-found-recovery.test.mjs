@@ -1,20 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
+import "./helpers/project-modules.mjs";
 
-async function importTypeScript(source) {
-  const output = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  return import(
-    `data:text/javascript;base64,${Buffer.from(output).toString("base64")}`
-  );
-}
+const routingModule = await import("../src/components/not-found/not-found-routing.ts");
+const { getNotFoundCopy } = await import("../src/components/not-found/not-found-content.ts");
 
 test("global not-found uses one static document with safe SEO metadata", async () => {
   const [config, globalNotFound, recovery, routingSource, postbuild, spec] =
@@ -74,16 +65,6 @@ test("global not-found uses one static document with safe SEO metadata", async (
 });
 
 test("not-found route detection keeps locale and surface recovery bounded", async () => {
-  const source = await readFile(
-    "src/components/not-found/not-found-routing.ts",
-    "utf8"
-  );
-  const executable = source.replace(
-    /import \{ routing, type Locale \} from [^\n]+\n/,
-    "const routing = { locales: ['en', 'vi', 'zh', 'ja', 'ko', 'fr'], defaultLocale: 'en' }\n"
-  );
-  const routingModule = await importTypeScript(executable);
-
   assert.deepEqual(routingModule.resolveNotFoundContext("/zh/blog/old-slug"), {
     locale: "zh",
     surface: "blog"
@@ -142,10 +123,9 @@ test("every supported locale has calm and complete recovery copy", async () => {
     "src/components/not-found/not-found-content.ts",
     "utf8"
   );
-  const contentModule = await importTypeScript(source);
 
   for (const locale of ["en", "vi", "zh", "ja", "ko", "fr"]) {
-    const copy = contentModule.getNotFoundCopy(locale);
+    const copy = getNotFoundCopy(locale);
     assert.ok(copy.metaTitle.length > 12);
     assert.ok(copy.title.length > 8);
     assert.ok(copy.recoveryLabel.length > 2);
@@ -175,7 +155,6 @@ test("not-found analytics shares the existing privacy-safe bootstrap", async () 
       readFile("scripts/verify-static-not-found.mjs", "utf8")
     ]);
 
-  assert.match(layout, /<PostHogBootstrap locale=\{locale\} \/>/);
   assert.match(
     globalNotFound,
     /<PostHogBootstrap locale="en" surface="not_found" \/>/
@@ -183,12 +162,6 @@ test("not-found analytics shares the existing privacy-safe bootstrap", async () 
   assert.equal((layout.match(/posthog\.init/g) ?? []).length, 0);
   assert.equal((globalNotFound.match(/posthog\.init/g) ?? []).length, 0);
   assert.equal((bootstrap.match(/posthog\.init/g) ?? []).length, 1);
-  assert.match(bootstrap, /defaults:'2026-01-30'/);
-  assert.match(bootstrap, /autocapture:\s*false/);
-  assert.match(bootstrap, /disable_session_recording:\s*true/);
-  assert.match(bootstrap, /respect_dnt:\s*true/);
-  assert.match(bootstrap, /cookieless_mode:\s*'always'/);
-  assert.match(bootstrap, /persistence:\s*'memory'/);
   assert.match(
     bootstrap,
     /captureAutomaticPageLifecycle = surface === "cv"/

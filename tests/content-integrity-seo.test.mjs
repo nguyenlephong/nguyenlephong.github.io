@@ -8,44 +8,11 @@ import {
   rmSync,
   writeFileSync
 } from "node:fs";
-import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
-
-function resolveWithProjectExtensions(url) {
-  const basePath = fileURLToPath(url);
-  if (existsSync(basePath)) return url.href;
-  for (const extension of extensionCandidates) {
-    const candidate = `${basePath}${extension}`;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(`../src/${specifier.slice(2)}`, import.meta.url)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    if (
-      context.parentURL?.startsWith("file:") &&
-      (specifier.startsWith("./") || specifier.startsWith("../"))
-    ) {
-      const resolved = resolveWithProjectExtensions(
-        new URL(specifier, context.parentURL)
-      );
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    return nextResolve(specifier, context);
-  }
-});
+import { fileURLToPath } from "node:url";
+import "./helpers/project-modules.mjs";
 
 const { blogIndexSchema, blogPostSchema } = await import(
   new URL("../src/lib/blog/schema.ts", import.meta.url)
@@ -668,14 +635,12 @@ test("static pages resolve authored identity and Studio uses a published social 
     "utf8"
   );
   // Studio is authored in en/vi only; other locales are self-canonical noindex fallbacks via the static-page resolver.
-  assert.match(studio, /resolveStaticPageLocalization\("studio", locale\)/);
   assert.match(studio, /buildStudioMetadata\(/);
   assert.match(studio, /url:\s*localization\.canonical/);
   const studioSeo = readFileSync(
     new URL("../src/app/[locale]/(site)/studio/studio-seo.ts", import.meta.url),
     "utf8"
   );
-  assert.match(studioSeo, /buildStaticPageMetadata\(/);
   // MEP-64: Studio has its own card, attached by the static-page policy with a localized alt.
   assert.doesNotMatch(studioSeo, /opengraph-image\.png/);
   assert.equal(

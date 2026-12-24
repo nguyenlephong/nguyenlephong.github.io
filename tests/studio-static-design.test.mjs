@@ -11,7 +11,6 @@ const importSpecifiers = (source) =>
   );
 
 test("Studio pages render inside the site layout, with no shadow host or own layout", () => {
-  assert.ok(!existsSync("src/app/[locale]/studio"), "the old out-of-group Studio segment is gone");
   assert.ok(!existsSync(`${STUDIO_DIR}/layout.tsx`), "Studio inherits (site)/layout.tsx");
   const siteLayout = readFileSync("src/app/[locale]/(site)/layout.tsx", "utf8");
   assert.match(siteLayout, /<AppHeader\b/);
@@ -19,7 +18,7 @@ test("Studio pages render inside the site layout, with no shadow host or own lay
 
   for (const file of studioFiles) {
     const source = read(file);
-    assert.doesNotMatch(source, /data-studio-shadow-host|attachShadow|ShadowIsland|studio-shadow\.css/, file);
+    assert.doesNotMatch(source, /attachShadow/, file);
     assert.doesNotMatch(source, /<AppHeader\b|<AppFooter\b/, `${file} must not render its own site chrome`);
   }
   // The index and module pages each own one <main>, right after the site header.

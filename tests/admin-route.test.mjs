@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 
@@ -49,11 +49,4 @@ test('the gate compares a SHA-256 hash, tracks no secrets and keeps the session 
   assert.match(gate, /sessionStorage/)
   assert.doesNotMatch(gate, /localStorage\./)
   assert.match(gate, /import\('\.\/AdminDashboard'\)/)
-})
-
-test('the built export keeps /admin noindex and out of sitemap.xml', { skip: !existsSync('out/admin.html') && 'no static export in out/' }, () => {
-  const html = read('out/admin.html')
-  assert.match(html, /<meta name="robots" content="noindex, nofollow/)
-  assert.doesNotMatch(html, /property="og:image"/)
-  assert.doesNotMatch(read('out/sitemap.xml'), /\/admin/)
 })

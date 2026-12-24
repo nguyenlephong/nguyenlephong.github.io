@@ -1,27 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import ts from 'typescript'
-
-async function loadViewSessionModule() {
-  const source = await readFile(
-    'src/lib/engagement/view-session.ts',
-    'utf8',
-  )
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  })
-  return import(
-    `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-  )
-}
+import {
+  recordSessionView,
+  VIEW_INCREMENT_MAX_ATTEMPTS,
+} from '../src/lib/engagement/view-session.ts'
 
 test('a failed view write retries on a later init before committing the marker', async () => {
-  const { recordSessionView, VIEW_INCREMENT_MAX_ATTEMPTS } =
-    await loadViewSessionModule()
   let viewed = false
   let marks = 0
   const attempts = []
@@ -52,7 +37,6 @@ test('a failed view write retries on a later init before committing the marker',
 })
 
 test('failed view retries are capped across the current page runtime', async () => {
-  const { recordSessionView } = await loadViewSessionModule()
   let viewed = false
   let calls = 0
 
@@ -79,7 +63,6 @@ test('failed view retries are capped across the current page runtime', async () 
 })
 
 test('a committed session view is idempotent across sequential and concurrent init', async () => {
-  const { recordSessionView } = await loadViewSessionModule()
   let viewed = false
   let calls = 0
   let release

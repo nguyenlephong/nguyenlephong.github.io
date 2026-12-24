@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  assertParticleRenderer,
   assertWorkerRendering,
   readAll,
   readParticleRuntime
@@ -35,8 +36,6 @@ test("gallery renders a theme-aware particle Memory Bloom in an async WebGL boun
   assert.match(loader, /className="gallery-memory-bloom-viewport"/);
 
   assert.match(backdrop, /mountScrollParticleRenderer/);
-  assert.match(renderer, /getContext\("webgl"/);
-  assert.match(renderer, /gl\.drawArrays\(gl\.POINTS, 0, vertexCount\)/);
   assert.match(backdrop, /const RIBBON_COUNT = 3/);
   assert.match(backdrop, /attribute float aU/);
   assert.match(backdrop, /attribute float aV/);
@@ -64,45 +63,15 @@ test("gallery renders a theme-aware particle Memory Bloom in an async WebGL boun
   assert.match(backdrop, /const DARK_PALETTE/);
   assert.match(backdrop, /const LIGHT_PALETTE/);
 
-  assert.match(renderer, /const TARGET_FRAME_MS = 1000 \/ 24/);
-  assert.match(renderer, /const ACTIVE_SCROLL_MS = 180/);
-  assert.match(
-    renderer,
-    /return clamp\(-rect\.top \/ scrollableHeight, 0, 1\)/
-  );
-  assert.match(
-    renderer,
-    /performance\.now\(\) < scrollActiveUntil \? 0 : TARGET_FRAME_MS/
-  );
-  assert.match(
-    renderer,
-    /scrollActiveUntil = performance\.now\(\) \+ ACTIVE_SCROLL_MS/
-  );
   assert.match(backdrop, /dprCap: \(width\) => \(width < 720 \? 1 : 1\.25\)/);
-  assert.match(renderer, /powerPreference: "low-power"/);
-  assert.match(renderer, /requestIdleCallback/);
-  assert.match(renderer, /prefers-reduced-motion: reduce/);
-  assert.match(renderer, /new IntersectionObserver/);
-  assert.match(renderer, /new MutationObserver\(onThemeChange\)/);
-  assert.match(renderer, /visibilitychange/);
-  assert.match(renderer, /attributeFilter: \["data-theme"\]/);
   assert.match(backdrop, /reducedTime: 18/);
   assert.match(backdrop, /rootSelector: "\.gallery-showcase"/);
-  assert.match(
-    renderer,
-    /canvas\.closest<HTMLElement>\(options\.rootSelector\)/
-  );
-  assert.match(renderer, /window\.addEventListener\("scroll", onScroll/);
-  assert.match(renderer, /\(hover: hover\) and \(pointer: fine\)/);
   assert.match(backdrop, /if \(!sample\.canHover\) return;/);
-  assert.match(
-    renderer,
-    /window\.addEventListener\("pointermove", onPointerMove/
-  );
   assert.match(backdrop, /frame\.reducedMotion \? 0 : pointer\.hover/);
+  assertParticleRenderer(renderer);
   assertWorkerRendering(backdrop, renderer, "memory-bloom");
   // The grid has no JS motion at all, so it needs no reduced-motion provider.
-  assert.doesNotMatch(grid, /framer-motion|MotionConfig/);
+  assert.doesNotMatch(grid, /MotionConfig/);
   assert.doesNotMatch(grid, /useReducedMotion/);
 
   assert.match(css, /\.gallery-showcase \{[\s\S]*?isolation: isolate/);

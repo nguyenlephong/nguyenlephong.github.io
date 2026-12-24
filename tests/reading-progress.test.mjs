@@ -1,23 +1,16 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
-
-async function importTypeScriptModule(path) {
-  const source = await readFile(path, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
-}
+import {
+  parseEntries,
+  upsertEntry,
+  latestResumable,
+  minutesLeft
+} from "../src/components/blog/reading-progress.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 const entry = (path, progress, at, kind = "notes") => ({ path, title: path, kind, minutes: 10, progress, at });
 
-test("reading progress keeps one recent entry per article and drops finished, stale or broken ones", async () => {
-  const { parseEntries, upsertEntry, latestResumable, minutesLeft } = await importTypeScriptModule(
-    "src/components/blog/reading-progress.ts"
-  );
+test("reading progress keeps one recent entry per article and drops finished, stale or broken ones", () => {
   const now = 100 * DAY;
 
   const stored = JSON.stringify([entry("/vi/notes/a", 0.4, now - DAY), entry("/vi/notes/old", 0.5, now - 60 * DAY), { path: 1 }]);

@@ -2,23 +2,9 @@
 // cards with localized alts, and no hreflang on paged archives.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire, registerHooks } from "node:module";
+import { createRequire } from "node:module";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const base = fileURLToPath(new URL("../src/" + specifier.slice(2), import.meta.url));
-      for (const extension of ["", ".ts", ".tsx"]) {
-        if (existsSync(base + extension) && (extension || /\.[a-z]+$/.test(base))) {
-          return { url: pathToFileURL(base + extension).href, shortCircuit: true };
-        }
-      }
-    }
-    return nextResolve(specifier, context);
-  }
-});
+import "./helpers/project-modules.mjs";
 
 const require = createRequire(import.meta.url);
 const { fillMetadataSegment } = require("next/dist/lib/metadata/get-metadata-route");

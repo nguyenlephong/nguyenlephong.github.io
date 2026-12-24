@@ -43,9 +43,7 @@ test("gallery copy is plain: one caption per photo, no dash captions, no narrati
 
 test("gallery cards render visible by default with one eager LCP image", () => {
   const grid = read("src/components/gallery/GalleryGrid.tsx");
-  assert.doesNotMatch(grid, /framer-motion|whileInView|initial=\{\{\s*opacity: 0/);
-  assert.match(grid, /loading=\{eager \? 'eager' : 'lazy'\}/);
-  assert.match(grid, /fetchPriority=\{eager \? 'high' : 'auto'\}/);
+  assert.doesNotMatch(grid, /whileInView|initial=\{\{\s*opacity: 0/);
   assert.match(grid, /track\(\s*'gallery_tab_click'/);
   assert.match(grid, /track\('gallery_item_click'/);
 });

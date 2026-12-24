@@ -1,20 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
-
-async function load() {
-  const source = await readFile("src/components/fit/fit-match.ts", "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  return import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
-}
+import { matchJob, FIT_TERMS, FIT_PRESETS, matchPreset } from "../src/components/fit/fit-match.ts";
+import { firstSentence, joinFragments, buildBrief } from "../src/components/fit/brief.ts";
 
 const ids = (terms) => terms.map((term) => term.id);
 
-test("an English description matches proof in the order it asks, and lists gaps honestly", async () => {
-  const { matchJob } = await load();
+test("an English description matches proof in the order it asks, and lists gaps honestly", () => {
   const result = matchJob(
     "We need a Tech Lead with Kubernetes on AWS, strong TypeScript and React, Kafka experience, and a habit of mentoring engineers."
   );
@@ -22,16 +14,14 @@ test("an English description matches proof in the order it asks, and lists gaps 
   assert.deepEqual(ids(result.gaps), ["kafka"]);
 });
 
-test("a Vietnamese description matches without diacritics getting in the way", async () => {
-  const { matchJob } = await load();
+test("a Vietnamese description matches without diacritics getting in the way", () => {
   const result = matchJob("Trưởng nhóm kỹ thuật, có kinh nghiệm tuyển dụng, đồng bộ dữ liệu và bảo mật hệ thống thanh toán.");
   assert.deepEqual(ids(result.matched), ["leadership", "hiring", "sync", "security"]);
   // The Napas work on disk is e-contract signing, not payments: the page has no payments proof.
   assert.deepEqual(ids(result.gaps), ["payments"]);
 });
 
-test("short phrases only match whole words", async () => {
-  const { matchJob } = await load();
+test("short phrases only match whole words", () => {
   // "results" holds "ts", "interested" holds "rest", "ai" is "who" in Vietnamese, "go live" is not Go.
   const result = matchJob("Interested in results? Bất kỳ ai cũng được. We go live soon.");
   assert.deepEqual(ids(result.matched), []);
@@ -39,8 +29,7 @@ test("short phrases only match whole words", async () => {
   assert.deepEqual(ids(matchJob("C#, .NET 8 and Node.js, Next.js.").matched), ["dotnet", "node", "nextjs"]);
 });
 
-test("every ref uses the grammar the dialog resolves, and presets name real terms", async () => {
-  const { FIT_TERMS, FIT_PRESETS, matchPreset } = await load();
+test("every ref uses the grammar the dialog resolves, and presets name real terms", () => {
   const grammar = /^(xp:[a-zA-Z]+:(\d+|scope|tech)|case:(logiup|bonbon):(d\d|o\d|s\d|ctx)|stack:\d|pm:.+)$/;
   for (const term of FIT_TERMS) for (const ref of term.refs) assert.match(ref, grammar, `${term.id}: ${ref}`);
   assert.equal(new Set(FIT_TERMS.map((t) => t.id)).size, FIT_TERMS.length);
@@ -51,7 +40,6 @@ test("every ref uses the grammar the dialog resolves, and presets name real term
 });
 
 test("experience refs point at bullets that exist in the messages", async () => {
-  const { FIT_TERMS } = await load();
   const en = JSON.parse(await readFile("messages/en.json", "utf8"));
   const roles = en.Experience.roles;
   for (const term of FIT_TERMS) {
@@ -63,16 +51,7 @@ test("experience refs point at bullets that exist in the messages", async () => 
   }
 });
 
-async function loadBrief() {
-  const source = await readFile("src/components/fit/brief.ts", "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-  });
-  return import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
-}
-
-test("a brief quotes one claim per proof and links one highlight for all of them", async () => {
-  const { firstSentence, joinFragments, buildBrief } = await loadBrief();
+test("a brief quotes one claim per proof and links one highlight for all of them", () => {
   assert.equal(
     firstSentence("Raised success from 43.7% to 73.1% (Aug to Dec 2026). Logged every failure."),
     "Raised success from 43.7% to 73.1% (Aug to Dec 2026)."

@@ -1,34 +1,6 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { registerHooks } from "node:module";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const extensionCandidates = [".ts", ".tsx", ".js", ".mjs"];
-
-function resolveWithProjectExtensions(url) {
-  const basePath = fileURLToPath(url);
-  if (existsSync(basePath)) return url.href;
-  for (const extension of extensionCandidates) {
-    const candidate = `${basePath}${extension}`;
-    if (existsSync(candidate)) return pathToFileURL(candidate).href;
-  }
-  return null;
-}
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const resolved = resolveWithProjectExtensions(new URL(`../src/${specifier.slice(2)}`, import.meta.url));
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    if (context.parentURL?.startsWith("file:") && (specifier.startsWith("./") || specifier.startsWith("../"))) {
-      const resolved = resolveWithProjectExtensions(new URL(specifier, context.parentURL));
-      if (resolved) return { url: resolved, shortCircuit: true };
-    }
-    return nextResolve(specifier, context);
-  }
-});
+import "./helpers/project-modules.mjs";
 
 const { getStudioStaticContent, getStudioStaticModule, getStudioStaticModuleHref } = await import(
   new URL("../src/app/[locale]/(site)/studio/studio-static-content.ts", import.meta.url)

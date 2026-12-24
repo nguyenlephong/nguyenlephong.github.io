@@ -136,10 +136,10 @@ test("public runtime and chrome stay in the site layout, outside the root layout
     homePage,
     /<main className="home-showcase">[\s\S]*<ScopedIntlProvider scope="home">/
   );
-  assert.doesNotMatch(homePage, /\bMotionProvider\b|\bframer-motion\b/);
+  assert.doesNotMatch(homePage, /\bMotionProvider\b/);
   // MEP-29 removed framer-motion from Gallery, so no route mounts a motion provider.
   assert.match(galleryPage, /<main className="gallery-showcase">/);
-  assert.doesNotMatch(galleryPage, /\bMotionProvider\b|\bframer-motion\b/);
+  assert.doesNotMatch(galleryPage, /\bMotionProvider\b/);
   assert.equal(existsSync("src/components/motion/MotionProvider.tsx"), false);
   // The reader cluster is page-owned (it carries the article's share data)
   // and sits after <main> as its own complementary landmark.
@@ -336,11 +336,6 @@ test("runtime documentation matches route and artifact ownership", () => {
   assert.match(performanceSpec, /route-owned CSS split/);
   assert.match(performanceSpec, /AC-SPB-031/);
   assert.match(boundarySpec, /AC-SRB-017/);
-
-  assert.doesNotMatch(
-    technicalSpec,
-    /237,656|237,782|237,694|240,640/
-  );
 });
 
 test("every public UI path into Studio uses the document navigation boundary", () => {

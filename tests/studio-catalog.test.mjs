@@ -1,25 +1,10 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import test from "node:test";
+import "./helpers/project-modules.mjs";
 
-const require = createRequire(import.meta.url);
-const ts = require("typescript");
-
-require.extensions[".ts"] = (module, filename) => {
-  const source = readFileSync(filename, "utf8");
-  const output = ts.transpileModule(source, {
-    compilerOptions: {
-      esModuleInterop: true,
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022
-    }
-  }).outputText;
-  module._compile(output, filename);
-};
-
-const catalogModule = require("../src/app/[locale]/(site)/studio/studio-route-catalog.ts");
-const staticContentModule = require("../src/app/[locale]/(site)/studio/studio-static-content.ts");
+const catalogModule = await import("../src/app/[locale]/(site)/studio/studio-route-catalog.ts");
+const staticContentModule = await import("../src/app/[locale]/(site)/studio/studio-static-content.ts");
 
 const STUDIO_DIR = "src/app/[locale]/(site)/studio";
 // Old admin-template routes (MEP-13): they rendered a prefilled login and fake owner data.

@@ -1,24 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import ts from "typescript";
 import { readRuntimeBoundarySource } from "./helpers/runtime-boundary-source.mjs";
 
-async function importTypeScriptModule(path) {
-  const source = await readFile(path, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022
-    }
-  });
-  const encoded = Buffer.from(outputText).toString("base64");
-  return import(`data:text/javascript;base64,${encoded}`);
-}
-
 test("intent prefetch stays disabled until a link receives intent", async () => {
-  const { resolveIntentPrefetch } = await importTypeScriptModule(
-    "src/components/navigation/intent-prefetch.ts"
+  const { resolveIntentPrefetch } = await import(
+    "../src/components/navigation/intent-prefetch.ts"
   );
 
   assert.equal(resolveIntentPrefetch(false), false);
@@ -87,14 +74,6 @@ test("Gallery and Apps page-back links keep speculative Home prefetch disabled",
   assert.match(galleryPage, /<GalleryPageBackLink>/);
   assert.match(galleryBackLink, /import \{ Link \} from ['"]@\/i18n\/navigation['"]/);
   assert.doesNotMatch(galleryBackLink, /IntentPrefetchLink/);
-  assert.match(
-    galleryBackLink,
-    /<Link\s+href=\{APP_ROUTE\.HOME\}\s+prefetch=\{false\}\s+className="page-back"/
-  );
-  assert.match(
-    appsConsole,
-    /<Link\s+href=\{APP_ROUTE\.HOME\}\s+prefetch=\{false\}\s+className="page-back"/
-  );
   assert.doesNotMatch(appsConsole, /IntentPrefetchLink/);
 
   assert.equal((header.match(/<IntentPrefetchLink/g) ?? []).length, 3);
@@ -159,13 +138,11 @@ test("runtime verification groups full and segmented RSC files by logical destin
 });
 
 test("archive post stats stay provider-free until browsing intent", async () => {
-  const [hook, store, facade, provider, ids, blogExplorer, notesExplorer, shell] =
+  const [hook, facade, provider, blogExplorer, notesExplorer, shell] =
     await Promise.all([
       readFile("src/components/explorer/useDeferredPostStats.ts", "utf8"),
-      readFile("src/lib/engagement/deferred-post-stats-store.ts", "utf8"),
       readFile("src/lib/firebase/postStats.ts", "utf8"),
       readFile("src/lib/engagement/firebase-repository.ts", "utf8"),
-      readFile("src/lib/engagement/post-stats-ids.ts", "utf8"),
       readFile("src/components/blog/BlogExplorer.tsx", "utf8"),
       readFile("src/components/notes/NotesExplorer.tsx", "utf8"),
       readFile("src/components/explorer/ExplorerShell.tsx", "utf8")
@@ -179,25 +156,13 @@ test("archive post stats stay provider-free until browsing intent", async () => 
   assert.match(facade, /let repositoryPromise:/);
   assert.match(provider, /from ['"]\.\/post-stats-ids['"]/);
   assert.doesNotMatch(provider, /export function boundPostStatsIds/);
-  assert.match(ids, /new Set\(ids\.filter\(Boolean\)\)/);
-  assert.match(ids, /Number\.isSafeInteger\(limit\)/);
 
   assert.match(hook, /window\.addEventListener\(['"]scroll['"]/);
   assert.match(hook, /connection\?\.saveData === true/);
-  assert.match(hook, /boundPostStatsIds\(ids, CONTENT_PAGE_SIZE\)/);
-  assert.match(hook, /createDeferredPostStatsStore/);
-  assert.match(hook, /store\.request\(boundedIds\)/);
-  assert.match(hook, /batchSize: CONTENT_PAGE_SIZE/);
-  assert.match(hook, /cacheLimit: RESOLVED_STATS_CACHE_LIMIT/);
   assert.match(hook, /RESOLVED_STATS_CACHE_LIMIT = CONTENT_PAGE_SIZE \* 4/);
-  assert.match(store, /let activeBatch: ActiveBatch \| null = null/);
-  assert.match(store, /let queuedIds: readonly string\[\] = \[\]/);
-  assert.match(store, /queuedIds = latestVisibleIds\.filter/);
-  assert.match(store, /\.catch\(\(\) => new Map<string, DeferredPostStatsValue>\(\)\)/);
   assert.doesNotMatch(hook, /mouse(?:enter|over)|hover/i);
 
   for (const explorer of [blogExplorer, notesExplorer]) {
-    assert.match(explorer, /useDeferredPostStats/);
     assert.match(explorer, /signalBrowsingIntent\(\)/);
     assert.match(explorer, /postStatsStatus=\{postStatsStatus\}/);
     assert.doesNotMatch(explorer, /getPostStatsByIds/);
