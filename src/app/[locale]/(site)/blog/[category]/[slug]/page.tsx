@@ -404,16 +404,16 @@ export default async function BlogPostPage({ params }: Props) {
 
               <BlogContent html={outline.html} locale={locale} />
 
-              <ArticleTags locale={locale} links={tagLinks} />
-
-              <ArticleReactions t={t} surface="blog" category={category} slug={slug} />
-
               <ArticleFaq
                 headingId="blog-faq-heading"
                 heading={t('faqHeading')}
                 faqs={post.faqs}
                 locale={locale}
               />
+
+              <ArticleTags locale={locale} links={tagLinks} />
+
+              <ArticleReactions t={t} surface="blog" category={category} slug={slug} />
 
               {isSiteOwner && (
                 <ArticleAuthorBox locale={locale} name={post.author} feed="blog" />

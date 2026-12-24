@@ -42,8 +42,8 @@
         },
         {
           "slug": "over-managed-and-under-led",
-          "en": "The board is green and nobody knows why you're building this. Put direction back into the day.",
-          "vi": "Board xanh hết mà không ai biết đang xây để làm gì. Đưa hướng đi trở lại vào ngày làm việc."
+          "en": "One made-up day on a lead's calendar, slot by slot: where direction goes back in.",
+          "vi": "Một ngày trên lịch của bạn lead, đi từng ô: chỗ nào chèn hướng đi trở lại được."
         },
         {
           "slug": "anatomy-of-a-healthy-one-on-one",
@@ -106,8 +106,8 @@
         },
         {
           "slug": "designing-idempotent-apis",
-          "en": "The payment question: how do you never charge twice?",
-          "vi": "Câu hỏi về thanh toán: làm sao để không trừ tiền hai lần?"
+          "en": "The payment question, with the table and the handler to draw on the board.",
+          "vi": "Câu hỏi về thanh toán hay gặp, kèm bảng và handler để bạn vẽ lên bảng."
         },
         {
           "slug": "rate-limiting-and-throttling",
@@ -123,8 +123,8 @@
       "stops": [
         {
           "slug": "mua-nha-nhung-dieu-can-biet",
-          "en": "Buy, or keep renting? Settle that before the first viewing.",
-          "vi": "Mua hay thuê tiếp? Chốt chuyện này trước khi đi xem căn đầu tiên."
+          "en": "Rent or buy worked out for one 3 billion VND flat, and six lines to check yourself against.",
+          "vi": "Phép tính thuê hay mua cho một căn 3 tỷ, và sáu dòng để tự kiểm tra."
         },
         {
           "slug": "chi-phi-mua-nha-toan-bo-nhung-khoan-can-biet",
@@ -133,8 +133,8 @@
         },
         {
           "slug": "vay-ngan-hang-mua-nha-don-bay-thong-minh",
-          "en": "What the monthly payment becomes when the teaser rate ends.",
-          "vi": "Hết lãi suất ưu đãi thì mỗi tháng phải trả bao nhiêu."
+          "en": "A 2 billion VND loan over 20 years, and what to ask the bank before signing.",
+          "vi": "Tính thử khoản vay 2 tỷ trong 20 năm, và những câu nên hỏi ngân hàng trước khi ký."
         },
         {
           "slug": "phap-ly-bat-dong-san-nhung-dieu-can-biet",
@@ -224,8 +224,8 @@
         },
         {
           "slug": "thoat-no-thong-minh",
-          "en": "Owe on several? Which one to pay first.",
-          "vi": "Đang nợ nhiều khoản thì trả khoản nào trước."
+          "en": "Put every debt on one page, then pick the order that suits you.",
+          "vi": "Ghi hết các khoản nợ lên một trang, rồi chọn thứ tự trả hợp với bạn."
         },
         {
           "slug": "dau-tu-cho-nguoi-moi-bat-dau",

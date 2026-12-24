@@ -1017,6 +1017,29 @@
 .blog-series-nav + .blog-series-nav {
   margin-top: 1rem;
 }
+/* One next stop on a reading path, with the reason to go there. */
+.blog-series-nav--path {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+.blog-series-nav--path .blog-series-nav__link {
+  border-color: var(--blog-accent-line);
+  background: var(--blog-accent-soft);
+}
+.blog-series-nav--path .blog-series-nav__title {
+  font-size: 1.3rem;
+}
+.blog-series-nav__reason {
+  color: var(--fg-muted);
+  line-height: 1.5;
+}
+.blog-series-nav__path {
+  justify-self: start;
+  padding-block: 0.35rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  text-underline-offset: 3px;
+}
 .blog-series-nav__link {
   display: flex;
   flex-direction: column;
