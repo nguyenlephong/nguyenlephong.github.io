@@ -12,7 +12,6 @@ import type {
 type LocalizedSkillCopy = {
   title: string;
   summary: string;
-  tags: string[];
   useWhen: string[];
   process: string[];
   output: string[];
@@ -23,7 +22,6 @@ type LocalizedChecklistCopy = {
   title: string;
   summary: string;
   whenToUse: string;
-  tags: string[];
 };
 
 type LocalizedSectionCopy = {
@@ -40,7 +38,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "code-review": {
     title: "Rà soát mã nguồn",
     summary: "Rà soát thay đổi theo đúng thứ tự: tính đúng đắn trước, sau đó đến bảo mật và quyền riêng tư, khả năng bảo trì, mức độ kiểm thử và rủi ro vận hành.",
-    tags: ["Rà soát mã nguồn", "Tính đúng đắn", "Bảo mật", "Chiến lược kiểm thử"],
     useWhen: [
       "Khi rà soát pull request, phần thay đổi trên máy, mã do công cụ tạo, đợt refactor, migration hoặc bản sửa nóng trên production.",
       "Khi cần tìm lỗi có thể làm hỏng hành vi trước khi bàn đến cách trình bày mã nguồn.",
@@ -75,7 +72,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "frontend-architecture": {
     title: "Kiến trúc frontend",
     summary: "Thiết kế frontend với ranh giới đường dẫn rõ ràng, biết trạng thái thuộc về đâu, đồng thời bảo đảm khả năng tiếp cận, đo lường và Core Web Vitals.",
-    tags: ["Frontend", "React", "Web Vitals", "Khả năng tiếp cận"],
     useWhen: [
       "Khi thiết kế đường dẫn, dashboard, hệ thống component, biểu mẫu, bộ lọc, giao diện tìm kiếm hoặc refactor frontend.",
       "Khi UI cần quản lý URL state, server state, user preferences, form state hoặc browser-only interaction.",
@@ -105,7 +101,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "backend-architecture": {
     title: "Kiến trúc backend",
     summary: "Thiết kế backend với quyền sở hữu miền rõ ràng, hợp đồng tường minh, dữ liệu bền vững và phương án xử lý được các tình huống lỗi khi vận hành.",
-    tags: ["Backend", "Thiết kế API", "Hệ thống phân tán", "Độ tin cậy"],
     useWhen: [
       "Khi thiết kế API, service, tác vụ nền, webhook, luồng sự kiện, migration dữ liệu hoặc tích hợp.",
       "Khi thay đổi kéo theo database migration, message queue, rate limiting, external dependency hoặc auth/RBAC.",
@@ -135,7 +130,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "blog-content-writer": {
     title: "Viết nội dung kỹ thuật",
     summary: "Viết bài kỹ thuật có luận điểm rõ, bằng chứng vững, SEO tự nhiên và giọng điệu điềm tĩnh của người hiểu việc.",
-    tags: ["Viết kỹ thuật", "SEO", "Chiến lược biên tập"],
     useWhen: [
       "Khi viết bài về kỹ thuật, bài giải thích khái niệm, postmortem kiến trúc, ghi chú sản phẩm hoặc tài liệu công khai.",
       "Khi cần biến một ý tưởng thô thành bài viết có luận điểm, mạch lập luận, ví dụ thật và điều người đọc có thể mang theo.",
@@ -165,7 +159,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "prompt-writing": {
     title: "Thiết kế prompt",
     summary: "Thiết kế prompt và chỉ dẫn hệ thống với vai trò rõ ràng, ngữ cảnh vừa đủ và đúng phạm vi, khả năng chống prompt injection và schema kết quả có thể kiểm chứng.",
-    tags: ["Thiết kế prompt", "LLM", "Agent AI", "Đánh giá"],
     useWhen: [
       "Khi thiết kế system prompt, prompt cho tác vụ, ví dụ few-shot, chính sách cho agent, prompt trích xuất hoặc schema kết quả.",
       "Khi định nghĩa tác vụ còn mơ hồ về vai trò, mục tiêu, ngữ cảnh, giới hạn hoặc tiêu chí nghiệm thu.",
@@ -195,7 +188,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "status-report": {
     title: "Báo cáo tiến độ và vận hành",
     summary: "Gạn bỏ chi tiết vụn để lãnh đạo thấy ngay tình trạng, tác động, điểm nghẽn, quyết định cần chốt, người phụ trách và cách đưa công việc trở lại quỹ đạo.",
-    tags: ["Vận hành", "Báo cáo", "OKR", "Chuyển cấp xử lý"],
     useWhen: [
       "Khi viết báo cáo standup hằng ngày, tiến độ hằng tuần, tổng kết OKR hằng tháng, cập nhật sự cố hoặc nội dung cần chuyển lên cấp quyết định.",
       "Khi dự án chuyển sang trạng thái Yellow hoặc Red và cần quyết định từ cấp trên hay nhóm liên chức năng.",
@@ -225,7 +217,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "doc-spec-tech-spec": {
     title: "Đặc tả kỹ thuật và RFC",
     summary: "Viết đặc tả đủ rõ để ra quyết định, nối mục tiêu sản phẩm với kiến trúc, NFR, mô hình đe dọa, rollout và kiểm chứng.",
-    tags: ["RFC", "ADR", "Kiến trúc", "NFR"],
     useWhen: [
       "Khi viết RFC, ADR, đặc tả kỹ thuật, kế hoạch migration, thiết kế hệ thống hoặc tài liệu bàn giao triển khai.",
       "Trước tính năng có phạm vi lớn, phụ thuộc qua nhiều service, migration schema hoặc tác động đến dữ liệu production.",
@@ -255,7 +246,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "proposal-slide-pitch": {
     title: "Đề xuất và trình bày phương án",
     summary: "Xây dựng đề xuất nối đúng vấn đề, giá trị, ROI, rủi ro và bằng chứng, rồi kết lại bằng một quyết định cần chốt thật cụ thể.",
-    tags: ["Đề xuất", "Chiến lược", "Giao tiếp với lãnh đạo"],
     useWhen: [
       "Khi viết đề xuất cho lãnh đạo, bản ghi nhớ chiến lược sản phẩm, đề nghị ngân sách, pitch deck hoặc phần giải thích đánh đổi giữa kỹ thuật và kinh doanh.",
       "Khi cần trình bày với C-level, người bảo trợ hoặc người giữ ngân sách để dự án được phê duyệt.",
@@ -285,7 +275,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "ai-operating-system": {
     title: "Hệ thống làm việc với AI",
     summary: "Thiết kế quy trình dùng agent với cách chọn model, kiểm soát ngữ cảnh, giới hạn công cụ, bám sát nguồn bằng RAG và các điểm cần con người phê duyệt.",
-    tags: ["Điều phối AI", "Agent AI", "RAG", "MCP"],
     useWhen: [
       "Khi thiết kế quy trình nhiều agent, bàn làm việc AI, chuỗi RAG, cách phân việc cho Codex, Claude hoặc GPT, hay chính sách dùng công cụ MCP.",
       "Khi tác vụ cần nhiều pha: truy xuất, suy luận, viết mã, rà soát, lập kế hoạch, tổng hợp hoặc tự động hóa theo quy tắc cố định.",
@@ -315,7 +304,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "daily-ai-learning-coach": {
     title: "Rèn kỹ năng AI mỗi ngày",
     summary: "Bồi đắp kỹ năng AI bằng luyện tập có chủ đích, chủ động nhớ lại, vòng phản hồi và những tài liệu có thể dùng lại.",
-    tags: ["Học tập", "Luyện tập có chủ đích", "Làm việc với AI", "Phản hồi"],
     useWhen: [
       "Khi lập kế hoạch nâng kỹ năng AI hằng ngày, luyện kỹ thuật, dùng công cụ thành thạo hoặc tích lũy kiến thức dài hạn.",
       "Khi muốn cải thiện cách chia nhỏ yêu cầu trong prompt, xem diff, tổng hợp bằng RAG, phản biện kiến trúc, tạo test hoặc điều phối công cụ.",
@@ -345,7 +333,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "notebooklm-source-of-truth": {
     title: "Rút ý có nguồn bằng NotebookLM và RAG",
     summary: "Trích xuất câu trả lời từ tài liệu đáng tin, kèm trích dẫn, kiểm tra mâu thuẫn và nêu rõ điều chưa biết.",
-    tags: ["RAG", "Trích dẫn", "Nghiên cứu", "Đồ thị tri thức"],
     useWhen: [
       "Khi làm việc với tập tài liệu lớn như PRD, RFC, bài nghiên cứu, báo cáo tài chính hoặc kho tri thức.",
       "Khi mọi nhận định kỹ thuật đều cần trích dẫn để có thể kiểm tra lại.",
@@ -375,7 +362,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "ai-delivery-factory": {
     title: "Làm phần mềm cùng AI và CI/CD",
     summary: "Tổ chức quá trình làm phần mềm có AI hỗ trợ, từ lúc chốt yêu cầu đến triển khai, kiểm chứng, mở PR và chuẩn bị release.",
-    tags: ["Giao phần mềm với AI", "CI/CD", "Kiểm thử", "Tự động hóa"],
     useWhen: [
       "Khi agent AI hỗ trợ làm tính năng, refactor, migration, bộ test, thay đổi CI hoặc chuẩn bị release.",
       "Khi quy trình cần tách trách nhiệm giữa viết đặc tả, viết mã, rà soát và kiểm chứng.",
@@ -405,7 +391,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "claude-deep-review": {
     title: "Dùng Claude để phản biện sâu",
     summary: "Phản biện theo hướng đối nghịch để làm lộ giả định yếu, tình huống lỗi, chỗ mơ hồ và điểm mong manh của toàn hệ thống.",
-    tags: ["Rà soát đối nghịch", "Red Team", "Kiến trúc", "Bảo mật"],
     useWhen: [
       "Khi cần phản biện sâu PR, RFC, đề xuất kiến trúc, bản tường thuật sự cố, bản ghi nhớ chiến lược hoặc kế hoạch do AI tạo.",
       "Khi thiết kế có rủi ro về xử lý đồng thời, toàn vẹn dữ liệu, điểm tấn công, giới hạn quy mô hoặc rollout chưa rõ.",
@@ -435,7 +420,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "career-ai-strategy": {
     title: "Tích lũy năng lực kỹ thuật lâu dài",
     summary: "Tạo đà phát triển nghề nghiệp bền vững bằng cách nhận việc ở tầm Staff, làm chủ AI, xây hồ sơ năng lực có bằng chứng và duy trì thói quen tích lũy theo thời gian.",
-    tags: ["Chiến lược nghề nghiệp", "Staff Engineer", "Giá trị tích lũy", "Hồ sơ năng lực"],
     useWhen: [
       "Khi lập kế hoạch nghề nghiệp, lộ trình lên Staff hoặc Principal, hồ sơ thăng chức, chiến lược dùng AI hoặc lộ trình xây hồ sơ năng lực.",
       "Khi cần hệ thống hóa tác động của dự án thành bằng chứng cụ thể như ADR, postmortem, bài viết kỹ thuật, OSS, bài nói chuyện hoặc công cụ nội bộ.",
@@ -465,7 +449,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "engineering-decision-map": {
     title: "Bản đồ quyết định kiến trúc",
     summary: "Nối yêu cầu kinh doanh với invariant của miền, các phương án kiến trúc, đánh đổi, rủi ro và mức sẵn sàng vận hành.",
-    tags: ["Ma trận quyết định", "Tư duy hệ thống", "Đánh đổi", "Yêu cầu"],
     useWhen: [
       "Khi yêu cầu còn mơ hồ, quyết định liên quan nhiều bộ phận hoặc kiến trúc phải cân bằng sản phẩm, dữ liệu và vận hành.",
       "Khi tính năng chạm vào miền lõi, tính nhất quán dữ liệu, tích hợp, phân quyền hoặc migration.",
@@ -495,7 +478,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "staff-engineer-ai-review-pack": {
     title: "Rà rủi ro kiến trúc",
     summary: "Rà soát thay đổi kỹ thuật rủi ro cao qua các góc nhìn độc lập: sản phẩm, kiến trúc, bảo mật, dữ liệu, SRE, QA và rollout.",
-    tags: ["Staff Engineer", "Rà soát kiến trúc", "PRR", "Rà soát rủi ro"],
     useWhen: [
       "Khi rà soát thay đổi kiến trúc lớn, tích hợp nhiều hệ thống, tính năng dùng dữ liệu nhạy cảm, migration hoặc mức sẵn sàng phát hành.",
       "Khi PR hoặc RFC tác động service Tier-1, hợp đồng API, thay đổi schema, mô hình xác thực hoặc SLO.",
@@ -525,7 +507,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "data-resilience-observability-review": {
     title: "Resilience và Observability cho hệ thống phân tán",
     summary: "Rà soát tính toàn vẹn dữ liệu, distributed resilience, telemetry và recovery plan trước khi hệ thống chịu tải production.",
-    tags: ["Dữ liệu", "Khả năng phục hồi", "Observability", "SRE"],
     useWhen: [
       "Khi thiết kế database, cache, queue, search index, event stream, third-party integration hoặc rà soát production readiness.",
       "Khi PR thay đổi schema, cách truy vấn, mô hình nhất quán, lớp cache, quy tắc của queue hoặc cách khôi phục.",
@@ -555,7 +536,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "installed-skill-library-cartographer": {
     title: "Danh mục AI Skills đã cài",
     summary: "Kiểm kê skill đã cài, loại bản trùng, phân nhóm năng lực và biến những quy trình rải rác thành hệ thống giúp chọn đúng skill.",
-    tags: ["Danh mục kỹ năng", "Điều phối agent", "Phân loại", "Quản trị"],
     useWhen: [
       "Dựa trên lần quét máy gần nhất: 14.541 file SKILL.md thô, 5.035 nội dung không trùng và 3.116 tên không trùng; mức chồng lặp lớn giữa Codex, Claude, Gemini, Antigravity CLI/IDE và các runtime agent trên máy.",
       "Khi cần tổng hợp skill từ Codex, Claude, Gemini, Antigravity, thư mục .agents, plugin, marketplace hoặc skill riêng của dự án.",
@@ -586,7 +566,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "ai-product-evaluation": {
     title: "Đánh giá sản phẩm AI",
     summary: "Đưa tính năng AI từ bản demo bắt mắt thành sản phẩm đáng tin bằng eval, ranh giới an toàn, kiểm soát chi phí và giá trị người dùng có thể đo được.",
-    tags: ["Sản phẩm AI", "Eval", "Chất lượng LLM", "Độ tin cậy"],
     useWhen: [
       "Khi thiết kế, rà soát hoặc phát hành tính năng sản phẩm AI, agent, copilot, giao diện chat, hệ thống truy xuất hoặc quy trình dùng model.",
       "Khi cần phân biệt bản demo đẹp với hành vi đủ đáng tin trên production.",
@@ -616,7 +595,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "agent-tools-mcp-automation": {
     title: "Công cụ AI agent, MCP và tự động hóa",
     summary: "Thiết kế agent dùng công cụ ổn định với MCP, GitHub, Slack, Gmail, Outlook, Notion, Airtable, trình duyệt và CLI trên máy.",
-    tags: ["MCP", "Tự động hóa", "Tích hợp", "Dùng công cụ"],
     useWhen: [
       "Khi agent cần dùng công cụ, connector, MCP server, CLI, trình duyệt hoặc tích hợp ứng dụng để hoàn thành quy trình.",
       "Khi tác vụ có quyền đọc hoặc ghi, ranh giới tài khoản ứng dụng, schema, phân trang hoặc thay đổi trạng thái.",
@@ -646,7 +624,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "product-analytics-growth": {
     title: "Phân tích sản phẩm và thử nghiệm tăng trưởng",
     summary: "Biến dữ liệu hành vi thành quyết định qua hệ thống sự kiện, funnel, cohort, thử nghiệm A/B, attribution và vòng tăng trưởng.",
-    tags: ["Đo lường", "Tăng trưởng", "Thử nghiệm", "PostHog"],
     useWhen: [
       "Khi thiết kế analytics, rà soát tracking, lập kế hoạch thử nghiệm tăng trưởng, đo funnel hoặc đánh giá tính năng có hiệu quả hay không.",
       "Khi đường dẫn công khai, CTA, bộ lọc, giao diện lệnh, biểu mẫu hoặc liên kết ra ngoài cần được đo đúng.",
@@ -676,7 +653,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "research-market-intelligence": {
     title: "Nghiên cứu và thông tin thị trường",
     summary: "Thực hiện nghiên cứu có căn cứ từ tài liệu trên máy, nguồn web, đối thủ, khách hàng, bài nghiên cứu và tín hiệu thị trường, đồng thời nêu rõ độ tin cậy.",
-    tags: ["Nghiên cứu", "Thông tin thị trường", "Bám sát nguồn", "Tổng hợp"],
     useWhen: [
       "Khi nghiên cứu thị trường, phân tích đối thủ, khám phá sản phẩm, tổng hợp hiểu biết về khách hàng hoặc rà soát tài liệu kỹ thuật.",
       "Khi cần tìm thông tin mới nhất trên web hoặc nghiên cứu chỉ dùng dữ liệu trên máy với ranh giới nguồn rõ ràng.",
@@ -706,7 +682,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "security-privacy-threat-modeling": {
     title: "Bảo mật, quyền riêng tư và mô hình đe dọa",
     summary: "Rà soát các kịch bản lạm dụng, lỗi xác thực và phân quyền, nguy cơ lộ PII, rủi ro chuỗi cung ứng, thiếu sót tuân thủ và cách rollout an toàn.",
-    tags: ["Bảo mật", "Quyền riêng tư", "Mô hình đe dọa", "Tuân thủ"],
     useWhen: [
       "Khi thay đổi chạm đến xác thực, phân quyền, đầu vào người dùng, dữ liệu nhạy cảm, thanh toán, tải file, tích hợp, công cụ AI hoặc hạ tầng.",
       "Khi cần rà soát luồng dữ liệu, log, thuộc tính analytics, bí mật hoặc bên thứ ba xử lý dữ liệu.",
@@ -736,7 +711,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "design-system-ui-craft": {
     title: "Design system và chất lượng UI",
     summary: "Tạo giao diện chỉn chu, dễ tiếp cận và thích ứng tốt bằng design system, thư viện component, thứ bậc thị giác và trạng thái tương tác đầy đủ.",
-    tags: ["Design system", "UI", "Accessibility", "Responsive"],
     useWhen: [
       "Khi xây dựng hoặc tinh chỉnh UI sản phẩm, design system, dashboard, landing page, bố cục di động, thư viện component hoặc prototype.",
       "Khi cần UI vừa đẹp vừa dễ dùng, có đủ trạng thái và giới hạn thích ứng màn hình.",
@@ -766,7 +740,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "mobile-platform-engineering": {
     title: "Kỹ thuật nền tảng di động",
     summary: "Xây dựng và rà soát ứng dụng iOS, Android, SwiftUI, Kotlin, React Native, cùng quy trình phát hành lên app store với kỷ luật về hiệu năng và release.",
-    tags: ["Di động", "iOS", "Android", "SwiftUI"],
     useWhen: [
       "Khi làm iOS hoặc Android native, SwiftUI, Kotlin, React Native, đóng gói ứng dụng, phát hành lên app store hoặc rà soát UI và hiệu năng di động.",
       "Khi thay đổi trên di động cần ma trận thiết bị, khả năng tiếp cận, báo cáo crash, khai báo quyền riêng tư và rollout theo từng giai đoạn.",
@@ -796,7 +769,6 @@ const vietnameseSkillCopies: Record<string, LocalizedSkillCopy> = {
   "data-ml-science-workflow": {
     title: "Quy trình dữ liệu, ML và nghiên cứu",
     summary: "Xử lý bài toán dữ liệu, ML và nghiên cứu bằng notebook có thể tái lập, nguồn đáng tin, cách đánh giá rõ ràng, nguồn gốc dữ liệu đầy đủ và tư duy thống kê thận trọng.",
-    tags: ["Dữ liệu", "ML", "Khoa học", "Khả năng tái lập"],
     useWhen: [
       "Khi phân tích dữ liệu, thử nghiệm ML, dùng API khoa học, làm tin sinh học, dữ liệu tài chính, địa không gian, notebook hoặc dashboard.",
       "Khi phân tích có rủi ro về tài chính, sức khỏe, khoa học, tuân thủ, quyền riêng tư hoặc tác động production.",
@@ -1331,86 +1303,72 @@ const vietnameseChecklistCopies: Record<string, LocalizedChecklistCopy> = {
   "ticket-intake-to-start": {
     title: "Từ ticket đến commit đầu tiên",
     summary: "Danh sách giúp biến một ticket thành phạm vi rõ ràng, kế hoạch vừa đủ và bước sửa đầu tiên có thể kiểm chứng.",
-    whenToUse: "Dùng trước khi bắt tay vào một việc đến từ sản phẩm, hỗ trợ, thiết kế hoặc đồng đội kỹ thuật.",
-    tags: ["Hạng mục", "Phạm vi", "Bắt đầu làm"]
+    whenToUse: "Dùng trước khi bắt tay vào một việc đến từ sản phẩm, hỗ trợ, thiết kế hoặc đồng đội kỹ thuật."
   },
   "ai-driven-engineering-foundation-roadmap": {
     title: "Lộ trình nền tảng kỹ thuật trong thời đại AI",
     summary: "Lộ trình nhiều lớp để rèn khả năng phán đoán kỹ thuật của một kỹ sư giàu kinh nghiệm khi làm việc cùng AI.",
-    whenToUse: "Dùng trước hoặc sau việc kỹ thuật, nhất là khi công việc chạm tới kiến trúc, dữ liệu, độ tin cậy hoặc rollout.",
-    tags: ["Nền tảng kỹ thuật", "Kiến trúc", "Vận hành thực tế"]
+    whenToUse: "Dùng trước hoặc sau việc kỹ thuật, nhất là khi công việc chạm tới kiến trúc, dữ liệu, độ tin cậy hoặc rollout."
   },
   "engineering-delivery-checklist": {
     title: "Danh sách kiểm tra khi giao phần mềm",
     summary: "Tám giai đoạn từ lúc nhận việc đến khi theo dõi và rút kinh nghiệm sau rollout.",
-    whenToUse: "Dùng khi thay đổi có thể ảnh hưởng kiến trúc, dữ liệu, lưu lượng, người dùng, vận hành production hoặc việc bàn giao.",
-    tags: ["Công việc", "Bàn giao", "Rollout"]
+    whenToUse: "Dùng khi thay đổi có thể ảnh hưởng kiến trúc, dữ liệu, lưu lượng, người dùng, vận hành production hoặc việc bàn giao."
   },
   "senior-engineer-reflex": {
     title: "Những câu hỏi của Senior Engineer",
     summary: "Bộ câu hỏi gọn cho mọi tính năng, từ nhu cầu kinh doanh và domain đến API, dữ liệu, tính nhất quán, bảo mật, observability và rollout.",
-    whenToUse: "Dùng trước khi triển khai một việc tưởng đơn giản nhưng có thể ẩn rủi ro với production, dữ liệu hoặc người dùng.",
-    tags: ["Kỹ sư giàu kinh nghiệm", "Câu hỏi", "Rủi ro"]
+    whenToUse: "Dùng trước khi triển khai một việc tưởng đơn giản nhưng có thể ẩn rủi ro với production, dữ liệu hoặc người dùng."
   },
   "capstone-production-project": {
     title: "Dự án thực hành cho production",
     summary: "Bài thực hành dài hạn mô phỏng thương mại điện tử, thuê bao hoặc đặt chỗ để luyện kiến trúc, dữ liệu, chống lỗi, sự kiện và observability.",
-    whenToUse: "Dùng như một phòng lab thực tế để biến kiến thức trong lộ trình thành sản phẩm và bằng chứng năng lực cụ thể.",
-    tags: ["Dự án tổng kết", "Thực hành", "Hồ sơ năng lực"]
+    whenToUse: "Dùng như một phòng lab thực tế để biến kiến thức trong lộ trình thành sản phẩm và bằng chứng năng lực cụ thể."
   },
   "module-creation": {
     title: "Tạo module mới",
     summary: "Danh sách kiểm tra khi thêm route, module tính năng, module dịch vụ hoặc component dùng chung mà vẫn giữ trách nhiệm rõ ràng.",
-    whenToUse: "Dùng khi thêm một phần tính năng hoặc module mới có thể tái sử dụng.",
-    tags: ["Mô-đun", "Kiến trúc", "Frontend", "Backend"]
+    whenToUse: "Dùng khi thêm một phần tính năng hoặc module mới có thể tái sử dụng."
   },
   "ai-system-engineering-roadmap": {
     title: "Lộ trình kỹ thuật hệ thống với AI",
     summary: "Danh sách học hằng ngày về trách nhiệm xuyên suốt SDLC, kiến trúc phân tán, hệ thống lưu trữ và cách dùng AI để rà soát kỹ thuật.",
-    whenToUse: "Dùng như bản đồ học mỗi ngày khi mục tiêu là ra quyết định kỹ thuật tốt hơn, không chỉ viết code nhanh hơn.",
-    tags: ["Kỹ năng AI", "Kỹ thuật hệ thống", "Hệ thống phân tán", "Lưu trữ", "SDLC"]
+    whenToUse: "Dùng như bản đồ học mỗi ngày khi mục tiêu là ra quyết định kỹ thuật tốt hơn, không chỉ viết code nhanh hơn."
   },
   "release-readiness": {
     title: "Kiểm tra trước khi release",
     summary: "Danh sách giúp quyết định một thay đổi đã đủ an toàn để rời branch hay chưa.",
-    whenToUse: "Dùng trước khi merge, gắn tag hoặc chuẩn bị đưa lên production.",
-    tags: ["Release", "QA", "Merge"]
+    whenToUse: "Dùng trước khi merge, gắn tag hoặc chuẩn bị đưa lên production."
   },
   "rollout-plan": {
     title: "Kế hoạch rollout",
     summary: "Danh sách đưa code đã merge lên production theo từng bước, có điểm dừng và cách quay lại rõ ràng.",
-    whenToUse: "Dùng cho release theo giai đoạn, feature flag, nhóm người dùng, migration hoặc thay đổi UI có tác động lớn.",
-    tags: ["Rollout", "Feature flag", "Theo dõi"]
+    whenToUse: "Dùng cho release theo giai đoạn, feature flag, nhóm người dùng, migration hoặc thay đổi UI có tác động lớn."
   },
   "daily-ai-learning-loop": {
     title: "Vòng học AI hằng ngày",
     summary: "Một nhịp học ngắn mỗi ngày: thử một điều hữu ích, lưu lại một sản phẩm và dành ít phút nhìn lại.",
-    whenToUse: "Dùng vào đầu và cuối ngày khi muốn rèn kỹ năng AI đều đặn mà không làm ngày làm việc quá tải.",
-    tags: ["Hằng ngày", "Học AI", "Thói quen"]
+    whenToUse: "Dùng vào đầu và cuối ngày khi muốn rèn kỹ năng AI đều đặn mà không làm ngày làm việc quá tải."
   },
   "weekly-ai-os-review": {
     title: "Tổng kết hệ thống làm việc với AI hằng tuần",
     summary: "Buổi nhìn lại công việc, học tập, tài chính, cuộc sống và những quy trình AI đáng giữ lại.",
-    whenToUse: "Dùng cuối tuần để biến những lần dùng AI rời rạc thành cách làm có thể lặp lại.",
-    tags: ["Tổng kết tuần", "Hệ thống cá nhân", "Nghề nghiệp"]
+    whenToUse: "Dùng cuối tuần để biến những lần dùng AI rời rạc thành cách làm có thể lặp lại."
   },
   "ai-tool-routing-decision-tree": {
     title: "Cây quyết định chọn công cụ AI",
     summary: "Danh sách giúp chọn NotebookLM, GPT, Claude, Codex hoặc Antigravity trước khi bắt đầu.",
-    whenToUse: "Dùng khi công việc còn mơ hồ, khá lớn hoặc dễ dẫn tới việc hỏi mọi công cụ AI cùng lúc.",
-    tags: ["Chọn công cụ", "Quyết định", "Nguyên tắc an toàn"]
+    whenToUse: "Dùng khi công việc còn mơ hồ, khá lớn hoặc dễ dẫn tới việc hỏi mọi công cụ AI cùng lúc."
   },
   "ai-assisted-feature-workflow": {
     title: "Quy trình làm tính năng có AI hỗ trợ",
     summary: "Quy trình đầy đủ từ ý tưởng, đặc tả và triển khai đến rà soát, rollout rồi lưu lại kiến thức.",
-    whenToUse: "Dùng cho thay đổi sản phẩm hoặc kỹ thuật đáng kể, khi nhiều công cụ AI cùng hỗ trợ nhưng người làm vẫn giữ trách nhiệm cuối cùng.",
-    tags: ["Tính năng", "GPT", "Claude", "Codex", "Antigravity"]
+    whenToUse: "Dùng cho thay đổi sản phẩm hoặc kỹ thuật đáng kể, khi nhiều công cụ AI cùng hỗ trợ nhưng người làm vẫn giữ trách nhiệm cuối cùng."
   },
   "ninety-day-ai-skill-plan": {
     title: "Kế hoạch nâng kỹ năng AI trong 90 ngày",
     summary: "Kế hoạch theo từng giai đoạn để biến công cụ AI thành thói quen làm việc, năng lực kỹ thuật, tài sản nghề nghiệp và hệ thống cá nhân.",
-    whenToUse: "Dùng như lộ trình cho một quý để hiểu AI sâu hơn và khai thác tốt bộ công cụ đang có.",
-    tags: ["90 ngày", "Lộ trình", "Hiểu biết về AI"]
+    whenToUse: "Dùng như lộ trình cho một quý để hiểu AI sâu hơn và khai thác tốt bộ công cụ đang có."
   }
 };
 
@@ -1913,7 +1871,6 @@ export function getLocalizedStudioAiSkills(locale: string): StudioAiSkill[] {
       ...skill,
       title: copy.title,
       summary: copy.summary,
-      tags: copy.tags,
       markdown: buildVietnameseSkillMarkdown(skill.id, copy)
     };
   });
@@ -1929,7 +1886,6 @@ export function getLocalizedStudioWorkflowChecklists(locale: string): StudioWork
       title: copy?.title ?? checklist.title,
       summary: copy?.summary ?? checklist.summary,
       whenToUse: copy?.whenToUse ?? checklist.whenToUse,
-      tags: copy?.tags ?? checklist.tags,
       sections: checklist.sections.map((section) => localizeChecklistSection(section, checklist.id))
     };
   });

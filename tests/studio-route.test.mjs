@@ -215,7 +215,6 @@ test("studio route is wired into routing, seo, navigation, analytics, and invent
   }
 
   assert.match(localizedContent, /title:\s*"Design system và chất lượng UI"/);
-  assert.match(localizedContent, /tags:\s*\["Design system", "UI", "Accessibility", "Responsive"\]/);
 
 
   for (const expected of [

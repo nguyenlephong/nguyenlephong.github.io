@@ -3,7 +3,6 @@ export type StudioAiSkill = {
   category: "engineering" | "content" | "operations" | "communication" | "strategy" | "learning";
   title: string;
   summary: string;
-  tags: string[];
   markdown: string;
 };
 
@@ -26,7 +25,6 @@ export type StudioWorkflowChecklist = {
   title: string;
   summary: string;
   whenToUse: string;
-  tags: string[];
   sections: StudioChecklistSection[];
 };
 
@@ -36,7 +34,6 @@ const baseStudioAiSkills: StudioAiSkill[] = [
     category: "engineering",
     title: "Code Review",
     summary: "Review diffs for correctness, security, privacy, maintainability, test coverage, and operational risk.",
-    tags: ["Code Review", "Correctness", "Security", "Test Strategy"],
     markdown: `# Code Review
 
 Use this skill when reviewing pull requests, local diffs, generated code, refactors, migrations, or production bug fixes.
@@ -79,7 +76,6 @@ Use this skill when reviewing pull requests, local diffs, generated code, refact
     category: "engineering",
     title: "Frontend Architecture",
     summary: "Shape frontend systems around route boundaries, state ownership, accessibility, telemetry, and Core Web Vitals.",
-    tags: ["Frontend", "React", "Web Vitals", "Accessibility"],
     markdown: `# Frontend Architecture
 
 Use this skill when designing routes, dashboards, component systems, forms, filters, search UIs, or frontend refactors.
@@ -115,7 +111,6 @@ Use this skill when designing routes, dashboards, component systems, forms, filt
     category: "engineering",
     title: "Backend Architecture",
     summary: "Design backend systems with clear domain ownership, explicit contracts, resilient data flows, and failure modes the team can detect, contain, and recover from.",
-    tags: ["Backend", "API Design", "Distributed Systems", "Reliability"],
     markdown: `# Backend Architecture
 
 Use this skill for APIs, services, background jobs, webhooks, event streams, data migrations, and integrations.
@@ -151,7 +146,6 @@ Use this skill for APIs, services, background jobs, webhooks, event streams, dat
     category: "content",
     title: "Technical Writing",
     summary: "Write clear technical content with a focused thesis, grounded evidence, useful SEO metadata, and a calm professional voice.",
-    tags: ["Technical Writing", "SEO", "Editorial Strategy"],
     markdown: `# Technical Writing
 
 Use this skill for engineering articles, technical explainers, architectural postmortems, product notes, and public documentation.
@@ -187,7 +181,6 @@ Use this skill for engineering articles, technical explainers, architectural pos
     category: "content",
     title: "Prompt Design",
     summary: "Design prompts and system instructions with clear roles, bounded context, injection resistance, and verifiable output formats.",
-    tags: ["Prompt Engineering", "LLM", "Agents", "Evaluation"],
     markdown: `# Prompt Design
 
 Use this skill to design system prompts, task prompts, few-shot examples, agent policies, extraction prompts, and output schemas.
@@ -223,7 +216,6 @@ Use this skill to design system prompts, task prompts, few-shot examples, agent 
     category: "operations",
     title: "Executive Status Reporting",
     summary: "Turn scattered workstream updates into a clear view of health, impact, blockers, decisions, owners, and recovery actions.",
-    tags: ["Operations", "Reporting", "OKR", "Escalation"],
     markdown: `# Executive Status Reporting
 
 Use this skill for daily standups, weekly status reports, monthly OKR reviews, incident updates, and stakeholder escalations.
@@ -259,7 +251,6 @@ Use this skill for daily standups, weekly status reports, monthly OKR reviews, i
     category: "engineering",
     title: "Technical Specification & RFC",
     summary: "Write decision-ready specs that bind product intent to architecture, NFRs, threat model, rollout, and verification.",
-    tags: ["RFC", "ADR", "Architecture", "NFR"],
     markdown: `# Technical Specification & RFC
 
 Use this skill for RFCs, ADRs, technical specifications, migration plans, system designs, and implementation handoffs.
@@ -295,7 +286,6 @@ Use this skill for RFCs, ADRs, technical specifications, migration plans, system
     category: "communication",
     title: "Strategic Pitch & Proposal",
     summary: "Build proposals that connect pain, value, ROI, risk, proof, and a concrete decision request.",
-    tags: ["Proposal", "Strategy", "Executive Communication"],
     markdown: `# Strategic Pitch & Proposal
 
 Use this skill for executive proposals, product strategy memos, budget asks, pitch decks, and technical-business trade-off narratives.
@@ -331,7 +321,6 @@ Use this skill for executive proposals, product strategy memos, budget asks, pit
     category: "strategy",
     title: "AI Workflow Design",
     summary: "Design agent workflows with deliberate model routing, controlled context, clear tool boundaries, source grounding, and human approval gates.",
-    tags: ["AI Orchestration", "Agents", "RAG", "MCP"],
     markdown: `# AI Workflow Design
 
 Use this skill to design multi-agent workflows, AI workbenches, RAG pipelines, Codex/Claude/GPT task routing, and MCP tool policies.
@@ -367,7 +356,6 @@ Use this skill to design multi-agent workflows, AI workbenches, RAG pipelines, C
     category: "learning",
     title: "Continuous AI Learning",
     summary: "Build practical AI skills through deliberate practice, active recall, feedback, and reusable work notes.",
-    tags: ["Learning", "Deliberate Practice", "AI Fluency", "Feedback"],
     markdown: `# Continuous AI Learning
 
 Use this skill to plan daily AI up-skilling, technical practice, tool fluency, and long-term knowledge compounding.
@@ -403,7 +391,6 @@ Use this skill to plan daily AI up-skilling, technical practice, tool fluency, a
     category: "learning",
     title: "Source-Grounded Knowledge Extraction",
     summary: "Extract answers from trusted documents with citations, contradiction checks, and explicit unknowns.",
-    tags: ["RAG", "Citations", "Research", "Knowledge Graph"],
     markdown: `# Source-Grounded Knowledge Extraction
 
 Use this skill for dense document sets, NotebookLM-style corpora, PRDs, RFCs, research papers, financial reports, and knowledge bases.
@@ -439,7 +426,6 @@ Use this skill for dense document sets, NotebookLM-style corpora, PRDs, RFCs, re
     category: "engineering",
     title: "AI-Assisted Delivery & CI/CD",
     summary: "Guide AI-assisted delivery from a scoped requirement through implementation, verification, PR review, and a release-ready handoff.",
-    tags: ["AI Delivery", "CI/CD", "Testing", "Automation"],
     markdown: `# AI-Assisted Delivery & CI/CD
 
 Use this skill when AI agents help implement features, refactors, migrations, test suites, CI changes, or release handoffs.
@@ -475,7 +461,6 @@ Use this skill when AI agents help implement features, refactors, migrations, te
     category: "engineering",
     title: "Adversarial Design Review",
     summary: "Challenge a design to expose hidden assumptions, failure modes, ambiguity, and system-level fragility.",
-    tags: ["Adversarial Review", "Red Teaming", "Architecture", "Security"],
     markdown: `# Adversarial Design Review
 
 Use this skill for deep critique of PRs, RFCs, architecture proposals, incident narratives, strategy memos, or AI-generated plans.
@@ -511,7 +496,6 @@ Use this skill for deep critique of PRs, RFCs, architecture proposals, incident 
     category: "strategy",
     title: "Building Durable Engineering Skills",
     summary: "Develop broader engineering judgment through larger scope, responsible AI use, visible work evidence, and repeatable learning habits.",
-    tags: ["Career Strategy", "Staff Engineer", "Leverage", "Portfolio"],
     markdown: `# Building Durable Engineering Skills
 
 Use this skill for career planning, Staff/Principal path design, promotion packets, AI leverage strategy, and portfolio roadmaps.
@@ -547,7 +531,6 @@ Use this skill for career planning, Staff/Principal path design, promotion packe
     category: "engineering",
     title: "Architecture Decision Mapping",
     summary: "Map business requirements to domain invariants, architecture options, trade-offs, risks, and operational readiness.",
-    tags: ["Decision Matrix", "Systems Thinking", "Trade-offs", "Requirements"],
     markdown: `# Architecture Decision Mapping
 
 Use this skill when requirements are ambiguous, decisions are cross-functional, or architecture must balance product, data, and operations.
@@ -583,7 +566,6 @@ Use this skill when requirements are ambiguous, decisions are cross-functional, 
     category: "engineering",
     title: "Architecture Risk Audit",
     summary: "Audit high-risk technical changes across product behavior, architecture, security, data, reliability, testing, and rollout.",
-    tags: ["Staff Engineer", "Architecture Review", "PRR", "Risk Audit"],
     markdown: `# Architecture Risk Audit
 
 Use this skill for major architectural changes, multi-system integrations, sensitive-data features, migrations, and launch readiness reviews.
@@ -619,7 +601,6 @@ Use this skill for major architectural changes, multi-system integrations, sensi
     category: "engineering",
     title: "Distributed Resilience & Telemetry",
     summary: "Review data integrity, distributed resilience, telemetry, and recovery plans before systems carry production load.",
-    tags: ["Data", "Resilience", "Observability", "SRE"],
     markdown: `# Distributed Resilience & Telemetry
 
 Use this skill for databases, caches, queues, search indexes, event streams, third-party integrations, and production readiness reviews.
@@ -655,7 +636,6 @@ Use this skill for databases, caches, queues, search indexes, event streams, thi
     category: "strategy",
     title: "Skill Library Inventory",
     summary: "Inventory installed agent skills, remove duplicates, classify capabilities, and organize scattered playbooks into a usable library.",
-    tags: ["Skill Inventory", "Agent Routing", "Taxonomy", "Governance"],
     markdown: `# Skill Library Inventory
 
 Use this skill when consolidating installed Codex, Claude, Gemini, Antigravity, local .agents, marketplace, plugin, or project skills into a coherent operating library.
@@ -693,7 +673,6 @@ Use this skill when consolidating installed Codex, Claude, Gemini, Antigravity, 
     category: "strategy",
     title: "AI Product Evaluation",
     summary: "Move AI features from impressive demos to trustworthy products with evals, safety boundaries, cost controls, and measurable user value.",
-    tags: ["AI Product", "Evals", "LLM Quality", "Trust"],
     markdown: `# AI Product Evaluation
 
 Use this skill when designing, auditing, or shipping AI-powered product features, agents, copilots, chat interfaces, retrieval systems, or model-powered workflows.
@@ -729,7 +708,6 @@ Use this skill when designing, auditing, or shipping AI-powered product features
     category: "operations",
     title: "Agent Tools, MCP & Workflow Automation",
     summary: "Design reliable tool-using agents across MCP, GitHub, Slack, Gmail, Outlook, Notion, Airtable, browsers, and local CLIs.",
-    tags: ["MCP", "Automation", "Integrations", "Tool Use"],
     markdown: `# Agent Tools, MCP & Workflow Automation
 
 Use this skill when an agent needs to use tools, connectors, MCP servers, CLIs, browsers, or app integrations to complete a workflow.
@@ -765,7 +743,6 @@ Use this skill when an agent needs to use tools, connectors, MCP servers, CLIs, 
     category: "strategy",
     title: "Product Analytics & Growth Experimentation",
     summary: "Turn behavior data into decisions through event taxonomy, funnels, cohorts, A/B tests, attribution, and growth loops.",
-    tags: ["Analytics", "Growth", "Experimentation", "PostHog"],
     markdown: `# Product Analytics & Growth Experimentation
 
 Use this skill when designing analytics, auditing tracking, planning growth experiments, measuring funnels, or deciding whether a feature worked.
@@ -801,7 +778,6 @@ Use this skill when designing analytics, auditing tracking, planning growth expe
     category: "learning",
     title: "Research & Market Intelligence",
     summary: "Produce grounded research from local docs, web sources, competitors, customers, papers, and market signals with explicit confidence.",
-    tags: ["Research", "Market Intelligence", "Source Grounding", "Synthesis"],
     markdown: `# Research & Market Intelligence
 
 Use this skill for market research, competitor analysis, product discovery, customer insight synthesis, technical literature review, or strategic scanning.
@@ -837,7 +813,6 @@ Use this skill for market research, competitor analysis, product discovery, cust
     category: "engineering",
     title: "Security, Privacy & Threat Modeling",
     summary: "Audit systems for abuse paths, auth flaws, PII exposure, supply-chain risk, compliance gaps, and secure rollout.",
-    tags: ["Security", "Privacy", "Threat Modeling", "Compliance"],
     markdown: `# Security, Privacy & Threat Modeling
 
 Use this skill when a change touches authentication, authorization, user input, sensitive data, payments, file uploads, integrations, AI tools, infrastructure, or production operations.
@@ -873,7 +848,6 @@ Use this skill when a change touches authentication, authorization, user input, 
     category: "engineering",
     title: "Design System & UI Craft",
     summary: "Create polished, accessible, responsive interfaces using design systems, component libraries, visual hierarchy, and interaction states.",
-    tags: ["Design System", "UI", "Accessibility", "Responsive"],
     markdown: `# Design System & UI Craft
 
 Use this skill when building or refining product UI, design systems, dashboards, landing pages, mobile layouts, component libraries, or visual prototypes.
@@ -909,7 +883,6 @@ Use this skill when building or refining product UI, design systems, dashboards,
     category: "engineering",
     title: "Mobile Platform Engineering",
     summary: "Build and review iOS, Android, SwiftUI, Kotlin, React Native, and app-store workflows with performance and release discipline.",
-    tags: ["Mobile", "iOS", "Android", "SwiftUI"],
     markdown: `# Mobile Platform Engineering
 
 Use this skill for native iOS, Android, SwiftUI, Kotlin, React Native, app packaging, app-store release work, or mobile UI/performance audits.
@@ -945,7 +918,6 @@ Use this skill for native iOS, Android, SwiftUI, Kotlin, React Native, app packa
     category: "learning",
     title: "Data, ML & Scientific Workflow",
     summary: "Handle data, ML, and science tasks with reproducible notebooks, trustworthy sources, evaluation, provenance, and statistical caution.",
-    tags: ["Data", "ML", "Science", "Reproducibility"],
     markdown: `# Data, ML & Scientific Workflow
 
 Use this skill for data analysis, ML experiments, scientific APIs, bioinformatics, finance data, geospatial work, notebooks, dashboards, or model evaluation.
@@ -1414,7 +1386,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "From Ticket to First Commit",
     summary: "A practical checklist for clarifying scope, gathering the right context, choosing a plan, and making the first reviewable change.",
     whenToUse: "Use before coding when a task arrives from product, support, design, or another engineer.",
-    tags: ["Ticket", "Scoping", "Start work"],
     sections: [
       {
         id: "understand",
@@ -1456,7 +1427,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Engineering Foundations for AI-Assisted Work",
     summary: "A layered study plan for strengthening design, data, reliability, and production judgment while using AI.",
     whenToUse: "Use before or after engineering work, especially when a task touches architecture, data, reliability, or rollout.",
-    tags: ["Engineering foundation", "Architecture", "Production"],
     sections: [
       {
         id: "code-design",
@@ -1525,7 +1495,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Engineering Delivery Checklist",
     summary: "An eight-phase checklist from task intake to post-rollout review.",
     whenToUse: "Use whenever a task may affect architecture, data, traffic, users, production behavior, or team handoff.",
-    tags: ["Task", "Delivery", "Rollout"],
     sections: [
       {
         id: "intake",
@@ -1615,7 +1584,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Senior Engineering Questions",
     summary: "A compact set of questions covering business, product, domain, API, data, consistency, resilience, security, observability, and rollout.",
     whenToUse: "Use before implementation when a task looks simple but may hide production, data, or user risk.",
-    tags: ["Senior reflex", "Questions", "Risk"],
     sections: [
       {
         id: "business-product-domain",
@@ -1664,7 +1632,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Production Systems Practice Project",
     summary: "A long-running e-commerce, subscription, or booking project for practicing architecture, data, resilience, events, and observability together.",
     whenToUse: "Use to turn the roadmap into practical experience, visible evidence, and reusable engineering notes.",
-    tags: ["Capstone", "Practice", "Portfolio"],
     sections: [
       {
         id: "feature-set",
@@ -1714,7 +1681,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Create a New Module",
     summary: "A checklist for adding a route, feature module, service module, or reusable component without blurring ownership.",
     whenToUse: "Use when adding a new feature surface or reusable module.",
-    tags: ["Module", "Architecture", "Frontend", "Backend"],
     sections: [
       {
         id: "boundary",
@@ -1776,7 +1742,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "System Engineering Roadmap for AI-Assisted Work",
     summary: "A study checklist for SDLC ownership, distributed architecture, storage systems, and AI-assisted engineering review.",
     whenToUse: "Use when the goal is to improve technical decisions, not only generate code faster.",
-    tags: ["AI up-skill", "System engineering", "Distributed systems", "Storage", "SDLC"],
     sections: [
       {
         id: "sdlc-ownership",
@@ -1893,7 +1858,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Release Readiness",
     summary: "A checklist for deciding whether a change is ready to leave the branch.",
     whenToUse: "Use before merging, tagging, or preparing a production deployment.",
-    tags: ["Release", "QA", "Merge"],
     sections: [
       {
         id: "quality",
@@ -1935,7 +1899,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Rollout Plan",
     summary: "A checklist for moving from merged code to production adoption with guardrails.",
     whenToUse: "Use for staged releases, feature flags, customer cohorts, migrations, or high-impact UI changes.",
-    tags: ["Rollout", "Feature flag", "Monitoring"],
     sections: [
       {
         id: "pre-rollout",
@@ -1986,7 +1949,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Daily AI Practice Loop",
     summary: "A short daily routine built around one useful practice, one saved note or artifact, and one review.",
     whenToUse: "Use at the start and end of the workday to build AI skills steadily without overloading the day.",
-    tags: ["Daily", "AI learning", "Habit"],
     sections: [
       {
         id: "morning-orientation",
@@ -2028,7 +1990,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "Weekly AI Workflow Review",
     summary: "A weekly review of recurring work, learning, and personal workflows that are worth keeping or improving.",
     whenToUse: "Use at the end of the week to turn scattered AI usage into reusable habits, notes, and templates.",
-    tags: ["Weekly review", "Life OS", "Career"],
     sections: [
       {
         id: "capture-week",
@@ -2070,7 +2031,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "AI Tool Routing Guide",
     summary: "A checklist for choosing NotebookLM, GPT, Claude, Codex, or Antigravity before starting work.",
     whenToUse: "Use when a task is broad or unclear and you need to choose one tool or a deliberate sequence.",
-    tags: ["Tool routing", "Decision", "Guardrails"],
     sections: [
       {
         id: "choose-first-tool",
@@ -2114,7 +2074,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "AI-Assisted Feature Workflow",
     summary: "A full feature workflow from idea to spec, implementation, review, rollout, and knowledge archive.",
     whenToUse: "Use for meaningful product or engineering changes where multiple AI tools can help without losing ownership.",
-    tags: ["Feature", "GPT", "Claude", "Codex", "Antigravity"],
     sections: [
       {
         id: "shape",
@@ -2154,7 +2113,6 @@ export const studioWorkflowChecklists: StudioWorkflowChecklist[] = [
     title: "90-Day AI Practice Plan",
     summary: "A phased plan for building daily habits, improving engineering work, documenting evidence, and creating useful personal workflows.",
     whenToUse: "Use as a quarterly guide for building AI literacy through small, repeatable practices.",
-    tags: ["90 days", "Roadmap", "AI literacy"],
     sections: [
       {
         id: "week-one",
