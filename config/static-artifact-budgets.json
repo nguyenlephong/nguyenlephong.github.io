@@ -130,7 +130,7 @@
       "routes": {
         "home": { "html": "en.html", "maxGzipBytes": 35840 },
         "blogArchive": { "html": "en/blog.html", "maxGzipBytes": 21120 },
-        "notesArchive": { "html": "en/notes.html", "maxGzipBytes": 18432 },
+        "notesArchive": { "html": "en/notes.html", "maxGzipBytes": 18944 },
         "blogArticle": {
           "html": "en/blog/culture/protecting-attention-in-a-busy-team.html",
           "maxGzipBytes": 27648

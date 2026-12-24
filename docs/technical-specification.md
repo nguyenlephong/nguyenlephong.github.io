@@ -816,7 +816,7 @@ remain hard gates. The current configured gates are:
 | Largest localized Studio RSC sample | Hard limit: 36,864 bytes |
 
 The verifier also hard-gates Gzip HTML for English Home (34,304 bytes), Blog
-archive (21,120), Notes archive (18,432), one Blog article (18,432), and one
+archive (21,120), Notes archive (18,944), one Blog article (18,432), and one
 Notes article (22,528), while reporting raw and Brotli bytes for comparison.
 
 Rebase of 2026-11-13 (homepage CV revamp). Initial JavaScript no longer counts
@@ -830,6 +830,9 @@ or a JS chunk; Lighthouse reports 0 unused rules): measured 13,170 Gzip /
 11,518 Brotli, gated at 14,080 / 12,288 (about 7 percent headroom); the 2026-12-14 home "writing"
 section measured 13,971 / 12,313 and moved the Brotli gate to 12,416. Blog article
 HTML measured 17,419 Gzip, gated at 18,432 (about 6 percent).
+
+Next.js 16.5.3 (2026-12-24) inlines its bootstrap script, which adds about 70 to
+220 Gzip bytes per page. The Notes archive measured 18,435 and moved to 18,944.
 
 The 2026-07-20 complete export measured Blog at 213,534 bytes and Notes at
 213,444 bytes Brotli after the deferred engagement boundary. The 217,088-byte

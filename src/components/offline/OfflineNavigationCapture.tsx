@@ -41,7 +41,8 @@ export default function OfflineNavigationCapture() {
       if (sameDocument) return
 
       event.preventDefault()
-      window.location.assign(`${url.pathname}${url.search}${url.hash}`)
+      // A full document load on purpose: offline, the service worker answers it from its cache.
+      window.location.assign(url.href)
     }
 
     document.addEventListener('click', onClick, true)

@@ -1505,12 +1505,10 @@ async function verifyReaderPathnameRemount(browser, origin) {
       "reader-document",
       "article A to B should stay inside the same document"
     );
-    assert.equal(
-      await page
-        .locator(".blog-reader-tools__trigger")
-        .getAttribute("aria-expanded"),
-      "false"
-    );
+    // The URL changes at once; React closes the panel a render later.
+    await page
+      .locator('.blog-reader-tools__trigger[aria-expanded="false"]')
+      .waitFor({ timeout: 5000 });
 
     await page.evaluate((pathname) => {
       window.history.pushState(null, "", pathname);
@@ -1928,6 +1926,9 @@ async function verifyReaderControls(browser, origin) {
       page.on("pageerror", (error) => errors.push(error.message));
       const response = await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
       assert.equal(response?.status(), 200);
+      // On a slow machine "networkidle" can fire before the HTML is parsed; the shortcut hint renders after hydration.
+      await page.waitForLoadState("load");
+      await page.locator(".nav-search-kbd").first().waitFor({ state: "attached" });
       await run(page, context);
       assert.deepEqual(errors, [], `${route} raised page errors`);
     } finally {
