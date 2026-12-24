@@ -27,9 +27,12 @@ const nextConfig = {
   // never a wildcard. No effect on the static export.
   allowedDevOrigins: process.env.DEV_TUNNEL_HOST ? [process.env.DEV_TUNNEL_HOST] : [],
   turbopack: {},
+  // `next dev` would otherwise write its own sections into AGENTS.md.
+  agentRules: false,
   // Tree-shake icon + animation libraries with deep barrel exports so we
   // only ship the few we actually use. Saves tens of KB and reduces TBT.
   experimental: {
+    agentUpgrade: false,
     // The custom document is required by the exported production artifact.
     // Development uses Next's built-in 404 so a concurrent missing-route
     // compile cannot contend with valid first-route compilation.
