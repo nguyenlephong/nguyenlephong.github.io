@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
 
 test("offline mode wires bounded cache warming and owned-route fallbacks", async () => {
   const [
@@ -22,7 +23,7 @@ test("offline mode wires bounded cache warming and owned-route fallbacks", async
   ] = await Promise.all([
     readFile("package.json", "utf8"),
     readFile("scripts/build-og.mjs", "utf8"),
-    readFile("scripts/postbuild-offline.mjs", "utf8"),
+    readOfflineBuildSource(),
     readFile("scripts/verify-offline.mjs", "utf8"),
     readFile("src/app/manifest.ts", "utf8"),
     readFile("src/app/[locale]/(site)/page.tsx", "utf8"),

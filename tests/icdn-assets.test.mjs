@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
 
 function readJsonDataFiles(dir) {
   const entries = readdirSync(dir, { withFileTypes: true });
@@ -67,7 +68,7 @@ test("content assets route through the semantic icdn namespace", () => {
 });
 
 test("pages deploy removes media that is served by dom-pub icdn", () => {
-  const postbuildOffline = readFileSync("scripts/postbuild-offline.mjs", "utf8");
+  const postbuildOffline = readOfflineBuildSource();
 
   assert.match(postbuildOffline, /CDN_BACKED_EXPORT_PATHS\s*=\s*\['og', 'assets\/blog', 'assets\/notes', 'assets\/photos'\]/);
   assert.match(postbuildOffline, /removeCdnBackedExportAssets/);

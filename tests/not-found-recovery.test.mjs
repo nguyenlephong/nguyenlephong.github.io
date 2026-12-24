@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
+import { readOfflineBuildSource } from "./helpers/offline-build-source.mjs";
 
 async function importTypeScript(source) {
   const output = ts.transpileModule(source, {
@@ -22,7 +23,7 @@ test("global not-found uses one static document with safe SEO metadata", async (
       readFile("src/app/global-not-found.tsx", "utf8"),
       readFile("src/components/not-found/NotFoundRecovery.tsx", "utf8"),
       readFile("src/components/not-found/not-found-routing.ts", "utf8"),
-      readFile("scripts/postbuild-offline.mjs", "utf8"),
+      readOfflineBuildSource(),
       readFile("specs/static-not-found-recovery.md", "utf8")
     ]);
 
