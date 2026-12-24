@@ -10,23 +10,16 @@ export type StudioFlowArchitectureNodeSpec = {
   compact?: boolean;
 };
 
-type StudioFlowArchitectureEdgeSpec = {
-  id: string;
-  source: string;
-  target: string;
-  label: string;
-};
+type StudioFlowArchitectureEdgeSpec = { id: string; source: string; target: string };
 
 type StudioFlowArchitectureViewSpec = {
   id: string;
   title: string;
   description: string;
-  notes: string[];
   nodeIds: string[];
 };
 
 export type StudioFlowArchitectureDemo = {
-  defaultViewId: string;
   nodes: StudioFlowArchitectureNodeSpec[];
   edges: StudioFlowArchitectureEdgeSpec[];
   views: StudioFlowArchitectureViewSpec[];
@@ -152,61 +145,45 @@ const fullNodes: StudioFlowArchitectureNodeSpec[] = [
 ];
 
 const fullEdges: StudioFlowArchitectureEdgeSpec[] = [
-  { id: "client-resolver", source: "client-phone", target: "recursive-resolver", label: "domain lookup" },
-  { id: "resolver-root", source: "recursive-resolver", target: "root-ns", label: "root?" },
-  { id: "root-tld", source: "root-ns", target: "tld-ns", label: "TLD NS" },
-  { id: "tld-auth", source: "tld-ns", target: "authoritative-ns", label: "ANS" },
-  { id: "auth-ip", source: "authoritative-ns", target: "resolved-ip", label: "12.34.56.78" },
-  { id: "ip-cdn", source: "resolved-ip", target: "cdn-edge", label: "connect" },
-  { id: "request-cdn", source: "request-envelope", target: "cdn-edge", label: "request" },
-  { id: "cdn-gateway", source: "cdn-edge", target: "api-gateway-blueprint", label: "origin miss" },
-  { id: "gateway-response", source: "api-gateway-blueprint", target: "response-envelope", label: "response" },
-  { id: "security-gateway", source: "security-options", target: "api-gateway-blueprint", label: "policy" },
-  { id: "gateway-metrics", source: "api-gateway-blueprint", target: "observability-note", label: "telemetry" },
-  { id: "gateway-lb", source: "api-gateway-blueprint", target: "load-balancer", label: "route" },
-  { id: "lb-frontend", source: "load-balancer", target: "frontend-servers", label: "healthy target" },
-  { id: "frontend-edge-static", source: "frontend-servers", target: "edge-static", label: "static / stream" },
-  { id: "frontend-backend", source: "frontend-servers", target: "backend-cluster", label: "API call" },
-  { id: "backend-dispatcher", source: "backend-cluster", target: "message-dispatcher", label: "dispatch" },
-  { id: "dispatcher-state", source: "message-dispatcher", target: "server-state", label: "connection owner" },
-  { id: "backend-id", source: "backend-cluster", target: "distributed-id", label: "new id" },
-  { id: "backend-lock", source: "backend-cluster", target: "resource-lock", label: "protect write" },
-  { id: "backend-metadata", source: "backend-cluster", target: "metadata-table", label: "chunk row" },
-  { id: "backend-primary", source: "backend-cluster", target: "primary-db-blueprint", label: "transaction" },
-  { id: "primary-shards", source: "primary-db-blueprint", target: "shards", label: "partition" },
-  { id: "primary-replicas", source: "primary-db-blueprint", target: "replicas", label: "replicate" },
-  { id: "primary-cold", source: "primary-db-blueprint", target: "cold-storage", label: "archive" },
-  { id: "backend-cache", source: "backend-cluster", target: "memory-cache", label: "hot read" },
-  { id: "cache-distributed", source: "memory-cache", target: "distributed-cache", label: "invalidate" },
-  { id: "metadata-object", source: "metadata-table", target: "object-storage", label: "object pointer" },
-  { id: "object-queue", source: "object-storage", target: "upload-queue", label: "chunk event" },
-  { id: "queue-workers", source: "upload-queue", target: "processing-workers", label: "consume" },
-  { id: "workers-storage", source: "processing-workers", target: "encoded-storage", label: "processed file" },
-  { id: "workers-cost", source: "processing-workers", target: "media-cost-note", label: "cost metrics" },
-  { id: "encoded-pubsub", source: "encoded-storage", target: "pubsub-queue", label: "fan-out" },
-  { id: "pubsub-notify", source: "pubsub-queue", target: "notification-service", label: "notify" },
-  { id: "pubsub-reco", source: "pubsub-queue", target: "recommendation-service", label: "recommend" },
-  { id: "pubsub-log", source: "pubsub-queue", target: "log-processing", label: "logs" },
-  { id: "pubsub-search", source: "pubsub-queue", target: "search-service", label: "index" },
-  { id: "pubsub-analytics", source: "pubsub-queue", target: "analytics-service", label: "events" },
-  { id: "pubsub-payment", source: "pubsub-queue", target: "payment-charge", label: "charge" }
+  { id: "client-resolver", source: "client-phone", target: "recursive-resolver" },
+  { id: "resolver-root", source: "recursive-resolver", target: "root-ns" },
+  { id: "root-tld", source: "root-ns", target: "tld-ns" },
+  { id: "tld-auth", source: "tld-ns", target: "authoritative-ns" },
+  { id: "auth-ip", source: "authoritative-ns", target: "resolved-ip" },
+  { id: "ip-cdn", source: "resolved-ip", target: "cdn-edge" },
+  { id: "request-cdn", source: "request-envelope", target: "cdn-edge" },
+  { id: "cdn-gateway", source: "cdn-edge", target: "api-gateway-blueprint" },
+  { id: "gateway-response", source: "api-gateway-blueprint", target: "response-envelope" },
+  { id: "security-gateway", source: "security-options", target: "api-gateway-blueprint" },
+  { id: "gateway-metrics", source: "api-gateway-blueprint", target: "observability-note" },
+  { id: "gateway-lb", source: "api-gateway-blueprint", target: "load-balancer" },
+  { id: "lb-frontend", source: "load-balancer", target: "frontend-servers" },
+  { id: "frontend-edge-static", source: "frontend-servers", target: "edge-static" },
+  { id: "frontend-backend", source: "frontend-servers", target: "backend-cluster" },
+  { id: "backend-dispatcher", source: "backend-cluster", target: "message-dispatcher" },
+  { id: "dispatcher-state", source: "message-dispatcher", target: "server-state" },
+  { id: "backend-id", source: "backend-cluster", target: "distributed-id" },
+  { id: "backend-lock", source: "backend-cluster", target: "resource-lock" },
+  { id: "backend-metadata", source: "backend-cluster", target: "metadata-table" },
+  { id: "backend-primary", source: "backend-cluster", target: "primary-db-blueprint" },
+  { id: "primary-shards", source: "primary-db-blueprint", target: "shards" },
+  { id: "primary-replicas", source: "primary-db-blueprint", target: "replicas" },
+  { id: "primary-cold", source: "primary-db-blueprint", target: "cold-storage" },
+  { id: "backend-cache", source: "backend-cluster", target: "memory-cache" },
+  { id: "cache-distributed", source: "memory-cache", target: "distributed-cache" },
+  { id: "metadata-object", source: "metadata-table", target: "object-storage" },
+  { id: "object-queue", source: "object-storage", target: "upload-queue" },
+  { id: "queue-workers", source: "upload-queue", target: "processing-workers" },
+  { id: "workers-storage", source: "processing-workers", target: "encoded-storage" },
+  { id: "workers-cost", source: "processing-workers", target: "media-cost-note" },
+  { id: "encoded-pubsub", source: "encoded-storage", target: "pubsub-queue" },
+  { id: "pubsub-notify", source: "pubsub-queue", target: "notification-service" },
+  { id: "pubsub-reco", source: "pubsub-queue", target: "recommendation-service" },
+  { id: "pubsub-log", source: "pubsub-queue", target: "log-processing" },
+  { id: "pubsub-search", source: "pubsub-queue", target: "search-service" },
+  { id: "pubsub-analytics", source: "pubsub-queue", target: "analytics-service" },
+  { id: "pubsub-payment", source: "pubsub-queue", target: "payment-charge" }
 ];
-
-function view(
-  id: string,
-  title: string,
-  description: string,
-  notes: string[],
-  nodeIds: string[]
-): StudioFlowArchitectureViewSpec {
-  return {
-    id,
-    title,
-    description,
-    notes,
-    nodeIds
-  };
-}
 
 const dnsIds = ["dns-zone", "client-phone", "recursive-resolver", "root-ns", "tld-ns", "authoritative-ns", "resolved-ip", "request-zone", "cdn-edge", "api-gateway-blueprint"];
 const runtimeIds = ["request-zone", "api-gateway-blueprint", "security-options", "observability-note", "runtime-zone", "load-balancer", "frontend-servers", "edge-static", "backend-cluster", "message-dispatcher", "server-state", "balancing-controls"];
@@ -214,45 +191,33 @@ const storageIds = ["runtime-zone", "backend-cluster", "coordination-zone", "dis
 const mediaIds = ["coordination-zone", "metadata-table", "media-zone", "object-storage", "object-chunk-note", "upload-queue", "processing-workers", "encoded-storage", "media-cost-note", "fanout-zone", "pubsub-queue", "notification-service", "recommendation-service", "log-processing", "search-service", "analytics-service", "payment-charge"];
 
 const blueprintViews: StudioFlowArchitectureViewSpec[] = [
-  view(
-    "blueprint-full",
-    "Full system blueprint",
-    "A dense production-style map with DNS, edge policy, load balancing, backend services, cache, database, media processing, queues, and fan-out services on one React Flow canvas.",
-    ["Large multi-zone canvas", "Mixed node shapes and grouped boundaries", "Animated async edges, labels, markers, minimap, controls, and fullscreen inspection"],
-    fullNodes.map(({ id }) => id)
-  ),
-  view(
-    "blueprint-dns-request",
-    "DNS to request path",
-    "Zoom in on how a domain lookup turns into an edge request with policy checks, request metadata, and response metadata.",
-    ["DNS resolver walk", "CDN and gateway boundary", "Security and observability notes near the request path"],
-    dnsIds
-  ),
-  view(
-    "blueprint-runtime",
-    "Runtime and load balancing",
-    "Focus on API gateway handoff, load balancing, frontend servers, CDN edge, backend cluster, dispatcher, and connection state.",
-    ["Balancing strategy as first-class diagram context", "Frontend and backend ownership visible", "Connection table and dispatcher path separated from request ingress"],
-    runtimeIds
-  ),
-  view(
-    "blueprint-storage",
-    "Storage, cache, and coordination",
-    "Inspect backend write stability, distributed IDs, locks, metadata, primary data, shards, replicas, cold storage, and cache policy.",
-    ["Coordination primitives sit beside data storage", "Cache choices are not hidden behind the database", "Metadata table is visible as a routing artifact"],
-    storageIds
-  ),
-  view(
-    "blueprint-media-fanout",
-    "Media upload and fan-out",
-    "Trace raw object chunks through queue validation, workers, encoded storage, and fan-out services such as notification, search, analytics, and payment charge.",
-    ["Queue-backed media processing", "Worker cost and retry signals", "Common downstream services shown as fan-out consumers"],
-    mediaIds
-  )
+  {
+    id: "blueprint-dns-request",
+    title: "DNS to request path",
+    description: "Zoom in on how a domain lookup turns into an edge request with policy checks, request metadata, and response metadata.",
+    nodeIds: dnsIds
+  },
+  {
+    id: "blueprint-runtime",
+    title: "Runtime and load balancing",
+    description: "Focus on API gateway handoff, load balancing, frontend servers, CDN edge, backend cluster, dispatcher, and connection state.",
+    nodeIds: runtimeIds
+  },
+  {
+    id: "blueprint-storage",
+    title: "Storage, cache, and coordination",
+    description: "Inspect backend write stability, distributed IDs, locks, metadata, primary data, shards, replicas, cold storage, and cache policy.",
+    nodeIds: storageIds
+  },
+  {
+    id: "blueprint-media-fanout",
+    title: "Media upload and fan-out",
+    description: "Trace raw object chunks through queue validation, workers, encoded storage, and fan-out services such as notification, search, analytics, and payment charge.",
+    nodeIds: mediaIds
+  }
 ];
 
 export const systemBlueprintDemo: StudioFlowArchitectureDemo = {
-  defaultViewId: "blueprint-full",
   nodes: fullNodes,
   edges: fullEdges,
   views: blueprintViews

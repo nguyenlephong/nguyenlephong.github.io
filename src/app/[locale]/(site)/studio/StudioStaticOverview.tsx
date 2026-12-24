@@ -1,10 +1,13 @@
 import { LuArrowRight } from "react-icons/lu";
 import { StudioLine, StudioOpener } from "./StudioOpener";
 import {
-  countChecklistSteps,
+  aiSetupMeta,
+  aiSetupParts,
+  checklistsMeta,
   getStudioAiSetup,
   getStudioDeliveryChecklists,
-  getStudioSystemMap
+  getStudioSystemMap,
+  systemMapMeta
 } from "./studio-module-sources";
 import {
   formatStudioLabel,
@@ -22,27 +25,15 @@ export default function StudioStaticOverview({ locale }: Readonly<{ locale: stri
 
   const checklists = getStudioDeliveryChecklists(content.contentLocale);
   const map = getStudioSystemMap(content.contentLocale);
-  const ai = getStudioAiSetup(content.contentLocale);
   const metaById: Record<StudioStaticModule["id"], string> = {
-    "delivery-checklists": formatStudioLabel(ui.checklistMeta, {
-      count: checklists.length,
-      steps: checklists.reduce(
-        (total, checklist) => total + checklist.sections.reduce((sum, section) => sum + countChecklistSteps(section.steps), 0),
-        0
-      )
-    }),
-    "flow-react-flow-system-blueprint": formatStudioLabel(ui.mapMeta, { zones: map.zones.length, nodes: map.nodes.length }),
-    "ai-agent-setup": formatStudioLabel(ui.aiMeta, { steps: ai.workflowSteps.length, notes: ai.notes.length, skills: ai.skills.length })
+    "delivery-checklists": checklistsMeta(ui, checklists),
+    "flow-react-flow-system-blueprint": systemMapMeta(ui, map),
+    "ai-agent-setup": aiSetupMeta(ui, getStudioAiSetup(content.contentLocale))
   };
-
   const partsById: Record<StudioStaticModule["id"], { id: string; title: string }[]> = {
-    "delivery-checklists": checklists.map(({ id, title }) => ({ id, title })),
-    "flow-react-flow-system-blueprint": map.views.map(({ id, title }) => ({ id, title })),
-    "ai-agent-setup": [
-      { id: "ai-workflow", title: content.aiWorkflowHeading },
-      { id: "ai-notes", title: content.aiNotesHeading },
-      { id: "ai-skills", title: ui.aiSkillsHeading }
-    ]
+    "delivery-checklists": checklists,
+    "flow-react-flow-system-blueprint": map.views,
+    "ai-agent-setup": aiSetupParts(content)
   };
 
   return (

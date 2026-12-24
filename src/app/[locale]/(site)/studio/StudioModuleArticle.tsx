@@ -7,11 +7,15 @@ import StudioReadingState from "./StudioReadingState";
 import StudioSystemMapViewer from "./StudioSystemMapViewer";
 import type { StudioChecklistStep, StudioWorkflowChecklist } from "./studio.data";
 import {
+  aiSetupMeta,
+  aiSetupParts,
   checklistMarkdown,
+  checklistsMeta,
   countChecklistSteps,
   getStudioAiSetup,
   getStudioDeliveryChecklists,
-  getStudioSystemMap
+  getStudioSystemMap,
+  systemMapMeta
 } from "./studio-module-sources";
 import {
   formatStudioLabel,
@@ -45,7 +49,7 @@ function ChecklistSteps({ checklistId, sectionId, steps }: Readonly<{ checklistI
 
 function Checklist({ checklist, content }: Readonly<{ checklist: StudioWorkflowChecklist; content: StudioStaticContent }>) {
   const { ui } = content;
-  const steps = checklist.sections.reduce((total, section) => total + countChecklistSteps(section.steps), 0);
+  const steps = countChecklistSteps(checklist);
   const sourceId = `${checklist.id}-markdown`;
   return (
     <section id={checklist.id} className="studio-part" data-studio-part={checklist.id} aria-labelledby={`${checklist.id}-heading`}>
@@ -102,12 +106,8 @@ function Checklist({ checklist, content }: Readonly<{ checklist: StudioWorkflowC
 
 function ChecklistsBody({ content, module }: BodyProps) {
   const checklists = getStudioDeliveryChecklists(content.contentLocale);
-  const steps = checklists.reduce(
-    (total, checklist) => total + checklist.sections.reduce((sum, section) => sum + countChecklistSteps(section.steps), 0),
-    0
-  );
   return {
-    meta: formatStudioLabel(content.ui.checklistMeta, { count: checklists.length, steps }),
+    meta: checklistsMeta(content.ui, checklists),
     line: (
       <StudioLine
         label={module.title}
@@ -137,7 +137,7 @@ function SystemMapsBody({ content, module }: BodyProps) {
   const map = getStudioSystemMap(content.contentLocale);
   const { ui } = content;
   return {
-    meta: formatStudioLabel(ui.mapMeta, { zones: map.zones.length, nodes: map.nodes.length }),
+    meta: systemMapMeta(ui, map),
     line: (
       <StudioSystemMapViewer
           map={map}
@@ -189,21 +189,17 @@ function SystemMapsBody({ content, module }: BodyProps) {
 }
 
 function AiSetupBody({ content, module }: BodyProps) {
-  const { workflowSteps, notes, skills } = getStudioAiSetup(content.contentLocale);
+  const setup = getStudioAiSetup(content.contentLocale);
+  const { workflowSteps, notes, skills } = setup;
   const { ui } = content;
-  const parts = [
-    { id: "ai-workflow", stage: ui.aiStages.workflow, title: content.aiWorkflowHeading },
-    { id: "ai-notes", stage: ui.aiStages.notes, title: content.aiNotesHeading },
-    { id: "ai-skills", stage: ui.aiStages.skills, title: ui.aiSkillsHeading }
-  ];
   return {
-    meta: formatStudioLabel(ui.aiMeta, { steps: workflowSteps.length, notes: notes.length, skills: skills.length }),
+    meta: aiSetupMeta(ui, setup),
     line: (
       <StudioLine
         label={module.title}
         module={module.slug}
         lastReadLabel={ui.lastRead}
-        stops={parts.map((part) => ({ ...part, href: `#${part.id}` }))}
+        stops={aiSetupParts(content).map((part) => ({ ...part, href: `#${part.id}` }))}
       />
     ),
     body: (
