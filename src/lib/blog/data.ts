@@ -17,12 +17,10 @@ import {
 } from '@/lib/content/catalog'
 import { pageCount } from '@/lib/content/pagination'
 import {
-  contentHubPageLocales,
-  listContentHubRoutes,
+  createHubInventory,
 } from '@/lib/content/hub-page'
 import {
   BLOG_SERIES_IDS,
-  CONTENT_HUB_LOCALES,
 } from '@/lib/content/route-contract'
 import { createCatalogCache } from '@/lib/content/catalog-cache'
 import { isContentPublished } from '@/lib/content/publication'
@@ -284,60 +282,16 @@ export function getPostsBySeries(
     .sort(compareSeriesPosts)
 }
 
-export function listBlogSeriesHubPages(): Array<{
-  series: string
-  page: number
-  locales: Array<(typeof CONTENT_HUB_LOCALES)[number]>
-}> {
-  return listContentHubRoutes({
-    locales: CONTENT_HUB_LOCALES,
-    listHubIds: (locale) =>
-      listBlogSeries(locale).map((entry) => entry.id),
-    itemCount: (seriesId, locale) =>
-      getPostsBySeries(seriesId, locale).length,
-  }).map(({ hubId, page, locales }) => ({
-    series: hubId,
-    page,
-    locales,
-  }))
-}
-
-export function listBlogSeriesPageLocales(
-  seriesId: string,
-  page: number,
-): Array<(typeof CONTENT_HUB_LOCALES)[number]> {
-  const routes = listBlogSeriesHubPages().map(
-    ({ series, page: routePage, locales }) => ({
-      hubId: series,
-      page: routePage,
-      locales,
-    }),
-  )
-  return contentHubPageLocales(routes, seriesId, page)
-}
-
-export function listBlogSeriesParams(): Array<{
-  locale: (typeof CONTENT_HUB_LOCALES)[number]
-  series: string
-}> {
-  return listBlogSeriesHubPages()
-    .filter(({ page }) => page === 1)
-    .flatMap(({ series, locales }) =>
-      locales.map((locale) => ({ locale, series })),
-    )
-}
-
-export function listBlogSeriesPageParams(): Array<{
-  locale: (typeof CONTENT_HUB_LOCALES)[number]
-  series: string
-  page: string
-}> {
-  return listBlogSeriesHubPages()
-    .filter(({ page }) => page > 1)
-    .flatMap(({ series, page, locales }) =>
-      locales.map((locale) => ({ locale, series, page: String(page) })),
-    )
-}
+export const {
+  pages: listBlogSeriesHubPages,
+  pageLocales: listBlogSeriesPageLocales,
+  params: listBlogSeriesParams,
+  pageParams: listBlogSeriesPageParams,
+} = createHubInventory(
+  'series',
+  (locale) => listBlogSeries(locale).map((entry) => entry.id),
+  (seriesId, locale) => getPostsBySeries(seriesId, locale).length,
+)
 
 export function getCategory(
   slug: string,
