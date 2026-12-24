@@ -30,7 +30,7 @@ function parseTargets(): Set<string> {
   )
 }
 
-export function shouldBuildOgPath(path: string): boolean {
+function shouldBuildOgPath(path: string): boolean {
   const mode = getOgBuildMode()
   if (mode === 'full') return true
   if (mode === 'skip') return false

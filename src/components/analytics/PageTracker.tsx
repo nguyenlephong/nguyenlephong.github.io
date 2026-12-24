@@ -8,7 +8,7 @@ import {
   track,
 } from '@/lib/analytics'
 
-export type PageType =
+type PageType =
   | 'home'
   | 'apps'
   | 'gallery'

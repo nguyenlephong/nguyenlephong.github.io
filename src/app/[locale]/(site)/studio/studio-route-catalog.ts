@@ -7,14 +7,14 @@ export type StudioPublicModuleRouteId =
 
 export type StudioPublicModuleSlug = "checklists" | "system-maps" | "ai-setup";
 
-export type StudioPublicModuleCatalogEntry = {
+type StudioPublicModuleCatalogEntry = {
   routeId: StudioPublicModuleRouteId;
   /** Server-rendered page /[locale]/studio/{slug}. */
   slug: StudioPublicModuleSlug;
 };
 
 /** The three Studio modules, in reading order (MEP-56: checklists first). */
-export const studioPublicModuleCatalog = [
+const studioPublicModuleCatalog = [
   { routeId: "delivery-checklists", slug: "checklists" },
   { routeId: "flow-react-flow-system-blueprint", slug: "system-maps" },
   { routeId: "ai-agent-setup", slug: "ai-setup" }
@@ -24,7 +24,7 @@ export const studioPublicModuleCatalog = [
  * Delivery checklists shown in Studio, in reading order: the two release gates
  * first (MEP-56). Personal study plans stay in the data file, unpublished.
  */
-export const studioDeliveryChecklistIds = [
+const studioDeliveryChecklistIds = [
   "release-readiness",
   "rollout-plan",
   "ticket-intake-to-start",

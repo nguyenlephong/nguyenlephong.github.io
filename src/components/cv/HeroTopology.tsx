@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { track } from '@/lib/analytics'
 import { openCaseFile } from './CaseFile'
 
-export type HeroTopologyLabels = {
+type HeroTopologyLabels = {
   label: string
   location: string
   zaloEdge: ReactNode

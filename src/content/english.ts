@@ -1,4 +1,4 @@
-export interface SlangExample {
+interface SlangExample {
   text: string
   highlight: string
   note?: string

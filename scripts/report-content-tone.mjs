@@ -7,12 +7,12 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export const LOCALE_DIRS = { en: 'content/blog-data/posts', vi: 'content/blog-data/vi/posts' }
+const LOCALE_DIRS = { en: 'content/blog-data/posts', vi: 'content/blog-data/vi/posts' }
 
 // allow: hits tolerated per post before --strict fails. Infinity = informational only.
 const SHARED_RULES = [{ id: 'em-dash', re: /—/g, allow: 0 }]
 
-export const RULES = {
+const RULES = {
   en: [
     ...SHARED_RULES,
     {
@@ -57,7 +57,7 @@ export function analyzeText(text, locale) {
   return counts
 }
 
-export function postText(post) {
+function postText(post) {
   const faqs = (post.faqs || []).map((f) => `${f.q}. ${extractText(f.a)}`)
   return [post.title, post.summary, extractText(post.html || ''), ...faqs].filter(Boolean).join('\n')
 }
@@ -73,7 +73,7 @@ function readPosts(locale, slug) {
   return files.map((f) => ({ slug: f.slice(0, -5), ...JSON.parse(readFileSync(path.join(dir, f), 'utf8')) }))
 }
 
-export function buildReport({ slug, locales = Object.keys(LOCALE_DIRS) } = {}) {
+function buildReport({ slug, locales = Object.keys(LOCALE_DIRS) } = {}) {
   const rows = []
   for (const locale of locales) {
     for (const post of readPosts(locale, slug)) {

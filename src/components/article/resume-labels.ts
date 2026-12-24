@@ -1,7 +1,7 @@
 // Words of the resume card. They live in the card's lazy chunk instead of the page props, so pages that
 // never show the card (most visits) carry none of them; the notes archive HTML is within bytes of its budget.
 
-export interface ResumeWords {
+interface ResumeWords {
   eyebrow: string
   continueEyebrow: string
   /** {minutes} is replaced. */

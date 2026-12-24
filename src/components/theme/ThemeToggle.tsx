@@ -32,7 +32,7 @@ function readStoredSetting(): ThemeSetting {
 
 const ARROW_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
-export interface ThemeToggleLabels {
+interface ThemeToggleLabels {
   label: string
   light: string
   system: string

@@ -8,7 +8,7 @@ import './resume-pill.css'
 // The "continue reading" card at the bottom of the screen. Loaded with next/dynamic only when a reader
 // has a place to go back to, so neither its code nor its CSS ride on the first load of any page.
 
-export interface ResumePillProps {
+interface ResumePillProps {
   /** The article page offers its own spot; the indexes offer an article. */
   variant: 'article' | 'index'
   /** Path of the article; its first segment picks the card's language. */

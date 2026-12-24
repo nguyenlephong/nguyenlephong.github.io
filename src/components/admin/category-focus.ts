@@ -7,7 +7,7 @@ import { createContext, useContext } from 'react'
  * container and CSS dims every `[data-cat]` outside it, so hovering never
  * re-renders a row.
  */
-export interface CategoryFocus {
+interface CategoryFocus {
   set: (category: string | null) => void
 }
 

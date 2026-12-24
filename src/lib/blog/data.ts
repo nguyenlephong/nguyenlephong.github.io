@@ -307,7 +307,7 @@ export function getPostsByCategory(
   return listPosts(locale).filter((post) => post.category === category)
 }
 
-export interface SeriesContext {
+interface SeriesContext {
   series: string
   part: number
   total: number

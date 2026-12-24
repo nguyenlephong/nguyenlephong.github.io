@@ -7,7 +7,7 @@ import { SITE_URL } from '@/app/seo.config'
  * Google sees never drift from each other. Names are the same words used as the
  * visible anchor text in the header navigation.
  */
-export interface SiteSection {
+interface SiteSection {
   id: 'home' | 'about' | 'blog' | 'notes' | 'gallery' | 'apps' | 'studio' | 'resume'
   /** Locale-relative path. `''` is the localized home page. */
   path: string

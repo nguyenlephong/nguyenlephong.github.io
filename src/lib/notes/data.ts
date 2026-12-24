@@ -85,7 +85,7 @@ const catalogCache = createCatalogCache<NotesIndexFile, NotesCatalog>({
 /** See `invalidateBlogContentCatalog`. */
 export const invalidateNotesContentCatalog = catalogCache.invalidate;
 
-export interface TopicReadingContext {
+interface TopicReadingContext {
   topic: TopicMeta | null;
   scope: "topic" | "all";
   part: number;

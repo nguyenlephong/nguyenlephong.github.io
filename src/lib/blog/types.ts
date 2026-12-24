@@ -65,7 +65,7 @@ export interface BlogPost extends BlogPostMeta {
 }
 
 /** Curated reading entry point shown above the blog archive. */
-export interface BlogStartHereEntry {
+interface BlogStartHereEntry {
   slug: string
   /** One line, written natively per locale: why this post is worth reading first. */
   reason: string

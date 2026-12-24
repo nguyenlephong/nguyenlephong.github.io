@@ -8,7 +8,7 @@
  * articles, so no article is ever left without outgoing related links.
  */
 
-export interface RelatedCandidate {
+interface RelatedCandidate {
   slug: string
   /** ISO date (yyyy-mm-dd), used as the newest-first tiebreaker. */
   date: string
@@ -20,7 +20,7 @@ export interface RelatedCandidate {
   featured?: boolean
 }
 
-export interface RelatedOptions {
+interface RelatedOptions {
   /** Upper bound of returned items. Defaults to 5. */
   limit?: number
   /** Lower bound; topped up with newest articles when scores run dry. */
@@ -79,7 +79,7 @@ function seriesDistanceScore(
   return 12 + Math.max(0, 5 - distance)
 }
 
-export function scoreRelated(
+function scoreRelated(
   current: RelatedCandidate,
   candidate: RelatedCandidate,
 ): number {

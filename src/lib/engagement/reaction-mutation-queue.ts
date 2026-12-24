@@ -1,6 +1,6 @@
 import type { ReactionKey } from './domain'
 
-export interface ReactionMutationSettlement {
+interface ReactionMutationSettlement {
   committed: ReactionKey | null
   requested: ReactionKey | null
   succeeded: boolean

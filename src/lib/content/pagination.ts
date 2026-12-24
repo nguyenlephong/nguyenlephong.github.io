@@ -1,6 +1,6 @@
 export const CONTENT_PAGE_SIZE = 9
 
-export interface PageSlice<T> {
+interface PageSlice<T> {
   items: T[]
   page: number
   totalItems: number

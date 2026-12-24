@@ -1,11 +1,11 @@
 export const THEME_STORAGE_KEY = 'theme_preference'
 export const THEME_MEDIA_QUERY = '(prefers-color-scheme: dark)'
-export const THEME_SETTINGS = ['light', 'system', 'dark'] as const
+const THEME_SETTINGS = ['light', 'system', 'dark'] as const
 
 export type ThemeSetting = (typeof THEME_SETTINGS)[number]
-export type ResolvedTheme = 'light' | 'dark'
+type ResolvedTheme = 'light' | 'dark'
 
-export interface StoredThemePreference {
+interface StoredThemePreference {
   theme: ResolvedTheme
   theme_setting: ThemeSetting
 }

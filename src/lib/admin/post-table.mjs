@@ -4,11 +4,11 @@
  */
 
 export const PAGE_SIZES = [20, 50, 100]
-export const SORT_KEYS = ['title', 'category', 'date', 'views', 'shares', 'reactionTotal']
+const SORT_KEYS = ['title', 'category', 'date', 'views', 'shares', 'reactionTotal']
 const TEXT_KEYS = new Set(['title', 'category'])
 
 /** Text columns start A to Z; numbers and dates start with the largest. */
-export const defaultDirection = (key) => (TEXT_KEYS.has(key) ? 'asc' : 'desc')
+const defaultDirection = (key) => (TEXT_KEYS.has(key) ? 'asc' : 'desc')
 
 export const DEFAULT_TABLE = Object.freeze({
   query: '',

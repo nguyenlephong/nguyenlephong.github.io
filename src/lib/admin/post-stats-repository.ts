@@ -5,7 +5,7 @@
  */
 import { getDb } from '@/lib/firebase/client'
 
-export const POST_STATS_LIST_LIMIT = 2000
+const POST_STATS_LIST_LIMIT = 2000
 
 export type PostStatsLoad =
   | { status: 'ok'; docs: Array<{ id: string; data: unknown }>; truncated: boolean }

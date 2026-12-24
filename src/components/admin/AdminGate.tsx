@@ -26,7 +26,7 @@ const AdminDashboard = dynamic(() => import('./AdminDashboard'), {
 })
 
 /** Published posts per category, straight from the build-time catalog. */
-export function catalogBranches(catalog: AdminCatalogProps, today: string): TopologyBranch[] {
+function catalogBranches(catalog: AdminCatalogProps, today: string): TopologyBranch[] {
   const titles = new Map(catalog.blog.categories.map((category) => [category.slug, category.title]))
   const counts = new Map<string, number>()
   for (const post of [...catalog.blog.posts, ...catalog.notes.posts]) {

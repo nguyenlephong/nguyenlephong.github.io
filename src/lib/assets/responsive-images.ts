@@ -2,7 +2,7 @@ import variantManifest from "../../../config/icdn-responsive-variants.json" with
 
 // Kept free of path aliases so node:test can import it directly.
 
-export type ResponsiveImageVariants = Readonly<
+type ResponsiveImageVariants = Readonly<
   Record<string, { width: number; height: number; widths: readonly number[] }>
 >;
 

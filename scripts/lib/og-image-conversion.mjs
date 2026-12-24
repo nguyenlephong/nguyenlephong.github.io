@@ -4,8 +4,8 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 export const DEFAULT_OG_JPEG_QUALITY = 86
-export const OG_IMAGE_WIDTH = 1200
-export const OG_IMAGE_HEIGHT = 630
+const OG_IMAGE_WIDTH = 1200
+const OG_IMAGE_HEIGHT = 630
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
@@ -24,15 +24,6 @@ function ogJpegPipeline(input, quality) {
 
 export async function renderOgJpeg(input, { quality = DEFAULT_OG_JPEG_QUALITY } = {}) {
   return ogJpegPipeline(input, quality).toBuffer()
-}
-
-export async function convertToOgJpeg(
-  input,
-  outputPath,
-  { quality = DEFAULT_OG_JPEG_QUALITY } = {},
-) {
-  await fs.mkdir(path.dirname(outputPath), { recursive: true })
-  return ogJpegPipeline(input, quality).toFile(outputPath)
 }
 
 async function signatureOf(input, length) {

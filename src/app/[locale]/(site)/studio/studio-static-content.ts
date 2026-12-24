@@ -8,7 +8,7 @@ import {
 /** Studio prose is written natively in English and Vietnamese; other locales fall back to English. */
 export type StudioContentLocale = "en" | "vi";
 
-export type StudioStaticModuleCopy = {
+type StudioStaticModuleCopy = {
   title: string;
   seoTitle: string;
   description: string;
@@ -26,7 +26,7 @@ export type StudioStaticModule = StudioStaticModuleCopy & {
 };
 
 /** Labels for the controls and meta lines; `{count}` is replaced at render. */
-export type StudioUiLabels = {
+type StudioUiLabels = {
   breadcrumb: string;
   copyMarkdown: string;
   showMarkdown: string;
@@ -251,7 +251,7 @@ export const studioFallbackNoticeByLocale: Partial<Record<Locale, string>> = {
   fr: "Cette page est disponible en anglais uniquement."
 };
 
-export function studioContentLocale(locale: string): StudioContentLocale {
+function studioContentLocale(locale: string): StudioContentLocale {
   return locale === "vi" ? "vi" : "en";
 }
 

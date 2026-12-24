@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation'
 
-export interface ArticleRelatedLinkItem {
+interface ArticleRelatedLinkItem {
   /** Locale-less path, for example `/notes/some-slug`. */
   href: string
   /** Descriptive anchor text: the target article title. */

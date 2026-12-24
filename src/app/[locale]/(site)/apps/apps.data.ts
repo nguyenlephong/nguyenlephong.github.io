@@ -3,7 +3,7 @@
 // its route /apps/english keeps working but nothing public links to it.
 
 export type AppsCopyLocale = 'en' | 'vi'
-export type AppStatus = 'shipped' | 'beta' | 'wip'
+type AppStatus = 'shipped' | 'beta' | 'wip'
 
 export interface AppLinks {
   site?: string
@@ -13,7 +13,7 @@ export interface AppLinks {
   docs?: string
 }
 
-export interface AppCopy {
+interface AppCopy {
   tagline: string
   hardware: string
   facts: string[]
@@ -29,14 +29,14 @@ export interface DishDemo {
 
 // Wishjar demo: real lines from the Wishjar library (src/data/wishes/*.json, checked 2026-11-23).
 // `text` keeps the app's {you}/{me} pronoun slots; `gloss` is the English meaning for the en page.
-export interface WishDemoAudience {
+interface WishDemoAudience {
   id: string
   label: Record<AppsCopyLocale, string>
   you: string
   me: string
 }
 
-export interface WishDemoLine {
+interface WishDemoLine {
   id: string
   occasion: string
   // Recipients the line suits, first one is the default; ids from WishDemo.audiences.

@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs'
 import os from 'node:os'
 
 export const PUBLICATION_LOCK_FILENAME = 'og-publication.lock'
-export const DEFAULT_STALE_LOCK_MS = 30 * 60 * 1000
+const DEFAULT_STALE_LOCK_MS = 30 * 60 * 1000
 
 function processIsAlive(pid) {
   try {

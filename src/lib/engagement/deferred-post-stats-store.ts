@@ -1,12 +1,12 @@
-export interface DeferredPostStatsValue {
+interface DeferredPostStatsValue {
   views: number
 }
 
-export type DeferredPostStatsLoader = (
+type DeferredPostStatsLoader = (
   ids: readonly string[],
 ) => Promise<ReadonlyMap<string, DeferredPostStatsValue>>
 
-export interface DeferredPostStatsStoreOptions {
+interface DeferredPostStatsStoreOptions {
   batchSize: number
   cacheLimit: number
 }

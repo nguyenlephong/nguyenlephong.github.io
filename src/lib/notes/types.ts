@@ -2,12 +2,6 @@ import type { BookSource, EditorialMetadata, Faq } from "@/lib/content/types";
 import type { ContentPublicationStatus } from "@/lib/content/publication";
 import type { Locale } from "@/i18n/routing";
 
-/** @see {@link Faq} — shared with blog. */
-export type NoteFaq = Faq;
-
-/** @see {@link BookSource} — shared with blog. */
-export type NoteBookSource = BookSource;
-
 export interface NoteMeta extends EditorialMetadata {
   slug: string;
   title: string;
@@ -38,9 +32,9 @@ export interface NoteMeta extends EditorialMetadata {
 export interface Note extends NoteMeta {
   html: string;
   /** Optional source book metadata for book reflections. */
-  book?: NoteBookSource;
+  book?: BookSource;
   /** Optional FAQ — rendered as a section and emitted as FAQPage JSON-LD */
-  faqs?: NoteFaq[];
+  faqs?: Faq[];
 }
 
 export interface TopicMeta {

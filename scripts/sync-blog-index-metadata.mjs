@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'content/blog-data')
-export const SYNCED_FIELDS = ['title', 'summary', 'readingMinutes', 'tags']
-export const LEGACY_LOCALES = ['zh', 'ja', 'ko', 'fr']
+const SYNCED_FIELDS = ['title', 'summary', 'readingMinutes', 'tags']
+const LEGACY_LOCALES = ['zh', 'ja', 'ko', 'fr']
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)

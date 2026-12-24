@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 export const SITE_ORIGIN = 'https://nguyenlephong.github.io'
 export const INDEXNOW_KEY = 'e6257e8cf57828fec3e9edccb6843802'
-export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
+const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 export const MAX_URLS_PER_REQUEST = 10_000
 
 /** Reads <loc>/<lastmod> pairs from a urlset sitemap. */

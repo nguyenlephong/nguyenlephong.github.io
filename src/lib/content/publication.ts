@@ -10,7 +10,7 @@ import type {
 } from './publication-contract.mjs'
 
 export { CONTENT_PUBLICATION_STATUSES, isRealContentDate }
-export type { ContentPublicationFields, ContentPublicationStatus }
+export type { ContentPublicationStatus }
 
 /**
  * Resolves one UTC calendar date for a complete static build.

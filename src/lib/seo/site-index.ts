@@ -6,18 +6,18 @@
 
 export const SITE_INDEX_PATH = '/sitemap'
 
-export interface IndexedPost {
+interface IndexedPost {
   slug: string
   category: string
   title: string
 }
 
-export interface IndexedCategory {
+interface IndexedCategory {
   slug: string
   title: string
 }
 
-export interface PostGroup<P extends IndexedPost> {
+interface PostGroup<P extends IndexedPost> {
   category: IndexedCategory
   posts: P[]
 }
@@ -47,18 +47,18 @@ export function groupPostsByCategory<P extends IndexedPost>(
   return groups.filter((group) => group.posts.length > 0)
 }
 
-export interface IndexedNote {
+interface IndexedNote {
   slug: string
   title: string
   topic?: string
 }
 
-export interface IndexedTopic {
+interface IndexedTopic {
   id: string
   label: string
 }
 
-export interface NoteGroup<N extends IndexedNote> {
+interface NoteGroup<N extends IndexedNote> {
   /** Topic id, or null for notes without a topic. */
   topic: string | null
   label: string | null

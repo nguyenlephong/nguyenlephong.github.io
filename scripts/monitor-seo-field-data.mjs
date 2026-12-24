@@ -23,7 +23,7 @@ const CRUX_METRIC_KEYS = Object.freeze({
   interaction_to_next_paint: "inp",
   cumulative_layout_shift: "cls"
 });
-export const REQUIRED_SEO_FIELD_CREDENTIALS = Object.freeze([
+const REQUIRED_SEO_FIELD_CREDENTIALS = Object.freeze([
   "GOOGLE_SEARCH_CONSOLE_SERVICE_ACCOUNT_JSON",
   "CRUX_API_KEY"
 ]);

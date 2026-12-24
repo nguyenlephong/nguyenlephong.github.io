@@ -3,7 +3,7 @@
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 
-export interface BlogStartHereItem {
+interface BlogStartHereItem {
   slug: string
   category: string
   title: string

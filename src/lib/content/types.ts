@@ -16,7 +16,7 @@ export interface Faq {
  * A small editorial classification used by metadata and structured data.
  * This is deliberately a closed vocabulary rather than a free-form theme tag.
  */
-export type ContentMode =
+type ContentMode =
   | 'technical'
   | 'reflective'
   | 'book-reflection'

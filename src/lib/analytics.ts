@@ -205,7 +205,7 @@ export type WebVitalAnalyticsPayload = {
   locale: string
 }
 
-export interface TrackOptions {
+interface TrackOptions {
   /** When true, posthog will flush immediately (used for outbound nav). */
   beacon?: boolean
   /** Omit the browser URL for surfaces where the requested path may contain secrets. */

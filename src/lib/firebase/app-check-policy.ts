@@ -1,12 +1,12 @@
-export const APP_CHECK_MODES = ['optional', 'required'] as const
+const APP_CHECK_MODES = ['optional', 'required'] as const
 
-export type AppCheckMode = (typeof APP_CHECK_MODES)[number] | 'invalid'
-export type AppCheckState =
+type AppCheckMode = (typeof APP_CHECK_MODES)[number] | 'invalid'
+type AppCheckState =
   | 'not-configured'
   | 'pending'
   | 'active'
   | 'failed'
-export type AppCheckFailure =
+type AppCheckFailure =
   | 'missing-site-key'
   | 'initialization-failed'
   | 'invalid-mode'

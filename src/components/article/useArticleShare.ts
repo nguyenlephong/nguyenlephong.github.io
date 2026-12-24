@@ -6,7 +6,7 @@ import type { IconType } from 'react-icons'
 import { track } from '@/lib/analytics'
 import { useEngagement } from './EngagementProvider'
 
-export interface ArticleShareLabels {
+interface ArticleShareLabels {
   share: string
   copyLink: string
   copied: string
@@ -25,14 +25,14 @@ export interface ArticleShareProps {
   slug?: string
 }
 
-export interface ShareTarget {
+interface ShareTarget {
   key: 'x' | 'facebook' | 'linkedin'
   label: string
   Icon: IconType
   href: string
 }
 
-export function shareTargets(url: string, title: string): ShareTarget[] {
+function shareTargets(url: string, title: string): ShareTarget[] {
   const encodedUrl = encodeURIComponent(url)
   const encodedTitle = encodeURIComponent(title)
   return [

@@ -3,7 +3,7 @@ import { routing, type Locale } from "@/i18n/routing";
 export type NotFoundSurface = "blog" | "notes" | "other";
 export type RecoveryTarget = "home" | "blog" | "notes" | "resume" | "contact";
 
-export type NotFoundContext = {
+type NotFoundContext = {
   locale: Locale;
   surface: NotFoundSurface;
 };

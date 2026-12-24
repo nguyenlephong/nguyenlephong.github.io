@@ -5,7 +5,7 @@ type AppCheckModule = Pick<
   'getToken' | 'initializeAppCheck' | 'ReCaptchaEnterpriseProvider'
 >
 
-export const APP_CHECK_BOOTSTRAP_TIMEOUT_MS = 4_000
+const APP_CHECK_BOOTSTRAP_TIMEOUT_MS = 4_000
 
 async function loadAppCheckModule(): Promise<AppCheckModule> {
   return import('firebase/app-check')

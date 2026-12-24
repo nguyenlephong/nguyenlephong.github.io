@@ -25,7 +25,7 @@ interface EngagementState {
   ready: boolean
 }
 
-export interface EngagementOptions {
+interface EngagementOptions {
   /**
    * When false, reaction state + its `localStorage` are skipped and `react()`
    * is a no-op (surfaces that only track views/shares, e.g. thoughts).

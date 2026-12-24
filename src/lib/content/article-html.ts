@@ -382,7 +382,7 @@ const H2_WITH_ID_PATTERN = /<h2\b[^>]*\bid\s*=\s*["']([^"']+)["'][^>]*>/gi;
 const ANCHOR_PATTERN = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
 const HREF_ATTRIBUTE_PATTERN = /\bhref\s*=\s*(["'])(.*?)\1/i;
 
-export interface ArticleCitation {
+interface ArticleCitation {
   readonly name: string;
   readonly url: string;
 }

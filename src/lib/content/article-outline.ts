@@ -6,7 +6,7 @@ export interface ArticleOutlineItem {
   level: 2 | 3
 }
 
-export interface ArticleOutline {
+interface ArticleOutline {
   /** Article HTML with an id on every titled `h2`/`h3`. */
   html: string
   items: ArticleOutlineItem[]
