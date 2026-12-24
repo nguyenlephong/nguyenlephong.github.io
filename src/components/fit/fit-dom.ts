@@ -58,6 +58,9 @@ export function reveal(el: HTMLElement): void {
     if (node instanceof HTMLDetailsElement) node.open = true
   }
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // The keyboard follows the eye: without this the next Tab goes back to the button that opened the dialog.
+  el.tabIndex = -1
+  el.focus({ preventScroll: true })
   el.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' })
   // Removed first and re-added a frame later, so the mark restarts when the same proof is shown twice.
   el.classList.remove('fit-flash')
