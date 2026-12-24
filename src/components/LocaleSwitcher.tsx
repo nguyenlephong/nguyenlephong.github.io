@@ -84,7 +84,9 @@ export default function LocaleSwitcher({
     const href = target === pathname ? `${target}${window.location.search}${hash}` : target
     setFocusDue(true)
     startTransition(() => {
-      router.replace(href, { locale: nextLocale, scroll: !reading })
+      // An article without this language sends the reader elsewhere: keep it one Back away.
+      if (target === pathname) router.replace(href, { locale: nextLocale, scroll: !reading })
+      else router.push(href, { locale: nextLocale })
     })
   }
 
