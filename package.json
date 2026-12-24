@@ -39,9 +39,7 @@
     "og:publish:dry-run": "node scripts/publish-og-assets.mjs --dry-run",
     "sonar": "sonar-scanner",
     "sonar:check": "sonar-scanner -Dsonar.qualitygate.wait=true",
-    "fb-deploy": "npm run verify:artifact && npm run verify:performance-artifact && firebase deploy --only hosting",
-    "deploy:legacy": "ALLOW_LEGACY_PAGES_DEPLOY=1 node scripts/deploy-pages.mjs",
-    "deploy:legacy:build": "node scripts/bump-version.mjs && npm run build && npm run deploy:legacy"
+    "fb-deploy": "npm run verify:artifact && npm run verify:performance-artifact && firebase deploy --only hosting"
   },
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx}": [
