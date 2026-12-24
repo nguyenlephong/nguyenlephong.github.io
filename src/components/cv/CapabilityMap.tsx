@@ -17,6 +17,7 @@ import CapabilityMapDiagram, {
   type CapabilityKey
 } from "./CapabilityMapDiagram";
 import { LuArrowDown, LuPause, LuPlay } from "react-icons/lu";
+import { SHOW_PROJECT_DETAIL } from "@/content/project-detail";
 import { caseFileId, openCaseFile, type CaseFileKey } from "./CaseFile";
 
 // Zones with a case file in Projects: the panel links down to it.
@@ -283,7 +284,7 @@ export default function CapabilityMap() {
               <strong>{t(`${active}.figure`)}</strong>{" "}
               {t(`${active}.figureLabel`)}
             </p>
-            {caseFile && (
+            {SHOW_PROJECT_DETAIL && caseFile && (
               <a
                 className="cm-case-link"
                 href={`#${caseFileId(caseFile)}`}

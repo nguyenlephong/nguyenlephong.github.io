@@ -32,6 +32,8 @@
 
 /* --- figure --- */
 .case-figure { margin: 0; }
+.case-caption { margin-top: 0.75rem; color: var(--fg-muted); font-size: var(--text-sm); line-height: 1.5; }
+.case-caption strong { color: var(--fg); }
 .case-svg {
   display: block;
   width: 100%;

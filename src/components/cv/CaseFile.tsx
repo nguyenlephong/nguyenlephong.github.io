@@ -185,6 +185,9 @@ export default function CaseFile({ id, project }: Props) {
           {id === 'bonbon' && <KillSwitch />}
           {plays > 0 && <PacketsOnce paths={zonePacketPaths[zone]} />}
         </svg>
+        <figcaption className="case-caption">
+          <strong>{pillars(`${zone}.figure`)}</strong> {pillars(`${zone}.figureLabel`)}
+        </figcaption>
       </figure>
 
       <div className="case-text">
