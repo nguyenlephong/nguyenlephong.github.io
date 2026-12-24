@@ -196,7 +196,6 @@ main { padding-top: 80px; padding-bottom: var(--space-section); }
   background: color-mix(in oklab, var(--bg) 70%, transparent);
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
 }
 .app-nav.is-scrolled {
   background: color-mix(in oklab, var(--bg) 90%, transparent);

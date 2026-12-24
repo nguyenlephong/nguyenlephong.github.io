@@ -210,7 +210,6 @@ html[data-reading-background='night'] {
   color: var(--fg-muted);
   box-shadow: var(--reader-tool-shadow);
   backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
   cursor: pointer;
   transition:
     background 0.16s ease,

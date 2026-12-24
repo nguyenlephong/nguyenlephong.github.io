@@ -101,7 +101,7 @@ html[data-reading-background] .notes-reading {
 .notes-archive {
   max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.1rem, 4vw, 2.5rem) clamp(4rem, 8vw, 7rem);
+  padding: 80px clamp(1.1rem, 4vw, 2.5rem) clamp(4rem, 8vw, 7rem); /* 80px clears the fixed header */
   color: var(--ink);
 }
 
