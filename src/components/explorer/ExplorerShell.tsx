@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { LuListFilter, LuSearch, LuX } from 'react-icons/lu'
 import BlogPagination from '@/components/explorer/BlogPagination'
 import { track, type AnalyticsEvent } from '@/lib/analytics'
+import SettledStatus from './SettledStatus'
 import { READING_TIMES, type ReadingTime } from './reading-time'
 import type { ExplorerApi, ExplorerFilterOption } from './useExplorer'
 
@@ -126,6 +127,10 @@ export function ExplorerShell<T>({
     })
   }
 
+  // The static total is not an answer to a query; never show it as one.
+  const countText =
+    hasFilters && isStaticBrowsing && searchStatus !== 'error' ? labels.searching : labels.results(count)
+
   return (
     <div
       className={['blog-explorer', className].filter(Boolean).join(' ')}
@@ -168,12 +173,10 @@ export function ExplorerShell<T>({
               aria-label={labels.searchLabel}
               autoComplete="off"
             />
-            <p className="blog-command__count" aria-live="polite">
-              {/* The static total is not an answer to a query; never show it as one. */}
-              {hasFilters && isStaticBrowsing && searchStatus !== 'error'
-                ? labels.searching
-                : labels.results(count)}
+            <p className="blog-command__count" aria-hidden="true">
+              {countText}
             </p>
+            <SettledStatus text={countText} />
             {view.query && (
               <button
                 type="button"

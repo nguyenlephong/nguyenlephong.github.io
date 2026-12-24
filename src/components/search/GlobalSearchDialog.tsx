@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { useTranslations } from 'next-intl'
 import { LuArrowRight, LuSearch, LuX } from 'react-icons/lu'
+import SettledStatus from '@/components/explorer/SettledStatus'
 import { useDebouncedValue } from '@/components/explorer/useDebouncedValue'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { useRouter } from '@/i18n/navigation'
@@ -186,8 +187,8 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
   }
 
   let status: string
-  if (failed) status = t('error')
-  else if (!entries) status = t('loading')
+  // A failed refresh does not matter while an earlier load still answers.
+  if (!entries) status = failed ? t('error') : t('loading')
   else if (!trimmed) status = t('hint')
   else if (!hasResults) status = t('empty', { query: trimmed })
   else status = t('results', { count: total })
@@ -235,9 +236,10 @@ export default function GlobalSearchDialog({ open, onClose, config }: GlobalSear
           <LuX aria-hidden="true" />
         </button>
       </div>
-      <p className="gsearch__status" role="status">
+      <p className="gsearch__status" aria-hidden="true">
         {status}
       </p>
+      <SettledStatus text={status} />
       <div
         className="gsearch__list"
         onTouchMove={() => {
