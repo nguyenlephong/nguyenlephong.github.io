@@ -358,7 +358,7 @@ test('archive routes and explorers keep pagination crawlable and search progress
   assert.match(pagination, /locale=\{linkLocale\}/)
   assert.match(pagination, /aria-current=\{page === current \? "page"/)
 
-  assert.match(notesCollection, /const archiveLocale = NOTE_CONTENT_LOCALES\.includes/)
+  assert.match(notesCollection, /const archiveLocale = notesArchiveLocale\(locale\)/)
   assert.match(notesCollection, /archiveLocale=\{archiveLocale\}/)
   assert.match(notesCollection, /versionedSearchIndexUrl\(\s*archiveLocale,\s*'notes'/)
   assert.match(notesExplorer, /linkLocale: archiveLocale/)

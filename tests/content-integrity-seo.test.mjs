@@ -717,3 +717,45 @@ test("every JSON-LD script uses the script-safe serializer", () => {
     value: "</script><script>alert(1)</script>"
   });
 });
+
+test("a single-locale note is listed only in its own language", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "notes-locale-"));
+  const postsDirectory = path.join(root, "content", "notes-data", "posts");
+  mkdirSync(postsDirectory, { recursive: true });
+  const posts = ["en", "vi"].map((locale) => ({
+    slug: `only-${locale}`,
+    title: locale,
+    summary: locale,
+    date: "2020-01-01",
+    readingMinutes: 1,
+    tags: [],
+    baseLocale: locale,
+    locales: [locale]
+  }));
+  writeFileSync(
+    path.join(root, "content", "notes-data", "_index.json"),
+    JSON.stringify({ topics: [], posts })
+  );
+  for (const post of posts) {
+    writeFileSync(
+      path.join(postsDirectory, `${post.slug}.json`),
+      JSON.stringify({ ...post, html: "<p>x</p>" })
+    );
+  }
+
+  const originalCwd = process.cwd();
+  try {
+    process.chdir(root);
+    const data = await import(
+      new URL(`../src/lib/notes/data.ts?single-locale=${Date.now()}`, import.meta.url)
+    );
+    const slugs = (notes) => notes.map((note) => note.slug).sort();
+    assert.deepEqual(slugs(data.listNotes("en")), ["only-en"]);
+    assert.deepEqual(slugs(data.listNotes("fr")), ["only-en"]);
+    assert.deepEqual(slugs(data.listNotes("vi")), ["only-vi"]);
+    assert.deepEqual(slugs(data.listPublishedNotes()), ["only-en", "only-vi"]);
+  } finally {
+    process.chdir(originalCwd);
+    rmSync(root, { recursive: true, force: true });
+  }
+});

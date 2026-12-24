@@ -32,7 +32,10 @@ import {
   listNotes,
   loadNote
 } from "@/lib/notes/data";
-import { buildNotesTopicHref } from "@/lib/notes/urls";
+import {
+  buildNotesTopicHref,
+  FALLBACK_TOPIC_COLOR
+} from "@/lib/notes/urls";
 import { articleTagLinks } from "@/lib/blog/article-header";
 import { getRelatedNotes } from "@/lib/notes/related";
 import { resolveNoteAuthorIdentity } from "@/lib/notes/authorship";
@@ -58,8 +61,6 @@ import "../../blog/blog.css";
 import { formatContentDate } from "@/lib/content/format-date";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
-
-const FALLBACK_TOPIC_COLOR = "#b45309";
 
 export function generateStaticParams() {
   if (process.env.NODE_ENV === "development") return [];

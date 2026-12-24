@@ -103,12 +103,8 @@ export const NOTE_CONTENT_LOCALES = ["en", "vi"] as const;
  * English is the canonical body; Vietnamese uses locale overrides for metadata
  * and article content.
  */
-function contentLocale(locale?: string): "vi" | "en" {
+export function notesArchiveLocale(locale?: string): "vi" | "en" {
   return locale === "vi" ? "vi" : "en";
-}
-
-function noteLocales(): string[] {
-  return [...NOTE_CONTENT_LOCALES];
 }
 
 export function getNoteContentLocales(slug: string): Locale[] {
@@ -187,7 +183,7 @@ function baseCatalog(): NotesCatalog {
  * Untranslated fields keep their base value so the index never goes blank.
  */
 export function loadNotesIndex(locale?: string): NotesIndexFile {
-  if (contentLocale(locale) !== "vi") return baseIndex();
+  if (notesArchiveLocale(locale) !== "vi") return baseIndex();
 
   return catalogCache.localizedIndex("vi");
 }
@@ -290,14 +286,17 @@ function buildVietnameseIndex(catalog: NotesCatalog): NotesIndexFile {
   return index;
 }
 
-/** Notes visible for a locale — both English and Vietnamese serve the shared set. */
+/** Every published note, newest first, whichever locales it is written in. */
+export function listPublishedNotes(locale?: string): NoteMeta[] {
+  return loadNotesIndex(locale).posts.filter((note) => isContentPublished(note)).sort(byDateDesc);
+}
+
+/** Notes visible for a locale: those whose `locales` include its content locale. */
 export function listNotes(locale?: string): NoteMeta[] {
-  const eff = contentLocale(locale);
-  return loadNotesIndex(locale)
-    .posts.filter(
-      (note) => noteLocales().includes(eff) && isContentPublished(note)
-    )
-    .sort(byDateDesc);
+  const archiveLocale = notesArchiveLocale(locale);
+  return listPublishedNotes(locale).filter(
+    (note) => note.locales?.includes(archiveLocale) ?? true
+  );
 }
 
 /** Real note archive locales whose authored corpus reaches this page. */
@@ -441,7 +440,7 @@ function loadNoteBody(slug: string, locale?: string): Note | null {
     noteSchema
   );
   if (!base) return null;
-  if (contentLocale(locale) !== "vi") {
+  if (notesArchiveLocale(locale) !== "vi") {
     return rewriteContentAssetValues(base);
   }
 

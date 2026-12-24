@@ -60,7 +60,6 @@ async function collectItems(kind: FeedKind, locale: string): Promise<FeedItem[]>
 
   const topics = new Map(listTopics(locale).map((topic) => [topic.id, topic.label]))
   return listNotes(locale)
-    .filter((note) => note.locales?.includes(locale as 'en' | 'vi') ?? true)
     .slice(0, FEED_ITEM_LIMIT)
     .map((note) => ({
       title: note.title,

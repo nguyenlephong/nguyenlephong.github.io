@@ -18,6 +18,7 @@ import {
   listNoteHubPages,
   listNotes,
   listNotesArchiveLocales,
+  listPublishedNotes,
   loadNote,
   NOTE_CONTENT_LOCALES
 } from "@/lib/notes/data";
@@ -240,7 +241,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
-  for (const note of listNotes("en")) {
+  for (const note of listPublishedNotes()) {
     pushPath(
       `/notes/${note.slug}`,
       0.8,

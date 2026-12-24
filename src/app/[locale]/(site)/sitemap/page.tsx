@@ -155,11 +155,7 @@ export default async function SiteIndexPage({ params }: Props) {
       }))
     : []
 
-  const notes = hasNotes
-    ? listNotes(locale).filter(
-        (note) => note.locales?.includes(locale as Locale) ?? true,
-      )
-    : []
+  const notes = hasNotes ? listNotes(locale) : []
   const hubs = hasCuratedHubs
     ? listNoteHubs(locale).map((hub) => ({
         ...hub,
