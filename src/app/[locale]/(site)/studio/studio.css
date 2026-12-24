@@ -405,7 +405,7 @@
 }
 .studio-map__arrow { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .studio-map__node { overflow: visible; }
-.studio-map__node > div {
+.studio-map__node button {
   display: grid;
   align-content: start;
   gap: 4px;
@@ -420,8 +420,8 @@
   text-align: left;
   cursor: pointer;
 }
-.studio-map__node > div:hover { border-color: var(--accent); }
-.studio-map__node[data-active] > div { border: 3px solid var(--accent); }
+.studio-map__node button:hover { border-color: var(--accent); }
+.studio-map__node[data-active] button { border: 3px solid var(--accent); }
 .studio-map__badge { color: var(--fg-muted); font-family: var(--font-mono); font-size: 15px; line-height: 1.2; }
 .studio-map__title { font-size: 21px; font-weight: 650; line-height: 1.2; }
 /* Dim by colour, not group opacity: Chromium paints opacity over foreignObject wrongly. */
@@ -429,8 +429,8 @@
 .studio-map__zone text { transition: fill-opacity var(--d-base) var(--ease), stroke-opacity var(--d-base) var(--ease); }
 .studio-map__zone[data-dim] rect { fill-opacity: 0.3; stroke-opacity: 0.4; }
 .studio-map__zone[data-dim] text { fill-opacity: 0.25; }
-.studio-map__node > div { transition: opacity var(--d-base) var(--ease), border-color var(--d-fast) var(--ease); }
-.studio-map__node[data-dim] > div { opacity: 0.25; }
+.studio-map__node button { transition: opacity var(--d-base) var(--ease), border-color var(--d-fast) var(--ease); }
+.studio-map__node[data-dim] button { opacity: 0.25; }
 .studio-map__caption {
   min-height: 3.25rem;
   padding: 0.875rem 1.125rem;
