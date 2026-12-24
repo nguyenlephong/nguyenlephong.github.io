@@ -120,7 +120,8 @@ export default async function NotesCollectionPage({
           note ? [{ slug: note.slug, text, title: note.title, minutes: note.readingMinutes, topic: note.topic ?? null }] : [],
         )[0]
     : undefined
-  const latestDate = notes[0]?.date
+  // The newest change, as in the sitemap, not the newest note.
+  const latestDate = notes.map((note) => note.updated ?? note.date).sort((a, b) => a.localeCompare(b)).at(-1)
   const path = collectionPagePath('/notes', page)
   const canonical = canonicalFor(archiveLocale, path)
   const pageLabel = t('controls.pagination.pageLabel', {
