@@ -161,6 +161,8 @@ export type AnalyticsEvent =
   | 'quote_share'
   // Guess-then-play figure in an article (figure, action: guess | change, gap: close | low | high)
   | 'article_play'
+  // Card shown on hover or focus of a link inside an article (target_surface, target_slug)
+  | 'link_preview_open'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

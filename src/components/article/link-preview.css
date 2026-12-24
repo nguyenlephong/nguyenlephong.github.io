@@ -1,0 +1,43 @@
+/* Loaded with link-preview.ts, on the first hover or keyboard focus of a link inside an article. */
+.link-preview {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  width: min(360px, 100vw - 24px);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  text-decoration: none;
+}
+.link-preview__title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.link-preview__summary {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.link-preview__meta {
+  color: var(--fg-subtle);
+  font-size: var(--text-xs);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-preview {
+    animation: link-preview-in var(--d-fast) var(--ease);
+  }
+}
+@keyframes link-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

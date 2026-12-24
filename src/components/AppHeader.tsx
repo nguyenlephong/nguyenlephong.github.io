@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { APP_ROUTE } from "@/app/app.const";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import IntentPrefetchLink from "@/components/navigation/IntentPrefetchLink";
+import LinkPreviews from "@/components/article/LinkPreviews";
 import GlobalSearch from "@/components/search/GlobalSearch";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { usePathname } from "@/i18n/navigation";
@@ -126,6 +127,7 @@ export default function AppHeader({ search }: { search: GlobalSearchConfig }) {
 
           <div className="nav-actions">
             <GlobalSearch config={search} muted={menuOpen} />
+            <LinkPreviews key={pathname} config={search} />
             <div className="nav-desktop-controls">
               <LocaleSwitcher placement="down" compact source="header" />
               <ThemeToggle />
