@@ -648,6 +648,7 @@
       "partOf": "全 {total} 回中第 {part} 回",
       "nextUp": "次の記事",
       "previously": "前の記事",
+      "mentionsHeading": "この記事に触れている記事",
       "relatedHeading": "関連する読みもの",
       "relatedIntro": "同じ流れをもう少し深く追える、近いテーマの記事です。",
       "seriesNames": {
@@ -681,6 +682,7 @@
     "followNotes": "新しいノートをフォロー:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "この記事に触れている記事",
     "notesHeading": "関連するノート",
     "notesIntro": "同じテーマに近いノートです。続けて読みたいときにどうぞ。"
   },

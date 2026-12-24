@@ -1736,6 +1736,36 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Articles that link here: the title, then the sentence with the words that link in full colour. */
+.blog-mentions {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-mentions a {
+  color: var(--fg);
+  font-weight: 650;
+  line-height: 1.4;
+  text-underline-offset: 0.2em;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+}
+.blog-mentions a:hover {
+  color: var(--blog-accent-ink);
+}
+.blog-mentions p {
+  margin: 0.25rem 0 0;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.blog-mentions b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
 /* ---- Blog and Notes intros link to each other (MEP-46) ---- */
 .content-cross-link {
   color: var(--fg);

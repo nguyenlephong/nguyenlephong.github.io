@@ -648,6 +648,7 @@
       "partOf": "第 {part} 篇，共 {total} 篇",
       "nextUp": "下一篇",
       "previously": "上一篇",
+      "mentionsHeading": "提到这篇的文章",
       "relatedHeading": "相关阅读",
       "relatedIntro": "几篇相近主题的文章，方便沿着同一条思路继续阅读。",
       "seriesNames": {
@@ -681,6 +682,7 @@
     "followNotes": "关注新笔记："
   },
   "ArticleRelated": {
+    "mentionsHeading": "提到这篇的文章",
     "notesHeading": "相关笔记",
     "notesIntro": "与这篇主题相近的几篇笔记，方便你顺着同一条思路继续读。"
   },

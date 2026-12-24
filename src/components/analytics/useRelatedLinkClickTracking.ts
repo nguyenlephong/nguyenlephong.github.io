@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { track } from '@/lib/analytics'
 import { authorClickProperties } from '@/components/analytics/article-author-click'
 
-type RelatedKind = 'related' | 'prev' | 'next' | 'path' | 'path_next'
+type RelatedKind = 'related' | 'prev' | 'next' | 'path' | 'path_next' | 'mention'
 
 /**
  * One delegated listener for the related-reading block and the prev/next

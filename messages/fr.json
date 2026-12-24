@@ -648,6 +648,7 @@
       "partOf": "Partie {part} sur {total}",
       "nextUp": "À suivre",
       "previously": "Précédemment",
+      "mentionsHeading": "Articles qui citent celui-ci",
       "relatedHeading": "Lectures liées",
       "relatedIntro": "Quelques articles proches pour poursuivre le même fil avec plus de contexte.",
       "seriesNames": {
@@ -681,6 +682,7 @@
     "followNotes": "Suivre les nouvelles notes :"
   },
   "ArticleRelated": {
+    "mentionsHeading": "Articles qui citent celui-ci",
     "notesHeading": "Notes liées",
     "notesIntro": "Quelques notes voisines pour poursuivre le même fil de réflexion."
   },

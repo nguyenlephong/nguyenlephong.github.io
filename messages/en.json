@@ -587,6 +587,7 @@
       "partOf": "Part {part} of {total}",
       "nextUp": "Next up",
       "previously": "Previously",
+      "mentionsHeading": "Where else this comes up",
       "relatedHeading": "Related reading",
       "relatedIntro": "A few nearby pieces to keep following the same thread with more context.",
       "faqHeading": "Frequently asked questions",
@@ -743,6 +744,7 @@
     "followNotes": "Follow new notes:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "Where else this comes up",
     "notesHeading": "More notes to read next",
     "notesIntro": "Nearby notes on the same theme, so you can keep following the thread."
   },

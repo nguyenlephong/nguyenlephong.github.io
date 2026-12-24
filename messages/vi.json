@@ -587,6 +587,7 @@
       "partOf": "Phần {part}/{total}",
       "nextUp": "Bài tiếp theo",
       "previously": "Bài trước",
+      "mentionsHeading": "Bài khác có nhắc tới bài này",
       "relatedHeading": "Bài liên quan",
       "relatedIntro": "Một vài bài gần chủ đề này để bạn đọc tiếp mạch suy nghĩ với nhiều ngữ cảnh hơn.",
       "seriesNames": {
@@ -743,6 +744,7 @@
     "followNotes": "Theo dõi ghi chép mới:"
   },
   "ArticleRelated": {
+    "mentionsHeading": "Bài khác có nhắc tới bài này",
     "notesHeading": "Ghi chép liên quan",
     "notesIntro": "Vài ghi chép gần chủ đề này để bạn đọc tiếp mạch suy nghĩ."
   },

@@ -134,12 +134,11 @@ test("every published note links to at least three related notes", () => {
 });
 
 test("related blocks introduce no extra client component", async () => {
-  const component = await readFile(
-    "src/components/content/ArticleRelatedLinks.tsx",
-    "utf8"
-  );
-  assert.doesNotMatch(component, /["']use client["']/);
-  assert.match(component, /data-related-link="related"/);
+  for (const [name, kind] of [["ArticleRelatedLinks", "related"], ["ArticleMentions", "mention"]]) {
+    const component = await readFile(`src/components/content/${name}.tsx`, "utf8");
+    assert.doesNotMatch(component, /["']use client["']/);
+    assert.match(component, new RegExp(`data-related-link="${kind}"`));
+  }
 });
 
 test("a tag has one spelling, so its filter lists every article", () => {
