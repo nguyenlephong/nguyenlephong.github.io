@@ -75,7 +75,8 @@ export default function StopCard() {
     }
     const dotOf = ({ target }: Event) => (target instanceof Element ? target.closest<HTMLElement>('[data-stop]') : null)
 
-    map.addEventListener('pointerover', (event) => {
+    // Not pointerover: that also fires, with the mouse still, for a dot the closing card uncovers.
+    map.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse') return
       const dot = dotOf(event)
       if (dot) show(dot)
