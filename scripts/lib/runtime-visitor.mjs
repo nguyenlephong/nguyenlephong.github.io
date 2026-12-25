@@ -64,6 +64,11 @@ export async function verifyVisitorActions(browser, origin) {
         await page.waitForTimeout(100);
         return y;
       };
+      // A busy phone: the reader leaves before the browser has reported the scroll.
+      const scrollUnreported = async (page) => {
+        await page.evaluate(() => window.addEventListener("scroll", (event) => event.stopImmediatePropagation(), { capture: true }));
+        return scrollAndWait(page);
+      };
       // A slow phone: the reader is down the page before any script has run, and does not scroll again.
       const scrollBeforeScripts = async (page) => {
         const scripts = "**/_next/static/**/*.js";
@@ -86,7 +91,12 @@ export async function verifyVisitorActions(browser, origin) {
         await page.locator(".resume-pill__action").click();
         await page.waitForFunction((y) => Math.abs(window.scrollY - y) < window.innerHeight, left);
       });
-      await Promise.all([comeBack(leaveByLink), comeBack(leaveTheSite), comeBack(leaveTheSite, scrollBeforeScripts)]);
+      await Promise.all([
+        comeBack(leaveByLink),
+        comeBack(leaveTheSite),
+        comeBack(leaveTheSite, scrollUnreported),
+        comeBack(leaveTheSite, scrollBeforeScripts)
+      ]);
     },
 
     async "a reaction shows as chosen, and a second press takes it back"() {

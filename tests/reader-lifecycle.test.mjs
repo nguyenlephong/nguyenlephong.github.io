@@ -8,7 +8,7 @@ test("leaving an article by an in-site link keeps its position and its read time
   // Cleanup runs when the next article is already in the DOM and in the URL.
   assert.match(
     read("src/components/article/ResumeReading.tsx"),
-    /if \(!scrolled \|\| window\.location\.pathname !== path\) return\n\s+const now = measure\(\)/
+    /if \(\(!scrolled && window\.scrollY === startY\) \|\| window\.location\.pathname !== path\) return\n\s+const now = measure\(\)/
   );
   const tracker = read("src/components/article/BlogReadingTracker.tsx");
   assert.match(tracker, /return \(\) => \{[^}]*onLeave\(\)/);
