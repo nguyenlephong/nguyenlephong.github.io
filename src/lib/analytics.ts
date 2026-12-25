@@ -170,6 +170,8 @@ export type AnalyticsEvent =
   | 'paths_view'
   // First drag of the "I have N minutes" handle on a visit
   | 'paths_time'
+  // A dot of the map opened to see which article it is: path id, article path
+  | 'paths_stop'
   // Next unread stop offered on the map: action offer | click | dismiss, path id
   | 'paths_next'
   // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }

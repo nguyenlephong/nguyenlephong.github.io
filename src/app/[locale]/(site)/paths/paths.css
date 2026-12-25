@@ -67,7 +67,7 @@
   stroke-width: 2.5px;
   vector-effect: non-scaling-stroke;
 }
-.paths__map a {
+.paths__map li > a {
   box-sizing: border-box;
   display: flex;
   height: 100%;
@@ -106,6 +106,47 @@
   border: 2.5px solid var(--accent);
   border-radius: 50%;
   background: var(--read-fill, var(--bg)); /* filled once ReadMarks knows the article is finished */
+}
+/* Room for a finger around a small dot. */
+.paths__rail i::before {
+  position: absolute;
+  inset: -9px;
+  pointer-events: auto;
+  cursor: pointer;
+  content: "";
+}
+.paths__rail i[data-shown] {
+  scale: 1.35;
+}
+.paths__card {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(20rem, 100vw - 24px);
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.paths__card:popover-open {
+  display: grid;
+  gap: 0.35rem;
+}
+.paths__card b {
+  font-weight: 650;
+  text-wrap: balance;
+}
+.paths__card :is(span, small) {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.paths__card:hover b {
+  color: var(--accent-strong);
 }
 /* An interchange: a second ring, as on any line map. */
 .paths__rail i[data-shared],
@@ -276,7 +317,7 @@
   .paths__map li {
     min-height: 3.6rem;
   }
-  .paths__map a {
+  .paths__map li > a {
     padding: 0 0 1.05rem 0.25rem;
     font-size: 1.3125rem;
   }
@@ -329,7 +370,19 @@
     animation: paths-track 900ms calc(var(--row) * 45ms + 260ms) var(--ease) both;
   }
   .paths__rail i {
+    transition: scale var(--d-fast);
     animation: paths-stop 420ms calc(var(--row) * 45ms + 420ms + var(--at) * 500ms) var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paths__card {
+    animation: paths-card 160ms var(--ease);
+  }
+}
+@keyframes paths-card {
+  from {
+    opacity: 0;
+    translate: 0 6px;
   }
 }
 /* The curve reaches rows above and below its box, so only the side it grows towards is clipped. */
@@ -541,7 +594,7 @@
   color: var(--accent-strong);
   text-decoration-color: currentColor;
 }
-.paths__map a:focus-visible {
+.paths__map li > a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -4px;
   border-radius: var(--radius-sm);

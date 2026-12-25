@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
 import NextStop from '@/components/paths/NextStop'
+import StopCard from '@/components/paths/StopCard'
 import TimeBudget from '@/components/paths/TimeBudget'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
@@ -105,6 +106,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                   {stops.map(({ slug, href, start, until }) => (
                     <i
                       key={slug}
+                      data-path={id}
                       data-stop={href}
                       data-shared={changes.some((change) => change.slug === slug) || undefined}
                       style={{ '--at': start, '--to': until / longest } as CSSProperties}
@@ -132,6 +134,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
             )}
           </svg>
           <p className="paths__key" aria-hidden="true">{copy.key}</p>
+          <StopCard />
         </nav>
       </header>
 
