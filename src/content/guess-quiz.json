@@ -28,6 +28,8 @@
       "send": "Send the quiz to a friend",
       "sendText": "I got {near} of {count} close. How many can you get?",
       "sources": "The articles behind the questions",
+      "money": "Money",
+      "work": "Software work",
       "guessed": "You guessed {n}",
       "answer": "Answer: {n}"
     },
@@ -59,6 +61,8 @@
       "send": "Đố bạn bè 12 câu này",
       "sendText": "Mình đoán gần đúng {near} trên {count} câu. Bạn thử xem được mấy câu.",
       "sources": "Các bài đứng sau 12 câu hỏi",
+      "money": "Chuyện tiền",
+      "work": "Chuyện phần mềm",
       "guessed": "Bạn đoán {n}",
       "answer": "Đáp án: {n}"
     }

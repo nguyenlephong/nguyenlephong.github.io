@@ -297,16 +297,37 @@
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
-.guess__sources ol {
-  display: grid;
-  gap: 1.1rem 2.5rem;
-  margin: 1.25rem 0 0;
-  padding-left: 2.1rem;
-  list-style: decimal;
+.guess__sources h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: var(--text-lg);
+  font-weight: 620;
+  letter-spacing: -0.01em;
 }
-.guess__sources li::marker {
+.guess__sources ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guess__sources li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--divider);
+}
+/* The number under the question's dot, in the colour of that dot. */
+.guess__sources li::before {
+  grid-row: 1 / 3;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  content: attr(data-n);
+}
+.guess__sources li[data-side="near"]::before {
+  color: var(--accent);
+  font-weight: 700;
+}
+.guess__sources li a {
+  justify-self: start;
 }
 .guess__sources p {
   display: flex;
@@ -433,10 +454,12 @@
     grid-column: 1 / -1;
   }
   .guess__sources {
+    display: grid;
+    grid-template-columns: subgrid;
     grid-column: 1 / -1;
   }
-  .guess__sources ol {
-    grid-template-columns: 1fr 1fr;
+  .guess__sources h2 {
+    grid-column: 1 / -1;
   }
 }
 

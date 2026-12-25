@@ -207,24 +207,31 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
 
       <section className="guess__sources" aria-labelledby="guess-sources">
         <h2 id="guess-sources">{copy.sources}</h2>
-        <ol>
-          {questions.map(({ id, href, title }, index) => {
-            const shot = shots[index]
-            return (
-              <li key={id}>
-                <IntentPrefetchLink href={href} locale={locale} data-cross-link data-source="guess_source">
-                  {title}
-                </IntentPrefetchLink>
-                {shot && (
-                  <p>
-                    <span>{fill(copy.guessed, { n: shot.guess })}</span>
-                    <span>{fill(copy.answer, { n: shot.answer })}</span>
-                  </p>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+        {(['money', 'work'] as const).map((topic) => (
+          <div key={topic}>
+            <h3>{copy[topic]}</h3>
+            <ol>
+              {questions.map(({ id, topic: own, href, title }, index) => {
+                const shot = shots[index]
+                return (
+                  own === topic && (
+                    <li key={id} value={index + 1} data-n={index + 1} data-side={shot?.side}>
+                      <IntentPrefetchLink href={href} locale={locale} data-cross-link data-source="guess_source">
+                        {title}
+                      </IntentPrefetchLink>
+                      {shot && (
+                        <p>
+                          <span>{fill(copy.guessed, { n: shot.guess })}</span>
+                          <span>{fill(copy.answer, { n: shot.answer })}</span>
+                        </p>
+                      )}
+                    </li>
+                  )
+                )
+              })}
+            </ol>
+          </div>
+        ))}
       </section>
     </div>
   )
