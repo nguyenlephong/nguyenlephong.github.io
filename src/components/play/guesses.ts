@@ -18,6 +18,16 @@ export const sideOf = (miss: number): 'near' | 'low' | 'high' => {
   return miss < 0 ? 'low' : 'high'
 }
 
+/** One guess beside its answer: as numbers to read, and as places on the slider from 0 to 1. */
+export interface Shot {
+  miss: number
+  side: ReturnType<typeof sideOf>
+  guess: string
+  answer: string
+  from: number
+  to: number
+}
+
 /** Height on the line of dots, from -1 to 1. Most misses are under half a slider, so they are spread out. */
 export const heightOf = (miss: number): number => Math.max(-1, Math.min(1, miss * 1.5))
 
