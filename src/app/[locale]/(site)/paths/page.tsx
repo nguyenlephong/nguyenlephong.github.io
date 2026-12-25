@@ -10,10 +10,11 @@ import OwnPath from '@/components/paths/OwnPath'
 import PathActions from '@/components/paths/PathActions'
 import StopCard from '@/components/paths/StopCard'
 import TimeBudget from '@/components/paths/TimeBudget'
+import { fillWords } from '@/components/paths/paths-math'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
-import { fillCopy, interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH, type PathStop } from '@/lib/content/reading-paths'
+import { interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH, type PathStop } from '@/lib/content/reading-paths'
 import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
 import { globalSearchConfig } from '@/lib/content/global-search.server'
 import { listNotes } from '@/lib/notes/data'
@@ -74,22 +75,10 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
     const at = changes.find((change) => change.slug === slug)?.at ?? []
     return paths.filter(({ id }) => id !== here && at.some((place) => place.id === id))
   }
-  const actions = {
-    send: copy.send,
-    sent: copy.sent,
-    sendFailed: copy.sendFailed,
-    daily: copy.daily,
-    dailyDone: copy.dailyDone,
-    offline: copy.offline,
-    offlineWait: copy.offlineWait,
-    offlineDone: copy.offlineDone,
-    offlineSome: copy.offlineSome,
-    offlineNone: copy.offlineNone,
-  }
   /** Every path, and the one the reader puts together. */
   const rows = lines.length + 1
   const totalOf = (stops: readonly PathStop[]) =>
-    fillCopy(copy.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
+    fillWords(copy.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
   const canonical = canonicalFor(locale, READING_PATHS_PATH)
   const pageLd = {
     '@context': 'https://schema.org',
@@ -126,7 +115,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
       <header className="paths__head">
         <h1 className="paths__title">{copy.title}</h1>
         <p className="paths__intro">
-          {fillCopy(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
+          {fillWords(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
         </p>
         <nav className="paths__map" aria-label={copy.title}>
           <span className="paths__subject" aria-hidden="true">
@@ -156,7 +145,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                     />
                   ))}
                 </span>
-                <span className="paths__length">{fillCopy(copy.short, { minutes })}</span>
+                <span className="paths__length">{fillWords(copy.short, { minutes })}</span>
               </li>
             ))}
             <OwnLine locale={locale} row={lines.length} longest={longest} short={copy.short}>
@@ -208,7 +197,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                 note: reason,
                 minutes,
               }))}
-              words={actions}
+              words={copy.actions}
             />
             <ol className="paths__stops">
               {stops.map((stop) => (
@@ -236,7 +225,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                       </a>
                     </p>
                   ))}
-                  <span className="paths__minutes">{fillCopy(copy.minutes, { minutes: stop.minutes })}</span>
+                  <span className="paths__minutes">{fillWords(copy.minutes, { minutes: stop.minutes })}</span>
                 </li>
               ))}
             </ol>
@@ -250,25 +239,8 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           <p className="paths__reason">{copy.ownIntro}</p>
           <OwnPath
             config={globalSearchConfig(locale)}
-            actions={actions}
-            words={{
-              find: copy.ownFind,
-              none: copy.ownNone,
-              failed: copy.ownFailed,
-              add: copy.ownAdd,
-              up: copy.ownUp,
-              down: copy.ownDown,
-              remove: copy.ownRemove,
-              full: copy.ownFull,
-              given: copy.ownGiven,
-              gone: copy.ownGone,
-              keep: copy.ownKeep,
-              back: copy.ownBack,
-              noRoom: copy.ownNoRoom,
-              total: copy.total,
-              minutes: copy.minutes,
-              name: copy.ownName,
-            }}
+            actions={copy.actions}
+            words={{ ...copy.ownWords, total: copy.total, minutes: copy.minutes }}
           />
         </section>
       </div>

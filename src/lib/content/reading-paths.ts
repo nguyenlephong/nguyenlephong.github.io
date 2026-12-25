@@ -1,4 +1,5 @@
 import data from '@/content/reading-paths.json' with { type: 'json' }
+import { endsOf } from '@/components/paths/own-path'
 import { listPosts } from '@/lib/blog/data'
 import { listNotes } from '@/lib/notes/data'
 import type { ContentHubLocale } from '@/lib/content/route-contract'
@@ -22,9 +23,6 @@ export interface ReadingPath {
 }
 
 export const readingPathCopy = (locale: ContentHubLocale) => data.copy[locale]
-
-export const fillCopy = (template: string, values: Record<string, number | string>): string =>
-  template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]))
 
 type Article = Pick<PathStop, 'href' | 'title' | 'minutes'>
 
@@ -64,16 +62,18 @@ export interface MapLine {
 
 /** The paths as lines on one scale: a stop starts where the reading time before it ends. */
 export function mapLines(paths: readonly ReadingPath[]): MapLine[] {
-  const total = ({ stops }: ReadingPath) => stops.reduce((sum, { minutes }) => sum + minutes, 0)
-  const longest = Math.max(...paths.map(total))
-  return paths.map((path) => {
-    let read = 0
-    const stops = path.stops.map(({ slug, href, minutes }) => {
-      const start = read / longest
-      read += minutes
-      return { slug, href, start, until: read }
-    })
-    return { id: path.id, situation: path.situation, minutes: read, end: read / longest, stops }
+  const ends = paths.map(({ stops }) => endsOf(stops))
+  const longest = Math.max(...ends.map((line) => line.at(-1)!))
+  return paths.map(({ id, situation, stops }, row) => {
+    const line = ends[row]!
+    const minutes = line.at(-1)!
+    return {
+      id,
+      situation,
+      minutes,
+      end: minutes / longest,
+      stops: stops.map(({ slug, href }, index) => ({ slug, href, start: (line[index - 1] ?? 0) / longest, until: line[index]! })),
+    }
   })
 }
 

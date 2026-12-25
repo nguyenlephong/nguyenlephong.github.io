@@ -1,6 +1,7 @@
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import OwnPathNav from '@/components/paths/OwnPathNav'
-import { fillCopy, listReadingPaths, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { fillWords } from '@/components/paths/paths-math'
+import { listReadingPaths, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { isContentHubLocale } from '@/lib/content/route-contract'
 
 /**
@@ -21,7 +22,7 @@ export default function ArticlePathNav({ slug, locale }: Readonly<{ slug: string
       slug={slug}
       locale={locale}
       home={READING_PATHS_PATH}
-      words={{ next: copy.next, done: copy.done, name: copy.ownName, back: copy.ownBack, position: copy.position }}
+      words={{ next: copy.next, done: copy.done, name: copy.ownWords.name, back: copy.ownWords.back, position: copy.position }}
     />
   )
   if (!place) return own
@@ -46,7 +47,7 @@ export default function ArticlePathNav({ slug, locale }: Readonly<{ slug: string
           className="blog-series-nav__path"
           data-related-link="path"
         >
-          {fillCopy(copy.position, { part, total })}: {sentence}
+          {fillWords(copy.position, { part, total })}: {sentence}
         </IntentPrefetchLink>
       </nav>
     </>
