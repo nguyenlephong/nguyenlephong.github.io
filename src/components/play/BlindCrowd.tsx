@@ -63,7 +63,7 @@ export default function BlindCrowd({ locale, copy, answers, mine }: Readonly<Bli
       </p>
       {crowd && (
         <p className="play__rest">
-          {fill(copy.crowdRest, { mine: percent(mine, 0), average: percent(crowd.average, 0) })}
+          {fill(copy.crowdRest, { count: String(answers.length), mine: percent(mine, 0), average: percent(crowd.average, 0) })}
         </p>
       )}
     </section>

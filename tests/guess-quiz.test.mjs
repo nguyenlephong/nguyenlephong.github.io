@@ -63,8 +63,13 @@ test("sureness is scored per level, and one question is no verdict", () => {
 });
 
 test("guesses survive the trip through a link, and a broken link is no rival", () => {
-  const shares = [0, 0.5, 1, 0.123];
-  const back = unpackGuesses(`#vs=${packGuesses(shares)}`, 4);
-  back.forEach((share, index) => assert.ok(Math.abs(share - shares[index]) < 0.001));
-  for (const hash of ["", "#vs=", "#vs=00", "#vs=00zz00zz00", "#vs=<b>00000", "#guess"]) assert.equal(unpackGuesses(hash, 4), undefined);
+  const countOf = (topic) => (topic ? 2 : 4);
+  for (const challenge of [{ topic: undefined, shares: [0, 0.5, 1, 0.123] }, { topic: "money", shares: [0.2, 0.9] }]) {
+    const back = unpackGuesses(packGuesses(challenge), countOf);
+    assert.equal(back.topic, challenge.topic);
+    back.shares.forEach((share, index) => assert.ok(Math.abs(share - challenge.shares[index]) < 0.001));
+  }
+  for (const hash of ["", "#vs=", "#vs=00", "#vs-money=00000000", "#vs-cars=0000", "#vs=00zz00zz00", "#vs=<b>00000", "#guess"]) {
+    assert.equal(unpackGuesses(hash, countOf), undefined);
+  }
 });

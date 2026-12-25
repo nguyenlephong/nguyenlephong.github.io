@@ -171,6 +171,8 @@ export type AnalyticsEvent =
   // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }
   | 'guess_view'
   | 'guess_finish'
+  // Questions chosen on the quiz: topic all | money | work
+  | 'guess_topic'
   | 'question_send'
   // Result picture of the quiz: result shared | saved | cancelled | failed
   | 'guess_card'

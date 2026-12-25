@@ -9,7 +9,7 @@ import { answerOf, FIGURES } from './figures'
 import { pulseAt, showHills } from './field/field-link'
 import type { Hill } from './field/field-state'
 import GuessField from './field/GuessField'
-import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, packGuesses, saveSureness, sideOf, unpackGuesses, withGuess, type Guesses, type Sure } from './guesses'
+import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, packGuesses, saveSureness, sideOf, unpackGuesses, withGuess, type Challenge, type Guesses, type Sure, type Topic } from './guesses'
 import BlindCrowd from './BlindCrowd'
 import { valueAt } from './lab/combos'
 import PlayFigure from './PlayFigure'
@@ -34,41 +34,59 @@ const PEAK = [
 
 const JUMP = { near: 'jumpNear', low: 'jumpLow', high: 'jumpHigh' } as const
 
+const questionsOn = (all: readonly GuessQuestion[], topic: Topic | undefined) =>
+  topic ? all.filter((question) => question.topic === topic) : all
+
+/** The first question without a guess; past the end, where the result is, when there is none. */
+const firstOpen = (questions: readonly GuessQuestion[], guesses: Guesses) => {
+  const open = questions.findIndex(({ id }) => !(id in guesses))
+  return open < 0 ? questions.length : open
+}
+
 /** Every guess figure, one at a time, beside a line that shows how far off each guess was. */
-export default function GuessQuiz({ locale, copy, questions, children }: Readonly<GuessQuizProps>) {
+export default function GuessQuiz({ locale, copy, questions: all, children }: Readonly<GuessQuizProps>) {
   const [guesses, setGuesses] = useState<Guesses>({})
   /** How sure the reader was, by question; the open question's choice is here before it is saved. */
   const [sureness, setSureness] = useState<Guesses>({})
   /** A second try at the questions missed the first time. Not saved: the first guess is the one that counts. */
   const [second, setSecond] = useState<Guesses>()
   /** Someone else's guesses, brought by the link: places on the sliders, in question order. */
-  const [rival, setRival] = useState<number[]>()
+  const [rival, setRival] = useState<Challenge>()
+  /** One topic only, or every question. */
+  const [topic, setTopic] = useState<Topic>()
   /** Where the slider of the open question stands. */
   const aimed = useRef<number>(undefined)
   /** Index of the question shown; the result comes after the last one. */
   const [at, setAt] = useState(0)
   const quiz = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const questions = questionsOn(all, topic)
   const count = questions.length
 
   useEffect(() => {
     // Guesses made on an article, or on an earlier visit, are already on the line.
-    const frame = window.requestAnimationFrame(() => {
+    const enter = (challenge: Challenge | undefined) => {
       const saved = loadGuesses(locale)
-      const open = questions.findIndex(({ id }) => !(id in saved))
       setGuesses(saved)
       setSureness(loadSureness(locale))
-      setRival(unpackGuesses(window.location.hash, questions.length))
-      setAt(open < 0 ? questions.length : open)
-    })
+      setSecond(undefined)
+      setRival(challenge)
+      setTopic(challenge?.topic)
+      setAt(firstOpen(questionsOn(all, challenge?.topic), saved))
+    }
+    const linked = () => unpackGuesses(window.location.hash, (own) => questionsOn(all, own).length)
+    const frame = window.requestAnimationFrame(() => enter(linked()))
     // A challenge link pasted into a tab that is already here only changes the hash.
-    const challenged = () => setRival(unpackGuesses(window.location.hash, questions.length))
+    const challenged = () => {
+      const challenge = linked()
+      if (challenge) enter(challenge)
+    }
     window.addEventListener('hashchange', challenged)
     return () => {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('hashchange', challenged)
     }
-  }, [locale, questions])
+  }, [locale, all])
 
   const shotsOf = (from: Guesses) => questions.map(({ id }) => {
     const guess = from[id]
@@ -96,12 +114,13 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const tally = (side: 'near' | 'low' | 'high') => shots.filter((shot) => shot?.side === side).length
   const score = { near: tally('near'), low: tally('low'), high: tally('high') }
   const done = shots.filter(Boolean).length
-  const of = (topic: GuessQuestion['topic'], near: boolean) =>
-    questions.filter((question, index) => question.topic === topic && (!near || shots[index]?.side === 'near')).length
+  const of = (own: Topic, near: boolean) =>
+    questions.filter((question, index) => question.topic === own && (!near || shots[index]?.side === 'near')).length
   const counts = {
     ...score,
     done,
     count,
+    all: all.length,
     missed: missed.length,
     first: count - missed.length,
     money: of('money', false),
@@ -118,7 +137,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
 
   const go = (index: number) => {
     setAt(index)
-    if (index === count) track('guess_finish', { ...score, again: Boolean(second) })
+    if (index === count) track('guess_finish', { ...score, again: Boolean(second), topic: topic ?? 'all' })
     toTop()
   }
   /** The old question is gone, so the reader starts at the top of the new one. */
@@ -132,7 +151,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     })
 
   /** What the other player set the slider to, and how that went against the reader. */
-  const theirs = rival?.map((share, index) => {
+  const theirs = (rival?.topic === topic ? rival?.shares : undefined)?.map((share, index) => {
     const { guess: scale } = FIGURES[questions[index]!.id](locale)
     const value = valueAt(scale, share)
     const miss = missOf(value, answerOf(questions[index]!.id, locale), scale)
@@ -160,7 +179,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const bets = calibrate(questions.map(({ id }, index) => ({ sure: sureness[id], near: shots[index]?.side === 'near' })))
 
   // The ground stands up where the guess is, walks to the answer, and ends as all twelve misses side by side.
-  const ground = !question ? `done ${Boolean(second)}` : shot ? `${shot.from} ${shot.to}` : question.id
+  const ground = !question ? `done ${topic} ${Boolean(second)}` : shot ? `${shot.from} ${shot.to}` : question.id
   useEffect(() => {
     if (!question) {
       showHills(
@@ -184,6 +203,14 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     return () => window.clearTimeout(landed)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `ground` stands for everything read here
   }, [ground])
+
+  const topics = topic ? copy[`topic${topic}`] : copy.topics
+  const pick = (own: Topic | undefined) => {
+    track('guess_topic', { topic: own ?? 'all' })
+    setTopic(own)
+    setSecond(undefined)
+    setAt(firstOpen(questionsOn(all, own), guesses))
+  }
 
   /** The next open question, going round; past the end when none is left. */
   const next =
@@ -289,7 +316,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               {said(copy.score)}
             </p>
             <div>
-              <p className="guess__topics">{said(copy.topics)}</p>
+              <p className="guess__topics">{said(topics)}</p>
               {theirs && (
                 <p className="guess__rival">
                   {fill(copy.rivalWon, {
@@ -339,7 +366,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 what="quiz"
                 main
                 message={() =>
-                  `${said(copy.rivalText)} ${window.location.origin}${window.location.pathname}#vs=${packGuesses(shots.map((each) => each?.from ?? 0))}`
+                  `${said(copy.rivalText)} ${window.location.origin}${window.location.pathname}${packGuesses({ topic, shares: shots.map((each) => each?.from ?? 0) })}`
                 }
                 words={{ ...text[locale].common, send: copy.rivalSend }}
               />
@@ -351,7 +378,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                     title: copy.title,
                     score: String(score.near),
                     outOf: said(copy.score),
-                    lead: said(copy.topics),
+                    lead: said(topics),
                     site: `${window.location.host}/${locale}/guess`,
                     high: copy.high,
                     low: copy.low,
@@ -362,9 +389,9 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 type="button"
                 className="play__reset"
                 onClick={() => {
-                  clearGuesses(locale)
-                  setGuesses({})
-                  setSureness({})
+                  clearGuesses(locale, questions.map(({ id }) => id))
+                  setGuesses(loadGuesses(locale))
+                  setSureness(loadSureness(locale))
                   go(0)
                 }}
               >
@@ -417,18 +444,27 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
         <p className="guess__status" role="status">
           {question ? said(done ? copy.status : copy.start) : copy.line}
         </p>
+        <fieldset className="guess__sure guess__topic">
+          <legend>{copy.topicAsk}</legend>
+          {([undefined, 'money', 'work'] as const).map((own) => (
+            <label key={own ?? 'all'}>
+              <input type="radio" name="topic" checked={topic === own} onChange={() => pick(own)} />
+              {own ? copy[own] : said(copy.topicAll)}
+            </label>
+          ))}
+        </fieldset>
       </div>
 
       <section className="guess__sources" aria-labelledby="guess-sources">
         <h2 id="guess-sources">{copy.sources}</h2>
-        {(['money', 'work'] as const).map((topic) => (
-          <div key={topic}>
-            <h3>{copy[topic]}</h3>
+        {(['money', 'work'] as const).filter((own) => !topic || own === topic).map((group) => (
+          <div key={group}>
+            <h3>{copy[group]}</h3>
             <ol>
               {questions.map(({ id, topic: own, href, title }, index) => {
                 const shot = shots[index]
                 return (
-                  own === topic && (
+                  own === group && (
                     <li key={id} value={index + 1} data-n={index + 1} data-side={shot?.side}>
                       <IntentPrefetchLink href={href} locale={locale} data-cross-link data-source="guess_source">
                         {title}

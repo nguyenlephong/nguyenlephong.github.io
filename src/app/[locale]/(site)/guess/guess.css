@@ -326,6 +326,9 @@
     outline: 2px solid Highlight;
   }
 }
+.guess__board .guess__topic {
+  margin-top: 0.25rem;
+}
 /* The way on stays in reach while the reader plays with a tall figure. */
 .guess__go {
   position: sticky;
