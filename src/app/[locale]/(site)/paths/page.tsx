@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
+import TimeBudget from '@/components/paths/TimeBudget'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
@@ -46,6 +47,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
   const copy = readingPathCopy(locale)
   const paths = listReadingPaths(locale)
   const lines = mapLines(paths)
+  const longest = Math.max(...lines.map(({ minutes }) => minutes))
   const changes = interchanges(lines)
   /** The other paths an article is on. */
   const alsoOn = (slug: string, here: string) => {
@@ -80,6 +82,11 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           <span className="paths__subject" aria-hidden="true">
             {copy.subject}
           </span>
+          <TimeBudget
+            ends={lines.map(({ stops }) => stops.map(({ until }) => until))}
+            longest={longest}
+            words={{ ask: copy.timeAsk, have: copy.timeHave, fits: copy.timeFits, whole: copy.timeWhole }}
+          />
           <ul>
             {lines.map(({ id, situation, minutes, end, stops }, row) => (
               <li key={id} style={{ '--row': row, '--end': end } as CSSProperties}>
@@ -94,12 +101,12 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                   {situation}
                 </a>
                 <span className="paths__rail" aria-hidden="true">
-                  {stops.map(({ slug, href, start }) => (
+                  {stops.map(({ slug, href, start, until }) => (
                     <i
                       key={slug}
                       data-stop={href}
                       data-shared={changes.some((change) => change.slug === slug) || undefined}
-                      style={{ '--at': start } as CSSProperties}
+                      style={{ '--at': start, '--to': until / longest } as CSSProperties}
                     />
                   ))}
                 </span>

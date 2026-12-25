@@ -42,3 +42,8 @@ test("the map puts every stop where the reading before it ends, on one scale", (
     { slug: "y", at: [{ id: "a", row: 0, start: 0.25 }, { id: "b", row: 1, start: 0.125 }] },
   ]);
 });
+
+test("a stop only fits the time there is when all of it does", async () => {
+  const { fitsIn } = await import(new URL("../src/components/paths/paths-math.ts", import.meta.url));
+  assert.deepEqual([0, 9, 10, 39, 40, 99].map((minutes) => fitsIn([10, 40], minutes)), [0, 0, 1, 1, 2, 2]);
+});

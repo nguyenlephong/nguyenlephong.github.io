@@ -57,9 +57,9 @@ export interface MapLine {
   id: string
   situation: string
   minutes: number
-  /** Where the line ends and where each stop sits on it, as shares of the longest path. */
+  /** Where the line ends and where each stop sits on it, as shares of the longest path; `until` is in minutes. */
   end: number
-  stops: { slug: string; href: string; start: number }[]
+  stops: { slug: string; href: string; start: number; until: number }[]
 }
 
 /** The paths as lines on one scale: a stop starts where the reading time before it ends. */
@@ -71,7 +71,7 @@ export function mapLines(paths: readonly ReadingPath[]): MapLine[] {
     const stops = path.stops.map(({ slug, href, minutes }) => {
       const start = read / longest
       read += minutes
-      return { slug, href, start }
+      return { slug, href, start, until: read }
     })
     return { id: path.id, situation: path.situation, minutes: read, end: read / longest, stops }
   })
