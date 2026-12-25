@@ -77,9 +77,10 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
       }
     }
 
-    let scrolled = false
     let timer = 0
     const startY = window.scrollY
+    // On a slow phone the reader is already down the page before this runs; a #heading link puts them there itself.
+    let scrolled = startY > 0 && !url.hash
     const save = () => {
       window.clearTimeout(timer)
       // After an in-site link the DOM already holds the next article; measuring it would overwrite this one.
