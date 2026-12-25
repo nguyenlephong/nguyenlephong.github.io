@@ -94,9 +94,10 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                   {situation}
                 </a>
                 <span className="paths__rail" aria-hidden="true">
-                  {stops.map(({ slug, start }) => (
+                  {stops.map(({ slug, href, start }) => (
                     <i
                       key={slug}
+                      data-stop={href}
                       data-shared={changes.some((change) => change.slug === slug) || undefined}
                       style={{ '--at': start } as CSSProperties}
                     />

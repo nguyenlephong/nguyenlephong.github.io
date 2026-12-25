@@ -105,8 +105,7 @@
   height: 14px;
   border: 2.5px solid var(--accent);
   border-radius: 50%;
-  background: var(--bg);
-  transition: background var(--d-base);
+  background: var(--read-fill, var(--bg)); /* filled once ReadMarks knows the article is finished */
 }
 /* An interchange: a second ring, as on any line map. */
 .paths__rail i[data-shared],
@@ -148,12 +147,9 @@
   white-space: nowrap;
   pointer-events: none;
 }
-/* One line picked: its stops fill, the others step back. */
+/* One line picked: the others step back. A filled stop only ever means read. */
 .paths__map li:is(:hover, :focus-within) a {
   color: var(--accent-strong);
-}
-.paths__map li:is(:hover, :focus-within) i {
-  background: var(--accent-splash);
 }
 .paths__map ul:is(:hover, :focus-within) li:not(:hover, :focus-within) {
   opacity: 0.3;
@@ -340,12 +336,11 @@
   height: var(--stop);
   border: 2.5px solid var(--accent);
   border-radius: 50%;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--read-fill, var(--bg));
+  color: var(--read-ink, var(--fg));
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   content: var(--read-tick, counter(stop));
-  transition: background var(--d-base), color var(--d-base);
 }
 .paths__stop:not(:last-child)::after {
   top: 0;
@@ -421,10 +416,6 @@
 .paths__stop:hover .paths__link {
   color: var(--accent-strong);
   text-decoration-color: currentColor;
-}
-.paths__stop:is(:hover, :focus-within)::before {
-  background: var(--accent-splash);
-  color: var(--fg-on-splash);
 }
 .paths__map a:focus-visible {
   outline: 2px solid var(--accent);

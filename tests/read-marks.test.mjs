@@ -15,7 +15,9 @@ test("only article paths reach the style sheet", () => {
   assert.deepEqual(parseDone("not json"), []);
   assert.deepEqual(parseDone(null), []);
   assert.equal(readMarksCss([], "Read"), "");
-  assert.match(readMarksCss(["/notes/ok"], "Đã đọc"), /\.blog-card__link:is\(\[href\$="\/notes\/ok"\]\).*--read:"Đã đọc"/);
+  const css = readMarksCss(["/notes/ok"], "Đã đọc");
+  assert.match(css, /\.blog-card__link:is\(\[href\$="\/notes\/ok"\]\).*--read:"Đã đọc"/);
+  assert.match(css, /\.paths__map i:is\(\[data-stop="\/notes\/ok"\]\)\{--read-fill/);
 });
 
 test("cards dated after the previous visit are new, for the whole day of this one", () => {
