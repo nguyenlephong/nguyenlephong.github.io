@@ -35,29 +35,66 @@ export function parseGuesses(raw: string | null): Guesses {
 export const withGuess = (guesses: Guesses, id: string, guess: number): Guesses =>
   id in guesses ? guesses : { ...guesses, [id]: guess }
 
-// Per language, because some questions use dong in one and dollars in the other.
-const keyFor = (locale: string) => `guesses:v1:${locale}`
+export type Sure = 0 | 1 | 2
 
-export function loadGuesses(locale: string): Guesses {
-  try {
-    return parseGuesses(window.localStorage.getItem(keyFor(locale)))
-  } catch {
-    return {} // storage blocked: the quiz starts empty
+/** How often each level of sureness came close, the surest first; levels never used are left out. */
+export function calibrate(bets: readonly { sure: number | undefined; near: boolean }[]) {
+  const rows = ([2, 1, 0] as const)
+    .map((sure) => {
+      const mine = bets.filter((bet) => bet.sure === sure)
+      return { sure, total: mine.length, near: mine.filter(({ near }) => near).length }
+    })
+    .filter(({ total }) => total > 0)
+  // One question proves nothing, so a verdict needs two.
+  const rate = (level: Sure) => {
+    const row = rows.find(({ sure, total }) => sure === level && total > 1)
+    return row && row.near / row.total
+  }
+  const [surest, hunch] = [rate(2), rate(0)]
+  let verdict: 'sureOver' | 'sureUnder' | undefined
+  if (surest !== undefined && surest < 0.5) verdict = 'sureOver'
+  else if (hunch !== undefined && hunch >= 0.5) verdict = 'sureUnder'
+  return { rows, verdict }
+}
+
+/** A map of numbers by question id. Per language, because some questions use dong in one and dollars in the other. */
+function store(kind: string) {
+  const keyFor = (locale: string) => `${kind}:v1:${locale}`
+  const load = (locale: string): Guesses => {
+    try {
+      return parseGuesses(window.localStorage.getItem(keyFor(locale)))
+    } catch {
+      return {} // storage blocked: the quiz starts empty
+    }
+  }
+  return {
+    load,
+    save(locale: string, id: string, value: number): void {
+      try {
+        window.localStorage.setItem(keyFor(locale), JSON.stringify(withGuess(load(locale), id, value)))
+      } catch {
+        // quota or blocked storage: it still shows on this page
+      }
+    },
+    clear(locale: string): void {
+      try {
+        window.localStorage.removeItem(keyFor(locale))
+      } catch {
+        // nothing was saved either
+      }
+    },
   }
 }
 
-export function saveGuess(locale: string, id: string, guess: number): void {
-  try {
-    window.localStorage.setItem(keyFor(locale), JSON.stringify(withGuess(loadGuesses(locale), id, guess)))
-  } catch {
-    // quota or blocked storage: the guess still shows on this page
-  }
-}
+const guesses = store('guesses')
+export const loadGuesses = guesses.load
+export const saveGuess = guesses.save
+
+const sureness = store('guess-sure')
+export const loadSureness = sureness.load
+export const saveSureness = sureness.save
 
 export function clearGuesses(locale: string): void {
-  try {
-    window.localStorage.removeItem(keyFor(locale))
-  } catch {
-    // nothing was saved either
-  }
+  guesses.clear(locale)
+  sureness.clear(locale)
 }

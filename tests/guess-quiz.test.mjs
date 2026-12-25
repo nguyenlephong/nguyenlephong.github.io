@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { heightOf, missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
+import { calibrate, heightOf, missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
 
 const quiz = JSON.parse(readFileSync("src/content/guess-quiz.json", "utf8"));
 const words = JSON.parse(readFileSync("src/components/play/play-text.json", "utf8"));
@@ -52,4 +52,12 @@ test("the first guess counts, and broken storage starts empty", () => {
   assert.deepEqual(withGuess({ a: 1 }, "b", 2), { a: 1, b: 2 });
   assert.deepEqual(parseGuesses('{"a":1,"b":"x"}'), { a: 1 });
   for (const raw of [null, "nope", "null", "3"]) assert.deepEqual(parseGuesses(raw), {});
+});
+
+test("sureness is scored per level, and one question is no verdict", () => {
+  const bet = (sure, near) => ({ sure, near });
+  assert.deepEqual(calibrate([bet(2, true), bet(undefined, true)]), { rows: [{ sure: 2, total: 1, near: 1 }], verdict: undefined });
+  assert.equal(calibrate([bet(2, false)]).verdict, undefined);
+  assert.equal(calibrate([bet(2, false), bet(2, false), bet(2, true), bet(0, true), bet(0, true)]).verdict, "sureOver");
+  assert.equal(calibrate([bet(2, true), bet(2, true), bet(0, true), bet(0, false)]).verdict, "sureUnder");
 });

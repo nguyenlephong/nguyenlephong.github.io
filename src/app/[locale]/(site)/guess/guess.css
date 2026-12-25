@@ -252,6 +252,54 @@
 .guess__skip {
   margin-top: 0.75rem;
 }
+/* How sure: three ways to say it on one line, the picked one filled. */
+.guess__sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+}
+.guess__sure legend {
+  float: left; /* a floated legend lines up with the choices */
+  margin-right: 0.75rem;
+  color: var(--fg-muted);
+}
+.guess__sure label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--d-fast);
+}
+.guess__sure label:hover {
+  background: color-mix(in oklab, var(--accent-splash) 24%, transparent);
+}
+.guess__sure label:has(:checked) {
+  background: var(--accent-splash);
+  color: var(--fg-on-splash);
+  text-shadow: none;
+}
+.guess__sure label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.guess__sure input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .guess__sure label:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
 /* The way on stays in reach while the reader plays with a tall figure. */
 .guess__go {
   position: sticky;
@@ -262,7 +310,7 @@
 /* Frosted, so the figure passes under the button without its words showing through. */
 .guess__go::before {
   position: absolute;
-  inset: 0 -0.75rem;
+  inset: 0 -0.6rem;
   z-index: -1;
   background: color-mix(in oklab, var(--bg) 62%, transparent);
   backdrop-filter: blur(10px);
@@ -305,6 +353,44 @@
   font-weight: 620;
   letter-spacing: -0.015em;
   line-height: 1.35;
+}
+/* Sureness against closeness: a bar as long as the share that came close. */
+.guess__bets h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-lg);
+  font-weight: 620;
+}
+.guess__bets dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+.guess__bets div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: baseline;
+}
+.guess__bets dt {
+  font-weight: 600;
+}
+.guess__bets dd {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.guess__bets dl > div::after {
+  grid-column: 1 / -1;
+  height: 0;
+  margin-top: 0.3rem;
+  border-top: 4px solid var(--accent);
+  width: max(4px, calc(var(--share) * 100%));
+  content: "";
+}
+.guess__bets p {
+  margin-top: 0.9rem;
+  font-weight: 600;
 }
 .guess__quiz[data-done] {
   --reach: 5rem;
@@ -405,6 +491,29 @@
   .guess__stage .play__show {
     width: 100%;
   }
+  .guess__stage .play__ask .play__show {
+    margin-top: 0.5rem;
+  }
+  .guess__stage :is(.play__ask .play__range b, .play__big b) {
+    font-size: 4.5rem;
+  }
+  /* The three choices take the row; what they answer is read out, and plain from the words. */
+  .guess__sure {
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .guess__sure legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .guess__sure label {
+    flex: 1 1 auto;
+    padding: 0 0.4rem;
+  }
 }
 @media (min-width: 960px) {
   .guess__quiz {
@@ -479,6 +588,12 @@
   .guess__stage .play__ask .play__show {
     grid-row: 5;
     grid-column: 1;
+  }
+  .guess__sure {
+    grid-row: 5;
+    grid-column: 2;
+    align-self: center;
+    margin-top: 1.25rem;
   }
   .guess__stage .guess__result {
     align-items: end;

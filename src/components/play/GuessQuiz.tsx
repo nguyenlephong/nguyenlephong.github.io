@@ -9,7 +9,7 @@ import { answerOf, FIGURES } from './figures'
 import { pulseAt, showHills } from './field/field-link'
 import type { Hill } from './field/field-state'
 import GuessField from './field/GuessField'
-import { clearGuesses, heightOf, loadGuesses, missOf, sideOf, withGuess, type Guesses } from './guesses'
+import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, saveSureness, sideOf, withGuess, type Guesses, type Sure } from './guesses'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
 import SendButton from './SendButton'
@@ -22,11 +22,22 @@ interface GuessQuizProps {
   children: ReactNode
 }
 
+/** The surer the reader, the narrower and taller the hill under the guess. */
+const PEAK = [
+  { height: 0.42, width: 0.15 },
+  { height: 0.62, width: 0.075 },
+  { height: 0.86, width: 0.034 },
+] as const
+
 const JUMP = { near: 'jumpNear', low: 'jumpLow', high: 'jumpHigh' } as const
 
 /** Every guess figure, one at a time, beside a line that shows how far off each guess was. */
 export default function GuessQuiz({ locale, copy, questions, children }: Readonly<GuessQuizProps>) {
   const [guesses, setGuesses] = useState<Guesses>({})
+  /** How sure the reader was, by question; the open question's choice is here before it is saved. */
+  const [sureness, setSureness] = useState<Guesses>({})
+  /** Where the slider of the open question stands. */
+  const aimed = useRef<number>(undefined)
   /** Index of the question shown; the result comes after the last one. */
   const [at, setAt] = useState(0)
   const quiz = useRef<HTMLDivElement>(null)
@@ -39,6 +50,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       const saved = loadGuesses(locale)
       const open = questions.findIndex(({ id }) => !(id in saved))
       setGuesses(saved)
+      setSureness(loadSureness(locale))
       setAt(open < 0 ? questions.length : open)
     })
     return () => window.cancelAnimationFrame(frame)
@@ -103,7 +115,12 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     const box = stage.current?.getBoundingClientRect()
     return box ? (box.left + inset + share * (box.width - inset * 2)) / window.innerWidth : share
   }
-  const aim = (share: number) => showHills([{ x: across(share), height: 0.62, width: 0.075 }])
+  const sure = question && (sureness[question.id] as Sure | undefined)
+  const aim = (share: number, level: Sure = sure ?? 1) => {
+    aimed.current = share
+    showHills([{ x: across(share), ...PEAK[level] }])
+  }
+  const bets = calibrate(questions.map(({ id }, index) => ({ sure: sureness[id], near: shots[index]?.side === 'near' })))
 
   // The ground stands up where the guess is, walks to the answer, and ends as all twelve misses side by side.
   const ground = !question ? 'done' : shot ? `${shot.from} ${shot.to}` : question.id
@@ -149,8 +166,31 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               quiz={{
                 href: question.href,
                 given: guesses[question.id],
-                onAim: aim,
-                onGuess: (guess) => setGuesses((current) => withGuess(current, question.id, guess)),
+                onAim: (share) => aim(share),
+                sure,
+                bet: (
+                  <fieldset className="guess__sure">
+                    <legend>{copy.sureAsk}</legend>
+                    {([0, 1, 2] as const).map((level) => (
+                      <label key={level}>
+                        <input
+                          type="radio"
+                          name="sure"
+                          checked={sure === level}
+                          onChange={() => {
+                            setSureness((current) => ({ ...current, [question.id]: level }))
+                            if (aimed.current !== undefined) aim(aimed.current, level)
+                          }}
+                        />
+                        {copy[`sure${level}`]}
+                      </label>
+                    ))}
+                  </fieldset>
+                ),
+                onGuess: (guess) => {
+                  setGuesses((current) => withGuess(current, question.id, guess))
+                  if (sure !== undefined) saveSureness(locale, question.id, sure)
+                },
               }}
             />
             {!answered && next !== count && (
@@ -201,6 +241,20 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 </p>
               )}
             </div>
+            {bets.rows.length > 0 && (
+              <div className="guess__bets">
+                <h2>{copy.sureTitle}</h2>
+                <dl>
+                  {bets.rows.map(({ sure: level, total, near }) => (
+                    <div key={level} style={{ '--share': near / total } as React.CSSProperties}>
+                      <dt>{copy[`sure${level}`]}</dt>
+                      <dd>{fill(copy.sureRow, { near: String(near), total: String(total) })}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {bets.verdict && <p>{copy[bets.verdict]}</p>}
+              </div>
+            )}
             <div className="guess__next">
               <SendButton
                 what="quiz"
@@ -214,6 +268,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 onClick={() => {
                   clearGuesses(locale)
                   setGuesses({})
+                  setSureness({})
                   go(0)
                 }}
               >

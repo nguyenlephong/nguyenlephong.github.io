@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { track } from '@/lib/analytics'
 import { fill, type PlayId, type PlayLocale } from './figure'
 import { FIGURES } from './figures'
@@ -90,6 +90,9 @@ interface PlayFigureProps {
     onGuess: (guess: number) => void
     /** Where the slider stands, as a share of it, while the reader is still guessing. */
     onAim: (share: number) => void
+    /** Shown between the slider and the button. */
+    bet: ReactNode
+    sure: number | undefined
   }
 }
 
@@ -137,7 +140,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
     setFresh(true)
     saveGuess(locale, id, guess)
     quiz?.onGuess(guess)
-    track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article' })
+    track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article', sure: quiz?.sure })
   }
 
   const now = figure.run(values)
@@ -268,6 +271,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
               <span>{show(max)}</span>
             </p>
           )}
+          {quiz?.bet}
           <button type="button" className="play__show" onClick={reveal}>
             {words.show}
           </button>
