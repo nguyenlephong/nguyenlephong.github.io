@@ -249,7 +249,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // A picture kept with a saved page. With a network, pictures are none of this worker's business.
+  // A picture kept with a saved page. With a network, pictures are none of this worker's business: a Wi-Fi that
+  // leads nowhere counts as one, and then the text is there without them.
   if (request.destination === 'image' && self.navigator?.onLine === false && isArticlePicture(url.href)) {
     event.respondWith(savedPicture(request, url.href));
     return;
@@ -420,7 +421,7 @@ async function cacheNavigationCandidates(cache, manifest, pathname) {
         continue;
       }
       const response = await fetch(cacheKey, { cache: 'reload' });
-      if (!response?.ok) {
+      if (!response?.ok || !(await isCurrentBuildPage(response, manifest))) {
         stats.failed += 1;
         continue;
       }

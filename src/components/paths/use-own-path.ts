@@ -6,13 +6,15 @@ const keyFor = (locale: string) => `own-path:v1:${locale}`
 const CHANGED = 'own-path-change'
 
 /** What storage refused to keep; it still counts until the page is closed. */
-let unsaved: string | null = null
+const unsaved = new Map<string, string>()
 
 function read(locale: string): string | null {
+  const kept = unsaved.get(locale)
+  if (kept !== undefined) return kept
   try {
-    return unsaved ?? window.localStorage.getItem(keyFor(locale))
+    return window.localStorage.getItem(keyFor(locale))
   } catch {
-    return unsaved
+    return null
   }
 }
 
@@ -35,9 +37,9 @@ export function saveOwnPath(locale: string, stops: readonly OwnStop[]): void {
   const raw = JSON.stringify(stops)
   try {
     window.localStorage.setItem(keyFor(locale), raw)
-    unsaved = null
+    unsaved.delete(locale)
   } catch {
-    unsaved = raw
+    unsaved.set(locale, raw)
   }
   window.dispatchEvent(new Event(CHANGED))
 }

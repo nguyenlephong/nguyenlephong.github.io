@@ -33,13 +33,13 @@ async function buildFixture(t) {
     files[`${locale}.html`] =
       `<a href="/resume.pdf">cv</a><script src="/_next/static/chunks/app.js"></script><main>${locale} home</main>`
     files[`${locale}/offline.html`] = '<script src="/_next/static/chunks/offline.js"></script><main>offline</main>'
-    files[`${locale}/about.html`] = `<main>${locale} about</main>`
+    files[`${locale}/about.html`] = `<head></head><main>${locale} about</main>`
   }
   files['resume.pdf'] = 'pdf'
   files['en/gallery.html'] =
     `<img src="${ORIGIN}/dom-pub/icdn/a.webp"><img src="${ORIGIN}/dom-pub/icdn/b.webp?X-Amz-Signature=1">`
   files['en/story.html'] =
-    '<link rel="stylesheet" href="/_next/static/chunks/story.css"><main>story</main>' +
+    '<head><link rel="stylesheet" href="/_next/static/chunks/story.css"></head><main>story</main>' +
     `<img src="${ORIGIN}/dom-pub/icdn/notes/map.webp" srcset="${ORIGIN}/dom-pub/icdn/notes/map-480w.webp 480w, ${ORIGIN}/dom-pub/icdn/notes/map-800w.webp 800w">`
   for (const [relativePath, body] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(outDir, relativePath)), { recursive: true })
@@ -209,6 +209,19 @@ test('pages a reader keeps open without a network, with their files, and the rea
   })
   assert.deepEqual(heard.map(({ saved }) => saved), [1, 1, 2, 2])
   assert.deepEqual(heard.map(({ finished }) => finished), [false, false, false, true])
+
+  // A deploy landed in between: the page names files this worker does not have.
+  const late = createWorker({ source, outDir, clientUrls: ['/en'] })
+  await late.dispatch('install', {})
+  const story = path.join(outDir, 'en/story.html')
+  const html = await fs.readFile(story, 'utf8')
+  await fs.writeFile(story, html.replace(/(offline-manifest-version" content=")[^"]+/, '$1next-build'))
+  const refused = []
+  await late.dispatch('message', {
+    data: { type: 'OFFLINE_SAVE_PAGES', pathnames: ['/en/story'] },
+    ports: [{ postMessage: ({ saved }) => refused.push(saved) }],
+  })
+  assert.deepEqual(refused, [0, 0])
 
   const offline = createWorker({ source, outDir, store: online.store, stallNetwork: true })
   assert.match(await (await offline.dispatch('fetch', navigate('/en/story'))).text(), /story/)

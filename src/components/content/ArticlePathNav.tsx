@@ -17,14 +17,7 @@ export default function ArticlePathNav({ slug, locale }: Readonly<{ slug: string
     return index < 0 ? [] : [{ id, situation, part: index + 1, total: stops.length, next: stops[index + 1] }]
   })
   const place = places.find(({ next }) => next) ?? places[0]
-  const own = (
-    <OwnPathNav
-      slug={slug}
-      locale={locale}
-      home={READING_PATHS_PATH}
-      words={{ next: copy.next, done: copy.done, name: copy.ownWords.name, back: copy.ownWords.back, position: copy.position }}
-    />
-  )
+  const own = <OwnPathNav />
   if (!place) return own
 
   const { id, situation, part, total, next } = place

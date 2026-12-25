@@ -234,6 +234,8 @@ One node per part, joined by a single 1.5px dashed aqua edge in the order the wo
 ### Line Map (`/paths`)
 The Lifecycle Line with several lines leaving one subject. The subject is the largest word on the page, in Signal Aqua; every line is solid, and its length and the gaps between its 14px stops are reading minutes on one scale. A second ring marks an article that sits on two lines, and on wide screens a dashed ink edge joins the pair. A stop fills with Aqua Splash only when this browser has finished the article, never on hover; picking a line dims the others to 30%. Below the map the subject stays under the header while each situation scrolls up to complete the sentence.
 
+A handle on the same scale answers "how far do I get in N minutes": a stop that does not fit fades, and the length gives way to a count. The last line belongs to the reader: dashed until they pick an article, then drawn to scale like the rest. A dot names its article in a small popover, the one floating surface here; it is a visual extra, since the list below says the same.
+
 ### Ruler (`/guess`)
 A full-width slider over 20 ticks, the number being set above it at up to 10rem with its unit at a quarter of that. The ruler keeps its place when the answer comes: the answer leaves the guess and travels while the number counts along (1.1s, once), and with reduced motion it is simply there. The quiz ends on a line through every miss.
 

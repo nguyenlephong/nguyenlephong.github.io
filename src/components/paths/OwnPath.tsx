@@ -98,6 +98,7 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
               onClick={() => {
                 change(merged, 'keep')
                 setGiven([])
+                box.current?.focus({ preventScroll: true })
                 window.history.replaceState(window.history.state, '', '#own')
               }}
             >

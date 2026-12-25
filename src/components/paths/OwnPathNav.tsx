@@ -1,32 +1,18 @@
 'use client'
 
-import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
-import { fillWords } from './paths-math'
+import dynamic from 'next/dynamic'
+import { useParams } from 'next/navigation'
+import { missingChunk } from '@/components/missing-chunk'
 import { useOwnPath } from './use-own-path'
 
-interface OwnPathNavProps {
-  slug: string
-  locale: string
-  /** The page of paths, without the language. */
-  home: string
-  words: { next: string; done: string; name: string; back: string; position: string }
-}
+// Few readers have a path of their own, so its words and markup stay out of every article.
+const OwnPathCard = dynamic(() => import('./OwnPathCard').catch(missingChunk), { ssr: false })
 
-/** For an article on the path a reader has put together: its next stop. It takes the place of the path of the site. */
-export default function OwnPathNav({ slug, locale, home, words }: Readonly<OwnPathNavProps>) {
+/** For an article on the path a reader has put together: its next stop. */
+export default function OwnPathNav() {
+  // From the address, not from props: those would add to the HTML of every article.
+  const { locale, slug } = useParams<{ locale: 'en' | 'vi'; slug: string }>()
   const stops = useOwnPath(locale)
   const at = stops.findIndex((stop) => stop.slug === slug)
-  if (at < 0) return null
-  const next = stops[at + 1]
-  return (
-    <nav className="blog-series-nav blog-series-nav--path blog-series-nav--own" aria-label={words.name}>
-      <IntentPrefetchLink href={next?.href ?? `${home}#own`} className="blog-series-nav__link" data-related-link="own_next">
-        <span className="blog-series-nav__dir">{next ? words.next : words.done} →</span>
-        <span className="blog-series-nav__title">{next?.title ?? words.back}</span>
-      </IntentPrefetchLink>
-      <IntentPrefetchLink href={`${home}#own`} className="blog-series-nav__path" data-related-link="own">
-        {fillWords(words.position, { part: at + 1, total: stops.length })}: {words.name}
-      </IntentPrefetchLink>
-    </nav>
-  )
+  return at < 0 ? null : <OwnPathCard locale={locale} stops={stops} at={at} />
 }
