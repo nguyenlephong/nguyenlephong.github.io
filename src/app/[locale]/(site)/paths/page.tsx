@@ -7,7 +7,7 @@ import PageTracker from '@/components/analytics/PageTracker'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
-import { fillCopy, listReadingPaths, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { fillCopy, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
 import { listNotes } from '@/lib/notes/data'
 import { shareCard } from '@/lib/og/share-card'
@@ -45,6 +45,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
 
   const copy = readingPathCopy(locale)
   const paths = listReadingPaths(locale)
+  const lines = mapLines(paths)
   const canonical = canonicalFor(locale, READING_PATHS_PATH)
   const pageLd = {
     '@context': 'https://schema.org',
@@ -69,19 +70,33 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
         <p className="paths__intro">
           {fillCopy(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
         </p>
-        <nav className="paths__sentence" aria-label={copy.title}>
+        <nav className="paths__map" aria-label={copy.title}>
           <span className="paths__subject" aria-hidden="true">
             {copy.subject}
           </span>
-          <ul>
-            {paths.map(({ id, situation }) => (
-              <li key={id}>
+          <ul style={{ '--rows': lines.length } as CSSProperties}>
+            {lines.map(({ id, situation, minutes, end, starts }, row) => (
+              <li key={id} style={{ '--row': row, '--end': end } as CSSProperties}>
+                {/* From the subject to this line; the box is one row high and the curve reaches out of it. */}
+                <svg className="paths__branch paths__branch--wide" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={`M0 ${lines.length / 2 - row}C.55 ${lines.length / 2 - row} .45 .8 1 .8`} />
+                </svg>
+                <svg className="paths__branch paths__branch--tall" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={`M.1 ${-row - 0.1}V.55Q.1 .8 1 .8`} />
+                </svg>
                 <a href={`#${id}`} data-cross-link data-source={`paths_menu_${id}`}>
                   {situation}
                 </a>
+                <span className="paths__rail" aria-hidden="true">
+                  {starts.map((start) => (
+                    <i key={start} style={{ '--at': start } as CSSProperties} />
+                  ))}
+                  <span>{fillCopy(copy.short, { minutes })}</span>
+                </span>
               </li>
             ))}
           </ul>
+          <p className="paths__key">{copy.key}</p>
         </nav>
       </header>
 

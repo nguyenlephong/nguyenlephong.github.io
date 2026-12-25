@@ -1,4 +1,4 @@
-/* Reading paths: one long sentence to finish, then a line of stops per ending. */
+/* Reading paths: a map of lines leaving "I", one per situation, then the stops of each line. */
 .paths {
   width: min(var(--layout-container-max), 100% - var(--layout-container-gutter));
   margin: 0 auto;
@@ -21,50 +21,172 @@
   text-wrap: pretty;
 }
 
-/* The sentence: "I" once, every ending beside it */
-.paths__sentence {
+/* The map: "I" once, a line to every situation. A stop's distance from the last is its reading time. */
+.paths__map {
+  --branch: 1.75rem;
+  --lead: 0.5rem;
+  --tail: 4.25rem;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 clamp(0.75rem, 2.5vw, 2rem);
-  margin-top: clamp(2rem, 5vw, 3.5rem);
+  margin-top: clamp(1.75rem, 4vw, 3rem);
 }
 .paths__subject {
   color: var(--accent);
-  font-size: clamp(3.25rem, 1.5rem + 8vw, 8.5rem);
-  font-weight: 650;
+  font-size: clamp(4.5rem, 2rem + 9vw, 9rem);
+  font-weight: 700;
   letter-spacing: -0.05em;
-  line-height: 0.95;
+  line-height: 1;
 }
-.paths__sentence ul {
+.paths__map ul {
   display: grid;
+  grid-auto-rows: 1fr;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--branch);
   list-style: none;
 }
-.paths__sentence li + li {
-  border-top: 1px solid var(--divider);
+.paths__map li {
+  position: relative;
+  min-height: 4.25rem;
+  transition: opacity var(--d-base);
 }
-.paths__sentence a {
+.paths__branch {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: var(--branch);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.paths__branch--wide {
+  display: none;
+}
+.paths__branch path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+.paths__map a {
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0.3rem 0;
+  align-items: flex-end;
+  padding: 0 0 calc(1.25rem + 7px) var(--lead);
   color: var(--fg);
-  font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem);
-  font-weight: 500;
+  font-size: 1.0625rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  text-wrap: balance;
   text-decoration: none;
   transition: color var(--d-fast);
 }
+.paths__rail {
+  position: absolute;
+  top: 80%;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.paths__rail::before {
+  position: absolute;
+  top: -1.25px;
+  left: 0;
+  width: calc(var(--lead) + (100% - var(--lead) - var(--tail)) * var(--end));
+  height: 2.5px;
+  background: var(--accent);
+  content: "";
+}
+.paths__rail i {
+  position: absolute;
+  top: -7px;
+  left: calc(var(--lead) + (100% - var(--lead) - var(--tail)) * var(--at));
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background var(--d-base);
+}
+.paths__rail span {
+  position: absolute;
+  top: -0.7em;
+  left: calc(var(--lead) + (100% - var(--lead) - var(--tail)) * var(--end) + 0.6rem);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+/* One line picked: its stops fill, the others step back. */
+.paths__map li:is(:hover, :focus-within) a {
+  color: var(--accent-strong);
+}
+.paths__map li:is(:hover, :focus-within) i {
+  background: var(--accent-splash);
+}
+.paths__map ul:is(:hover, :focus-within) li:not(:hover, :focus-within) {
+  opacity: 0.3;
+}
+.paths__key {
+  margin: 1.25rem 0 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 @media (min-width: 860px) {
-  .paths__sentence ul {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2.5rem;
+  .paths__map {
+    --branch: clamp(5rem, 11vw, 9.5rem);
+    --lead: clamp(20rem, 34vw, 25.5rem);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1.25rem;
   }
-  .paths__sentence li:nth-child(2) {
-    border-top: 0;
+  .paths__map li {
+    min-height: 3.6rem;
+  }
+  .paths__map a {
+    padding: 0 0 1.05rem 0.25rem;
+    font-size: 1.3125rem;
+  }
+  .paths__branch--wide {
+    display: block;
+  }
+  .paths__branch--tall {
+    display: none;
+  }
+  .paths__key {
+    grid-column: 2;
+    padding-left: calc(var(--branch) + 0.25rem);
+  }
+}
+
+/* On arrival the lines grow out of the subject, then their stops open. */
+@media (prefers-reduced-motion: no-preference) {
+  .paths__branch {
+    animation: paths-branch 900ms calc(var(--row) * 45ms) var(--ease) both;
+  }
+  .paths__rail::before {
+    transform-origin: 0 0;
+    animation: paths-track 900ms calc(var(--row) * 45ms + 260ms) var(--ease) both;
+  }
+  .paths__rail i {
+    animation: paths-stop 420ms calc(var(--row) * 45ms + 420ms + var(--at) * 500ms) var(--ease) both;
+  }
+}
+/* The curve reaches rows above and below its box, so only the side it grows towards is clipped. */
+@keyframes paths-branch {
+  from {
+    clip-path: inset(-900% 100% -900% 0);
+  }
+  to {
+    clip-path: inset(-900% -5% -900% -5%);
+  }
+}
+@keyframes paths-stop {
+  from {
+    scale: 0;
   }
 }
 
@@ -161,12 +283,15 @@
   content: var(--read, none);
   margin-left: 0.75em;
 }
-.paths__sentence a:hover,
 .paths__link:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
-.paths__sentence a:focus-visible,
+.paths__map a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
+}
 .paths__link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

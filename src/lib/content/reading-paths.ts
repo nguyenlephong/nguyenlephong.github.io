@@ -52,3 +52,27 @@ export function listReadingPaths(locale: ContentHubLocale): ReadingPath[] {
     }),
   }))
 }
+
+export interface MapLine {
+  id: string
+  situation: string
+  minutes: number
+  /** Where the line ends and where each stop sits on it, as shares of the longest path. */
+  end: number
+  starts: number[]
+}
+
+/** The paths as lines on one scale: a stop starts where the reading time before it ends. */
+export function mapLines(paths: readonly ReadingPath[]): MapLine[] {
+  const total = ({ stops }: ReadingPath) => stops.reduce((sum, { minutes }) => sum + minutes, 0)
+  const longest = Math.max(...paths.map(total))
+  return paths.map((path) => {
+    let read = 0
+    const starts = path.stops.map(({ minutes }) => {
+      const start = read / longest
+      read += minutes
+      return start
+    })
+    return { id: path.id, situation: path.situation, minutes: read, end: read / longest, starts }
+  })
+}
