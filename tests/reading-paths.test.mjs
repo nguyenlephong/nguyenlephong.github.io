@@ -47,3 +47,18 @@ test("a stop only fits the time there is when all of it does", async () => {
   const { fitsIn } = await import(new URL("../src/components/paths/paths-math.ts", import.meta.url));
   assert.deepEqual([0, 9, 10, 39, 40, 99].map((minutes) => fitsIn([10, 40], minutes)), [0, 0, 1, 1, 2, 2]);
 });
+
+test("the next stop is the first unread one on the path read last, and none on a finished path", async () => {
+  const { nextStop } = await import(new URL("../src/components/paths/paths-math.ts", import.meta.url));
+  const path = (id, hrefs) => ({ id, situation: id, stops: hrefs.map((href) => ({ href, title: href, minutes: 5 })) });
+  const paths = [path("a", ["/a1", "/both"]), path("b", ["/b1", "/both", "/b3"])];
+  const next = (done) => {
+    const found = nextStop(paths, done);
+    return found && [found.path.id, found.stop.href, found.part];
+  };
+  assert.equal(next([]), undefined);
+  assert.equal(next(["/elsewhere"]), undefined);
+  assert.deepEqual(next(["/b1", "/a1"]), ["b", "/both", 2]);
+  assert.deepEqual(next(["/both", "/a1"]), ["b", "/b1", 1]);
+  assert.equal(next(["/b3", "/both", "/b1", "/a1"]), undefined);
+});

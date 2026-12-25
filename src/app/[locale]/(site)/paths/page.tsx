@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
+import NextStop from '@/components/paths/NextStop'
 import TimeBudget from '@/components/paths/TimeBudget'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
@@ -184,6 +185,15 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           </section>
         ))}
       </div>
+      <NextStop
+        locale={locale}
+        paths={paths.map(({ id, situation, stops }) => ({
+          id,
+          situation,
+          stops: stops.map(({ href, title, minutes }) => ({ href, title, minutes })),
+        }))}
+        words={{ position: copy.position, subject: copy.subject }}
+      />
     </main>
   )
 }

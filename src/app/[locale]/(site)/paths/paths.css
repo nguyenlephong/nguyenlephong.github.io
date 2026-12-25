@@ -177,6 +177,7 @@
 }
 .paths__time label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.4;
@@ -302,8 +303,7 @@
     display: none;
   }
   .paths__time span {
-    min-height: 0;
-    white-space: nowrap;
+    min-height: 1.4em;
   }
   /* One line through the whole map, from the handle down. */
   .paths__map[data-have] .paths__rail::after {
