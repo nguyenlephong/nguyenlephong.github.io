@@ -204,9 +204,9 @@
     {
       "slug": "choice-or-fate",
       "title": "Gặp chuyện mình không chọn, phần nào mình kiểm soát được?",
-      "summary": "Người ta đoán cái nút vô dụng chạy 27% số lần. Bị reorg thì chia chuyện ra ba cột kiểm soát, tác động, chấp nhận, rồi soát lại cảm giác của chính mình.",
-      "readingMinutes": 8,
-      "cardSummary": "Cái nút vô dụng được đoán chạy 27% số lần. Bị reorg, chia chuyện ra ba cột đã.",
+      "summary": "Gặp chuyện mình không chọn, quyết định là của người khác, phần của bạn bắt đầu ngay sau đó. Chia ba cột, làm phần mình, và xin một việc khi còn biết rất ít.",
+      "readingMinutes": 10,
+      "cardSummary": "Chuyện mình không chọn: chia ba cột, rồi bắt tay vào phần của mình.",
       "tags": [
         "Suy ngẫm",
         "Triết lý sống",
@@ -216,7 +216,7 @@
         "Ra quyết định"
       ],
       "date": "2026-07-23",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "code-run-on-people",
@@ -1258,8 +1258,8 @@
     {
       "slug": "the-old-man-who-lost-his-horse",
       "title": "Tái ông mất ngựa nghĩa là gì, và vì sao đừng vội kết luận sau một cú vấp",
-      "summary": "Nguyên văn chuyện tái ông mất ngựa trong Hoài Nam Tử, điều tâm lý học đo được về nỗi buồn sau cú vấp, và cách ghi lại kết luận hôm nay rồi hẹn ngày đọc lại.",
-      "readingMinutes": 9,
+      "summary": "Tái ông mất ngựa không hứa trong rủi có may. Nguyên văn trong Hoài Nam Tử, lúc nào thì chấm điểm một cú vấp được, và cách ghi lại rồi hẹn ngày đọc lại.",
+      "readingMinutes": 10,
       "cardSummary": "Tái ông mất ngựa trong nguyên văn, và vì sao kết luận tuần đầu thường quá khắt khe.",
       "tags": [
         "Suy ngẫm",
@@ -1270,7 +1270,7 @@
         "Đạo giáo"
       ],
       "date": "2026-07-22",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "the-physics-laws-of-life",
