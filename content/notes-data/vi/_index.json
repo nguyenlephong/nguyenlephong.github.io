@@ -519,16 +519,16 @@
     {
       "slug": "indecisiveness",
       "title": "Do dự: khi bảng ưu nhược điểm làm mình đứng yên",
-      "summary": "Khi bảng ưu nhược điểm chỉ làm mình xoay vòng: nghiên cứu về người luôn tìm cái tốt nhất thật ra nói gì, cửa một chiều, cửa hai chiều và luật mười phút.",
-      "readingMinutes": 5,
-      "cardSummary": "Có lúc chính bảng ưu nhược điểm giữ mình đứng yên. Hỏi trước: cửa này quay lại được không?",
+      "summary": "Đủ thông tin rồi mà hai lựa chọn vẫn ngang nhau thì chọn sao? Hỏi cái kia có hơn đủ để bõ công cân tiếp không. Không đủ thì cứ chọn một cái rồi đi tiếp.",
+      "readingMinutes": 7,
+      "cardSummary": "Có lúc chính bảng ưu nhược điểm giữ mình đứng yên. Hỏi thử: cái kia có hơn đủ để bõ công cân tiếp không?",
       "tags": [
         "Ra quyết định",
         "Nghĩ quá nhiều",
         "Hành động"
       ],
       "date": "2026-08-28",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "inductive-and-deductive-thinking",
@@ -1180,8 +1180,8 @@
     {
       "slug": "the-cost-of-delayed-action",
       "title": "Cái giá của trì hoãn: vì sao việc để lâu trong todo càng khó bắt đầu",
-      "summary": "Vì sao một dòng todo để lâu đọc lên như bài tập của người khác: nghiên cứu về mình của tương lai, chỗ ý này chưa đúng, và hành động tượng trưng để bắt đầu.",
-      "readingMinutes": 6,
+      "summary": "Vì sao dòng todo để lâu càng khó bắt đầu: động lực và bối cảnh cùng hao dần. Làm một bước nhỏ ngay lúc vừa ghi, còn dòng đã cũ thì làm tiếp hoặc xoá đi.",
+      "readingMinutes": 8,
       "cardSummary": "Trì hoãn không giữ việc tươi nguyên, nó để điện tích rò ra từng chút.",
       "tags": [
         "Trì hoãn",
@@ -1189,7 +1189,7 @@
         "Hành động"
       ],
       "date": "2026-08-18",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "the-foundation-comes-first",

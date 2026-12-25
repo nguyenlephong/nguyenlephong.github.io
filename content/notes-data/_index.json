@@ -2552,11 +2552,11 @@
     {
       "slug": "indecisiveness",
       "title": "Indecisiveness: When Weighing Pros and Cons Keeps You Stuck",
-      "summary": "When a pros-and-cons list keeps you circling: what maximizer research really found, Bezos's one-way and two-way doors, and a ten-minute rule for small choices.",
-      "cardSummary": "Sometimes the pros-and-cons list is what keeps you stuck. Check the door first.",
+      "summary": "You have the facts and two options still tie. Ask whether the other one would be better by enough to pay for more weighing. If not, pick one and move on.",
+      "cardSummary": "Sometimes the pros-and-cons list is what keeps you stuck. Ask if the other option is better by enough.",
       "date": "2026-08-28",
-      "updated": "2026-12-22",
-      "readingMinutes": 4,
+      "updated": "2026-12-25",
+      "readingMinutes": 6,
       "tags": [
         "Decision Making",
         "Overthinking",
@@ -2860,11 +2860,11 @@
     {
       "slug": "the-cost-of-delayed-action",
       "title": "The Cost of Delayed Action: Why Old Todos Get Harder to Start",
-      "summary": "Why a todo left for weeks reads like someone else's homework: what research on future selves shows, where the idea breaks, and the token action that gets it moving.",
+      "summary": "Old todos get harder to start because motivation and context both drain away. Take one small step while the idea is fresh, and act on old lines or delete them.",
       "cardSummary": "Delay doesn't keep a task fresh. It lets the charge leak out, bit by bit.",
       "date": "2026-08-18",
-      "updated": "2026-12-22",
-      "readingMinutes": 5,
+      "updated": "2026-12-25",
+      "readingMinutes": 7,
       "tags": [
         "Procrastination",
         "Productivity",
