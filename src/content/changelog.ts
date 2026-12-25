@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-25',
     title: 'Mở bài nhanh hơn, tìm kiếm hiểu tiếng Việt và xem ảnh dễ hơn trên điện thoại',
-    pulls: [145, 146],
+    pulls: [145, 148],
     changes: {
       feature: [
         'Link trong bài, trong danh sách và ở trang chủ mở ngay, không còn tải lại cả trang.',
@@ -36,6 +36,10 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Tìm "senior là gì" hay "what is a pull request" ra đúng bài. "burn out", "unit test", "nhảy việc" không còn ra trắng.',
       ],
       content: [
+        'Bài mới "Ứng viên run, né mắt: đừng chấm điểm, hỏi tiếp đi", kèm phiếu chấm phỏng vấn chép về dùng được.',
+        'Bài mới "Có index rồi sao query vẫn chậm? Đếm block là ra", có số đo thật trên PostgreSQL.',
+        'Bài mới "Streak Duolingo 1.054 ngày, năm 2024 học 2,5 phút mỗi ngày".',
+        'Bài mới "Vì sao mình gỡ dòng "4.000 commit" khỏi CV".',
         'Trả lời thẳng những câu người đọc hay tìm trên Google: event-driven là gì, khác event streaming ở đâu, vì sao event dồn trong queue, pull request là gì, senior engineer là gì, mid-level mất bao nhiêu năm.',
         'Code mẫu bài saga không còn huỷ đơn đã trả tiền khi gửi email lỗi.',
         'CV tiếng Pháp, Nhật, Hàn, Trung khớp số liệu với bản tiếng Anh và tiếng Việt.',
