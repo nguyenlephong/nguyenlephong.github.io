@@ -173,7 +173,7 @@ export async function verifyVisitorActions(browser, origin) {
 
     async "a guess in the quiz is scored and remembered"() {
       await inPage("/en/guess", {}, async (page) => {
-        await page.locator(".guess__stage .play__ask input").press("Enter");
+        await page.locator(".guess__stage .play__range input").press("Enter");
         const scored = page.locator(".guess__line button[data-side]");
         await scored.first().waitFor();
         const side = await scored.first().getAttribute("data-side");

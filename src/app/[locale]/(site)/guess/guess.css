@@ -202,13 +202,13 @@
   line-height: 0.95;
 }
 /* The ruler stays where it is when the answer comes: same line, same ticks, whether dragged or read. */
-.guess__stage .play__ask input,
+.guess__stage .play__ask .play__range input,
 .guess__stage .play__track {
   --ruler:
     linear-gradient(90deg, var(--fg-subtle) 0 1.5px, transparent 0 calc(50% - 0.75px), var(--fg-subtle) 0 calc(50% + 0.75px), transparent 0 calc(100% - 1.5px), var(--fg-subtle) 0),
     repeating-linear-gradient(90deg, var(--border-strong) 0 1.5px, transparent 0 5%);
 }
-.guess__stage .play__ask input {
+.guess__stage .play__ask .play__range input {
   height: 72px;
   margin-top: 0.75rem;
   background: var(--ruler);
@@ -251,6 +251,32 @@
 }
 .guess__skip {
   margin-top: 0.75rem;
+}
+.play .guess__rival {
+  margin: 0.5rem 0 0;
+}
+.guess__rival {
+  max-width: 44em;
+  margin: 0 0 1rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+  line-height: 1.45;
+}
+/* The other player: a square, so it is not told from the reader's dot by colour alone. */
+.guess__stage .play__track b[data-rival] {
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-radius: 2px;
+  background: var(--bg);
+  rotate: 45deg;
+}
+.guess__stage .play__legend [data-rival] {
+  color: var(--accent-strong);
+}
+.guess__trace polyline[data-rival] {
+  stroke: var(--accent);
+  stroke-dasharray: 5 5;
 }
 /* How sure: three ways to say it on one line, the picked one filled. */
 .guess__sure {

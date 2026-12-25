@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { calibrate, heightOf, missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
+import { calibrate, heightOf, packGuesses, unpackGuesses, missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
 
 const quiz = JSON.parse(readFileSync("src/content/guess-quiz.json", "utf8"));
 const words = JSON.parse(readFileSync("src/components/play/play-text.json", "utf8"));
@@ -60,4 +60,11 @@ test("sureness is scored per level, and one question is no verdict", () => {
   assert.equal(calibrate([bet(2, false)]).verdict, undefined);
   assert.equal(calibrate([bet(2, false), bet(2, false), bet(2, true), bet(0, true), bet(0, true)]).verdict, "sureOver");
   assert.equal(calibrate([bet(2, true), bet(2, true), bet(0, true), bet(0, false)]).verdict, "sureUnder");
+});
+
+test("guesses survive the trip through a link, and a broken link is no rival", () => {
+  const shares = [0, 0.5, 1, 0.123];
+  const back = unpackGuesses(`#vs=${packGuesses(shares)}`, 4);
+  back.forEach((share, index) => assert.ok(Math.abs(share - shares[index]) < 0.001));
+  for (const hash of ["", "#vs=", "#vs=00", "#vs=00zz00zz00", "#vs=<b>00000", "#guess"]) assert.equal(unpackGuesses(hash, 4), undefined);
 });

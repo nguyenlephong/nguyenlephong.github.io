@@ -9,7 +9,7 @@ import { answerOf, FIGURES } from './figures'
 import { pulseAt, showHills } from './field/field-link'
 import type { Hill } from './field/field-state'
 import GuessField from './field/GuessField'
-import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, saveSureness, sideOf, withGuess, type Guesses, type Sure } from './guesses'
+import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, packGuesses, saveSureness, sideOf, unpackGuesses, withGuess, type Guesses, type Sure } from './guesses'
 import BlindCrowd from './BlindCrowd'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
@@ -37,6 +37,8 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const [guesses, setGuesses] = useState<Guesses>({})
   /** How sure the reader was, by question; the open question's choice is here before it is saved. */
   const [sureness, setSureness] = useState<Guesses>({})
+  /** Someone else's guesses, brought by the link: places on the sliders, in question order. */
+  const [rival, setRival] = useState<number[]>()
   /** Where the slider of the open question stands. */
   const aimed = useRef<number>(undefined)
   /** Index of the question shown; the result comes after the last one. */
@@ -52,6 +54,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       const open = questions.findIndex(({ id }) => !(id in saved))
       setGuesses(saved)
       setSureness(loadSureness(locale))
+      setRival(unpackGuesses(window.location.hash, questions.length))
       setAt(open < 0 ? questions.length : open)
     })
     return () => window.cancelAnimationFrame(frame)
@@ -107,6 +110,18 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     })
   }
 
+  /** What the other player set the slider to, and how that went against the reader. */
+  const theirs = rival?.map((share, index) => {
+    const { guess: scale } = FIGURES[questions[index]!.id](locale)
+    const value = scale.min + Math.round((share * (scale.max - scale.min)) / scale.step) * scale.step
+    const miss = missOf(value, answerOf(questions[index]!.id, locale), scale)
+    const mine = shots[index]?.miss
+    // Under half a percent of the slider is a draw: the link rounds that much away.
+    const gap = mine === undefined ? 0 : Math.abs(miss) - Math.abs(mine)
+    return { value, miss, says: fill(copy.rivalGuess, { n: scale.show(value) }), won: gap > 0.005, lost: gap < -0.005 }
+  })
+  const theirNear = theirs?.filter(({ miss }) => sideOf(miss) === 'near').length ?? 0
+
   const question = questions[at]
   const shot = shots[at]
   const answered = Boolean(shot)
@@ -158,6 +173,9 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       <GuessField />
       {children}
       <div className="guess__stage" ref={stage} tabIndex={-1}>
+        {theirs && question && done === (answered ? 1 : 0) && (
+          <p className="guess__rival">{fill(copy.rivalIntro, { near: String(theirNear), count: String(count) })}</p>
+        )}
         {question ? (
           <>
             <PlayFigure
@@ -169,6 +187,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 given: guesses[question.id],
                 onAim: (share) => aim(share),
                 sure,
+                rival: theirs?.[at],
                 bet: (
                   <fieldset className="guess__sure">
                     <legend>{copy.sureAsk}</legend>
@@ -226,6 +245,14 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
             </p>
             <div>
               <p className="guess__topics">{said(copy.topics)}</p>
+              {theirs && (
+                <p className="guess__rival">
+                  {fill(copy.rivalWon, {
+                    won: String(theirs.filter(({ won }) => won).length),
+                    lost: String(theirs.filter(({ lost }) => lost).length),
+                  })}
+                </p>
+              )}
               <p className="play__rest">{score.near === count ? copy.all : said(copy.rest)}</p>
               {score.near < count && (
                 <p className="play__rest">
@@ -266,8 +293,10 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               <SendButton
                 what="quiz"
                 main
-                message={() => `${said(copy.sendText)} ${window.location.origin}${window.location.pathname}`}
-                words={{ ...text[locale].common, send: copy.send }}
+                message={() =>
+                  `${said(copy.rivalText)} ${window.location.origin}${window.location.pathname}#vs=${packGuesses(shots.map((each) => each?.from ?? 0))}`
+                }
+                words={{ ...text[locale].common, send: copy.rivalSend }}
               />
               <button
                 type="button"
@@ -292,6 +321,9 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
           <span className="guess__side">{copy.low}</span>
           {!question && (
             <svg className="guess__trace" viewBox={`0 0 ${count} 2`} preserveAspectRatio="none" aria-hidden="true">
+              {theirs && (
+                <polyline data-rival points={theirs.map(({ miss }, index) => `${index + 0.5},${1 - heightOf(miss)}`).join(' ')} />
+              )}
               <polyline points={shots.map((shot, index) => `${index + 0.5},${1 - heightOf(shot?.miss ?? 0)}`).join(' ')} />
             </svg>
           )}

@@ -35,6 +35,19 @@ export function parseGuesses(raw: string | null): Guesses {
 export const withGuess = (guesses: Guesses, id: string, guess: number): Guesses =>
   id in guesses ? guesses : { ...guesses, [id]: guess }
 
+/** A set of guesses in a link: two base-36 digits each for the place on its slider, in question order. */
+const STEPS = 36 * 36 - 1
+
+export const packGuesses = (shares: readonly number[]): string =>
+  shares.map((share) => Math.round(Math.max(0, Math.min(1, share)) * STEPS).toString(36).padStart(2, '0')).join('')
+
+/** The shares back from a link's hash, or nothing if it is not a full set. */
+export function unpackGuesses(hash: string, count: number): number[] | undefined {
+  const packed = /^#vs=([0-9a-z]+)$/.exec(hash)?.[1]
+  if (packed?.length !== count * 2) return undefined
+  return Array.from({ length: count }, (_, index) => parseInt(packed.slice(index * 2, index * 2 + 2), 36) / STEPS)
+}
+
 export type Sure = 0 | 1 | 2
 
 /** How often each level of sureness came close, the surest first; levels never used are left out. */

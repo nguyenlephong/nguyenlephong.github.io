@@ -93,6 +93,8 @@ interface PlayFigureProps {
     /** Shown between the slider and the button. */
     bet: ReactNode
     sure: number | undefined
+    /** Another player's guess at this question, shown with the answer. */
+    rival: { value: number; says: string } | undefined
   }
 }
 
@@ -170,12 +172,14 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             >
               <i style={{ left: `${Math.min(at(guess), at(answer))}%`, width: `${Math.abs(at(answer) - at(guess))}%` }} />
               <b style={{ left: `${at(guess)}%` }} />
+              {quiz?.rival && <b style={{ left: `${at(quiz.rival.value)}%` }} data-rival />}
               <b style={{ left: `${at(answer)}%` }} data-answer />
             </div>
             <p className="play__legend" data-over={guess > answer || undefined}>
               <span>
                 {words.guess}: {show(guess)}
               </span>
+              {quiz?.rival && <span data-rival>{quiz.rival.says}</span>}
               <span data-answer>
                 {words.answer}: {show(rounded)}
               </span>
