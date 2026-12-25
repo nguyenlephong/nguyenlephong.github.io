@@ -13,6 +13,7 @@ import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, p
 import BlindCrowd from './BlindCrowd'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
+import SaveCard from './SaveCard'
 import SendButton from './SendButton'
 
 interface GuessQuizProps {
@@ -297,6 +298,21 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                   `${said(copy.rivalText)} ${window.location.origin}${window.location.pathname}#vs=${packGuesses(shots.map((each) => each?.from ?? 0))}`
                 }
                 words={{ ...text[locale].common, send: copy.rivalSend }}
+              />
+              <SaveCard
+                words={{ save: copy.cardSave, busy: copy.cardBusy, failed: copy.cardFailed }}
+                card={() => ({
+                  shots: shots.map((each) => ({ height: heightOf(each?.miss ?? 0), near: each?.side === 'near' })),
+                  words: {
+                    title: copy.title,
+                    score: String(score.near),
+                    outOf: said(copy.score),
+                    lead: said(copy.topics),
+                    site: `${window.location.host}/${locale}/guess`,
+                    high: copy.high,
+                    low: copy.low,
+                  },
+                })}
               />
               <button
                 type="button"

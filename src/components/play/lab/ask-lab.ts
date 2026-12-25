@@ -1,23 +1,28 @@
 import type { BlindResult } from './blind'
+import type { CardTask } from './card'
 
-export type LabTask = { type: 'blind'; answers: number[]; mine: number }
+export type LabTask = { type: 'blind'; answers: number[]; mine: number } | CardTask
 interface LabAnswers {
   blind: BlindResult
+  card: Blob
 }
+type Reply<Answer> = { answer: Answer; failed?: never } | { failed: true }
 
 /** Runs one task in a worker of its own, which ends with the answer or with `signal`. */
-export function askLab<Task extends LabTask>(task: Task, signal: AbortSignal): Promise<LabAnswers[Task['type']]> {
+export function askLab<Task extends LabTask>(task: Task, signal?: AbortSignal): Promise<LabAnswers[Task['type']]> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./lab.worker', import.meta.url), { name: 'guess-lab' })
-    worker.addEventListener('message', ({ data }: MessageEvent<LabAnswers[Task['type']]>) => {
-      worker.terminate()
-      resolve(data)
-    })
-    worker.addEventListener('error', () => {
+    const fail = () => {
       worker.terminate()
       reject(new Error(`The ${task.type} task failed in its worker`))
+    }
+    worker.addEventListener('message', ({ data }: MessageEvent<Reply<LabAnswers[Task['type']]>>) => {
+      if (data.failed) return fail()
+      worker.terminate()
+      resolve(data.answer)
     })
-    signal.addEventListener('abort', () => worker.terminate())
+    worker.addEventListener('error', fail)
+    signal?.addEventListener('abort', () => worker.terminate())
     worker.postMessage(task)
   })
 }

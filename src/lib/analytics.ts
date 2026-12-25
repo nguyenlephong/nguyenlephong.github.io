@@ -172,6 +172,8 @@ export type AnalyticsEvent =
   | 'guess_view'
   | 'guess_finish'
   | 'question_send'
+  // Result picture of the quiz: result shared | saved | cancelled | failed
+  | 'guess_card'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'
