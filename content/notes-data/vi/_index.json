@@ -2005,11 +2005,11 @@
     {
       "slug": "tranh-bay-lua-dao-dau-tu",
       "title": "Nhận biết lừa đảo đầu tư trước khi chuyển tiền, và việc cần làm nếu đã lỡ",
-      "summary": "Lỡ chuyển tiền thì làm ngay bốn việc ở đầu bài. Chưa chuyển thì dành năm phút cho sáu câu hỏi: tiền lời từ đâu, ai cấp phép, hôm nay rút hết được không.",
+      "summary": "Lỡ chuyển tiền thì làm ngay bốn việc ở đầu bài. Chưa chuyển thì nhìn lối ra trước: rút hết được không, ai cấp phép, tiền vào tài khoản của ai. Sáu câu, năm phút.",
       "cardSummary": "Một vụ mất 9,4 tỷ kể từng bước, sáu câu hỏi trước khi chuyển và việc cần làm nếu đã lỡ.",
       "date": "2026-06-28",
-      "updated": "2026-12-22",
-      "readingMinutes": 17,
+      "updated": "2026-12-25",
+      "readingMinutes": 20,
       "tags": [
         "Tài chính cá nhân",
         "Lừa đảo",
