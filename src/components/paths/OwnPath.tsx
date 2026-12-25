@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
-import { askArticles, dismissArticles, type FoundArticle } from './ask-articles'
-import { addStops, loadOwnPath, MAX_STOPS, moveStop, ownHash, readOwnHash, saveOwnPath } from './own-path'
+import { askArticles, dismissArticles } from './ask-articles'
+import { joinStops, loadOwnPath, MAX_STOPS, moveStop, ownHash, readOwnHash, saveOwnPath, type OwnStop } from './own-path'
 import PathActions, { type PathActionWords } from './PathActions'
 import { fillWords } from './paths-math'
 
@@ -39,42 +39,35 @@ const PAUSE_MS = 180
 /** The last line of the map: articles the reader picks and puts in order, or a path a friend has sent. */
 export default function OwnPath({ config, words, actions }: Readonly<OwnPathProps>) {
   const box = useRef<HTMLDivElement>(null)
-  const [mine, setMine] = useState<string[]>([])
+  const [mine, setMine] = useState<OwnStop[]>([])
   /** From a link. It is shown in place of the reader's own path and never saved over it. */
-  const [given, setGiven] = useState<string[]>([])
+  const [given, setGiven] = useState<OwnStop[]>([])
   const [gone, setGone] = useState(false)
-  const [known, setKnown] = useState<ReadonlyMap<string, FoundArticle>>(new Map())
-  /** The last load failed: these stops are still to be named. */
+  /** The articles of a link could not be loaded yet. */
   const missed = useRef(false)
   const [round, setRound] = useState(0)
   const [query, setQuery] = useState('')
-  const [found, setFound] = useState<FoundArticle[] | 'failed'>()
-  const slugs = given.length > 0 ? given : mine
-  const stops = slugs.flatMap((slug) => known.get(slug) ?? [])
-
-  const learn = (articles: readonly FoundArticle[]) =>
-    setKnown((before) => new Map([...before, ...articles.map((article) => [article.slug, article] as const)]))
+  const [found, setFound] = useState<OwnStop[] | 'failed'>()
+  const stops = given.length > 0 ? given : mine
 
   useEffect(() => dismissArticles, [])
 
   useEffect(() => {
     const enter = async () => {
-      const linked = readOwnHash(window.location.hash)
-      const saved = loadOwnPath(config.locale)
-      setMine(saved)
-      if (linked.length > 0 && !missed.current) box.current?.closest('section')?.scrollIntoView({ block: 'start' })
-      if (saved.length + linked.length === 0) return
-      const articles = await askArticles(config, { slugs: [...saved, ...linked] })
+      const slugs = readOwnHash(window.location.hash)
+      if (slugs.length === 0) return
+      if (!missed.current) box.current?.closest('section')?.scrollIntoView({ block: 'start' })
+      const articles = await askArticles(config, { slugs })
       missed.current = !articles
       if (!articles) return setFound('failed')
-      learn(articles)
-      // An article that is gone would hold an invisible place in the order.
-      const exists = new Set(articles.map(({ slug }) => slug))
-      setMine((slugs) => slugs.filter((slug) => exists.has(slug) || !saved.includes(slug)))
-      setGone(linked.length > 0 && !linked.some((slug) => exists.has(slug)))
-      setGiven(linked.filter((slug) => exists.has(slug)))
+      const sent = slugs.flatMap((slug) => articles.find((article) => article.slug === slug) ?? [])
+      setGone(sent.length === 0)
+      setGiven(sent)
     }
-    const frame = window.requestAnimationFrame(() => void enter())
+    const frame = window.requestAnimationFrame(() => {
+      setMine(loadOwnPath(config.locale))
+      void enter()
+    })
     const linked = () => {
       if (window.location.hash.startsWith('#own=')) void enter()
       if (window.location.hash !== '#own') return
@@ -103,13 +96,14 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
     }
   }, [config, query])
 
-  const change = (next: string[], action: 'add' | 'move' | 'remove' | 'keep') => {
+  const change = (next: OwnStop[], action: 'add' | 'move' | 'remove' | 'keep') => {
     setMine(next)
     saveOwnPath(config.locale, next)
     track('paths_own', { action, stops: next.length })
   }
-  const merged = addStops(mine, given)
-  const without = (slug: string) => mine.filter((other) => other !== slug)
+  const merged = joinStops(mine, given)
+  const has = (slug: string) => mine.some((stop) => stop.slug === slug)
+  const without = (slug: string) => mine.filter((stop) => stop.slug !== slug)
   const total = fillWords(words.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
   const matches = Array.isArray(found) ? found : []
   const status =
@@ -127,7 +121,7 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
       {given.length > 0 ? (
         <p className="paths__given">
           {words.given}{' '}
-          {given.every((slug) => merged.includes(slug)) ? (
+          {merged.length <= MAX_STOPS ? (
             <button
               type="button"
               onClick={() => {
@@ -155,11 +149,10 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
                 <button
                   type="button"
                   aria-label={fillWords(words.add, { title: article.title })}
-                  aria-pressed={mine.includes(article.slug)}
+                  aria-pressed={has(article.slug)}
                   onClick={() => {
-                    learn([article])
-                    if (mine.includes(article.slug)) change(without(article.slug), 'remove')
-                    else if (mine.length < MAX_STOPS) change([...mine, article.slug], 'add')
+                    if (has(article.slug)) change(without(article.slug), 'remove')
+                    else if (mine.length < MAX_STOPS) change([...mine, article], 'add')
                   }}
                 >
                   <span>{article.title}</span>
@@ -179,7 +172,7 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
           <p className="paths__total">{total}</p>
           <PathActions
             id="own"
-            hash={ownHash(slugs)}
+            hash={ownHash(stops)}
             sentence={`${words.name}: ${total}.`}
             readings={stops.map(({ title, href, minutes }) => ({ title, url: `/${config.locale}${href}`, note: '', minutes }))}
             words={actions}

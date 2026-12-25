@@ -1,40 +1,60 @@
-// A path the reader puts together: article slugs in order, in this browser or in a link. Pure functions first.
+// A path the reader puts together: articles in order, in this browser or in a link. Pure functions first.
+
+export interface OwnStop {
+  slug: string
+  /** Without the language: `/notes/<slug>`. */
+  href: string
+  title: string
+  minutes: number
+}
 
 // By language: some articles exist in one only.
 const keyFor = (locale: string) => `own-path:v1:${locale}`
 export const MAX_STOPS = 12
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-
-const clean = (slugs: readonly unknown[]): string[] =>
-  [...new Set(slugs.filter((slug): slug is string => typeof slug === 'string' && SLUG.test(slug)))].slice(0, MAX_STOPS)
+const HREF = /^\/(?:blog\/[a-z0-9-]+|notes)\/([a-z0-9-]+)$/
 
 /** Slugs from a link such as `#own=first-article.second-article`. */
 export const readOwnHash = (hash: string): string[] =>
-  hash.startsWith('#own=') ? clean(hash.slice('#own='.length).split('.')) : []
+  hash.startsWith('#own=')
+    ? [...new Set(hash.slice('#own='.length).split('.'))].filter((slug) => SLUG.test(slug)).slice(0, MAX_STOPS)
+    : []
 
-export const ownHash = (slugs: readonly string[]): string => `own=${slugs.join('.')}`
+export const ownHash = (stops: readonly OwnStop[]): string => `own=${stops.map(({ slug }) => slug).join('.')}`
 
-/** The list with one stop moved a place up (-1) or down (1). */
-export function moveStop(slugs: readonly string[], slug: string, by: -1 | 1): string[] {
-  const from = slugs.indexOf(slug)
+/** The path with one stop moved a place up (-1) or down (1). */
+export function moveStop(stops: readonly OwnStop[], slug: string, by: -1 | 1): OwnStop[] {
+  const from = stops.findIndex((stop) => stop.slug === slug)
   const to = from + by
-  if (from < 0 || to < 0 || to >= slugs.length) return [...slugs]
-  return slugs.map((other, index) => (index === from ? slugs[to]! : index === to ? slug : other))
+  if (from < 0 || to < 0 || to >= stops.length) return [...stops]
+  return stops.map((stop, index) => (index === from ? stops[to]! : index === to ? stops[from]! : stop))
 }
 
-/** Adds without repeating; a full path stays as it is. */
-export const addStops = (slugs: readonly string[], more: readonly string[]): string[] => clean([...slugs, ...more])
+/** Both paths in one, each article once. */
+export const joinStops = (stops: readonly OwnStop[], more: readonly OwnStop[]): OwnStop[] => [
+  ...stops,
+  ...more.filter(({ slug }) => !stops.some((stop) => stop.slug === slug)),
+]
 
-export function parseOwnPath(raw: string | null): string[] {
+/** What is in storage may be anything: only addresses of articles on this site come out, each once. */
+export function parseOwnPath(raw: string | null): OwnStop[] {
   try {
     const saved: unknown = JSON.parse(raw ?? '[]')
-    return Array.isArray(saved) ? clean(saved) : []
+    if (!Array.isArray(saved)) return []
+    const stops = new Map<string, OwnStop>()
+    for (const stop of saved as (Partial<OwnStop> | null)[]) {
+      const { href, title, minutes } = stop ?? {}
+      if (typeof href !== 'string' || typeof title !== 'string' || typeof minutes !== 'number') continue
+      const slug = HREF.exec(href)?.[1]
+      if (slug) stops.set(slug, { slug, href, title, minutes })
+    }
+    return [...stops.values()].slice(0, MAX_STOPS)
   } catch {
     return []
   }
 }
 
-export function loadOwnPath(locale: string): string[] {
+export function loadOwnPath(locale: string): OwnStop[] {
   try {
     return parseOwnPath(window.localStorage.getItem(keyFor(locale)))
   } catch {
@@ -42,9 +62,9 @@ export function loadOwnPath(locale: string): string[] {
   }
 }
 
-export function saveOwnPath(locale: string, slugs: readonly string[]): void {
+export function saveOwnPath(locale: string, stops: readonly OwnStop[]): void {
   try {
-    window.localStorage.setItem(keyFor(locale), JSON.stringify(slugs))
+    window.localStorage.setItem(keyFor(locale), JSON.stringify(stops))
   } catch {
     // quota or blocked storage: it still shows on this page
   }

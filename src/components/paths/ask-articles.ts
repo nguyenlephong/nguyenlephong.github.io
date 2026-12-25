@@ -1,25 +1,19 @@
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
-
-export interface FoundArticle {
-  slug: string
-  href: string
-  title: string
-  minutes: number
-}
+import type { OwnStop } from './own-path'
 
 type Question = { query: string } | { slugs: readonly string[] }
 export type ArticleRequest = Question & { id: number; config: GlobalSearchConfig }
 export interface ArticleAnswer {
   id: number
   /** Missing when the articles could not be loaded. */
-  articles: FoundArticle[] | undefined
+  articles: OwnStop[] | undefined
 }
 
 let worker: Worker | undefined
 let asked = 0
 
 /** One worker for the page: it keeps the articles it has loaded. It starts with the first question. */
-export function askArticles(config: GlobalSearchConfig, question: Question): Promise<FoundArticle[] | undefined> {
+export function askArticles(config: GlobalSearchConfig, question: Question): Promise<OwnStop[] | undefined> {
   return new Promise((resolve) => {
     try {
       worker ??= new Worker(new URL('./articles.worker', import.meta.url), { name: 'paths-articles' })
@@ -29,7 +23,7 @@ export function askArticles(config: GlobalSearchConfig, question: Question): Pro
     const events = new AbortController()
     const { signal } = events
     const id = ++asked
-    const done = (articles: FoundArticle[] | undefined) => {
+    const done = (articles: OwnStop[] | undefined) => {
       events.abort()
       resolve(articles)
     }
