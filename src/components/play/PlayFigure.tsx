@@ -53,6 +53,31 @@ function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<R
   )
 }
 
+/** Same length as the dot's trip in guess.css, so the number and the dot arrive together. */
+const ROLL_MS = 1100
+
+/** The answer on the quiz page, counted up or down from the guess the reader has just made. */
+function Roll({ from, to, show }: Readonly<{ from: number; to: number; show: (value: number) => string }>) {
+  const [value, setValue] = useState(from)
+
+  useEffect(() => {
+    if (from === to) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const digits = Number.isInteger(to) ? 1 : 10
+    let begun: number | undefined
+    let frame = window.requestAnimationFrame(function tick(now) {
+      begun ??= now
+      const part = still ? 1 : Math.min(1, (now - begun) / ROLL_MS)
+      const eased = part === 1 ? 1 : 1 - 2 ** (-10 * part)
+      setValue(Math.round((from + (to - from) * eased) * digits) / digits)
+      if (part < 1) frame = window.requestAnimationFrame(tick)
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [from, to])
+
+  return <Amount shown={show(value)} />
+}
+
 interface PlayFigureProps {
   id: PlayId
   locale: PlayLocale
@@ -69,6 +94,8 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
   const [values, setValues] = useState(figure.start)
   const [open, setOpen] = useState(quiz?.given !== undefined)
   const [width, setWidth] = useState(0)
+  /** The answer has just been asked for, not brought back from an earlier visit. */
+  const [fresh, setFresh] = useState(false)
   const answerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<HTMLDivElement>(null)
   const played = useRef(false)
@@ -86,6 +113,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
   const { min, max, step, show } = figure.guess
   const at = (value: number) => ((value - min) / (max - min)) * 100
   const answer = figure.run(figure.start).answer
+  const rounded = Math.round(answer * 10) / 10
   const side = sideOf(missOf(guess, answer, figure.guess))
   const gap = side === 'near' ? 'close' : side
 
@@ -101,7 +129,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
   const changed = Object.entries(figure.start).some(([key, value]) => values[key] !== value)
 
   return (
-    <section className="play" id={quiz ? undefined : 'guess'} aria-labelledby={`${base}-q`}>
+    <section className="play" id={quiz ? undefined : 'guess'} data-fresh={fresh || undefined} aria-labelledby={`${base}-q`}>
       <p className="play__question" id={`${base}-q`}>
         {figure.question}
       </p>
@@ -112,10 +140,15 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             <p className="play__verdict">{words[gap]}</p>
             {quiz && (
               <p className="play__big" aria-hidden="true">
-                <Amount shown={show(Math.round(answer * 10) / 10)} />
+                <Roll from={fresh ? guess : rounded} to={rounded} show={show} />
               </p>
             )}
-            <div className="play__track" aria-hidden="true">
+            <div
+              className="play__track"
+              aria-hidden="true"
+              data-near={side === 'near' || undefined}
+              style={{ '--from': `${at(guess)}%` } as React.CSSProperties}
+            >
               <i style={{ left: `${Math.min(at(guess), at(answer))}%`, width: `${Math.abs(at(answer) - at(guess))}%` }} />
               <b style={{ left: `${at(guess)}%` }} />
               <b style={{ left: `${at(answer)}%` }} data-answer />
@@ -125,7 +158,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
                 {words.guess}: {show(guess)}
               </span>
               <span data-answer>
-                {words.answer}: {show(Math.round(answer * 10) / 10)}
+                {words.answer}: {show(rounded)}
               </span>
             </p>
           </div>
@@ -220,6 +253,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             className="play__show"
             onClick={() => {
               setOpen(true)
+              setFresh(true)
               saveGuess(locale, id, guess)
               quiz?.onGuess(guess)
               track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article' })

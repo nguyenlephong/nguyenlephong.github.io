@@ -183,6 +183,12 @@
   background-repeat: no-repeat;
   content: "";
 }
+.guess__stage .play__verdict {
+  color: var(--fg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
 .play__ends,
 .guess__stage .play__legend {
   display: flex;
@@ -357,6 +363,54 @@
   }
   .guess__sources ol {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The reveal: the answer leaves the guess and travels to its place while the number counts along,
+   then the words come in and the dot drops off the line. */
+@media (prefers-reduced-motion: no-preference) {
+  .guess__stage .play[data-fresh] .play__track i {
+    animation: guess-trail 1100ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] .play__track b[data-answer] {
+    animation: guess-travel 1100ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] .play__track[data-near] b[data-answer]::after {
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    content: "";
+    animation: guess-ripple 900ms 700ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] :is(.play__verdict, .play__legend, .play__result) {
+    animation: play-fade 500ms 700ms both;
+  }
+  .guess__stage .play[data-fresh] :is(.play__canvas, .play__controls) {
+    animation: play-fade 500ms 900ms both;
+  }
+  .guess__line button[aria-current]::before {
+    transition-delay: 700ms;
+  }
+}
+@keyframes guess-travel {
+  from {
+    left: var(--from);
+  }
+}
+@keyframes guess-trail {
+  from {
+    left: var(--from);
+    width: 0;
+  }
+}
+@keyframes guess-ripple {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.4;
   }
 }
 @media (prefers-reduced-motion: reduce) {
