@@ -326,8 +326,20 @@
     outline: 2px solid Highlight;
   }
 }
-.guess__board .guess__topic {
+.guess__tools {
+  display: flex;
+  justify-content: space-between;
+}
+.guess__tools .guess__sure {
   margin-top: 0.25rem;
+}
+.guess__tools p {
+  flex: none;
+  width: auto;
+}
+.guess__tools p label {
+  min-width: 44px;
+  font-size: var(--text-lg);
 }
 /* The way on stays in reach while the reader plays with a tall figure. */
 .guess__go {

@@ -16,6 +16,7 @@ import PlayFigure from './PlayFigure'
 import text from './play-text.json'
 import SaveCard from './SaveCard'
 import SendButton from './SendButton'
+import { hum, slide, startSound, stopSound } from './sound'
 
 interface GuessQuizProps {
   locale: PlayLocale
@@ -58,6 +59,8 @@ export default function GuessQuiz({ locale, copy, questions: all, children }: Re
   const aimed = useRef<number>(undefined)
   /** Index of the question shown; the result comes after the last one. */
   const [at, setAt] = useState(0)
+  /** Off until asked for, on every visit. */
+  const [sound, setSound] = useState(false)
   const quiz = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const questions = questionsOn(all, topic)
@@ -87,6 +90,8 @@ export default function GuessQuiz({ locale, copy, questions: all, children }: Re
       window.removeEventListener('hashchange', challenged)
     }
   }, [locale, all])
+
+  useEffect(() => stopSound, [])
 
   const shotsOf = (from: Guesses) => questions.map(({ id }) => {
     const guess = from[id]
@@ -235,7 +240,10 @@ export default function GuessQuiz({ locale, copy, questions: all, children }: Re
                 href: question.href,
                 given: played[question.id],
                 again: Boolean(second),
-                onAim: (share) => aim(share),
+                onAim: (share) => {
+                  aim(share)
+                  hum(share)
+                },
                 sure,
                 rival: second ? undefined : theirs?.[at],
                 combos: { title: copy.combosTitle, note: copy.combosNote, alt: copy.combosAlt },
@@ -259,6 +267,8 @@ export default function GuessQuiz({ locale, copy, questions: all, children }: Re
                   </fieldset>
                 ),
                 onGuess: (guess) => {
+                  const mine = shotsOf({ [question.id]: guess })[at]!
+                  slide(mine.from, mine.to, mine.side === 'near')
                   if (second) return setSecond(withGuess(second, question.id, guess))
                   setGuesses((current) => withGuess(current, question.id, guess))
                   if (sure !== undefined) saveSureness(locale, question.id, sure)
@@ -444,15 +454,32 @@ export default function GuessQuiz({ locale, copy, questions: all, children }: Re
         <p className="guess__status" role="status">
           {question ? said(done ? copy.status : copy.start) : copy.line}
         </p>
-        <fieldset className="guess__sure guess__topic">
+        <div className="guess__tools">
+        <fieldset className="guess__sure">
           <legend>{copy.topicAsk}</legend>
           {([undefined, 'money', 'work'] as const).map((own) => (
             <label key={own ?? 'all'}>
               <input type="radio" name="topic" checked={topic === own} onChange={() => pick(own)} />
-              {own ? copy[own] : said(copy.topicAll)}
+              {own ? copy[`pick${own}`] : said(copy.topicAll)}
             </label>
           ))}
         </fieldset>
+        <p className="guess__sure">
+          <label title={copy.sound}>
+            <input
+              type="checkbox"
+              aria-label={copy.sound}
+              checked={sound}
+              onChange={({ target }) => {
+                if (!target.checked) stopSound()
+                setSound(target.checked && startSound())
+                track('guess_sound', { on: target.checked })
+              }}
+            />
+            <span aria-hidden="true">♪</span>
+          </label>
+        </p>
+        </div>
       </div>
 
       <section className="guess__sources" aria-labelledby="guess-sources">

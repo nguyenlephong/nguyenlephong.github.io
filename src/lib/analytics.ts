@@ -173,6 +173,7 @@ export type AnalyticsEvent =
   | 'guess_finish'
   // Questions chosen on the quiz: topic all | money | work
   | 'guess_topic'
+  | 'guess_sound'
   | 'question_send'
   // Result picture of the quiz: result shared | saved | cancelled | failed
   | 'guess_card'

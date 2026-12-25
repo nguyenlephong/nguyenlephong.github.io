@@ -60,3 +60,8 @@ test("the map only asks for numbers the sliders can stand on", async () => {
     return x * y;
   });
 });
+
+test("the slider covers two octaves, and a place past its end stays on it", async () => {
+  const { pitchOf } = await import("../src/components/play/sound.ts");
+  assert.deepEqual([0, 0.5, 1, 3].map(pitchOf), [220, 440, 880, 880]);
+});
