@@ -79,6 +79,11 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
     sendFailed: copy.sendFailed,
     daily: copy.daily,
     dailyDone: copy.dailyDone,
+    offline: copy.offline,
+    offlineWait: copy.offlineWait,
+    offlineDone: copy.offlineDone,
+    offlineSome: copy.offlineSome,
+    offlineNone: copy.offlineNone,
   }
   /** Every path, and the one the reader puts together. */
   const rows = lines.length + 1

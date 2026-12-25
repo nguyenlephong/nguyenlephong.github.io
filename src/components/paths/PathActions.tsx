@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import { track } from '@/lib/analytics'
+import { savePages } from '@/components/offline/save-pages'
 import { shareText } from '@/lib/share-text'
 import { readingCalendar, type Reading } from './calendar'
+import { fillWords } from './paths-math'
 
 export interface PathActionWords {
   send: string
@@ -11,6 +13,11 @@ export interface PathActionWords {
   sendFailed: string
   daily: string
   dailyDone: string
+  offline: string
+  offlineWait: string
+  offlineDone: string
+  offlineSome: string
+  offlineNone: string
 }
 
 interface PathActionsProps {
@@ -36,6 +43,7 @@ function saveFile(name: string, text: string) {
 /** What a reader can take away from a path: a link for a friend, or a reminder a day. */
 export default function PathActions({ id, hash = id, sentence, readings, words }: Readonly<PathActionsProps>) {
   const [said, setSaid] = useState('')
+  const [saving, setSaving] = useState(false)
 
   const send = async () => {
     const { origin, pathname } = window.location
@@ -49,6 +57,17 @@ export default function PathActions({ id, hash = id, sentence, readings, words }
     setSaid(words.dailyDone)
     track('paths_take', { action: 'calendar', path: id })
   }
+  const keep = async () => {
+    if (saving) return
+    const count = readings.length
+    const wait = (saved: number) => setSaid(fillWords(words.offlineWait, { saved, count }))
+    setSaving(true)
+    wait(0)
+    const saved = await savePages(readings.map(({ url }) => url), wait)
+    setSaving(false)
+    setSaid(fillWords(saved === count ? words.offlineDone : saved > 0 ? words.offlineSome : words.offlineNone, { saved, count }))
+    track('paths_take', { action: 'offline', path: id, result: `${saved}/${count}` })
+  }
 
   return (
     <p className="paths__take">
@@ -57,6 +76,9 @@ export default function PathActions({ id, hash = id, sentence, readings, words }
       </button>
       <button type="button" onClick={() => void send()}>
         {words.send}
+      </button>
+      <button type="button" aria-disabled={saving} onClick={() => void keep()}>
+        {words.offline}
       </button>
       <span role="status">{said}</span>
     </p>

@@ -27,6 +27,7 @@ async function buildFixture(t) {
     'manifest.webmanifest': '{}',
     '_next/static/chunks/app.js': 'app',
     '_next/static/chunks/offline.js': 'offline',
+    '_next/static/chunks/story.css': 'story',
   }
   for (const locale of LOCALES) {
     files[`${locale}.html`] =
@@ -37,11 +38,17 @@ async function buildFixture(t) {
   files['resume.pdf'] = 'pdf'
   files['en/gallery.html'] =
     `<img src="${ORIGIN}/dom-pub/icdn/a.webp"><img src="${ORIGIN}/dom-pub/icdn/b.webp?X-Amz-Signature=1">`
+  files['en/story.html'] =
+    '<link rel="stylesheet" href="/_next/static/chunks/story.css"><main>story</main>' +
+    `<img src="${ORIGIN}/dom-pub/icdn/notes/map.webp" srcset="${ORIGIN}/dom-pub/icdn/notes/map-480w.webp 480w, ${ORIGIN}/dom-pub/icdn/notes/map-800w.webp 800w">`
   for (const [relativePath, body] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(outDir, relativePath)), { recursive: true })
     await fs.writeFile(path.join(outDir, relativePath), body)
   }
   const { manifest } = await generateOfflineArtifacts({ outDir })
+  // The pictures live beside the site, not in its build.
+  await fs.mkdir(path.join(outDir, 'dom-pub/icdn/notes'), { recursive: true })
+  await fs.writeFile(path.join(outDir, 'dom-pub/icdn/notes/map-800w.webp'), 'map 800')
   const source = await fs.readFile(path.join(outDir, 'sw.js'), 'utf8')
   return { manifest, outDir, source }
 }
@@ -100,6 +107,7 @@ function createWorker({ source, outDir, clientUrls = [], store = new Map(), stal
   }
   const self = {
     location: { origin: ORIGIN },
+    navigator: { onLine: !stallNetwork },
     addEventListener: (type, handler) => {
       handlers[type] = handler
     },
@@ -188,6 +196,30 @@ test('first install caches only the open locale and reuses the HTTP cache', asyn
   // A later visit to another locale warms that locale's shell lazily.
   await worker.dispatch('message', { data: { type: 'OFFLINE_WARM_PATH', pathname: '/ja/about' } })
   assert.ok(worker.fetchLog.some((entry) => entry.path.startsWith('/ja/offline.html')))
+})
+
+test('pages a reader keeps open without a network, with their files, and the reader hears how many', async (t) => {
+  const { outDir, source } = await buildFixture(t)
+  const online = createWorker({ source, outDir, clientUrls: ['/en'] })
+  await online.dispatch('install', {})
+  const heard = []
+  await online.dispatch('message', {
+    data: { type: 'OFFLINE_SAVE_PAGES', pathnames: ['/en/story', '/en/not-a-page', '/en/about', 7] },
+    ports: [{ postMessage: (report) => heard.push({ ...report }) }],
+  })
+  assert.deepEqual(heard.map(({ saved }) => saved), [1, 1, 2, 2])
+  assert.deepEqual(heard.map(({ finished }) => finished), [false, false, false, true])
+
+  const offline = createWorker({ source, outDir, store: online.store, stallNetwork: true })
+  assert.match(await (await offline.dispatch('fetch', navigate('/en/story'))).text(), /story/)
+  const style = { request: { method: 'GET', mode: 'no-cors', url: `${ORIGIN}/_next/static/chunks/story.css` } }
+  assert.equal(await (await offline.dispatch('fetch', style)).text(), 'story')
+  const picture = (size) => ({
+    request: { method: 'GET', mode: 'no-cors', destination: 'image', url: `${ORIGIN}/dom-pub/icdn/notes/map${size}.webp` },
+  })
+  assert.equal(await (await offline.dispatch('fetch', picture('-480w'))).text(), 'map 800', 'any size gets the one that was kept')
+  assert.equal(await online.dispatch('fetch', picture('-480w')), null, 'with a network the browser loads pictures itself')
+  assert.equal(offline.fetchLog.length, 0)
 })
 
 test('cached navigations return without waiting for a stalled network', async (t) => {

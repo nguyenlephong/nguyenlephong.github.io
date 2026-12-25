@@ -174,7 +174,7 @@ export type AnalyticsEvent =
   | 'paths_stop'
   // Next unread stop offered on the map: action offer | click | dismiss, path id
   | 'paths_next'
-  // A path taken away: action send | calendar, path id, result of the send
+  // A path taken away: action send | calendar | offline, path id, result of the send or saved/all
   | 'paths_take'
   // The reader's own path: action add | move | remove | keep, number of stops. Never the words typed
   | 'paths_own'

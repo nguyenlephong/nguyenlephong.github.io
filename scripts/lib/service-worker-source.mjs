@@ -218,6 +218,9 @@ self.addEventListener('message', (event) => {
     event.waitUntil(warmPath(data.pathname));
     return;
   }
+  if (data.type === 'OFFLINE_SAVE_PAGES' && Array.isArray(data.pathnames)) {
+    event.waitUntil(savePages(data.pathnames.filter((path) => typeof path === 'string'), event.ports?.[0]));
+  }
 });
 
 self.addEventListener('fetch', (event) => {
@@ -243,6 +246,12 @@ self.addEventListener('fetch', (event) => {
         ? cacheFirst(request, REMOTE_CACHE, url.href)
         : networkFirst(request, REMOTE_CACHE, url.href),
     );
+    return;
+  }
+
+  // A picture kept with a saved page. With a network, pictures are none of this worker's business.
+  if (request.destination === 'image' && self.navigator?.onLine === false && isArticlePicture(url.href)) {
+    event.respondWith(savedPicture(request, url.href));
     return;
   }
 
@@ -325,6 +334,66 @@ async function warmPath(pathname) {
     failed: stats.failed,
     version: OFFLINE_VERSION,
   });
+}
+
+// Pages a reader asked to keep: the HTML, and the files and pictures it names.
+async function savePages(pathnames, port) {
+  let saved = 0;
+  try {
+    const manifest = await loadManifest();
+    const contentCache = await caches.open(CONTENT_CACHE);
+    for (const pathname of pathnames) {
+      await cacheNavigationCandidates(contentCache, manifest, pathname);
+      const page = await matchNavigationCache(manifest, pathname);
+      if (page && (await saveOwnedFiles(await page.text()))) saved += 1;
+      port?.postMessage({ saved, finished: false });
+    }
+  } catch {
+    // The page says how many were kept.
+  } finally {
+    port?.postMessage({ saved, finished: true });
+  }
+}
+
+async function saveOwnedFiles(html) {
+  const names = html.replaceAll('&amp;', '&').match(/(?:https:\\/)?\\/[^\\s"'<>\\\\]+/g) ?? [];
+  const local = new Set();
+  const pictures = new Map();
+  for (const name of names) {
+    if (isArticlePicture(name)) {
+      // One size of each picture is enough: 800 px where there is one.
+      if (!pictures.has(pictureKey(name)) || name.includes('-800w.')) pictures.set(pictureKey(name), name);
+    } else if (name.startsWith('/_next/static/') && OWNED_SAME_ORIGIN_PATHS.has(name)) local.add(name);
+  }
+  const missing = [];
+  for (const name of local) {
+    if (!(await matchNamedCaches(CONTENT_CACHE, name, [SHELL_CACHE]))) missing.push(name);
+  }
+  const files = await cacheFiles(await caches.open(CONTENT_CACHE), missing);
+  const pictureCache = await caches.open(REMOTE_CACHE);
+  await Promise.all([...pictures].map(async ([key, name]) => {
+    try {
+      if (await pictureCache.match(key)) return;
+      const response = await fetch(name, { mode: 'cors' });
+      if (response.ok) await pictureCache.put(key, response);
+    } catch {
+      // Without its picture the text can still be read.
+    }
+  }));
+  return files.failed === 0;
+}
+
+function isArticlePicture(href) {
+  return /^https:\\/\\/[^/]+\\/dom-pub\\/icdn\\/(?!og\\/|gallery\\/)[^?#]+\\.(?:webp|avif|png|jpe?g|svg)$/.test(href);
+}
+
+/** The same for every size of a picture. */
+function pictureKey(href) {
+  return href.replace(/-\\d+w(?=\\.\\w+$)/, '');
+}
+
+async function savedPicture(request, href) {
+  return (await caches.match(pictureKey(href))) ?? fetch(request);
 }
 
 function pageVersionForUrl(manifest, url) {
