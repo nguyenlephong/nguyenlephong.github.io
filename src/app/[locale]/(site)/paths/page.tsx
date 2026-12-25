@@ -100,36 +100,43 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
         </nav>
       </header>
 
-      {paths.map(({ id, situation, stops }) => (
-        <section key={id} id={id} className="paths__path" aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`} className="paths__situation">
-            {copy.subject} {situation}
-          </h2>
-          <p className="paths__total">
-            {fillCopy(copy.total, {
-              count: stops.length,
-              minutes: stops.reduce((sum, stop) => sum + stop.minutes, 0),
-            })}
-          </p>
-          <ol className="paths__stops" style={{ '--stops': stops.length } as CSSProperties}>
-            {stops.map((stop) => (
-              <li key={stop.slug} className="paths__stop">
-                <p className="paths__reason">{stop.reason}</p>
-                <IntentPrefetchLink
-                  href={stop.href}
-                  locale={locale}
-                  className="paths__link"
-                  data-cross-link
-                  data-source={`paths_${id}`}
-                >
-                  {stop.title}
-                </IntentPrefetchLink>
-                <span className="paths__minutes">{fillCopy(copy.minutes, { minutes: stop.minutes })}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+      <div className="paths__lines">
+        {/* Stays put while the situations pass: each heading completes the sentence when it gets here. */}
+        <span className="paths__rider" aria-hidden="true">
+          {copy.subject}
+        </span>
+        {paths.map(({ id, situation, stops }) => (
+          <section key={id} id={id} className="paths__path" aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`} className="paths__situation">
+              <span className="paths__spoken">{copy.subject} </span>
+              {situation}
+            </h2>
+            <p className="paths__total">
+              {fillCopy(copy.total, {
+                count: stops.length,
+                minutes: stops.reduce((sum, stop) => sum + stop.minutes, 0),
+              })}
+            </p>
+            <ol className="paths__stops">
+              {stops.map((stop) => (
+                <li key={stop.slug} className="paths__stop" style={{ '--minutes': stop.minutes } as CSSProperties}>
+                  <IntentPrefetchLink
+                    href={stop.href}
+                    locale={locale}
+                    className="paths__link"
+                    data-cross-link
+                    data-source={`paths_${id}`}
+                  >
+                    {stop.title}
+                  </IntentPrefetchLink>
+                  <p className="paths__reason">{stop.reason}</p>
+                  <span className="paths__minutes">{fillCopy(copy.minutes, { minutes: stop.minutes })}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
     </main>
   )
 }
