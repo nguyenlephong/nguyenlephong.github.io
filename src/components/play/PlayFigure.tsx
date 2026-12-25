@@ -18,6 +18,7 @@ interface RangeProps {
   max: number
   step: number
   onChange: (value: number) => void
+  onEnter?: () => void
 }
 
 /** "98 triệu": the number and its unit apart, so the quiz can set the number large. */
@@ -31,7 +32,7 @@ function Amount({ shown }: Readonly<{ shown: string }>) {
   )
 }
 
-function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<RangeProps>) {
+function Range({ id, label, value, shown, min, max, step, onChange, onEnter }: Readonly<RangeProps>) {
   return (
     <div className="play__range">
       <label htmlFor={id}>{label}</label>
@@ -48,6 +49,7 @@ function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<R
         aria-valuetext={shown}
         style={{ '--p': (value - min) / (max - min) } as React.CSSProperties}
         onChange={(event) => onChange(event.target.valueAsNumber)}
+        onKeyDown={(event) => event.key === 'Enter' && !event.repeat && onEnter?.()}
       />
     </div>
   )
@@ -122,6 +124,14 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
     if (played.current) return
     played.current = true
     track('article_play', { figure: id, action: 'change' })
+  }
+
+  const reveal = () => {
+    setOpen(true)
+    setFresh(true)
+    saveGuess(locale, id, guess)
+    quiz?.onGuess(guess)
+    track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article' })
   }
 
   const now = figure.run(values)
@@ -241,6 +251,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             value={guess}
             shown={show(guess)}
             onChange={setGuess}
+            onEnter={reveal}
           />
           {quiz && (
             <p className="play__ends" aria-hidden="true">
@@ -248,17 +259,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
               <span>{show(max)}</span>
             </p>
           )}
-          <button
-            type="button"
-            className="play__show"
-            onClick={() => {
-              setOpen(true)
-              setFresh(true)
-              saveGuess(locale, id, guess)
-              quiz?.onGuess(guess)
-              track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article' })
-            }}
-          >
+          <button type="button" className="play__show" onClick={reveal}>
             {words.show}
           </button>
         </div>

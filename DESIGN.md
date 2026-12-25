@@ -231,6 +231,12 @@ The only boxed container in the system. White sheet, 1.5px strong border, 10px r
 ### Lifecycle Line (signature)
 One node per part, joined by a single 1.5px dashed aqua edge in the order the work happens. Node: 14px circle, 2px aqua outline, hollow ground fill; the active node fills aqua and scales to 1.15. Above each name sits a 0.75rem mono stage label; an aqua mono flag marks the part read last. The same grammar appears vertically for chapter part lists (9px nodes) and AI setup flows, and on About as the career arc (11px nodes on a solid hairline, the current role filled aqua).
 
+### Line Map (`/paths`)
+The Lifecycle Line with several lines leaving one subject. The subject is the largest word on the page, in Signal Aqua; every line is solid, and its length and the gaps between its 14px stops are reading minutes on one scale. A second ring marks an article that sits on two lines, and on wide screens a dashed ink edge joins the pair. A stop fills with Aqua Splash only when this browser has finished the article, never on hover; picking a line dims the others to 30%. Below the map the subject stays under the header while each situation scrolls up to complete the sentence.
+
+### Ruler (`/guess`)
+A full-width slider over 20 ticks, the number being set above it at up to 10rem with its unit at a quarter of that. The ruler keeps its place when the answer comes: the answer leaves the guess and travels while the number counts along (1.1s, once), and with reduced motion it is simply there. The quiz ends on a line through every miss.
+
 ### Checklist Step
 A row on a hairline: a 15px square tick (1.5px subtle-ink border, 3px radius) that fills ink with an inset ground ring when done, and the step text dims to muted ink. State is stored locally; the default unchecked page reads complete.
 

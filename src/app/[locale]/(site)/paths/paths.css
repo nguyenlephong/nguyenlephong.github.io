@@ -184,12 +184,11 @@
   }
   .paths__map ul,
   .paths__changes {
-    display: block;
     grid-row: 1;
     grid-column: 2;
   }
-  .paths__map ul {
-    display: grid;
+  .paths__changes {
+    display: block;
   }
   .paths__key {
     grid-column: 2;
