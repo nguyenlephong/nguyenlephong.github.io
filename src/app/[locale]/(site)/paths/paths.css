@@ -67,9 +67,9 @@
   vector-effect: non-scaling-stroke;
 }
 .paths__map a {
-  position: absolute;
-  inset: 0;
+  box-sizing: border-box;
   display: flex;
+  height: 100%;
   align-items: flex-end;
   padding: 0 0 calc(1.25rem + 7px) var(--lead);
   color: var(--fg);
@@ -92,8 +92,7 @@
   top: -1.25px;
   left: 0;
   width: calc(var(--lead) + (100% - var(--lead) - var(--tail)) * var(--end));
-  height: 2.5px;
-  background: var(--accent);
+  border-top: 2.5px solid var(--accent); /* a border, so print and forced colours keep the line */
   content: "";
 }
 .paths__rail i {
@@ -108,15 +107,16 @@
   background: var(--bg);
   transition: background var(--d-base);
 }
-.paths__rail span {
+.paths__length {
   position: absolute;
-  top: -0.7em;
+  top: calc(80% - 0.7em);
   left: calc(var(--lead) + (100% - var(--lead) - var(--tail)) * var(--end) + 0.6rem);
   color: var(--fg-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
   white-space: nowrap;
+  pointer-events: none;
 }
 /* One line picked: its stops fill, the others step back. */
 .paths__map li:is(:hover, :focus-within) a {
@@ -138,7 +138,7 @@
 @media (min-width: 860px) {
   .paths__map {
     --branch: clamp(5rem, 11vw, 9.5rem);
-    --lead: clamp(20rem, 34vw, 25.5rem);
+    --lead: min(clamp(20rem, 34vw, 25.5rem), 55%); /* large text must not push the stops off the row */
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     column-gap: 1.25rem;
@@ -307,8 +307,7 @@
 .paths__stop:not(:last-child)::after {
   top: 0;
   bottom: 0;
-  width: 2.5px;
-  background: var(--accent);
+  border-left: 2.5px solid var(--accent);
 }
 .paths__link {
   color: var(--fg);

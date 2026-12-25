@@ -74,7 +74,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           <span className="paths__subject" aria-hidden="true">
             {copy.subject}
           </span>
-          <ul style={{ '--rows': lines.length } as CSSProperties}>
+          <ul>
             {lines.map(({ id, situation, minutes, end, starts }, row) => (
               <li key={id} style={{ '--row': row, '--end': end } as CSSProperties}>
                 {/* From the subject to this line; the box is one row high and the curve reaches out of it. */}
@@ -91,12 +91,12 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                   {starts.map((start) => (
                     <i key={start} style={{ '--at': start } as CSSProperties} />
                   ))}
-                  <span>{fillCopy(copy.short, { minutes })}</span>
                 </span>
+                <span className="paths__length">{fillCopy(copy.short, { minutes })}</span>
               </li>
             ))}
           </ul>
-          <p className="paths__key">{copy.key}</p>
+          <p className="paths__key" aria-hidden="true">{copy.key}</p>
         </nav>
       </header>
 

@@ -200,7 +200,7 @@
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
-.guess__stage .play__show {
+.guess__stage .play__ask .play__show {
   margin-top: 1.25rem;
 }
 .guess__skip {
@@ -271,6 +271,12 @@
 }
 
 @media (max-width: 560px) {
+  .guess__quiz {
+    gap: 1.6rem;
+  }
+  .guess__intro {
+    font-size: var(--text-base);
+  }
   .guess__stage .play__show {
     width: 100%;
   }
@@ -299,6 +305,7 @@
     column-gap: 3.5rem;
   }
   .guess__stage .play__question {
+    z-index: 1; /* above the empty half of the next box, or the text cannot be selected */
     grid-row: 1 / 3;
     grid-column: 1;
   }
