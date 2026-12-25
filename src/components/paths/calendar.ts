@@ -31,14 +31,14 @@ function fold(line: string): string {
 }
 
 /** Eight in the evening of the reader's own clock, from the day after `today`, a day for each article. */
-export function readingCalendar(id: string, name: string, readings: readonly Reading[], today: Date): string {
+export function readingCalendar(name: string, readings: readonly Reading[], today: Date): string {
   const stamp = `${today.toISOString().slice(0, 19).replace(/[-:]/g, '')}Z`
   const events = readings.flatMap(({ title, url, note, minutes }, index) => {
     const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + index + 1)
     const start = `${day.getFullYear()}${pad(day.getMonth() + 1)}${pad(day.getDate())}T${pad(HOUR)}0000`
     return [
       'BEGIN:VEVENT',
-      `UID:${id}-${index + 1}-${start}@nguyenlephong.github.io`,
+      `UID:${start}-${url}`,
       `DTSTAMP:${stamp}`,
       `DTSTART:${start}`,
       `DURATION:PT${minutes}M`,

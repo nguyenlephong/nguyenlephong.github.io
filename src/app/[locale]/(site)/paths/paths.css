@@ -486,7 +486,7 @@
   color: var(--fg-muted);
   font-size: var(--text-sm);
 }
-.paths__own p button,
+.paths__own p :is(button, a),
 .paths__take button {
   min-height: 44px;
   padding: 0;
@@ -500,15 +500,26 @@
   text-underline-offset: 0.22em;
   cursor: pointer;
 }
-.paths__own p button:hover,
+.paths__own p :is(button, a):hover,
 .paths__take button:hover {
   text-decoration-thickness: 2px;
 }
+.paths__own p a:focus-visible,
 .paths__own button:focus-visible,
 .paths__take button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+.paths__given {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+.paths__given a {
+  display: inline-flex;
+  align-items: center;
 }
 .paths__own:focus {
   outline: none;

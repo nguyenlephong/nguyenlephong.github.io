@@ -248,6 +248,8 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
               given: copy.ownGiven,
               gone: copy.ownGone,
               keep: copy.ownKeep,
+              back: copy.ownBack,
+              noRoom: copy.ownNoRoom,
               total: copy.total,
               minutes: copy.minutes,
               name: copy.ownName,
@@ -257,12 +259,11 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
       </div>
       <NextStop
         locale={locale}
-        paths={paths.map(({ id, situation, stops }) => ({
+        paths={paths.map(({ id, stops }) => ({
           id,
-          situation,
           stops: stops.map(({ href, title, minutes }) => ({ href, title, minutes })),
         }))}
-        words={{ position: copy.position, subject: copy.subject }}
+        position={copy.position}
       />
     </main>
   )

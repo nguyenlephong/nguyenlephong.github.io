@@ -37,7 +37,7 @@ export function askArticles(config: GlobalSearchConfig, question: Question): Pro
       signal,
     })
     worker.addEventListener('error', () => {
-      worker = undefined // the next question gets a new one
+      dismissArticles() // the next question gets a new one
       done(undefined)
     }, { signal })
     worker.postMessage({ ...question, id, config } satisfies ArticleRequest)

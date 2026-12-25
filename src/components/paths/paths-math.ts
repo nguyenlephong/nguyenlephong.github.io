@@ -5,7 +5,6 @@ export const fitsIn = (ends: readonly number[], minutes: number): number => ends
 
 export interface MapPath {
   id: string
-  situation: string
   stops: readonly { href: string; title: string; minutes: number }[]
 }
 

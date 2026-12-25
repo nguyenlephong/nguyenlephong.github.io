@@ -53,7 +53,7 @@ export default function PathActions({ id, hash = id, sentence, readings, words }
   }
   const remind = () => {
     const full = readings.map((reading) => ({ ...reading, url: window.location.origin + reading.url }))
-    saveFile(`${id}.ics`, readingCalendar(id, sentence, full, new Date()))
+    saveFile(`${id}.ics`, readingCalendar(sentence, full, new Date()))
     setSaid(words.dailyDone)
     track('paths_take', { action: 'calendar', path: id })
   }

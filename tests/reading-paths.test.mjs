@@ -50,7 +50,7 @@ test("a stop only fits the time there is when all of it does", async () => {
 
 test("the next stop is the first unread one on the path read last, and none on a finished path", async () => {
   const { nextStop } = await import(new URL("../src/components/paths/paths-math.ts", import.meta.url));
-  const path = (id, hrefs) => ({ id, situation: id, stops: hrefs.map((href) => ({ href, title: href, minutes: 5 })) });
+  const path = (id, hrefs) => ({ id, stops: hrefs.map((href) => ({ href, title: href, minutes: 5 })) });
   const paths = [path("a", ["/a1", "/both"]), path("b", ["/b1", "/both", "/b3"])];
   const next = (done) => {
     const found = nextStop(paths, done);
@@ -67,12 +67,13 @@ test("a path becomes one reading a day, in lines a calendar accepts", async () =
   const { readingCalendar } = await import(new URL("../src/components/paths/calendar.ts", import.meta.url));
   const stops = listReadingPaths("vi").find(({ id }) => id === "home").stops;
   const readings = stops.map(({ title, reason, minutes, href }) => ({ title, note: reason, minutes, url: `https://example.com${href}` }));
-  const file = readingCalendar("home", "Tôi, đang tính mua nhà; thật", readings, new Date(2026, 11, 30, 23, 30));
+  const file = readingCalendar("Tôi, đang tính mua nhà; thật", readings, new Date(2026, 11, 30, 23, 30));
   const lines = file.split("\r\n");
   assert.ok(lines.every((line) => Buffer.byteLength(line) <= 75 && !line.includes("\n")));
   const whole = file.replaceAll("\r\n ", "").split("\r\n");
   assert.deepEqual(whole.filter((line) => line.startsWith("DTSTART")).slice(0, 3), ["DTSTART:20261231T200000", "DTSTART:20270101T200000", "DTSTART:20270102T200000"]);
   assert.equal(whole.filter((line) => line === "BEGIN:VEVENT").length, stops.length);
+  assert.equal(new Set(whole.filter((line) => line.startsWith("UID:"))).size, stops.length);
   assert.ok(whole.includes("X-WR-CALNAME:Tôi\\, đang tính mua nhà\\; thật"));
   assert.ok(whole.some((line) => line === `URL:https://example.com${stops[0].href}`));
 });

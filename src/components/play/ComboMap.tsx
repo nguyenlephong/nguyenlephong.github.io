@@ -101,7 +101,7 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
       <span className="play__combos-up" aria-hidden="true">
         {up.label}
       </span>
-      <div role="img" aria-label={alt} onClick={pick} onPointerDown={press} onPointerMove={drag}>
+      <div role="img" aria-label={grid ? alt : words.title} onClick={pick} onPointerDown={press} onPointerMove={drag}>
         <canvas ref={canvas} />
         <i
           style={{

@@ -12,7 +12,8 @@ addEventListener('message', async ({ data }: MessageEvent<ArticleRequest>) => {
   const answer: ArticleAnswer = { id: data.id, articles: undefined }
   if (entries && 'query' in data) {
     answer.articles = topMatches(entries, parseSearchQuery(data.query, data.config.locale), MOST).map(light)
-  } else if (entries && 'slugs' in data) {
+  } else if (entries && 'slugs' in data && new Set(entries.map(({ surface }) => surface)).size === 2) {
+    // Only a full load can say that an article is gone; half of one counts as not loaded.
     const wanted = new Set(data.slugs)
     answer.articles = entries.filter(({ slug }) => wanted.has(slug)).map(light)
   }

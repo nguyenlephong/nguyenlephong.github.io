@@ -21,6 +21,8 @@ export interface OwnPathWords {
   given: string
   gone: string
   keep: string
+  back: string
+  noRoom: string
   total: string
   minutes: string
   name: string
@@ -42,6 +44,9 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
   const [given, setGiven] = useState<string[]>([])
   const [gone, setGone] = useState(false)
   const [known, setKnown] = useState<ReadonlyMap<string, FoundArticle>>(new Map())
+  /** The last load failed: these stops are still to be named. */
+  const missed = useRef(false)
+  const [round, setRound] = useState(0)
   const [query, setQuery] = useState('')
   const [found, setFound] = useState<FoundArticle[] | 'failed'>()
   const slugs = given.length > 0 ? given : mine
@@ -50,14 +55,17 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
   const learn = (articles: readonly FoundArticle[]) =>
     setKnown((before) => new Map([...before, ...articles.map((article) => [article.slug, article] as const)]))
 
+  useEffect(() => dismissArticles, [])
+
   useEffect(() => {
     const enter = async () => {
       const linked = readOwnHash(window.location.hash)
       const saved = loadOwnPath(config.locale)
       setMine(saved)
-      if (linked.length > 0) box.current?.closest('section')?.scrollIntoView({ block: 'start' })
+      if (linked.length > 0 && !missed.current) box.current?.closest('section')?.scrollIntoView({ block: 'start' })
       if (saved.length + linked.length === 0) return
       const articles = await askArticles(config, { slugs: [...saved, ...linked] })
+      missed.current = !articles
       if (!articles) return setFound('failed')
       learn(articles)
       // An article that is gone would hold an invisible place in the order.
@@ -69,21 +77,25 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
     const frame = window.requestAnimationFrame(() => void enter())
     const linked = () => {
       if (window.location.hash.startsWith('#own=')) void enter()
+      if (window.location.hash !== '#own') return
+      setGiven([])
+      setGone(false)
     }
     window.addEventListener('hashchange', linked)
     return () => {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('hashchange', linked)
-      dismissArticles()
     }
-  }, [config])
+  }, [config, round])
 
   useEffect(() => {
     let current = true
     const wait = window.setTimeout(async () => {
       if (!query.trim()) return setFound((before) => (before === 'failed' ? before : undefined))
       const articles = await askArticles(config, { query })
-      if (current) setFound(articles ?? 'failed')
+      if (!current) return
+      setFound(articles ?? 'failed')
+      if (articles && missed.current) setRound((before) => before + 1)
     }, PAUSE_MS)
     return () => {
       current = false
@@ -96,6 +108,7 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
     saveOwnPath(config.locale, next)
     track('paths_own', { action, stops: next.length })
   }
+  const merged = addStops(mine, given)
   const without = (slug: string) => mine.filter((other) => other !== slug)
   const total = fillWords(words.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
   const matches = Array.isArray(found) ? found : []
@@ -114,16 +127,21 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
       {given.length > 0 ? (
         <p className="paths__given">
           {words.given}{' '}
-          <button
-            type="button"
-            onClick={() => {
-              change(addStops(mine, given), 'keep')
-              setGiven([])
-              window.history.replaceState(window.history.state, '', '#own')
-            }}
-          >
-            {words.keep}
-          </button>
+          {given.every((slug) => merged.includes(slug)) ? (
+            <button
+              type="button"
+              onClick={() => {
+                change(merged, 'keep')
+                setGiven([])
+                window.history.replaceState(window.history.state, '', '#own')
+              }}
+            >
+              {words.keep}
+            </button>
+          ) : (
+            fillWords(words.noRoom, { mine: mine.length, count: MAX_STOPS })
+          )}{' '}
+          {mine.length > 0 && <a href="#own">{words.back}</a>}
         </p>
       ) : (
         <>

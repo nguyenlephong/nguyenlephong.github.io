@@ -14,12 +14,12 @@ const DISMISSED_KEY = 'paths-next:dismissed'
 interface NextStopProps {
   locale: string
   paths: readonly MapPath[]
-  /** "Stop {part} of {total}" and the subject of every situation. */
-  words: { position: string; subject: string }
+  /** "Stop {part} of {total}" */
+  position: string
 }
 
 /** Offers the next stop to a reader who has already finished part of a path. */
-export default function NextStop({ locale, paths, words }: Readonly<NextStopProps>) {
+export default function NextStop({ locale, paths, position }: Readonly<NextStopProps>) {
   const [next, setNext] = useState<NextStopFound>()
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function NextStop({ locale, paths, words }: Readonly<NextStopProp
   return (
     <ResumePill
       variant="index"
-      eyebrow={`${fillWords(words.position, { part, total })}: ${words.subject} ${path.situation}`}
+      eyebrow={fillWords(position, { part, total })}
       path={href}
       title={stop.title}
       minutesLeft={stop.minutes}
