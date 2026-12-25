@@ -2530,11 +2530,11 @@
     {
       "slug": "human-vs-ai-brain-elasticity",
       "title": "Brain Elasticity vs. Frozen Weights: What Humans Still Do Better Than AI",
-      "summary": "AI weights freeze after training, partly because networks that keep learning tend to forget the old. The brain keeps learning and locks in what matters while you use it.",
+      "summary": "AI weights freeze after training, while the brain reshapes itself in use. Why models don't simply keep learning, and where the comparison between the two breaks down.",
       "cardSummary": "AI weights freeze after training. Your brain rewires with use, and fades without it.",
       "date": "2026-08-30",
-      "updated": "2026-12-22",
-      "readingMinutes": 5,
+      "updated": "2026-12-25",
+      "readingMinutes": 7,
       "tags": [
         "AI",
         "Brain",

@@ -505,8 +505,8 @@
     {
       "slug": "human-vs-ai-brain-elasticity",
       "title": "Vì sao AI đóng băng weights còn não người vẫn học tiếp",
-      "summary": "Weights của AI đứng yên sau train, một phần vì mạng nơ-ron học tiếp dễ quên cái cũ. Não người tự chỉnh mỗi lần dùng và giữ phần quan trọng, miễn còn dùng.",
-      "readingMinutes": 6,
+      "summary": "AI đóng băng weights sau khi train, còn não người tự chỉnh trong lúc được dùng. Vì sao chưa cho AI học liên tục, và chỗ nào phép so sánh này khập khiễng.",
+      "readingMinutes": 8,
       "cardSummary": "AI đóng băng weights sau train. Não người tự chỉnh khi dùng, và phai khi bỏ.",
       "tags": [
         "AI",
@@ -514,7 +514,7 @@
         "Học tập"
       ],
       "date": "2026-08-30",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "indecisiveness",
