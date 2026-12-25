@@ -118,10 +118,10 @@
   position: relative;
   z-index: -1; /* behind the lines it crosses */
   justify-self: end;
-  width: calc(100% - var(--branch) - var(--lead) - var(--tail) - 7px);
+  width: calc(100% - var(--branch) - var(--lead) - var(--tail));
   height: 0; /* takes the height of the list instead of setting it */
   min-height: 100%;
-  margin-right: var(--tail);
+  margin-right: calc(var(--tail) - 7px); /* from centre to centre of the stops */
   overflow: visible;
   pointer-events: none;
   transition: opacity var(--d-base);
@@ -385,6 +385,7 @@
 }
 .paths__change a {
   display: inline-block;
+  scroll-margin-block: 6rem;
   padding-block: 0.35rem;
   color: var(--accent-strong);
   font-weight: 600;

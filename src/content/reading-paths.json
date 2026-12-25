@@ -26,7 +26,7 @@
       "minutes": "{minutes} phút đọc",
       "short": "{minutes} phút",
       "key": "Mỗi chấm là một bài. Đoạn đường sau chấm dài bao nhiêu là đọc hết bấy nhiêu phút. Vòng kép là bài nằm trên hai lối.",
-      "also": "Đổi tuyến ở đây:",
+      "also": "Từ đây rẽ sang:",
       "total": "{count} chặng, tổng cộng {minutes} phút",
       "invite": "Chưa biết đọc gì trước? Chọn hoàn cảnh của bạn",
       "position": "Chặng {part} trên {total}",

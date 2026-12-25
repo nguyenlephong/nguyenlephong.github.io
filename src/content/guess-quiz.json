@@ -52,7 +52,7 @@
       "finish": "Xem kết quả",
       "read": "Đọc bài: {title}",
       "score": "/{count} câu gần đúng",
-      "topics": "Chuyện tiền {moneyNear} trên {money} câu, chuyện phần mềm {workNear} trên {work} câu.",
+      "topics": "Gần đúng {moneyNear} trên {money} câu chuyện tiền, {workNear} trên {work} câu chuyện phần mềm.",
       "widest": "Câu lệch xa nhất: bạn đoán {guess}, đáp án là {answer}.",
       "line": "Đường này là cách bạn đoán. Bấm vào một chấm để xem lại câu đó.",
       "rest": "Còn lại {low} câu bạn đoán thấp quá, {high} câu cao quá. Gần đúng là lệch không quá một phần mười thanh trượt.",
