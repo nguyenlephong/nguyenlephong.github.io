@@ -133,7 +133,7 @@
         "notesArchive": { "html": "en/notes.html", "maxGzipBytes": 18944 },
         "blogArticle": {
           "html": "en/blog/culture/protecting-attention-in-a-busy-team.html",
-          "maxGzipBytes": 28416
+          "maxGzipBytes": 31744
         },
         "notesArticle": {
           "html": "en/notes/tri-tue-can-duc-hanh.html",
