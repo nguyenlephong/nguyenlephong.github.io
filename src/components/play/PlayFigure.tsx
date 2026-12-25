@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { track } from '@/lib/analytics'
+import ComboMap from './ComboMap'
 import { fill, type PlayId, type PlayLocale } from './figure'
 import { FIGURES } from './figures'
 import { missOf, saveGuess, sideOf } from './guesses'
@@ -95,6 +96,8 @@ interface PlayFigureProps {
     sure: number | undefined
     /** Another player's guess at this question, shown with the answer. */
     rival: { value: number; says: string } | undefined
+    /** Names the map of every answer over the first two sliders. */
+    combos: { title: string; note: string }
   }
 }
 
@@ -130,8 +133,8 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
   const side = sideOf(missOf(guess, answer, figure.guess))
   const gap = side === 'near' ? 'close' : side
 
-  const change = (key: string, value: number) => {
-    setValues((current) => ({ ...current, [key]: value }))
+  const change = (next: Record<string, number>) => {
+    setValues((current) => ({ ...current, ...next }))
     if (played.current) return
     played.current = true
     track('article_play', { figure: id, action: 'change' })
@@ -212,7 +215,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
                 {...slider}
                 value={values[key]!}
                 shown={format(values[key]!)}
-                onChange={(value) => change(key, value)}
+                onChange={(value) => change({ [key]: value })}
               />
             ))}
             {toggle && (
@@ -220,10 +223,21 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
                 <input
                   type="checkbox"
                   checked={values[toggle.key] === 1}
-                  onChange={(event) => change(toggle.key, event.target.checked ? 1 : 0)}
+                  onChange={(event) => change({ [toggle.key]: event.target.checked ? 1 : 0 })}
                 />
                 {toggle.label}
               </label>
+            )}
+            {quiz && (
+              <ComboMap
+                id={id}
+                locale={locale}
+                across={figure.sliders[0]!}
+                up={figure.sliders[1]!}
+                values={values}
+                words={quiz.combos}
+                onPick={change}
+              />
             )}
           </div>
 

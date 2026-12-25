@@ -40,3 +40,23 @@ test("the blind crowd lands where the sum says, and is the same crowd every time
   assert.equal(crowd.bins.reduce((sum, size) => sum + size, 0), 50_000);
   assert.deepEqual(playBlind([0.5, 1], 0.375, 50_000), crowd);
 });
+
+test("the map of answers runs from the smallest to the largest, one cell per step", async () => {
+  const { mapCombos } = await import("../src/components/play/lab/combos.ts");
+  const span = (min, max, step) => ({ min, max, step });
+  const { columns, rows, tones } = mapCombos(span(1, 3, 1), span(0, 1, 1), (x, y) => x * 10 ** (y * 6));
+  assert.deepEqual([columns, rows], [3, 2]);
+  assert.deepEqual(tones, [0, 0.2, 0.4, 0.6, 0.8, 1]);
+  assert.equal(mapCombos(span(0, 1000, 1), span(0, 1000, 1), () => 5).tones.length, 40 * 22);
+});
+
+test("the map only asks for numbers the sliders can stand on", async () => {
+  const { mapCombos } = await import("../src/components/play/lab/combos.ts");
+  const months = { min: 1, max: 120, step: 1 };
+  const rate = { min: 0.5, max: 9.75, step: 0.05 };
+  mapCombos(months, rate, (x, y) => {
+    assert.ok(Number.isInteger(x), `${x} months`);
+    assert.equal(y, Number((Math.round(y / 0.05) * 0.05).toFixed(6)));
+    return x * y;
+  });
+});

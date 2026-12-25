@@ -189,6 +189,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 onAim: (share) => aim(share),
                 sure,
                 rival: theirs?.[at],
+                combos: { title: copy.combosTitle, note: copy.combosNote },
                 bet: (
                   <fieldset className="guess__sure">
                     <legend>{copy.sureAsk}</legend>
