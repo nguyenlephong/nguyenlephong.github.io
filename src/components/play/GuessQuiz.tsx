@@ -38,6 +38,8 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const [guesses, setGuesses] = useState<Guesses>({})
   /** How sure the reader was, by question; the open question's choice is here before it is saved. */
   const [sureness, setSureness] = useState<Guesses>({})
+  /** A second try at the questions missed the first time. Not saved: the first guess is the one that counts. */
+  const [second, setSecond] = useState<Guesses>()
   /** Someone else's guesses, brought by the link: places on the sliders, in question order. */
   const [rival, setRival] = useState<number[]>()
   /** Where the slider of the open question stands. */
@@ -61,8 +63,8 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     return () => window.cancelAnimationFrame(frame)
   }, [locale, questions])
 
-  const shots = questions.map(({ id }) => {
-    const guess = guesses[id]
+  const shotsOf = (from: Guesses) => questions.map(({ id }) => {
+    const guess = from[id]
     if (guess === undefined) return undefined
     const { guess: scale } = FIGURES[id](locale)
     const answer = answerOf(id, locale)
@@ -77,6 +79,13 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       to: share(answer),
     }
   })
+  const first = shotsOf(guesses)
+  const missed = questions.filter((_, index) => first[index]?.side !== 'near')
+  /** The first guesses, or in a second try the close ones of them with the new guesses beside. */
+  const played: Guesses = second
+    ? { ...Object.fromEntries(Object.entries(guesses).filter(([id]) => !missed.some((each) => each.id === id))), ...second }
+    : guesses
+  const shots = second ? shotsOf(played) : first
   const tally = (side: 'near' | 'low' | 'high') => shots.filter((shot) => shot?.side === side).length
   const score = { near: tally('near'), low: tally('low'), high: tally('high') }
   const done = shots.filter(Boolean).length
@@ -86,6 +95,8 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     ...score,
     done,
     count,
+    missed: missed.length,
+    first: count - missed.length,
     money: of('money', false),
     moneyNear: of('money', true),
     work: of('work', false),
@@ -100,8 +111,11 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
 
   const go = (index: number) => {
     setAt(index)
-    if (index === count) track('guess_finish', score)
-    // The old question is gone, so the reader starts at the top of the new one.
+    if (index === count) track('guess_finish', { ...score, again: Boolean(second) })
+    toTop()
+  }
+  /** The old question is gone, so the reader starts at the top of the new one. */
+  const toTop = () =>
     window.requestAnimationFrame(() => {
       stage.current?.focus({ preventScroll: true })
       // Wide screens show the line of dots above the question, so both come into view.
@@ -109,7 +123,6 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       const top = wide ? quiz.current : stage.current
       top?.scrollIntoView({ block: 'start' })
     })
-  }
 
   /** What the other player set the slider to, and how that went against the reader. */
   const theirs = rival?.map((share, index) => {
@@ -140,7 +153,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const bets = calibrate(questions.map(({ id }, index) => ({ sure: sureness[id], near: shots[index]?.side === 'near' })))
 
   // The ground stands up where the guess is, walks to the answer, and ends as all twelve misses side by side.
-  const ground = !question ? 'done' : shot ? `${shot.from} ${shot.to}` : question.id
+  const ground = !question ? `done ${Boolean(second)}` : shot ? `${shot.from} ${shot.to}` : question.id
   useEffect(() => {
     if (!question) {
       showHills(
@@ -174,7 +187,8 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       <GuessField />
       {children}
       <div className="guess__stage" ref={stage} tabIndex={-1}>
-        {theirs && question && done === (answered ? 1 : 0) && (
+        {second && question && !answered && <p className="guess__rival">{copy.againIntro}</p>}
+        {theirs && !second && question && done === (answered ? 1 : 0) && (
           <p className="guess__rival">{fill(copy.rivalIntro, { near: String(theirNear), count: String(count) })}</p>
         )}
         {question ? (
@@ -185,12 +199,13 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               locale={locale}
               quiz={{
                 href: question.href,
-                given: guesses[question.id],
+                given: played[question.id],
+                again: Boolean(second),
                 onAim: (share) => aim(share),
                 sure,
-                rival: theirs?.[at],
+                rival: second ? undefined : theirs?.[at],
                 combos: { title: copy.combosTitle, note: copy.combosNote },
-                bet: (
+                bet: !second && (
                   <fieldset className="guess__sure">
                     <legend>{copy.sureAsk}</legend>
                     {([0, 1, 2] as const).map((level) => (
@@ -210,6 +225,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                   </fieldset>
                 ),
                 onGuess: (guess) => {
+                  if (second) return setSecond(withGuess(second, question.id, guess))
                   setGuesses((current) => withGuess(current, question.id, guess))
                   if (sure !== undefined) saveSureness(locale, question.id, sure)
                 },
@@ -239,6 +255,26 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               </IntentPrefetchLink>
             )}
           </>
+        ) : second ? (
+          <div className="play guess__result">
+            <p className="play__big">
+              <b>{score.near - counts.first}</b>
+              {said(copy.againScore)}
+            </p>
+            <div>
+              <p className="guess__topics">{said(copy.againRest)}</p>
+              <button
+                type="button"
+                className="play__reset"
+                onClick={() => {
+                  setSecond(undefined)
+                  toTop()
+                }}
+              >
+                {copy.againBack}
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="play guess__result">
             <p className="play__big">
@@ -327,6 +363,18 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               >
                 {copy.again}
               </button>
+              {missed.length > 0 && (
+                <button
+                  type="button"
+                  className="play__reset"
+                  onClick={() => {
+                    setSecond({})
+                    go(questions.indexOf(missed[0]!))
+                  }}
+                >
+                  {said(copy.againAsk)}
+                </button>
+              )}
             </div>
           </div>
         )}

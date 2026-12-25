@@ -88,6 +88,8 @@ interface PlayFigureProps {
   quiz?: {
     href: string
     given: number | undefined
+    /** A second try, after the answer was seen: it is not saved over the first guess. */
+    again: boolean
     onGuess: (guess: number) => void
     /** Where the slider stands, as a share of it, while the reader is still guessing. */
     onAim: (share: number) => void
@@ -145,7 +147,7 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
     setFresh(true)
     saveGuess(locale, id, guess)
     quiz?.onGuess(guess)
-    track('article_play', { figure: id, action: 'guess', gap, place: quiz ? 'quiz' : 'article', sure: quiz?.sure })
+    track('article_play', { figure: id, action: 'guess', gap, place: quiz ? (quiz.again ? 'again' : 'quiz') : 'article', sure: quiz?.sure })
   }
 
   const now = figure.run(values)
