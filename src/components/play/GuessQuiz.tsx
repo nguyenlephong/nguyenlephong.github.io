@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 import type { GuessCopy, GuessQuestion } from '@/lib/content/guess-quiz'
@@ -15,12 +15,14 @@ interface GuessQuizProps {
   locale: PlayLocale
   copy: GuessCopy
   questions: readonly GuessQuestion[]
+  /** The page heading, which shares its row with the line of dots on wide screens. */
+  children: ReactNode
 }
 
 const JUMP = { near: 'jumpNear', low: 'jumpLow', high: 'jumpHigh' } as const
 
 /** Every guess figure, one at a time, beside a line that shows how far off each guess was. */
-export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQuizProps>) {
+export default function GuessQuiz({ locale, copy, questions, children }: Readonly<GuessQuizProps>) {
   const [guesses, setGuesses] = useState<Guesses>({})
   /** Index of the question shown; the result comes after the last one. */
   const [at, setAt] = useState(0)
@@ -59,7 +61,10 @@ export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQui
     // The old question is gone, so the reader starts at the top of the new one.
     window.requestAnimationFrame(() => {
       stage.current?.focus({ preventScroll: true })
-      quiz.current?.scrollIntoView({ block: 'start' })
+      // Wide screens show the line of dots above the question, so both come into view.
+      const wide = window.matchMedia('(min-width: 960px)').matches
+      const top = wide ? quiz.current : stage.current
+      top?.scrollIntoView({ block: 'start' })
     })
   }
 
@@ -71,6 +76,7 @@ export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQui
 
   return (
     <div className="guess__quiz" ref={quiz}>
+      {children}
       <div className="guess__stage" ref={stage} tabIndex={-1}>
         {question ? (
           <>

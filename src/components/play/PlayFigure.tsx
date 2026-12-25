@@ -20,11 +20,24 @@ interface RangeProps {
   onChange: (value: number) => void
 }
 
+/** "98 triệu": the number and its unit apart, so the quiz can set the number large. */
+function Amount({ shown }: Readonly<{ shown: string }>) {
+  const digits = /^[\d.,]+/.exec(shown)?.[0] ?? ''
+  return (
+    <>
+      <b>{digits}</b>
+      {shown.slice(digits.length)}
+    </>
+  )
+}
+
 function Range({ id, label, value, shown, min, max, step, onChange }: Readonly<RangeProps>) {
   return (
     <div className="play__range">
       <label htmlFor={id}>{label}</label>
-      <span aria-hidden="true">{shown}</span>
+      <span aria-hidden="true">
+        <Amount shown={shown} />
+      </span>
       <input
         id={id}
         type="range"
@@ -97,6 +110,11 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
         <>
           <div className="play__scale" ref={answerRef} tabIndex={-1}>
             <p className="play__verdict">{words[gap]}</p>
+            {quiz && (
+              <p className="play__big" aria-hidden="true">
+                <Amount shown={show(Math.round(answer * 10) / 10)} />
+              </p>
+            )}
             <div className="play__track" aria-hidden="true">
               <i style={{ left: `${Math.min(at(guess), at(answer))}%`, width: `${Math.abs(at(answer) - at(guess))}%` }} />
               <b style={{ left: `${at(guess)}%` }} />
@@ -191,6 +209,12 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             shown={show(guess)}
             onChange={setGuess}
           />
+          {quiz && (
+            <p className="play__ends" aria-hidden="true">
+              <span>{show(min)}</span>
+              <span>{show(max)}</span>
+            </p>
+          )}
           <button
             type="button"
             className="play__show"
