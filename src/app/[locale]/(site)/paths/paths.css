@@ -312,6 +312,7 @@
   align-content: start;
   min-height: calc(var(--minutes) * 0.55rem);
   padding: 0.2rem 0 1.6rem;
+  overflow-wrap: anywhere; /* a long word in large text stays on the screen */
   counter-increment: stop;
 }
 .paths__stop:last-child {
