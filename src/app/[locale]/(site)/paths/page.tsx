@@ -7,7 +7,7 @@ import PageTracker from '@/components/analytics/PageTracker'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
-import { fillCopy, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { fillCopy, interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
 import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
 import { listNotes } from '@/lib/notes/data'
 import { shareCard } from '@/lib/og/share-card'
@@ -46,6 +46,12 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
   const copy = readingPathCopy(locale)
   const paths = listReadingPaths(locale)
   const lines = mapLines(paths)
+  const changes = interchanges(lines)
+  /** The other paths an article is on. */
+  const alsoOn = (slug: string, here: string) => {
+    const at = changes.find((change) => change.slug === slug)?.at ?? []
+    return paths.filter(({ id }) => id !== here && at.some((place) => place.id === id))
+  }
   const canonical = canonicalFor(locale, READING_PATHS_PATH)
   const pageLd = {
     '@context': 'https://schema.org',
@@ -75,7 +81,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
             {copy.subject}
           </span>
           <ul>
-            {lines.map(({ id, situation, minutes, end, starts }, row) => (
+            {lines.map(({ id, situation, minutes, end, stops }, row) => (
               <li key={id} style={{ '--row': row, '--end': end } as CSSProperties}>
                 {/* From the subject to this line; the box is one row high and the curve reaches out of it. */}
                 <svg className="paths__branch paths__branch--wide" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
@@ -88,20 +94,40 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                   {situation}
                 </a>
                 <span className="paths__rail" aria-hidden="true">
-                  {starts.map((start) => (
-                    <i key={start} style={{ '--at': start } as CSSProperties} />
+                  {stops.map(({ slug, start }) => (
+                    <i
+                      key={slug}
+                      data-shared={changes.some((change) => change.slug === slug) || undefined}
+                      style={{ '--at': start } as CSSProperties}
+                    />
                   ))}
                 </span>
                 <span className="paths__length">{fillCopy(copy.short, { minutes })}</span>
               </li>
             ))}
           </ul>
+          {/* The same article on two lines: a dashed walk between them. */}
+          <svg className="paths__changes" viewBox={`0 0 1 ${lines.length}`} preserveAspectRatio="none" aria-hidden="true">
+            {changes.flatMap(({ slug, at }) =>
+              at.slice(1).map((to, index) => {
+                const from = at[index]!
+                const [top, bottom] = [from.row + 0.8, to.row + 0.8]
+                const bend = (bottom - top) / 2
+                return (
+                  <path
+                    key={`${slug}-${to.id}`}
+                    d={`M${from.start} ${top}C${from.start} ${top + bend} ${to.start} ${bottom - bend} ${to.start} ${bottom}`}
+                  />
+                )
+              }),
+            )}
+          </svg>
           <p className="paths__key" aria-hidden="true">{copy.key}</p>
         </nav>
       </header>
 
       <div className="paths__lines">
-        {/* Stays put while the situations pass: each heading completes the sentence when it gets here. */}
+        {/* Stays put while the situations pass: each heading joins it when it gets here. */}
         <span className="paths__rider" aria-hidden="true">
           {copy.subject}
         </span>
@@ -119,7 +145,12 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
             </p>
             <ol className="paths__stops">
               {stops.map((stop) => (
-                <li key={stop.slug} className="paths__stop" style={{ '--minutes': stop.minutes } as CSSProperties}>
+                <li
+                  key={stop.slug}
+                  className="paths__stop"
+                  data-shared={alsoOn(stop.slug, id).length > 0 || undefined}
+                  style={{ '--minutes': stop.minutes } as CSSProperties}
+                >
                   <IntentPrefetchLink
                     href={stop.href}
                     locale={locale}
@@ -130,6 +161,14 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                     {stop.title}
                   </IntentPrefetchLink>
                   <p className="paths__reason">{stop.reason}</p>
+                  {alsoOn(stop.slug, id).map((other) => (
+                    <p key={other.id} className="paths__change">
+                      {copy.also}{' '}
+                      <a href={`#${other.id}`} data-cross-link data-source={`paths_change_${other.id}`}>
+                        {copy.subject} {other.situation}
+                      </a>
+                    </p>
+                  ))}
                   <span className="paths__minutes">{fillCopy(copy.minutes, { minutes: stop.minutes })}</span>
                 </li>
               ))}

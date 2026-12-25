@@ -59,7 +59,7 @@ export interface MapLine {
   minutes: number
   /** Where the line ends and where each stop sits on it, as shares of the longest path. */
   end: number
-  starts: number[]
+  stops: { slug: string; start: number }[]
 }
 
 /** The paths as lines on one scale: a stop starts where the reading time before it ends. */
@@ -68,11 +68,20 @@ export function mapLines(paths: readonly ReadingPath[]): MapLine[] {
   const longest = Math.max(...paths.map(total))
   return paths.map((path) => {
     let read = 0
-    const starts = path.stops.map(({ minutes }) => {
+    const stops = path.stops.map(({ slug, minutes }) => {
       const start = read / longest
       read += minutes
-      return start
+      return { slug, start }
     })
-    return { id: path.id, situation: path.situation, minutes: read, end: read / longest, starts }
+    return { id: path.id, situation: path.situation, minutes: read, end: read / longest, stops }
   })
+}
+
+/** Articles that sit on two paths or more, with the row and place of each: the interchanges of the map. */
+export function interchanges(lines: readonly MapLine[]): { slug: string; at: { id: string; row: number; start: number }[] }[] {
+  const places = new Map<string, { id: string; row: number; start: number }[]>()
+  lines.forEach(({ id, stops }, row) => {
+    for (const { slug, start } of stops) places.set(slug, [...(places.get(slug) ?? []), { id, row, start }])
+  })
+  return [...places].filter(([, at]) => at.length > 1).map(([slug, at]) => ({ slug, at }))
 }

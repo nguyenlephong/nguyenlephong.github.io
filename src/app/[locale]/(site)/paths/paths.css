@@ -26,6 +26,7 @@
   --branch: 1.75rem;
   --lead: 0.5rem;
   --tail: 4.25rem;
+  isolation: isolate;
   display: grid;
   margin-top: clamp(1.75rem, 4vw, 3rem);
 }
@@ -107,6 +108,35 @@
   background: var(--bg);
   transition: background var(--d-base);
 }
+/* An interchange: a second ring, as on any line map. */
+.paths__rail i[data-shared],
+.paths__stop[data-shared]::before {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2.5px;
+}
+.paths__changes {
+  display: none; /* on a phone it would run through the words */
+  position: relative;
+  z-index: -1; /* behind the lines it crosses */
+  justify-self: end;
+  width: calc(100% - var(--branch) - var(--lead) - var(--tail) - 7px);
+  height: 0; /* takes the height of the list instead of setting it */
+  min-height: 100%;
+  margin-right: var(--tail);
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity var(--d-base);
+}
+.paths__changes path {
+  fill: none;
+  stroke: var(--fg-subtle);
+  stroke-dasharray: 3 5;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.paths__map ul:is(:hover, :focus-within) + .paths__changes {
+  opacity: 0.3;
+}
 .paths__length {
   position: absolute;
   top: calc(80% - 0.7em);
@@ -155,6 +185,15 @@
   }
   .paths__branch--tall {
     display: none;
+  }
+  .paths__map ul,
+  .paths__changes {
+    display: block;
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .paths__map ul {
+    display: grid;
   }
   .paths__key {
     grid-column: 2;
@@ -238,13 +277,13 @@
   background: var(--bg);
   content: "";
 }
+/* Each heading has its own quiet subject, covered by the rider when the heading gets to the top. */
 .paths__spoken {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  right: calc(100% + var(--gap));
+  width: var(--rider);
+  color: var(--fg-subtle);
+  text-align: center;
 }
 .paths__path {
   grid-column: 2;
@@ -253,6 +292,10 @@
 }
 .paths__path + .paths__path {
   margin-top: clamp(3.5rem, 6vw, 4.75rem);
+}
+/* Room to bring the last heading up to the rider. */
+.paths__path:last-child {
+  min-height: min(100svh - 23rem, 40rem);
 }
 .paths__total {
   margin: 0;
@@ -336,6 +379,33 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
+/* Above the link that covers the stop, so it can be pressed on its own. */
+.paths__change {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.paths__change a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.paths__change a:hover {
+  text-decoration-thickness: 2px;
+}
+.paths__change a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
 .paths__minutes {
   color: var(--fg-subtle);
   font-size: var(--text-sm);
@@ -370,6 +440,10 @@
   .paths__stop {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 2.5rem;
+  }
+  .paths__reason,
+  .paths__change {
+    grid-column: 1;
   }
   .paths__minutes {
     grid-row: 1;

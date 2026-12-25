@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import "./helpers/project-modules.mjs";
 
-const { listReadingPaths, mapLines, readingPathCopy } = await import(new URL("../src/lib/content/reading-paths.ts", import.meta.url));
+const { interchanges, listReadingPaths, mapLines, readingPathCopy } = await import(new URL("../src/lib/content/reading-paths.ts", import.meta.url));
 const { default: sitemap } = await import(new URL("../src/app/sitemap.ts", import.meta.url));
 
 test("every reading path leads to published articles in both languages", () => {
@@ -33,8 +33,12 @@ test("the paths page, the next stop and the link preview report to analytics", (
 });
 
 test("the map puts every stop where the reading before it ends, on one scale", () => {
-  const stops = (...minutes) => minutes.map((n) => ({ minutes: n }));
-  const [long, short] = mapLines([{ id: "a", stops: stops(10, 30) }, { id: "b", stops: stops(5, 5, 10) }]);
-  assert.deepEqual([long.minutes, long.end, long.starts], [40, 1, [0, 0.25]]);
-  assert.deepEqual([short.minutes, short.end, short.starts], [20, 0.5, [0, 0.125, 0.25]]);
+  const stops = (minutes) => Object.entries(minutes).map(([slug, n]) => ({ slug, minutes: n }));
+  const lines = mapLines([{ id: "a", stops: stops({ x: 10, y: 30 }) }, { id: "b", stops: stops({ z: 5, y: 5, w: 10 }) }]);
+  const [long, short] = lines.map(({ minutes, end, stops }) => [minutes, end, stops.map(({ start }) => start)]);
+  assert.deepEqual(long, [40, 1, [0, 0.25]]);
+  assert.deepEqual(short, [20, 0.5, [0, 0.125, 0.25]]);
+  assert.deepEqual(interchanges(lines), [
+    { slug: "y", at: [{ id: "a", row: 0, start: 0.25 }, { id: "b", row: 1, start: 0.125 }] },
+  ]);
 });
