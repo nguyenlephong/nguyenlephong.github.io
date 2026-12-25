@@ -101,6 +101,20 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
     inLanguage: locale,
     isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website` },
     author: { '@type': 'Person', '@id': `${SITE_URL}/#person` },
+    // Each path as an ordered list, so a search engine sees which article comes after which.
+    mainEntity: paths.map(({ id, situation, stops }) => ({
+      '@type': 'ItemList',
+      '@id': `${canonical}#${id}`,
+      name: `${copy.subject} ${situation}`,
+      numberOfItems: stops.length,
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      itemListElement: stops.map(({ href, title }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: title,
+        url: canonicalFor(locale, href),
+      })),
+    })),
   }
 
   return (
