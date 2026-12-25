@@ -409,9 +409,9 @@
     {
       "slug": "giua-luu-bi-va-tao-thao-di-lam-can-ca-tinh-nguoi-va-luat-choi",
       "title": "Lưu Bị hay Tào Tháo: quản team bằng tình người hay bằng luật chơi",
-      "summary": "Chuyện Tào Tháo cắt tóc thay đầu không có trong chính văn Tam Quốc chí, còn nhà Thục của Lưu Bị có luật thành văn. Team cần cả lòng tin lẫn luật chơi công bằng.",
-      "cardSummary": "Bốn câu để xem một luật của team có công bằng không.",
-      "readingMinutes": 13,
+      "summary": "Tin người trước, chỉ viết luật ở chỗ một người sai mà người khác lãnh, và luật phải áp cho cả người viết. Kèm chuyện Lưu Bị, Tào Tháo theo sử và theo truyện.",
+      "cardSummary": "Bốn câu để xem một luật của team có công bằng không, và một lịch trực Tết mà trưởng nhóm cũng phải trực.",
+      "readingMinutes": 15,
       "tags": [
         "Tam Quốc",
         "Lãnh đạo",
@@ -421,7 +421,7 @@
         "Sự nghiệp"
       ],
       "date": "2026-10-29",
-      "updated": "2026-12-21"
+      "updated": "2026-12-25"
     },
     {
       "slug": "half-light-half-shadow",
@@ -1523,9 +1523,9 @@
     {
       "slug": "wedding-prep-for-grooms",
       "title": "Chú rể cần chuẩn bị gì cho đám cưới? Các bước, chi phí và đăng ký kết hôn",
-      "summary": "Chú rể cần lo gì khi cưới: các bước từ dạm ngõ tới lễ cưới, cách tính tiền tiệc theo số bàn, nói chuyện sính lễ và đăng ký kết hôn miễn phí ở UBND xã.",
-      "readingMinutes": 10,
-      "cardSummary": "Chốt danh sách khách, tính tiền tiệc theo bàn, nói sớm chuyện sính lễ.",
+      "summary": "Chú rể cần lo gì khi cưới: ba thứ đáng nghĩ lâu là danh sách khách, nhà nào trả khoản nào và ngày đăng ký kết hôn. Có cách tính tiền tiệc và thủ tục mới.",
+      "readingMinutes": 14,
+      "cardSummary": "Ba thứ đáng nghĩ lâu: danh sách khách, ai trả khoản nào, ngày đăng ký. Còn lại chọn nhanh.",
       "tags": [
         "Cưới hỏi",
         "Chi phí đám cưới",
@@ -1535,7 +1535,7 @@
         "Kế hoạch cuộc sống"
       ],
       "date": "2026-06-20",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "what-if-i-found-a-startup",
@@ -1819,11 +1819,11 @@
     {
       "slug": "bao-hiem-dung-va-du",
       "title": "Người đi làm nên mua bảo hiểm gì trước?",
-      "summary": "Bảo hiểm là cái khiên: chỉ che những cú bạn không tự đỡ nổi. BHYT đang thủng chỗ nào, nên lấp chỗ nào trước, mua bao nhiêu thì đủ và sáu câu hỏi trước khi ký.",
-      "cardSummary": "Mức hưởng BHYT của bạn là 80%, nhưng có đợt nằm viện chỉ được trả 32%. Soi xem cái khiên mình đang cầm thủng chỗ nào rồi hãy mua thêm.",
+      "summary": "Có người sống nhờ lương của bạn thì lo trước cho ngày không còn kiếm được tiền, viện phí sau. BHYT trả tới đâu, mua bao nhiêu thì đủ và sáu câu hỏi trước khi ký.",
+      "cardSummary": "Mức hưởng BHYT 80%, có đợt nằm viện chỉ được 32%. Xem mình hở chỗ nào trước rồi hãy mua thêm.",
       "date": "2026-06-29",
-      "updated": "2026-12-18",
-      "readingMinutes": 14,
+      "updated": "2026-12-25",
+      "readingMinutes": 15,
       "tags": [
         "Tài chính cá nhân",
         "Bảo hiểm",
@@ -1954,11 +1954,11 @@
     {
       "slug": "thinh-vuong-tai-chinh-de-tien-lam-viec-cho-ban",
       "title": "Tự do tài chính cần bao nhiêu tiền? Tính lại quy tắc 4% cho người Việt",
-      "summary": "Quy tắc 4% (25 lần chi tiêu năm) lấy từ dữ liệu Mỹ. Cách tính lại số tiền cần để tự do tài chính ở Việt Nam, và vì sao tỷ lệ tiết kiệm quyết định số năm.",
-      "cardSummary": "25 lần chi tiêu là con số Mỹ cho 30 năm. Nghỉ sớm ở Việt Nam cần quanh 30–40 lần.",
+      "summary": "Quy tắc 4% (25 lần chi tiêu năm) lấy từ dữ liệu Mỹ cho 30 năm nghỉ hưu. Cách tính lại số tiền cần để dừng làm sớm ở Việt Nam, kèm bảng số năm phải để dành.",
+      "cardSummary": "25 lần chi tiêu là con số Mỹ cho 30 năm. Nghỉ sớm ở Việt Nam cần quanh 30 đến 40 lần.",
       "date": "2026-06-24",
-      "updated": "2026-12-22",
-      "readingMinutes": 10,
+      "updated": "2026-12-25",
+      "readingMinutes": 12,
       "tags": [
         "Tài chính cá nhân",
         "Tự do tài chính",
@@ -2038,11 +2038,11 @@
     {
       "slug": "chung-cu-vs-nha-dat-va-mua-nha-du-an",
       "title": "Mua chung cư, nhà đất hay nhà dự án chưa xây xong: chọn theo cách mình sống",
-      "summary": "Chung cư có người lo hộ, nhà đất tự lo, nhà dự án là một lời hứa. So ba loại: sở hữu gì, phí gì, luật giữ tiền bạn ra sao với các mốc 5, 30, 70, 95% giá.",
+      "summary": "Chung cư có người lo hộ, nhà đất tự lo, nhà dự án là một lời hứa. So ba loại: sở hữu gì, tiền mỗi tháng, thời hạn, chờ hai năm tốn bao nhiêu, sang hợp đồng ra sao.",
       "cardSummary": "Chung cư như dịch vụ có người vận hành, nhà đất như tự dựng server, nhà dự án như tính năng còn trên roadmap. Chọn loại trước rồi hẵng chọn căn.",
       "date": "2026-06-08",
-      "updated": "2026-12-18",
-      "readingMinutes": 13,
+      "updated": "2026-12-25",
+      "readingMinutes": 14,
       "tags": [
         "Bất động sản",
         "Chung cư",
@@ -2103,11 +2103,11 @@
     {
       "slug": "quy-trinh-mua-nha-tu-a-den-z",
       "title": "Quy trình mua nhà từng bước: cầm giấy gì, trả bao nhiêu, còn rút được không",
-      "summary": "Sáu chặng mua nhà cũ và nhà dự án. Mỗi chặng bạn cầm giấy gì, tiền đã đi bao nhiêu, dừng lại thì mất gì. Có mẫu câu cho giấy cọc và hạn sang tên 30 ngày.",
+      "summary": "Sáu chặng mua nhà cũ và nhà dự án: mỗi chặng cầm giấy gì, tiền đã đi bao nhiêu, dừng lại mất gì, tiền tự có cần lúc nào. Có mẫu câu giấy cọc và hạn 30 ngày.",
       "cardSummary": "Tiền rời tài khoản luôn nhanh hơn giấy tờ về tay. Bài này đi qua sáu chặng, chỉ ra chặng nào còn quay đầu được và chặng nào thì không.",
       "date": "2026-06-09",
-      "updated": "2026-12-18",
-      "readingMinutes": 13,
+      "updated": "2026-12-25",
+      "readingMinutes": 16,
       "tags": [
         "Bất động sản",
         "Quy trình",
@@ -2151,11 +2151,11 @@
     {
       "slug": "bay-mat-tien-khi-mua-nha-cac-kich-ban-can-tranh",
       "title": "Những rủi ro mất tiền khi mua nhà và giấy tờ cần xem trước khi cọc",
-      "summary": "Lãi thả nổi sau ưu đãi, cọc giữ chỗ quá sớm, tờ từ chối bảo lãnh, chậm sổ: tiền mất ở đâu khi mua nhà và giấy tờ nào chặn được, luật kiểm tra 22/12/2026.",
-      "cardSummary": "Tiền mất khi mua nhà hay đi qua một tờ giấy chưa đọc hoặc một khoản chuyển quá sớm.",
+      "summary": "Lãi thả nổi, cọc giữ chỗ quá sớm, tờ từ chối bảo lãnh, thư bảo lãnh hết hạn, sổ về chậm: tiền mất ở đâu khi mua nhà và lúc nào còn dừng được mà ít tốn.",
+      "cardSummary": "Lúc tiền đi thì chưa ai thấy mất. Năm cảnh hay gặp khi mua nhà, mỗi cảnh có một lúc cuối cùng còn dừng được.",
       "date": "2026-06-04",
-      "updated": "2026-12-22",
-      "readingMinutes": 14,
+      "updated": "2026-12-25",
+      "readingMinutes": 15,
       "tags": [
         "Bất động sản",
         "Cảnh báo",
@@ -2199,11 +2199,11 @@
     {
       "slug": "phap-ly-bat-dong-san-nhung-dieu-can-biet",
       "title": "Kiểm tra pháp lý nhà đất trước khi đặt cọc mua nhà",
-      "summary": "Đọc sổ đỏ, sổ hồng thế nào, tra thế chấp và quy hoạch ở đâu, ai đủ quyền ký bán. Hướng dẫn kiểm tra pháp lý trước khi cọc, theo luật đã đối chiếu 15/12/2026.",
-      "cardSummary": "Ảnh sổ hồng gửi qua Zalo trông sạch chưa chắc căn nhà đã sạch. Đọc đúng bốn dòng trên sổ và hỏi đúng nơi trước khi chuyển tiền.",
+      "summary": "Sổ sạch chưa chắc nhà sạch. Tờ giấy nào chứng minh được gì, hỏi thế chấp và quy hoạch ở đâu, ai phải ký, thấy gì thì dừng. Luật xem lại tháng 12/2026.",
+      "cardSummary": "Mỗi tờ giấy chỉ chứng minh được một chuyện. Hỏi đủ bốn nơi rồi mới cọc, và biết chuyện nào phải dừng, chuyện nào chỉ cần đổi giá.",
       "date": "2026-06-03",
-      "updated": "2026-12-15",
-      "readingMinutes": 10,
+      "updated": "2026-12-25",
+      "readingMinutes": 15,
       "tags": [
         "Pháp lý",
         "Bất động sản",
