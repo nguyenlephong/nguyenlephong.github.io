@@ -605,10 +605,10 @@
       "slug": "closing-the-loop-before-starting-the-next-one",
       "category": "ways-of-working",
       "title": "Làm xong rồi hẵng mở: cùng khối việc, trả kết quả sớm hơn",
-      "summary": "Năm việc, một người: làm lần lượt thì trung bình xong ngày 8,8, mở hết một lúc thì ngày 10. Chạy thử bằng script nhỏ, kèm lúc nào nên chuyển qua việc khác.",
+      "summary": "Làm xong việc này rồi hẵng mở việc khác, trừ khi mọi thứ đang mở đều chờ người khác. Năm việc chạy thử bằng script: trung bình xong ngày 8,8 so với ngày 10.",
       "date": "2026-10-29",
-      "updated": "2026-12-23",
-      "readingMinutes": 5,
+      "updated": "2026-12-25",
+      "readingMinutes": 8,
       "tags": [
         "Ways of Working",
         "Delivery",
@@ -1631,10 +1631,10 @@
       "slug": "reducing-hallucinations-in-llms",
       "category": "ai",
       "title": "Cách giảm hallucination của LLM: sai kiểu nào, sửa kiểu đó",
-      "summary": "Cách giảm hallucination theo từng kiểu sai: tự bịa, đọc trật, trộn nguồn, dẫn nguồn ma, tài liệu cũ. Kèm đoạn Python kiểm trích dẫn bạn chạy được ngay.",
+      "summary": "Muốn giảm hallucination thì xem câu sai thuộc kiểu nào rồi sửa đúng kiểu đó: tự bịa, đọc trật, trộn nguồn, dẫn nguồn ma, tài liệu cũ. Kèm script kiểm trích dẫn.",
       "date": "2026-09-13",
-      "updated": "2026-12-23",
-      "readingMinutes": 10,
+      "updated": "2026-12-25",
+      "readingMinutes": 12,
       "tags": [
         "AI",
         "LLM",
@@ -2444,10 +2444,10 @@
       "slug": "agile-estimating-planning-estimates-are-conversations",
       "category": "ways-of-working",
       "title": "Estimate task thế nào cho sát: hỏi trước, đưa khoảng sau",
-      "summary": "Estimate task thế nào cho sát: đoán riêng, nói chuyện cho lộ việc ẩn, đưa khoảng kèm mức tự tin, tin nhắn gửi PM và script dự báo ngày xong theo throughput.",
+      "summary": "Estimate task thế nào cho sát: ghi số riêng, hỏi người cao nhất và thấp nhất đang thấy việc gì, rồi đưa khoảng kèm điều kiện. Có tin nhắn gửi PM và script.",
       "date": "2026-06-26",
-      "updated": "2026-12-23",
-      "readingMinutes": 11,
+      "updated": "2026-12-25",
+      "readingMinutes": 14,
       "tags": [
         "Agile Estimating",
         "Story Points",
@@ -3020,10 +3020,10 @@
       "slug": "mentoring-engineers",
       "category": "culture",
       "title": "Mentor một bạn junior thế nào: năm nấc giao một việc",
-      "summary": "Mentor một bạn junior từ thứ Hai: theo một tính năng xuất CSV giả định qua năm nấc giao việc, có cả đoạn hội thoại, code chạy được và kế hoạch năm dòng.",
+      "summary": "Kèm một bạn junior từ thứ Hai: giao việc nhỏ mà thật, lỡ sai còn sửa được, rồi buông dần qua năm nấc trên một tính năng xuất CSV bịa, kèm code và lời thoại.",
       "date": "2026-05-29",
-      "updated": "2026-12-23",
-      "readingMinutes": 17,
+      "updated": "2026-12-25",
+      "readingMinutes": 20,
       "tags": [
         "Văn hoá kỹ thuật",
         "Cố vấn",
@@ -3162,8 +3162,8 @@
     {
       "slug": "vision-without-craft",
       "title": "Engineering leader có nên code nữa không?",
-      "summary": "Hai phe ở dạng mạnh nhất, có Bennis, Sutton và Majors: vì sao leader nên buông editor, vì sao xa công việc thì trả giá, và ở gần kiểu gì khi không còn code.",
-      "readingMinutes": 8,
+      "summary": "Không bắt buộc, miễn là hiểu sai thì vẫn có người chỉ ra. Ghế nào nên code gì, thôi viết code rồi thì ở gần công việc ra sao, và ba câu để biết mình đã xa chưa.",
+      "readingMinutes": 10,
       "tags": [
         "Leadership",
         "Management",
@@ -3172,7 +3172,7 @@
         "Engineering Culture"
       ],
       "date": "2026-07-04",
-      "updated": "2026-12-23"
+      "updated": "2026-12-25"
     },
     {
       "slug": "signals-or-messages",
@@ -3608,10 +3608,10 @@
       "slug": "ai-agents-next-frontier",
       "category": "ai",
       "title": "Quyền tự chủ của AI agent: nới từng nấc, bằng số",
-      "summary": "Nên cho AI agent tự chủ tới đâu? Một agent hoàn tiền (bịa) leo thang quyền từng nấc, nấc nào cũng có con số phải vượt qua, và có một nấc nó chưa lên nổi.",
+      "summary": "Nên cho AI agent tự chủ tới đâu? Xét từng việc, chấm đủ nhiều mà sai đủ ít thì mới cho tự làm. Có script tính cận trên của tỷ lệ sai và một agent dừng ở nấc 4.",
       "date": "2026-08-28",
-      "updated": "2026-12-23",
-      "readingMinutes": 8,
+      "updated": "2026-12-25",
+      "readingMinutes": 11,
       "tags": [
         "AI",
         "AI Agents",
@@ -3874,10 +3874,10 @@
       "slug": "creating-a-blameless-culture",
       "category": "culture",
       "title": "Blameless postmortem là gì? Một sự cố viết theo hai kiểu",
-      "summary": "Blameless postmortem là gì và làm thế nào cho đúng: cùng một sự cố bịa viết hai bản, đổ lỗi và không đổ lỗi, kèm câu hỏi cho buổi họp và template ngắn để chép.",
+      "summary": "Cách viết blameless postmortem để lần sau người ta còn kể: một sự cố bịa viết hai bản, câu hỏi cho buổi họp, template để chép và cách biết nó có tác dụng.",
       "date": "2026-08-18",
-      "updated": "2026-12-23",
-      "readingMinutes": 8,
+      "updated": "2026-12-25",
+      "readingMinutes": 13,
       "tags": [
         "Engineering Culture",
         "Blameless Culture",

@@ -533,8 +533,8 @@
     {
       "slug": "inductive-and-deductive-thinking",
       "title": "Tư duy diễn dịch, quy nạp và abduction trong một buổi debug",
-      "summary": "Diễn dịch, quy nạp và abduction trong một buổi debug: mỗi kiểu hỏng ở đâu, vì sao nguyên nhân thật hay vắng khỏi danh sách, và ba dòng nên ghi trước khi sửa.",
-      "readingMinutes": 8,
+      "summary": "Diễn dịch, quy nạp và abduction khác nhau thế nào trên cùng một vụ crash, vì sao cả team suy luận đúng mà vẫn trật nguyên nhân, kèm ba dòng ghi trước khi sửa.",
+      "readingMinutes": 11,
       "cardSummary": "Ba kiểu suy luận trong một buổi debug, và mỗi kiểu hay hỏng ở đâu.",
       "tags": [
         "Tư duy quy nạp",

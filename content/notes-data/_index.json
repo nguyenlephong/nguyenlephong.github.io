@@ -1098,11 +1098,11 @@
     {
       "slug": "inductive-and-deductive-thinking",
       "title": "Deductive, Inductive and Abductive Reasoning in a Debugging Session",
-      "summary": "Deduction, induction and abduction in a debugging session: where each one breaks, why the real cause often never makes the list, and three lines to write first.",
+      "summary": "Deduction, induction and abduction on the same crash: why a team can reason correctly and still miss the cause, and three lines to write before you fix anything.",
       "cardSummary": "Three kinds of reasoning in one debug session, and where each one breaks.",
       "date": "2026-09-15",
-      "updated": "2026-12-22",
-      "readingMinutes": 7,
+      "updated": "2026-12-25",
+      "readingMinutes": 9,
       "tags": [
         "Inductive Reasoning",
         "Deductive Reasoning",
