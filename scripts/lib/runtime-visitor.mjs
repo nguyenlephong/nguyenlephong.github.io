@@ -164,6 +164,13 @@ export async function verifyVisitorActions(browser, origin) {
       });
     },
 
+    async "the ground behind the quiz is drawn in a worker, not on the page's thread"() {
+      await inPage("/en/guess", {}, async (page) => {
+        await page.locator(".guess__field[data-renderer]").waitFor({ state: "attached" });
+        assert.equal(page.workers().filter((worker) => worker.url().startsWith("http")).length, 1);
+      });
+    },
+
     async "a guess in the quiz is scored and remembered"() {
       await inPage("/en/guess", {}, async (page) => {
         await page.locator(".guess__stage .play__ask input").press("Enter");

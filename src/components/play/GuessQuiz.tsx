@@ -6,6 +6,9 @@ import { track } from '@/lib/analytics'
 import type { GuessCopy, GuessQuestion } from '@/lib/content/guess-quiz'
 import { fill, type PlayLocale } from './figure'
 import { answerOf, FIGURES } from './figures'
+import { pulseAt, showHills } from './field/field-link'
+import type { Hill } from './field/field-state'
+import GuessField from './field/GuessField'
 import { clearGuesses, heightOf, loadGuesses, missOf, sideOf, withGuess, type Guesses } from './guesses'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
@@ -47,7 +50,15 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     const { guess: scale } = FIGURES[id](locale)
     const answer = answerOf(id, locale)
     const miss = missOf(guess, answer, scale)
-    return { miss, side: sideOf(miss), guess: scale.show(guess), answer: scale.show(answer) }
+    const share = (value: number) => (value - scale.min) / (scale.max - scale.min)
+    return {
+      miss,
+      side: sideOf(miss),
+      guess: scale.show(guess),
+      answer: scale.show(answer),
+      from: share(guess),
+      to: share(answer),
+    }
   })
   const tally = (side: 'near' | 'low' | 'high') => shots.filter((shot) => shot?.side === side).length
   const score = { near: tally('near'), low: tally('low'), high: tally('high') }
@@ -84,13 +95,49 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   }
 
   const question = questions[at]
-  const answered = Boolean(shots[at])
+  const shot = shots[at]
+  const answered = Boolean(shot)
+
+  /** From a share of the slider to a share of the window, which is all the ground behind the page knows. */
+  const across = (share: number, inset = 13) => {
+    const box = stage.current?.getBoundingClientRect()
+    return box ? (box.left + inset + share * (box.width - inset * 2)) / window.innerWidth : share
+  }
+  const aim = (share: number) => showHills([{ x: across(share), height: 0.62, width: 0.075 }])
+
+  // The ground stands up where the guess is, walks to the answer, and ends as all twelve misses side by side.
+  const ground = !question ? 'done' : shot ? `${shot.from} ${shot.to}` : question.id
+  useEffect(() => {
+    if (!question) {
+      showHills(
+        shots.map(
+          (each, index): Hill => ({ x: across((index + 0.5) / count, 0), height: heightOf(each?.miss ?? 0) * 0.7, width: 0.03 }),
+        ),
+      )
+      return
+    }
+    if (!shot) {
+      const { guess } = FIGURES[question.id](locale)
+      aim((guess.start - guess.min) / (guess.max - guess.min))
+      return
+    }
+    const answer = across(shot.to)
+    showHills([
+      { x: answer, height: 0.8, width: 0.075 },
+      { x: across(shot.from), height: 0.26, width: 0.04 },
+    ])
+    const landed = window.setTimeout(() => pulseAt(answer, shot.side === 'near' ? 1 : 0.35), 650)
+    return () => window.clearTimeout(landed)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `ground` stands for everything read here
+  }, [ground])
+
   /** The next open question, going round; past the end when none is left. */
   const next =
     Array.from({ length: count - 1 }, (_, step) => (at + step + 1) % count).find((index) => !shots[index]) ?? count
 
   return (
     <div className="guess__quiz" data-done={!question || undefined} ref={quiz}>
+      <GuessField />
       {children}
       <div className="guess__stage" ref={stage} tabIndex={-1}>
         {question ? (
@@ -102,6 +149,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
               quiz={{
                 href: question.href,
                 given: guesses[question.id],
+                onAim: aim,
                 onGuess: (guess) => setGuesses((current) => withGuess(current, question.id, guess)),
               }}
             />

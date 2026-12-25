@@ -4,6 +4,50 @@
   width: min(var(--layout-container-max), 100% - var(--layout-container-gutter));
   margin: 0 auto;
   padding: clamp(5.5rem, 4.5rem + 3vw, 7rem) 0 6rem;
+  timeline-scope: --guess-sources;
+
+  /* The page's own colour around every letter, so the points never touch the text. */
+  --clear: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg);
+  text-shadow: var(--clear);
+}
+.guess :is(button.play__show, .play__track) {
+  text-shadow: none;
+}
+.guess .play__chart text {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+}
+/* The ground behind the quiz, drawn by a worker. It comes in once there is something to show. */
+.guess__field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms;
+}
+.guess__field:is([data-renderer="webgpu"], [data-renderer="webgl2"]) {
+  opacity: 1;
+}
+/* It steps back while the reader is down in the list of articles. */
+@supports (animation-timeline: view()) {
+  .guess__sources {
+    view-timeline: --guess-sources;
+  }
+  .guess__field {
+    animation: guess-recede linear forwards;
+    animation-timeline: --guess-sources;
+    animation-range: entry 0% entry 90%;
+  }
+}
+@keyframes guess-recede {
+  to {
+    opacity: 0.28;
+  }
 }
 .guess__title {
   margin: 0 0 1rem;
@@ -214,7 +258,16 @@
   bottom: 0;
   z-index: 1;
   padding: 1.25rem 0 0.75rem;
-  background: linear-gradient(transparent, var(--bg) 1.25rem);
+}
+/* Frosted, so the figure passes under the button without its words showing through. */
+.guess__go::before {
+  position: absolute;
+  inset: 0 -0.75rem;
+  z-index: -1;
+  background: color-mix(in oklab, var(--bg) 62%, transparent);
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(transparent, #000 1.25rem);
+  content: "";
 }
 .guess__next {
   display: flex;

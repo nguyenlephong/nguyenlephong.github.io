@@ -84,7 +84,13 @@ interface PlayFigureProps {
   id: PlayId
   locale: PlayLocale
   /** Set on the quiz page, where the article is a link away and an earlier guess may exist. */
-  quiz?: { href: string; given: number | undefined; onGuess: (guess: number) => void }
+  quiz?: {
+    href: string
+    given: number | undefined
+    onGuess: (guess: number) => void
+    /** Where the slider stands, as a share of it, while the reader is still guessing. */
+    onAim: (share: number) => void
+  }
 }
 
 /** A question from the article: guess the answer, see it, then run the same sum on other numbers. */
@@ -250,7 +256,10 @@ export default function PlayFigure({ id, locale, quiz }: Readonly<PlayFigureProp
             step={step}
             value={guess}
             shown={show(guess)}
-            onChange={setGuess}
+            onChange={(value) => {
+              setGuess(value)
+              quiz?.onAim((value - min) / (max - min))
+            }}
             onEnter={reveal}
           />
           {quiz && (

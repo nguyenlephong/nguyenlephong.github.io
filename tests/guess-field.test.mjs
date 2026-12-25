@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { easeHills, nextCount, pointsFor } from "../src/components/play/field/field-state.ts";
+
+const hill = (x, height, width = 0.1) => ({ x, height, width });
+
+test("a hill walks to its new place at the same pace whatever the frame rate", () => {
+  const run = (frames) => {
+    let hills = [hill(0, 1)];
+    for (let i = 0; i < frames; i++) hills = easeHills(hills, [hill(1, 1)], 0.6 / frames);
+    return hills[0].x;
+  };
+  assert.ok(run(18) > 0.9 && run(18) < 1);
+  assert.ok(Math.abs(run(18) - run(72)) < 1e-9);
+});
+
+test("a new hill grows in place and a removed one sinks in place, then leaves", () => {
+  const [grown] = easeHills([], [hill(0.3, 1)], 0.1);
+  assert.equal(grown.x, 0.3);
+  assert.ok(grown.height > 0 && grown.height < 1);
+
+  const sinking = easeHills([hill(0.3, 1), hill(0.7, 1)], [hill(0.3, 1)], 0.1);
+  assert.equal(sinking[1].x, 0.7);
+  assert.ok(sinking[1].height < 1);
+  assert.equal(easeHills([hill(0.7, 1)], [], 5).length, 0);
+});
+
+test("a slow device gets fewer points, down to a floor", () => {
+  assert.equal(nextCount(pointsFor(1280), 16), pointsFor(1280));
+  assert.equal(nextCount(pointsFor(1280), 40), pointsFor(1280) / 2);
+  assert.equal(nextCount(5_500, 200), 5_500);
+});
