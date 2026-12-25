@@ -812,7 +812,7 @@
     {
       "slug": "programming-beacons",
       "title": "Beacon trong code: tên biến tốt giúp người sau đọc nhanh hơn",
-      "summary": "Thấy chữ node là đoán được code đang duyệt một cái cây. Nghiên cứu gọi những manh mối đó là beacon. Chúng giúp ai, và chuyện gì xảy ra khi cái tên nói dối.",
+      "summary": "Thấy chữ node là đoán ra code đang duyệt cây. Manh mối nhỏ đó gọi là beacon. Cách rải thêm chúng vào code, và chuyện gì xảy ra khi một cái tên nói sai.",
       "readingMinutes": 5,
       "cardSummary": "Tên tốt cho người sau đoán đúng code làm gì. Tên sai thì đoán sai mà không biết.",
       "tags": [
@@ -821,7 +821,7 @@
         "Đặt tên"
       ],
       "date": "2026-08-24",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     },
     {
       "slug": "purpose-of-highlights",

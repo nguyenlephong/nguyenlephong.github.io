@@ -2706,11 +2706,11 @@
     {
       "slug": "programming-beacons",
       "title": "Programming Beacons: The Small Clues That Make Code Readable",
-      "summary": "A name like node lets a reader guess what code does before tracing it. Researchers call these clues beacons. What studies found, and what happens when a name lies.",
+      "summary": "A variable called node tells you there is a tree before you trace a line. Clues like that are called beacons. How to add more, and what happens when a name lies.",
       "cardSummary": "A name like node tells half the story. A misleading name tells the wrong half.",
       "date": "2026-08-24",
-      "updated": "2026-12-22",
-      "readingMinutes": 4,
+      "updated": "2026-12-25",
+      "readingMinutes": 5,
       "tags": [
         "Software Engineering",
         "Code Readability",
