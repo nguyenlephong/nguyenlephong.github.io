@@ -71,30 +71,6 @@ export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQui
 
   return (
     <div className="guess__quiz" ref={quiz}>
-      <div className="guess__board">
-        <div className="guess__line">
-          <span className="guess__side">{copy.high}</span>
-          <span className="guess__side">{copy.low}</span>
-          <ol>
-            {shots.map((shot, index) => (
-              <li key={questions[index]!.id}>
-                <button
-                  type="button"
-                  aria-label={fill(copy[shot ? JUMP[shot.side] : 'jump'], { n: String(index + 1) })}
-                  aria-current={index === at ? 'step' : undefined}
-                  data-side={shot?.side}
-                  style={{ '--miss': shot?.miss ?? 0 } as React.CSSProperties}
-                  onClick={() => go(index)}
-                />
-              </li>
-            ))}
-          </ol>
-        </div>
-        <p className="guess__status" role="status">
-          {said(done ? copy.status : copy.start)}
-        </p>
-      </div>
-
       <div className="guess__stage" ref={stage} tabIndex={-1}>
         {question ? (
           <>
@@ -108,18 +84,18 @@ export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQui
                 onGuess: (guess) => setGuesses((current) => withGuess(current, question.id, guess)),
               }}
             />
-            <div className="guess__go">
-              {answered && (
+            {!answered && next !== count && (
+              <button type="button" className="play__reset guess__skip" onClick={() => go(next)}>
+                {copy.skip}
+              </button>
+            )}
+            {answered && (
+              <div className="guess__go">
                 <button type="button" className="play__show" onClick={() => go(next)}>
                   {next === count ? copy.finish : copy.next}
                 </button>
-              )}
-              {!answered && next !== count && (
-                <button type="button" className="play__reset" onClick={() => go(next)}>
-                  {copy.skip}
-                </button>
-              )}
-            </div>
+              </div>
+            )}
             {answered && (
               <IntentPrefetchLink
                 href={question.href}
@@ -156,6 +132,30 @@ export default function GuessQuiz({ locale, copy, questions }: Readonly<GuessQui
             </div>
           </div>
         )}
+      </div>
+
+      <div className="guess__board">
+        <div className="guess__line">
+          <span className="guess__side">{copy.high}</span>
+          <span className="guess__side">{copy.low}</span>
+          <ol>
+            {shots.map((shot, index) => (
+              <li key={questions[index]!.id}>
+                <button
+                  type="button"
+                  aria-label={fill(copy[shot ? JUMP[shot.side] : 'jump'], { n: String(index + 1) })}
+                  aria-current={index === at ? 'step' : undefined}
+                  data-side={shot?.side}
+                  style={{ '--miss': shot?.miss ?? 0 } as React.CSSProperties}
+                  onClick={() => go(index)}
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="guess__status" role="status">
+          {said(done ? copy.status : copy.start)}
+        </p>
       </div>
 
       <section className="guess__sources" aria-labelledby="guess-sources">

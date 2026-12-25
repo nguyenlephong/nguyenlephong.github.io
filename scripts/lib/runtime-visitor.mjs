@@ -150,6 +150,18 @@ export async function verifyVisitorActions(browser, origin) {
       });
     },
 
+    async "the quiz on a phone opens with the guess button in sight"() {
+      await inPage("/en/guess", { viewport: { width: 375, height: 812 } }, async (page) => {
+        const button = page.locator(".guess__stage .play__show");
+        await button.waitFor();
+        const seen = await button.evaluate((el) => {
+          const { x, bottom } = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(x + 20, bottom - 4));
+        });
+        assert.ok(seen, "the guess button is covered or below the first screen");
+      });
+    },
+
     async "a guess in the quiz is scored and remembered"() {
       await inPage("/en/guess", {}, async (page) => {
         await page.locator(".guess__stage .play__show").click();
