@@ -27,8 +27,10 @@
 }
 
 /* The line */
-.guess__line {
+.guess__quiz {
   --reach: 2.6rem;
+}
+.guess__line {
   position: relative;
   padding: 1.6rem 0;
 }
@@ -219,7 +221,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  margin-top: 1.25rem;
 }
 .guess__read,
 .guess__sources a {
@@ -236,6 +237,56 @@
 .guess__sources a:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
+}
+
+/* The result: the count as large as the guesses were, then every miss joined into one line. */
+.guess__result {
+  display: grid;
+  gap: 1.5rem;
+}
+.guess__result .play__big b {
+  margin-right: 0.06em;
+}
+.guess__topics {
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.guess__quiz[data-done] {
+  --reach: 5rem;
+}
+.guess__trace {
+  position: absolute;
+  top: 2.225rem; /* the padding of the line, and half of what its list is taller than the reach */
+  left: 0;
+  width: 100%;
+  height: calc(var(--reach) * 2);
+  overflow: visible;
+  pointer-events: none;
+}
+.guess__trace polyline {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.guess__quiz[data-done] .guess__line {
+  padding-bottom: 3.4rem; /* the question numbers, then the label */
+}
+.guess__quiz[data-done] .guess__line ol {
+  counter-reset: question;
+}
+.guess__quiz[data-done] .guess__line button::after {
+  position: absolute;
+  inset: calc(100% + 0.35rem) 0 auto;
+  color: var(--fg-subtle);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  counter-increment: question;
+  content: counter(question);
 }
 
 /* The articles */
@@ -290,8 +341,17 @@
     grid-row: 2;
     grid-column: 1 / -1;
   }
-  .guess__line {
+  .guess__quiz {
     --reach: 4rem;
+  }
+  .guess__quiz[data-done] {
+    --reach: 7rem;
+  }
+  .guess__quiz[data-done] :is(header, .guess__board) {
+    grid-column: 1 / -1;
+  }
+  .guess__quiz[data-done] .guess__status {
+    min-height: 0;
   }
   /* Two lines from the start, so the page does not move when the sentence gets shorter. */
   .guess__status {
@@ -346,6 +406,13 @@
     grid-row: 5;
     grid-column: 1;
   }
+  .guess__stage .guess__result {
+    align-items: end;
+  }
+  .guess__quiz[data-done] .guess__stage .play__big {
+    grid-row: 1;
+    grid-column: 1;
+  }
   .guess__stage .play__result {
     grid-row: 6;
     grid-column: 1;
@@ -398,6 +465,19 @@
   }
   .guess__line button[aria-current]::before {
     transition-delay: 700ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guess__trace {
+    animation: guess-trace 1600ms 200ms var(--ease) both;
+  }
+}
+@keyframes guess-trace {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
   }
 }
 @keyframes guess-travel {

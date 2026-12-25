@@ -7,6 +7,7 @@ export const GUESS_PATH = '/guess'
 
 export interface GuessQuestion {
   id: PlayId
+  topic: 'money' | 'work'
   /** The article that asks it. */
   href: string
   title: string
@@ -18,9 +19,9 @@ export const guessCopy = (locale: ContentHubLocale): GuessCopy => data.copy[loca
 
 export function listGuessQuestions(locale: ContentHubLocale): GuessQuestion[] {
   const articles = articlesBySlug(locale)
-  return data.questions.map(({ id, slug }) => {
+  return data.questions.map(({ id, topic, slug }) => {
     const article = articles.get(slug)
     if (!article) throw new Error(`Guess question ${id} points to an unpublished article: ${slug}`)
-    return { id: id as PlayId, href: article.href, title: article.title }
+    return { id: id as PlayId, topic: topic as GuessQuestion['topic'], href: article.href, title: article.title }
   })
 }

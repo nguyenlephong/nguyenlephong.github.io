@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
+import { heightOf, missOf, parseGuesses, sideOf, withGuess } from "../src/components/play/guesses.ts";
 
 const quiz = JSON.parse(readFileSync("src/content/guess-quiz.json", "utf8"));
 const words = JSON.parse(readFileSync("src/components/play/play-text.json", "utf8"));
@@ -34,6 +34,17 @@ test("a guess is placed by how much of the slider it missed", () => {
     [80, 79, 121, 100].map((guess) => sideOf(missOf(guess, 100, scale))),
     ["near", "low", "high", "near"]
   );
+});
+
+test("the dots keep the order of the misses and stay on the board", () => {
+  assert.deepEqual([-1, -0.25, 0, 0.5, 1].map(heightOf), [-1, -0.375, 0, 0.75, 1]);
+});
+
+test("the intro counts the questions of each topic right", () => {
+  const count = (name) => quiz.questions.filter(({ topic }) => topic === name).length;
+  assert.deepEqual([count("money"), count("work")], [7, 5]);
+  assert.match(quiz.copy.en.intro, /seven about money, five about software/);
+  assert.match(quiz.copy.vi.intro, /bảy câu chuyện tiền, năm câu chuyện làm phần mềm/);
 });
 
 test("the first guess counts, and broken storage starts empty", () => {

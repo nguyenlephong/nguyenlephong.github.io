@@ -6,7 +6,7 @@ import { track } from '@/lib/analytics'
 import type { GuessCopy, GuessQuestion } from '@/lib/content/guess-quiz'
 import { fill, type PlayLocale } from './figure'
 import { answerOf, FIGURES } from './figures'
-import { clearGuesses, loadGuesses, missOf, sideOf, withGuess, type Guesses } from './guesses'
+import { clearGuesses, heightOf, loadGuesses, missOf, sideOf, withGuess, type Guesses } from './guesses'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
 import SendButton from './SendButton'
@@ -52,8 +52,23 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   const tally = (side: 'near' | 'low' | 'high') => shots.filter((shot) => shot?.side === side).length
   const score = { near: tally('near'), low: tally('low'), high: tally('high') }
   const done = shots.filter(Boolean).length
+  const of = (topic: GuessQuestion['topic'], near: boolean) =>
+    questions.filter((question, index) => question.topic === topic && (!near || shots[index]?.side === 'near')).length
+  const counts = {
+    ...score,
+    done,
+    count,
+    money: of('money', false),
+    moneyNear: of('money', true),
+    work: of('work', false),
+    workNear: of('work', true),
+  }
   const said = (template: string) =>
-    fill(template, Object.fromEntries(Object.entries({ ...score, done, count }).map(([key, n]) => [key, String(n)])))
+    fill(template, Object.fromEntries(Object.entries(counts).map(([key, n]) => [key, String(n)])))
+  const widest = shots.reduce(
+    (far, shot, index) => (Math.abs(shot?.miss ?? 0) > Math.abs(shots[far]?.miss ?? 0) ? index : far),
+    0,
+  )
 
   const go = (index: number) => {
     setAt(index)
@@ -75,7 +90,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
     Array.from({ length: count - 1 }, (_, step) => (at + step + 1) % count).find((index) => !shots[index]) ?? count
 
   return (
-    <div className="guess__quiz" ref={quiz}>
+    <div className="guess__quiz" data-done={!question || undefined} ref={quiz}>
       {children}
       <div className="guess__stage" ref={stage} tabIndex={-1}>
         {question ? (
@@ -115,12 +130,33 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
             )}
           </>
         ) : (
-          <div className="play">
-            <p className="play__lead">{said(copy.result)}</p>
-            <p className="play__rest">{score.near === count ? copy.all : said(copy.rest)}</p>
+          <div className="play guess__result">
+            <p className="play__big">
+              <b>{score.near}</b>
+              {said(copy.score)}
+            </p>
+            <div>
+              <p className="guess__topics">{said(copy.topics)}</p>
+              <p className="play__rest">{score.near === count ? copy.all : said(copy.rest)}</p>
+              {score.near < count && (
+                <p className="play__rest">
+                  {fill(copy.widest, { guess: shots[widest]!.guess, answer: shots[widest]!.answer })}{' '}
+                  <IntentPrefetchLink
+                    href={questions[widest]!.href}
+                    locale={locale}
+                    className="guess__read"
+                    data-cross-link
+                    data-source="guess_widest"
+                  >
+                    {questions[widest]!.title}
+                  </IntentPrefetchLink>
+                </p>
+              )}
+            </div>
             <div className="guess__next">
               <SendButton
                 what="quiz"
+                main
                 message={() => `${said(copy.sendText)} ${window.location.origin}${window.location.pathname}`}
                 words={{ ...text[locale].common, send: copy.send }}
               />
@@ -144,6 +180,11 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
         <div className="guess__line">
           <span className="guess__side">{copy.high}</span>
           <span className="guess__side">{copy.low}</span>
+          {!question && (
+            <svg className="guess__trace" viewBox={`0 0 ${count} 2`} preserveAspectRatio="none" aria-hidden="true">
+              <polyline points={shots.map((shot, index) => `${index + 0.5},${1 - heightOf(shot?.miss ?? 0)}`).join(' ')} />
+            </svg>
+          )}
           <ol>
             {shots.map((shot, index) => (
               <li key={questions[index]!.id}>
@@ -152,7 +193,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                   aria-label={fill(copy[shot ? JUMP[shot.side] : 'jump'], { n: String(index + 1) })}
                   aria-current={index === at ? 'step' : undefined}
                   data-side={shot?.side}
-                  style={{ '--miss': shot?.miss ?? 0 } as React.CSSProperties}
+                  style={{ '--miss': heightOf(shot?.miss ?? 0) } as React.CSSProperties}
                   onClick={() => go(index)}
                 />
               </li>
@@ -160,7 +201,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
           </ol>
         </div>
         <p className="guess__status" role="status">
-          {said(done ? copy.status : copy.start)}
+          {question ? said(done ? copy.status : copy.start) : copy.line}
         </p>
       </div>
 

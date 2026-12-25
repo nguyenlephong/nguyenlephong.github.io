@@ -18,6 +18,9 @@ export const sideOf = (miss: number): 'near' | 'low' | 'high' => {
   return miss < 0 ? 'low' : 'high'
 }
 
+/** Height on the line of dots, from -1 to 1. Most misses are under half a slider, so they are spread out. */
+export const heightOf = (miss: number): number => Math.max(-1, Math.min(1, miss * 1.5))
+
 export function parseGuesses(raw: string | null): Guesses {
   try {
     const saved: unknown = JSON.parse(raw ?? '{}')

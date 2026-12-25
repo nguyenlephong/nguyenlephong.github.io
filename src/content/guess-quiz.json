@@ -18,7 +18,10 @@
       "next": "Next question",
       "finish": "See how I did",
       "read": "Read the article: {title}",
-      "result": "{near} of {count} close.",
+      "score": "/{count} close",
+      "topics": "Money: {moneyNear} of {money}. Software work: {workNear} of {work}.",
+      "widest": "Your widest miss: you guessed {guess}, and it is {answer}.",
+      "line": "That line is how you guess. Press a dot to go back to its question.",
       "rest": "Of the others, you guessed {low} too low and {high} too high. Close means within a tenth of the slider.",
       "all": "Every guess landed within a tenth of the slider.",
       "again": "Start over",
@@ -46,7 +49,10 @@
       "next": "Câu tiếp theo",
       "finish": "Xem kết quả",
       "read": "Đọc bài: {title}",
-      "result": "Gần đúng {near} trên {count} câu.",
+      "score": "/{count} câu gần đúng",
+      "topics": "Chuyện tiền {moneyNear} trên {money} câu, chuyện phần mềm {workNear} trên {work} câu.",
+      "widest": "Câu lệch xa nhất: bạn đoán {guess}, đáp án là {answer}.",
+      "line": "Đường này là cách bạn đoán. Bấm vào một chấm để xem lại câu đó.",
       "rest": "Còn lại {low} câu bạn đoán thấp quá, {high} câu cao quá. Gần đúng là lệch không quá một phần mười thanh trượt.",
       "all": "Câu nào bạn cũng lệch không quá một phần mười thanh trượt.",
       "again": "Đoán lại từ đầu",
@@ -60,50 +66,62 @@
   "questions": [
     {
       "id": "idle-money",
+      "topic": "money",
       "slug": "lam-phat-va-suc-mua"
     },
     {
       "id": "retry-storm",
+      "topic": "work",
       "slug": "resilience-in-distributed-systems"
     },
     {
       "id": "card-minimum",
+      "topic": "money",
       "slug": "thoat-no-thong-minh"
     },
     {
       "id": "call-chain",
+      "topic": "work",
       "slug": "true-cost-of-microservices"
     },
     {
       "id": "daily-one",
+      "topic": "money",
       "slug": "tranh-bay-lua-dao-dau-tu"
     },
     {
       "id": "meeting-hour",
+      "topic": "work",
       "slug": "roadmap-meets-real-capacity"
     },
     {
       "id": "car-income",
+      "topic": "money",
       "slug": "mua-xe-lan-dau-chi-phi-va-quyet-dinh"
     },
     {
       "id": "clean-run",
+      "topic": "work",
       "slug": "ai-agents-next-frontier"
     },
     {
       "id": "fund-fee",
+      "topic": "money",
       "slug": "dau-tu-cho-nguoi-moi-bat-dau"
     },
     {
       "id": "lambda-even",
+      "topic": "work",
       "slug": "serverless-trade-offs-and-truths"
     },
     {
       "id": "safety-fund",
+      "topic": "money",
       "slug": "quy-khan-cap-tu-a-den-z"
     },
     {
       "id": "rate-reset",
+      "topic": "money",
       "slug": "vay-ngan-hang-mua-nha-don-bay-thong-minh"
     }
   ]
