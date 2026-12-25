@@ -5,7 +5,7 @@ import { track } from '@/lib/analytics'
 import { authorClickProperties } from '@/components/analytics/article-author-click'
 import { linkTarget } from '@/components/analytics/link-target'
 
-type RelatedKind = 'related' | 'prev' | 'next' | 'path' | 'path_next' | 'mention'
+type RelatedKind = 'related' | 'prev' | 'next' | 'path' | 'path_next' | 'own' | 'own_next' | 'mention'
 
 /**
  * One delegated listener for the related-reading block and the prev/next

@@ -224,6 +224,10 @@
 .blog-series-nav + .blog-series-nav {
   margin-top: 1rem;
 }
+/* A path of the reader's own comes before one of the site. */
+.blog-series-nav--own + .blog-series-nav--path {
+  display: none;
+}
 /* One next stop on a reading path, with the reason to go there. */
 .blog-series-nav--path {
   grid-template-columns: 1fr;

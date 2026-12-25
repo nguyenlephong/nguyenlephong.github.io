@@ -1,8 +1,53 @@
-/* The quiz: one figure at a time beside a line of dots, each as far off the line as the guess was. */
+/* The quiz: one question at a time with the guess as the largest thing on the page, and a line of dots,
+   each as far off the line as that guess was. */
 .guess {
   width: min(var(--layout-container-max), 100% - var(--layout-container-gutter));
   margin: 0 auto;
   padding: clamp(5.5rem, 4.5rem + 3vw, 7rem) 0 6rem;
+  timeline-scope: --guess-sources;
+
+  /* The page's own colour around every letter, so the points never touch the text. */
+  --clear: 0 0 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg);
+  text-shadow: var(--clear);
+}
+.guess :is(button.play__show, .play__track) {
+  text-shadow: none;
+}
+.guess .play__chart text {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+}
+/* The ground behind the quiz, drawn by a worker. It comes in once there is something to show. */
+.guess__field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms;
+}
+.guess__field:is([data-renderer="webgpu"], [data-renderer="webgl2"]) {
+  opacity: 1;
+}
+/* It steps back while the reader is down in the list of articles. */
+@supports (animation-timeline: view()) {
+  .guess__sources {
+    view-timeline: --guess-sources;
+  }
+  .guess__field {
+    animation: guess-recede linear forwards;
+    animation-timeline: --guess-sources;
+    animation-range: entry 0% entry 90%;
+  }
+}
+@keyframes guess-recede {
+  to {
+    opacity: 0.28;
+  }
 }
 .guess__title {
   margin: 0 0 1rem;
@@ -22,13 +67,14 @@
 }
 .guess__quiz {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: clamp(2rem, 5vw, 3.5rem);
 }
 
 /* The line */
-.guess__line {
+.guess__quiz {
   --reach: 2.6rem;
+}
+.guess__line {
   position: relative;
   padding: 1.6rem 0;
 }
@@ -108,7 +154,7 @@
   line-height: 1.5;
 }
 
-/* The question */
+/* The question: no frame around it, the ruler holds the page. The insets match the slider's 26px handle. */
 .guess__stage {
   min-width: 0;
   outline: none;
@@ -116,6 +162,184 @@
 .guess__stage .play {
   max-width: none;
   margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.guess__stage .play__question {
+  max-width: 27em;
+  font-size: clamp(1.3rem, 1.05rem + 1.15vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.guess__stage .play__ask {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  justify-items: start;
+  margin-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+.guess__stage .play__scale {
+  margin-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+.guess__stage .play__ask .play__range {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.guess__stage .play__ask .play__range span,
+.guess__stage .play__big {
+  color: var(--fg);
+  font-size: clamp(1.35rem, 1rem + 1.8vw, 2.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.guess__stage .play__ask .play__range b,
+.guess__stage .play__big b {
+  font-size: clamp(5rem, 3rem + 9vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+/* The ruler stays where it is when the answer comes: same line, same ticks, whether dragged or read. */
+.guess__stage .play__ask .play__range input,
+.guess__stage .play__track {
+  --ruler:
+    linear-gradient(90deg, var(--fg-subtle) 0 1.5px, transparent 0 calc(50% - 0.75px), var(--fg-subtle) 0 calc(50% + 0.75px), transparent 0 calc(100% - 1.5px), var(--fg-subtle) 0),
+    repeating-linear-gradient(90deg, var(--border-strong) 0 1.5px, transparent 0 5%);
+}
+.guess__stage .play__ask .play__range input {
+  height: 72px;
+  margin-top: 0.75rem;
+  background: var(--ruler);
+  background-position: 50% 100%;
+  background-size: calc(100% - 26px) 22px, calc(100% - 26px) 13px;
+  background-repeat: no-repeat;
+}
+.guess__stage .play__track {
+  margin: calc(0.75rem + 33px) 13px 33px;
+}
+.guess__stage .play__track::after {
+  position: absolute;
+  inset: 17px 0 auto;
+  height: 22px;
+  background: var(--ruler);
+  background-position: 50% 100%;
+  background-size: 100% 22px, 100% 13px;
+  background-repeat: no-repeat;
+  content: "";
+}
+.guess__stage .play__verdict {
+  color: var(--fg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.play__ends,
+.guess__stage .play__legend {
+  display: flex;
+  gap: 0 0.5rem;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 0.35rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.guess__stage .play__ask .play__show {
+  margin-top: 1.25rem;
+}
+.guess__skip {
+  margin-top: 0.75rem;
+}
+.play .guess__rival {
+  margin: 0.5rem 0 0;
+}
+.guess__rival {
+  max-width: 44em;
+  margin: 0 0 1rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+  line-height: 1.45;
+}
+/* The other player: a square, so it is not told from the reader's dot by colour alone. */
+.guess__stage .play__track b[data-rival] {
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-radius: 2px;
+  background: var(--bg);
+  rotate: 45deg;
+}
+.guess__stage .play__legend [data-rival] {
+  color: var(--accent-strong);
+}
+.guess__trace polyline[data-rival] {
+  stroke: var(--accent);
+  stroke-dasharray: 5 5;
+}
+/* How sure: three ways to say it on one line, the picked one filled. */
+.guess__sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+}
+.guess__sure legend {
+  float: left; /* a floated legend lines up with the choices */
+  margin-right: 0.75rem;
+  color: var(--fg-muted);
+}
+.guess__sure label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--d-fast);
+}
+.guess__sure label:hover {
+  background: color-mix(in oklab, var(--accent-splash) 24%, transparent);
+}
+.guess__sure label:has(:checked) {
+  background: var(--accent-splash);
+  color: var(--fg-on-splash);
+  text-shadow: none;
+}
+.guess__sure label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.guess__sure input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .guess__sure label:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
+.guess__tools {
+  display: flex;
+  justify-content: space-between;
+}
+.guess__tools .guess__sure {
+  margin-top: 0.25rem;
+}
+.guess__tools p {
+  flex: none;
+  width: auto;
+}
+.guess__tools p label {
+  min-width: 44px;
+  font-size: var(--text-lg);
 }
 /* The way on stays in reach while the reader plays with a tall figure. */
 .guess__go {
@@ -123,14 +347,22 @@
   bottom: 0;
   z-index: 1;
   padding: 1.25rem 0 0.75rem;
-  background: linear-gradient(transparent, var(--bg) 1.25rem);
+}
+/* Frosted, so the figure passes under the button without its words showing through. */
+.guess__go::before {
+  position: absolute;
+  inset: 0 -0.6rem;
+  z-index: -1;
+  background: color-mix(in oklab, var(--bg) 62%, transparent);
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(transparent, #000 1.25rem);
+  content: "";
 }
 .guess__next {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
-  margin-top: 1.25rem;
 }
 .guess__read,
 .guess__sources a {
@@ -149,10 +381,174 @@
   text-decoration-color: currentColor;
 }
 
-/* The articles */
-.guess__sources {
-  margin-top: 2.5rem;
+/* Every answer over two sliders: a small map to press or drag on. */
+.play__combos {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.4rem 0;
+  margin-top: 0.75rem;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
 }
+.play__combos p:first-child {
+  color: var(--fg);
+  font-size: var(--text-base);
+  font-weight: 650;
+}
+.play__combos > div {
+  position: relative;
+  height: clamp(9rem, 24vw, 13rem);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--accent);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.play__combos canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.play__combos i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--accent-splash);
+  outline: 2px solid var(--bg);
+  translate: -50% 50%;
+  pointer-events: none;
+}
+.play__combos-across {
+  justify-self: end;
+}
+
+/* The result: the count as large as the guesses were, then every miss joined into one line. */
+.guess__result {
+  display: grid;
+  gap: 1.5rem;
+}
+.guess__result .play__big b {
+  margin-right: 0.06em;
+}
+.guess__topics {
+  font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+/* Sureness against closeness: a bar as long as the share that came close. */
+.guess__bets,
+.guess__crowd {
+  align-self: start;
+}
+.guess__crowd svg {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  overflow: visible;
+}
+.guess__crowd rect {
+  fill: var(--border-strong);
+}
+.guess__crowd rect[data-beaten] {
+  fill: var(--accent);
+}
+.guess__crowd line {
+  stroke: var(--fg);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.guess__crowd-scale {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-strong);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.guess__crowd .guess__crowd-lead {
+  min-height: 1.5em;
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+.guess__crowd h2,
+.guess__bets h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-lg);
+  font-weight: 620;
+}
+.guess__bets dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+.guess__bets div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  align-items: baseline;
+}
+.guess__bets dt {
+  font-weight: 600;
+}
+.guess__bets dd {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.guess__bets dl > div::after {
+  grid-column: 1 / -1;
+  height: 0;
+  margin-top: 0.3rem;
+  border-top: 4px solid var(--accent);
+  width: max(4px, calc(var(--share) * 100%));
+  content: "";
+}
+.guess__bets p {
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.guess__quiz[data-done] {
+  --reach: 5rem;
+}
+.guess__trace {
+  position: absolute;
+  top: 2.225rem; /* the padding of the line, and half of what its list is taller than the reach */
+  left: 0;
+  width: 100%;
+  height: calc(var(--reach) * 2);
+  overflow: visible;
+  pointer-events: none;
+}
+.guess__trace polyline {
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.guess__quiz[data-done] .guess__line {
+  padding-bottom: 3.4rem; /* the question numbers, then the label */
+}
+.guess__quiz[data-done] .guess__line ol {
+  counter-reset: question;
+}
+.guess__quiz[data-done] .guess__line button::after {
+  position: absolute;
+  inset: calc(100% + 0.35rem) 0 auto;
+  color: var(--fg-subtle);
+  font-size: min(var(--text-sm), 3.5vw); /* twelve in a row, also in large text */
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  counter-increment: question;
+  content: counter(question);
+}
+
+/* The articles */
 .guess__sources h2 {
   margin: 0;
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
@@ -160,16 +556,37 @@
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
-.guess__sources ol {
-  display: grid;
-  gap: 1.1rem 2.5rem;
-  margin: 1.25rem 0 0;
-  padding-left: 2.1rem;
-  list-style: decimal;
+.guess__sources h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: var(--text-lg);
+  font-weight: 620;
+  letter-spacing: -0.01em;
 }
-.guess__sources li::marker {
+.guess__sources ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guess__sources li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--divider);
+}
+/* The number under the question's dot, in the colour of that dot. */
+.guess__sources li::before {
+  grid-row: 1 / 3;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  content: attr(data-n);
+}
+.guess__sources li[data-side="near"]::before {
+  color: var(--accent);
+  font-weight: 700;
+}
+.guess__sources li a {
+  justify-self: start;
 }
 .guess__sources p {
   display: flex;
@@ -185,30 +602,222 @@
 }
 
 @media (max-width: 560px) {
-  .guess__go .play__show {
+  .guess__quiz {
+    gap: 1.6rem;
+  }
+  .guess__intro {
+    font-size: var(--text-base);
+  }
+  .guess__stage .play__show {
     width: 100%;
+  }
+  .guess__stage .play__ask .play__show {
+    margin-top: 0.5rem;
+  }
+  .guess__stage :is(.play__ask .play__range b, .play__big b) {
+    font-size: 4.5rem;
+  }
+  /* The three choices take the row; what they answer is read out, and plain from the words. */
+  .guess__sure {
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .guess__sure legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .guess__sure label {
+    flex: 1 1 auto;
+    padding: 0 0.4rem;
   }
 }
 @media (min-width: 960px) {
   .guess__quiz {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    gap: 0 3.5rem;
-    align-items: start;
-    margin-top: 2.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
   }
-  .guess__board {
-    position: sticky;
-    top: 5.5rem;
+  .guess__stage {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
-  .guess__line {
-    --reach: 6rem;
+  .guess__quiz {
+    --reach: 4rem;
+  }
+  .guess__quiz[data-done] {
+    --reach: 7rem;
+  }
+  .guess__quiz[data-done] :is(header, .guess__board) {
+    grid-column: 1 / -1;
+  }
+  .guess__quiz[data-done] .guess__status {
+    min-height: 0;
+  }
+  /* Two lines from the start, so the page does not move when the sentence gets shorter. */
+  .guess__status {
+    min-height: 3em;
+  }
+
+  /* Question beside the number, ruler across; then the story beside its chart. */
+  .guess__stage .play {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+  .guess__stage .play__question {
+    z-index: 1; /* above the empty half of the next box, or the text cannot be selected */
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+  .guess__stage :is(.play__ask, .play__scale) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    grid-row: 1 / 6;
+    grid-column: 1 / -1;
+    column-gap: inherit;
+    margin: 0;
+  }
+  .guess__stage .play__ask .play__range {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    grid-row: 1 / 4;
+    grid-column: 1 / -1;
+    column-gap: inherit;
+  }
+  .guess__stage :is(.play__ask .play__range label, .play__verdict) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .guess__stage :is(.play__ask .play__range span, .play__big) {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .guess__stage :is(.play__ask .play__range input, .play__track) {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+  .guess__stage :is(.play__ends, .play__legend) {
+    grid-row: 4;
+    grid-column: 1 / -1;
+  }
+  .guess__stage .play__ask .play__show {
+    grid-row: 5;
+    grid-column: 1;
+  }
+  .guess__sure {
+    grid-row: 5;
+    grid-column: 2;
+    align-self: center;
+    margin-top: 1.25rem;
+  }
+  .guess__stage .guess__result {
+    align-items: end;
+  }
+  .guess__quiz[data-done] .guess__stage .play__big {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .guess__stage .play__result {
+    grid-row: 6;
+    grid-column: 1;
+    align-self: start;
+  }
+  .guess__stage .play__canvas {
+    grid-row: 6 / 8;
+    grid-column: 2;
+    margin-top: 1.75rem;
+  }
+  .guess__stage .play__controls {
+    grid-row: 7;
+    grid-column: 1;
+    align-self: start;
+  }
+  .guess__stage .play__more {
+    grid-row: 8;
+    grid-column: 1 / -1;
   }
   .guess__sources {
+    display: grid;
+    grid-template-columns: subgrid;
     grid-column: 1 / -1;
-    margin-top: 4rem;
   }
-  .guess__sources ol {
-    grid-template-columns: 1fr 1fr;
+  .guess__sources h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The reveal: the answer leaves the guess and travels to its place while the number counts along,
+   then the words come in and the dot drops off the line. */
+@media (prefers-reduced-motion: no-preference) {
+  .guess__stage .play[data-fresh] .play__track i {
+    animation: guess-trail 1100ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] .play__track b[data-answer] {
+    animation: guess-travel 1100ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] .play__track[data-near] b[data-answer]::after {
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    content: "";
+    animation: guess-ripple 900ms 700ms var(--ease) both;
+  }
+  .guess__stage .play[data-fresh] :is(.play__verdict, .play__legend, .play__result) {
+    animation: play-fade 500ms 700ms both;
+  }
+  .guess__stage .play[data-fresh] :is(.play__canvas, .play__controls) {
+    animation: play-fade 500ms 900ms both;
+  }
+  .guess__line button[aria-current]::before {
+    transition-delay: 700ms;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guess__crowd rect {
+    transform-origin: 0 100%;
+    animation: guess-grow 500ms calc(var(--bin) * 14ms) var(--ease) both;
+  }
+  .guess__trace {
+    animation: guess-trace 1600ms 200ms var(--ease) both;
+  }
+}
+@keyframes guess-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes guess-trace {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+@keyframes guess-travel {
+  from {
+    left: var(--from);
+  }
+}
+@keyframes guess-trail {
+  from {
+    left: var(--from);
+    width: 0;
+  }
+}
+@keyframes guess-ripple {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.4;
   }
 }
 @media (prefers-reduced-motion: reduce) {

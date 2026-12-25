@@ -53,6 +53,7 @@
     "@types/node": "24",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@webgpu/types": "^0.1.74",
     "eslint": "9",
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "9.1.0",

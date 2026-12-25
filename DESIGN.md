@@ -128,7 +128,7 @@ Every page is drawn the way its owner would present a system he runs. A section 
 
 Density follows the work. The hero and lists are dense; figures (the capability map, the career route, the Studio lifecycle line, the system map) get the most air and are the visual peaks. One aqua does all the signalling: the active node, the live edge, a hovered link. Everything else is ink at three strengths. Depth is almost absent; structure comes from rules, alignment and the line that threads the parts in order.
 
-Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); no other surface has a backdrop.
+Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); `/guess` carries the second (its ground, below). Both draw in a worker, and no other surface has a backdrop.
 
 **Key Characteristics:**
 - Nodes and dashed edges in place of cards; a boxed container exists only as a node inside a figure.
@@ -230,6 +230,16 @@ The only boxed container in the system. White sheet, 1.5px strong border, 10px r
 
 ### Lifecycle Line (signature)
 One node per part, joined by a single 1.5px dashed aqua edge in the order the work happens. Node: 14px circle, 2px aqua outline, hollow ground fill; the active node fills aqua and scales to 1.15. Above each name sits a 0.75rem mono stage label; an aqua mono flag marks the part read last. The same grammar appears vertically for chapter part lists (9px nodes) and AI setup flows, and on About as the career arc (11px nodes on a solid hairline, the current role filled aqua).
+
+### Line Map (`/paths`)
+The Lifecycle Line with several lines leaving one subject. The subject is the largest word on the page, in Signal Aqua; every line is solid, and its length and the gaps between its 14px stops are reading minutes on one scale. A second ring marks an article that sits on two lines, and on wide screens a dashed ink edge joins the pair. A stop fills with Aqua Splash only when this browser has finished the article, never on hover; picking a line dims the others to 30%. Below the map the subject stays under the header while each situation scrolls up to complete the sentence.
+
+A handle on the same scale answers "how far do I get in N minutes": a stop that does not fit fades, and the length gives way to a count. The last line belongs to the reader: dashed until they pick an article, then drawn to scale like the rest. A dot names its article in a small popover, the one floating surface here; it is a visual extra, since the list below says the same.
+
+### Ruler (`/guess`)
+A full-width slider over 20 ticks, the number being set above it at up to 10rem with its unit at a quarter of that. The ruler keeps its place when the answer comes: the answer leaves the guess and travels while the number counts along (1.1s, once), and with reduced motion it is simply there. The quiz ends on a line through every miss.
+
+Behind it lies the **ground**: 44,000 points (14,000 on a phone) in rows running to a horizon, moved by a WebGPU compute shader, or drawn by WebGL2 where there is none. It is the one place where depth is drawn, and it always says something: it rises where the reader's guess stands, walks to the answer, and ends as twelve misses side by side. It is `aria-hidden`, starts when the page is idle, stops after 40 quiet seconds, holds still with reduced motion, stays away with data saving on, and recedes to 28% behind the list of articles. Text over it carries a halo in the page colour.
 
 ### Checklist Step
 A row on a hairline: a 15px square tick (1.5px subtle-ink border, 3px radius) that fills ink with an inset ground ring when done, and the step text dims to muted ink. State is stored locally; the default unchecked page reads complete.

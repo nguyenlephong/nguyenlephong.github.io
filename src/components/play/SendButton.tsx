@@ -10,10 +10,12 @@ interface SendButtonProps {
   /** Built on click: it needs the page's address. */
   message: () => string
   words: { send: string; sent: string; sendFailed: string }
+  /** Where sending is the main thing to do next. */
+  main?: boolean
 }
 
 /** Share sheet on touch screens, clipboard elsewhere. */
-export default function SendButton({ what, message, words }: Readonly<SendButtonProps>) {
+export default function SendButton({ what, message, words, main }: Readonly<SendButtonProps>) {
   const [result, setResult] = useState<ShareResult>()
 
   const send = async () => {
@@ -24,7 +26,7 @@ export default function SendButton({ what, message, words }: Readonly<SendButton
 
   return (
     <>
-      <button type="button" className="play__reset" onClick={send}>
+      <button type="button" className={main ? 'play__show' : 'play__reset'} onClick={send}>
         {words.send}
       </button>
       <span className="play__sent" role="status">

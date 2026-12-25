@@ -1,4 +1,4 @@
-import { Link } from '@/i18n/navigation'
+import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 
 interface ArticleRelatedLinkItem {
   /** Locale-less path, for example `/notes/some-slug`. */
@@ -20,7 +20,7 @@ interface ArticleRelatedLinksProps {
  * Server-rendered related reading. Plain crawlable anchors with the article
  * title as link text; clicks are measured by one delegated listener in the
  * article reading tracker (`useRelatedLinkClickTracking`), so this block ships
- * no client JavaScript of its own.
+ * no tracking code of its own.
  */
 export default function ArticleRelatedLinks({
   heading,
@@ -40,10 +40,9 @@ export default function ArticleRelatedLinks({
       <ul className="blog-related__grid">
         {items.map((item) => (
           <li key={item.slug}>
-            <Link
+            <IntentPrefetchLink
               href={item.href}
               className="blog-related__card"
-              prefetch={false}
               data-related-link="related"
             >
               <span className="blog-related__body">
@@ -51,7 +50,7 @@ export default function ArticleRelatedLinks({
                 <span className="blog-related__card-title">{item.title}</span>
                 <span className="blog-related__meta">{item.meta}</span>
               </span>
-            </Link>
+            </IntentPrefetchLink>
           </li>
         ))}
       </ul>

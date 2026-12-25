@@ -1,4 +1,5 @@
 import data from '@/content/reading-paths.json' with { type: 'json' }
+import { endsOf } from '@/components/paths/own-path'
 import { listPosts } from '@/lib/blog/data'
 import { listNotes } from '@/lib/notes/data'
 import type { ContentHubLocale } from '@/lib/content/route-contract'
@@ -22,9 +23,6 @@ export interface ReadingPath {
 }
 
 export const readingPathCopy = (locale: ContentHubLocale) => data.copy[locale]
-
-export const fillCopy = (template: string, values: Record<string, number | string>): string =>
-  template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]))
 
 type Article = Pick<PathStop, 'href' | 'title' | 'minutes'>
 
@@ -51,4 +49,39 @@ export function listReadingPaths(locale: ContentHubLocale): ReadingPath[] {
       return { slug: stop.slug, reason: stop[locale], ...article }
     }),
   }))
+}
+
+export interface MapLine {
+  id: string
+  situation: string
+  minutes: number
+  /** Where the line ends and where each stop sits on it, as shares of the longest path; `until` is in minutes. */
+  end: number
+  stops: { slug: string; href: string; start: number; until: number }[]
+}
+
+/** The paths as lines on one scale: a stop starts where the reading time before it ends. */
+export function mapLines(paths: readonly ReadingPath[]): MapLine[] {
+  const ends = paths.map(({ stops }) => endsOf(stops))
+  const longest = Math.max(...ends.map((line) => line.at(-1)!))
+  return paths.map(({ id, situation, stops }, row) => {
+    const line = ends[row]!
+    const minutes = line.at(-1)!
+    return {
+      id,
+      situation,
+      minutes,
+      end: minutes / longest,
+      stops: stops.map(({ slug, href }, index) => ({ slug, href, start: (line[index - 1] ?? 0) / longest, until: line[index]! })),
+    }
+  })
+}
+
+/** Articles that sit on two paths or more, with the row and place of each: the interchanges of the map. */
+export function interchanges(lines: readonly MapLine[]): { slug: string; at: { id: string; row: number; start: number }[] }[] {
+  const places = new Map<string, { id: string; row: number; start: number }[]>()
+  lines.forEach(({ id, stops }, row) => {
+    for (const { slug, start } of stops) places.set(slug, [...(places.get(slug) ?? []), { id, row, start }])
+  })
+  return [...places].filter(([, at]) => at.length > 1).map(([slug, at]) => ({ slug, at }))
 }

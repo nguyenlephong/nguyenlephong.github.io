@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-25',
     title: 'Mở bài nhanh hơn, tìm kiếm hiểu tiếng Việt và xem ảnh dễ hơn trên điện thoại',
-    pulls: [145, 148],
+    pulls: [145, 149],
     changes: {
       feature: [
         'Link trong bài, trong danh sách và ở trang chủ mở ngay, không còn tải lại cả trang.',
@@ -34,6 +34,13 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Mục lục bài viết có luôn phần câu hỏi thường gặp.',
         'Bài trong series: đọc xong là thấy ngay phần tiếp theo.',
         'Tìm "senior là gì" hay "what is a pull request" ra đúng bài. "burn out", "unit test", "nhảy việc" không còn ra trắng.',
+        'Trang /guess có nền 3D dâng lên ở chỗ người chơi đoán rồi chạy tới đáp án. Máy vẽ nền ở luồng riêng nên trang vẫn mượt.',
+        'Quiz /guess hỏi thêm mức chắc chắn, so điểm với 200.000 máy đoán mò, cho chơi riêng phần tiền hoặc phần nghề, và đoán lại câu sai.',
+        'Kết quả /guess lưu được thành ảnh, hoặc gửi link thách bạn bè đoán cùng 12 câu.',
+        'Bản đồ đáp án trong /guess: kéo hai thanh là thấy đáp án đổi ra sao.',
+        'Trang /paths vẽ 8 lối đọc thành bản đồ. Kéo số phút đang có để xem mỗi lối đi được tới đâu.',
+        'Người đọc tự xếp lối đọc của mình, gửi link cho bạn, và thấy chặng kế ở cuối từng bài.',
+        'Lối đọc thêm được vào lịch, mỗi ngày một bài, hoặc lưu lại để đọc lúc mất mạng.',
       ],
       content: [
         'Bài mới "Ứng viên run, né mắt: đừng chấm điểm, hỏi tiếp đi", kèm phiếu chấm phỏng vấn chép về dùng được.',

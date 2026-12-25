@@ -150,9 +150,30 @@ export async function verifyVisitorActions(browser, origin) {
       });
     },
 
+    async "the quiz on a phone opens with the guess button in sight"() {
+      await inPage("/en/guess", { viewport: { width: 375, height: 812 } }, async (page) => {
+        const button = page.locator(".guess__stage .play__show");
+        await button.waitFor();
+        const seen = await button.evaluate((el) => {
+          const { x, bottom } = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(x + 20, bottom - 4));
+        });
+        assert.ok(seen, "the guess button is covered or below the first screen");
+        await button.click();
+        await page.locator(".guess__line button[data-side]").waitFor();
+      });
+    },
+
+    async "the ground behind the quiz is drawn in a worker, not on the page's thread"() {
+      await inPage("/en/guess", {}, async (page) => {
+        await page.locator(".guess__field[data-renderer]").waitFor({ state: "attached" });
+        assert.equal(page.workers().filter((worker) => worker.url().startsWith("http")).length, 1);
+      });
+    },
+
     async "a guess in the quiz is scored and remembered"() {
       await inPage("/en/guess", {}, async (page) => {
-        await page.locator(".guess__stage .play__show").click();
+        await page.locator(".guess__stage .play__range input").press("Enter");
         const scored = page.locator(".guess__line button[data-side]");
         await scored.first().waitFor();
         const side = await scored.first().getAttribute("data-side");

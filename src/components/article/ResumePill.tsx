@@ -11,6 +11,8 @@ import './resume-pill.css'
 interface ResumePillProps {
   /** The article page offers its own spot; the indexes offer an article. */
   variant: 'article' | 'index'
+  /** In place of the usual "continue reading". */
+  eyebrow?: string
   /** Path of the article; its first segment picks the card's language. */
   path: string
   title: string
@@ -25,6 +27,7 @@ interface ResumePillProps {
 
 export default function ResumePill({
   variant,
+  eyebrow: said,
   path,
   title,
   minutesLeft,
@@ -35,7 +38,7 @@ export default function ResumePill({
 }: Readonly<ResumePillProps>) {
   const Arrow = href ? LuArrowRight : LuArrowDown
   const words = resumeWords(path)
-  const eyebrow = variant === 'article' ? words.eyebrow : words.continueEyebrow
+  const eyebrow = said ?? (variant === 'article' ? words.eyebrow : words.continueEyebrow)
   const actionLabel = words.action
   const dismissLabel = words.dismiss
   const meta = words.minutesLeft.replace('{minutes}', String(minutesLeft))

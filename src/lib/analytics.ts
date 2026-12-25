@@ -168,10 +168,25 @@ export type AnalyticsEvent =
   | 'link_preview_open'
   // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`
   | 'paths_view'
+  // First drag of the "I have N minutes" handle on a visit
+  | 'paths_time'
+  // A dot of the map opened to see which article it is: path id, article path
+  | 'paths_stop'
+  // Next unread stop offered on the map: action offer | click | dismiss, path id
+  | 'paths_next'
+  // A path taken away: action send | calendar | offline, path id, result of the send or saved/all
+  | 'paths_take'
+  // The reader's own path: action add | move | remove | keep, number of stops. Never the words typed
+  | 'paths_own'
   // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }
   | 'guess_view'
   | 'guess_finish'
+  // Questions chosen on the quiz: topic all | money | work
+  | 'guess_topic'
+  | 'guess_sound'
   | 'question_send'
+  // Result picture of the quiz: result shared | saved | cancelled | failed
+  | 'guess_card'
   // "Most read" ranked list on /blog and /notes (rank only)
   | 'most_read_shown'
   | 'most_read_click'

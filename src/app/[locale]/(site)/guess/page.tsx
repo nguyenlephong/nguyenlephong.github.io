@@ -59,11 +59,12 @@ export default async function GuessPage({ params }: Readonly<Props>) {
       <PageTracker page="guess" eventName="guess_view" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(pageLd) }} />
       <SectionBreadcrumbJsonLd locale={locale} name={copy.title} url={canonical} />
-      <header>
-        <h1 className="guess__title">{copy.title}</h1>
-        <p className="guess__intro">{copy.intro}</p>
-      </header>
-      <GuessQuiz locale={locale} copy={copy} questions={listGuessQuestions(locale)} />
+      <GuessQuiz locale={locale} copy={copy} questions={listGuessQuestions(locale)}>
+        <header>
+          <h1 className="guess__title">{copy.title}</h1>
+          <p className="guess__intro">{copy.intro}</p>
+        </header>
+      </GuessQuiz>
     </main>
   )
 }

@@ -26,7 +26,7 @@ const APP_VERSION_FILE = path.resolve(ROOT, 'app-version.json')
 const CDN_BACKED_EXPORT_PATHS = ['assets/blog', 'assets/notes', 'assets/photos']
 const DEFAULT_HTML_FILE_CONCURRENCY = 16
 // Bump when worker logic changes so every visitor gets a fresh cache generation.
-const SW_SCHEMA_VERSION = 4
+const SW_SCHEMA_VERSION = 5
 // Locale-agnostic install shell. Each locale's home and offline page live in
 // localeShells and are installed only for the locale a visitor actually uses.
 const ESSENTIAL_SHELL_FILES = [

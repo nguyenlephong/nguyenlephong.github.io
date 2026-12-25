@@ -26,7 +26,11 @@ export function addDone(done: readonly string[], path: string): string[] {
 export function readMarksCss(done: readonly string[], word: string): string {
   if (done.length === 0) return ''
   const links = done.map((path) => `[href$="${path}"]`).join(',')
-  return `.blog-card__link:is(${links}),.paths__stop:has(.paths__link:is(${links})){--read:"${word}";--read-tick:"✓"}`
+  const dots = done.map((path) => `[data-stop="${path}"]`).join(',')
+  return (
+    `.blog-card__link:is(${links}),.paths__stop:has(.paths__link:is(${links})){--read:"${word}";--read-tick:"✓"}` +
+    `.paths__stop:has(.paths__link:is(${links})),.paths__map i:is(${dots}){--read-fill:var(--accent-splash);--read-ink:var(--fg-on-splash)}`
+  )
 }
 
 export function loadDone(): string[] {
