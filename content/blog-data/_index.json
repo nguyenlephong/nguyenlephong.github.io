@@ -113,6 +113,63 @@
   ],
   "posts": [
     {
+      "slug": "duolingo-streak-vs-real-learning",
+      "category": "ways-of-working",
+      "title": "My 1,054-Day Duolingo Streak, at 2.5 Minutes a Day in 2024",
+      "summary": "My Duolingo recap shows a 1,054-day streak and 911 minutes of learning in a year. I did the division, then looked at what the streak had really kept going.",
+      "date": "2026-12-25",
+      "readingMinutes": 4,
+      "tags": [
+        "Ways of Working",
+        "Learning",
+        "Personal Growth",
+        "Productivity"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
+      "slug": "index-exists-but-query-still-slow",
+      "category": "architecture",
+      "title": "Why Is a Query Still Slow When the Index Exists?",
+      "summary": "A query for 9% of the rows made PostgreSQL read 99.5% of the table, index and all. Measurements on 2 million rows show when an index helps and when it cannot.",
+      "date": "2026-12-25",
+      "readingMinutes": 8,
+      "tags": [
+        "Software Architecture",
+        "Performance",
+        "Scalability",
+        "Observability"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
+      "slug": "removing-commit-counts-from-my-resume",
+      "category": "perspectives",
+      "title": "Why I Took \"4,000+ Commits\" Off My Resume",
+      "summary": "My old resume bragged about 4,000 commits, a true number that said nothing about the product. Here are the old lines, the new ones and three questions to ask of each.",
+      "date": "2026-12-25",
+      "readingMinutes": 5,
+      "tags": [
+        "Career",
+        "Career Growth",
+        "Writing",
+        "Software Engineering"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
       "slug": "candidate-body-language-in-interviews",
       "category": "culture",
       "title": "Don't Score Candidates on Nerves or Eye Contact",

@@ -113,6 +113,51 @@
   ],
   "posts": [
     {
+      "slug": "duolingo-streak-vs-real-learning",
+      "category": "ways-of-working",
+      "title": "Streak Duolingo 1.054 ngày, năm 2024 học 2,5 phút mỗi ngày",
+      "summary": "Thẻ tổng kết Duolingo của mình ghi streak 1.054 ngày và 911 phút học cả năm. Mình lấy hai số đó ra chia, rồi xem streak thật ra giữ được cho mình cái gì.",
+      "date": "2026-12-25",
+      "readingMinutes": 5,
+      "tags": [
+        "Ways of Working",
+        "Learning",
+        "Personal Growth",
+        "Productivity"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
+      "slug": "index-exists-but-query-still-slow",
+      "category": "architecture",
+      "title": "Có index rồi sao query vẫn chậm? Đếm block là ra",
+      "summary": "Lấy 9% số dòng mà PostgreSQL đọc 99,5% bảng, dù cột đã có index. Mình đo thử trên bảng 2 triệu dòng để xem lúc nào index giúp được và lúc nào thì chịu.",
+      "date": "2026-12-25",
+      "readingMinutes": 8,
+      "tags": [
+        "Software Architecture",
+        "Performance",
+        "Scalability",
+        "Observability"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
+      "slug": "removing-commit-counts-from-my-resume",
+      "category": "perspectives",
+      "title": "Vì sao mình gỡ dòng \"4.000 commit\" khỏi CV",
+      "summary": "CV cũ của mình khoe 4.000 commit, đúng số mà đọc xong chẳng ai biết sản phẩm có chạy không. Đây là câu cũ, câu mới và ba câu hỏi dùng để soi lại từng dòng.",
+      "date": "2026-12-25",
+      "readingMinutes": 5,
+      "tags": [
+        "Career",
+        "Career Growth",
+        "Writing",
+        "Software Engineering"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
       "slug": "candidate-body-language-in-interviews",
       "category": "culture",
       "title": "Ứng viên run, né mắt: đừng chấm điểm, hỏi tiếp đi",
