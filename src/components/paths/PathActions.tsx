@@ -1,0 +1,62 @@
+'use client'
+
+import { useState } from 'react'
+import { track } from '@/lib/analytics'
+import { shareText } from '@/lib/share-text'
+import { readingCalendar, type Reading } from './calendar'
+
+export interface PathActionWords {
+  send: string
+  sent: string
+  sendFailed: string
+  daily: string
+  dailyDone: string
+}
+
+interface PathActionsProps {
+  id: string
+  /** "I want to buy a home: 5 stops, 61 minutes in all" */
+  sentence: string
+  /** `url` is a path here; the page adds its own origin. */
+  readings: readonly Reading[]
+  words: PathActionWords
+}
+
+function saveFile(name: string, text: string) {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }))
+  link.download = name
+  link.click()
+  // The browser reads the address after the click returns.
+  window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+}
+
+/** What a reader can take away from a path: a link for a friend, or a reminder a day. */
+export default function PathActions({ id, sentence, readings, words }: Readonly<PathActionsProps>) {
+  const [said, setSaid] = useState('')
+
+  const send = async () => {
+    const { origin, pathname } = window.location
+    const result = await shareText(`${sentence} ${origin}${pathname}#${id}`, window.matchMedia('(pointer: coarse)').matches)
+    setSaid(result === 'copied' ? words.sent : result === 'failed' ? words.sendFailed : '')
+    track('paths_take', { action: 'send', path: id, result })
+  }
+  const remind = () => {
+    const full = readings.map((reading) => ({ ...reading, url: window.location.origin + reading.url }))
+    saveFile(`${id}.ics`, readingCalendar(id, sentence, full, new Date()))
+    setSaid(words.dailyDone)
+    track('paths_take', { action: 'calendar', path: id })
+  }
+
+  return (
+    <p className="paths__take">
+      <button type="button" onClick={remind}>
+        {words.daily}
+      </button>
+      <button type="button" onClick={() => void send()}>
+        {words.send}
+      </button>
+      <span role="status">{said}</span>
+    </p>
+  )
+}

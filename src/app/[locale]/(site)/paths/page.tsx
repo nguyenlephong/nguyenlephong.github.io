@@ -5,12 +5,13 @@ import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
 import NextStop from '@/components/paths/NextStop'
+import PathActions from '@/components/paths/PathActions'
 import StopCard from '@/components/paths/StopCard'
 import TimeBudget from '@/components/paths/TimeBudget'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
-import { fillCopy, interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH } from '@/lib/content/reading-paths'
+import { fillCopy, interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH, type PathStop } from '@/lib/content/reading-paths'
 import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
 import { listNotes } from '@/lib/notes/data'
 import { shareCard } from '@/lib/og/share-card'
@@ -56,6 +57,8 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
     const at = changes.find((change) => change.slug === slug)?.at ?? []
     return paths.filter(({ id }) => id !== here && at.some((place) => place.id === id))
   }
+  const totalOf = (stops: readonly PathStop[]) =>
+    fillCopy(copy.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
   const canonical = canonicalFor(locale, READING_PATHS_PATH)
   const pageLd = {
     '@context': 'https://schema.org',
@@ -149,12 +152,24 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
               <span className="paths__spoken">{copy.subject} </span>
               {situation}
             </h2>
-            <p className="paths__total">
-              {fillCopy(copy.total, {
-                count: stops.length,
-                minutes: stops.reduce((sum, stop) => sum + stop.minutes, 0),
-              })}
-            </p>
+            <p className="paths__total">{totalOf(stops)}</p>
+            <PathActions
+              id={id}
+              sentence={`${copy.subject} ${situation}: ${totalOf(stops)}.`}
+              readings={stops.map(({ title, href, reason, minutes }) => ({
+                title,
+                url: `/${locale}${href}`,
+                note: reason,
+                minutes,
+              }))}
+              words={{
+                send: copy.send,
+                sent: copy.sent,
+                sendFailed: copy.sendFailed,
+                daily: copy.daily,
+                dailyDone: copy.dailyDone,
+              }}
+            />
             <ol className="paths__stops">
               {stops.map((stop) => (
                 <li

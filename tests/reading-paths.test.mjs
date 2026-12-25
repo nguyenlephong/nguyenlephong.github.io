@@ -62,3 +62,17 @@ test("the next stop is the first unread one on the path read last, and none on a
   assert.deepEqual(next(["/both", "/a1"]), ["b", "/b1", 1]);
   assert.equal(next(["/b3", "/both", "/b1", "/a1"]), undefined);
 });
+
+test("a path becomes one reading a day, in lines a calendar accepts", async () => {
+  const { readingCalendar } = await import(new URL("../src/components/paths/calendar.ts", import.meta.url));
+  const stops = listReadingPaths("vi").find(({ id }) => id === "home").stops;
+  const readings = stops.map(({ title, reason, minutes, href }) => ({ title, note: reason, minutes, url: `https://example.com${href}` }));
+  const file = readingCalendar("home", "Tôi, đang tính mua nhà; thật", readings, new Date(2026, 11, 30, 23, 30));
+  const lines = file.split("\r\n");
+  assert.ok(lines.every((line) => Buffer.byteLength(line) <= 75 && !line.includes("\n")));
+  const whole = file.replaceAll("\r\n ", "").split("\r\n");
+  assert.deepEqual(whole.filter((line) => line.startsWith("DTSTART")).slice(0, 3), ["DTSTART:20261231T200000", "DTSTART:20270101T200000", "DTSTART:20270102T200000"]);
+  assert.equal(whole.filter((line) => line === "BEGIN:VEVENT").length, stops.length);
+  assert.ok(whole.includes("X-WR-CALNAME:Tôi\\, đang tính mua nhà\\; thật"));
+  assert.ok(whole.some((line) => line === `URL:https://example.com${stops[0].href}`));
+});
