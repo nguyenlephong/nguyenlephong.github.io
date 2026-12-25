@@ -93,12 +93,17 @@ const apply = (message: FieldMessage) => {
       break
     case 'pointer':
       pointer = { x: message.x, y: message.y }
+      if (still) return // a still ground does not answer the pointer
       break
   }
   wake()
 }
 
-const report = (mode: FieldMode) => postMessage({ mode })
+/** Without a renderer there is nothing left to do, so the worker ends itself and later messages go nowhere. */
+const report = (mode: FieldMode) => {
+  postMessage({ mode })
+  if (mode === 'unavailable') close()
+}
 
 async function start(canvas: OffscreenCanvas) {
   const lost = () => {

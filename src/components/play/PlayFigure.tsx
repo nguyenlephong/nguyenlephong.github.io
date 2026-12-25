@@ -99,7 +99,7 @@ interface PlayFigureProps {
     /** Another player's guess at this question, shown with the answer. */
     rival: { value: number; says: string } | undefined
     /** Names the map of every answer over the first two sliders. */
-    combos: { title: string; note: string }
+    combos: { title: string; note: string; alt: string }
   }
 }
 

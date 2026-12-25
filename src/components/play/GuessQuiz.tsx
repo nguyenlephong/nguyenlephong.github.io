@@ -11,6 +11,7 @@ import type { Hill } from './field/field-state'
 import GuessField from './field/GuessField'
 import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, packGuesses, saveSureness, sideOf, unpackGuesses, withGuess, type Guesses, type Sure } from './guesses'
 import BlindCrowd from './BlindCrowd'
+import { valueAt } from './lab/combos'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
 import SaveCard from './SaveCard'
@@ -60,7 +61,13 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
       setRival(unpackGuesses(window.location.hash, questions.length))
       setAt(open < 0 ? questions.length : open)
     })
-    return () => window.cancelAnimationFrame(frame)
+    // A challenge link pasted into a tab that is already here only changes the hash.
+    const challenged = () => setRival(unpackGuesses(window.location.hash, questions.length))
+    window.addEventListener('hashchange', challenged)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', challenged)
+    }
   }, [locale, questions])
 
   const shotsOf = (from: Guesses) => questions.map(({ id }) => {
@@ -127,7 +134,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
   /** What the other player set the slider to, and how that went against the reader. */
   const theirs = rival?.map((share, index) => {
     const { guess: scale } = FIGURES[questions[index]!.id](locale)
-    const value = scale.min + Math.round((share * (scale.max - scale.min)) / scale.step) * scale.step
+    const value = valueAt(scale, share)
     const miss = missOf(value, answerOf(questions[index]!.id, locale), scale)
     const mine = shots[index]?.miss
     // Under half a percent of the slider is a draw: the link rounds that much away.
@@ -204,7 +211,7 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 onAim: (share) => aim(share),
                 sure,
                 rival: second ? undefined : theirs?.[at],
-                combos: { title: copy.combosTitle, note: copy.combosNote },
+                combos: { title: copy.combosTitle, note: copy.combosNote, alt: copy.combosAlt },
                 bet: !second && (
                   <fieldset className="guess__sure">
                     <legend>{copy.sureAsk}</legend>

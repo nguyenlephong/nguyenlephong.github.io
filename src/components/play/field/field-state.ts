@@ -43,6 +43,7 @@ export function easeHills(now: readonly Hill[], target: readonly Hill[], seconds
 /** Points to draw: fewer on small screens, then halved while the device cannot keep up. */
 export const pointsFor = (width: number): number => (width < 720 ? 14_000 : 44_000)
 
-export const SLOW_FRAME_MS = 26
+/** Above the 33 ms of a phone that saves battery at 30 frames a second: that one is not struggling. */
+export const SLOW_FRAME_MS = 36
 export const nextCount = (count: number, averageFrameMs: number): number =>
   averageFrameMs > SLOW_FRAME_MS && count > 6_000 ? Math.round(count / 2) : count

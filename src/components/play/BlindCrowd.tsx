@@ -16,16 +16,18 @@ interface BlindCrowdProps {
 
 /** The reader's average miss inside a crowd of machines that guess at random. */
 export default function BlindCrowd({ locale, copy, answers, mine }: Readonly<BlindCrowdProps>) {
-  const [crowd, setCrowd] = useState<BlindResult>()
+  const [crowd, setCrowd] = useState<BlindResult | 'failed'>()
   const asked = answers.join()
 
   useEffect(() => {
     const stop = new AbortController()
     askLab({ type: 'blind', answers: asked.split(',').map(Number), mine }, stop.signal)
       .then(setCrowd)
-      .catch(() => undefined) // no worker, no crowd: the rest of the result stands without it
+      .catch(() => setCrowd('failed'))
     return () => stop.abort()
   }, [asked, mine])
+
+  if (crowd === 'failed') return null // the rest of the result stands without it
 
   const percent = (share: number, digits: number) =>
     share.toLocaleString(locale, { style: 'percent', maximumFractionDigits: digits })

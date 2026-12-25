@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import type { Figure, PlayId, PlayLocale } from './figure'
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { fill, type Figure, type PlayId, type PlayLocale } from './figure'
 import { askLab } from './lab/ask-lab'
 import { valueAt, type ComboGrid } from './lab/combos'
 
@@ -15,16 +15,17 @@ interface ComboMapProps {
   across: Slider
   up: Slider
   values: Values
-  words: { title: string; note: string }
+  words: { title: string; note: string; alt: string }
   onPick: (values: Values) => void
 }
 
 const shareOf = ({ min, max }: Slider, value: number) => (value - min) / (max - min)
 
-/** The answer for every pair of the first two sliders, darker where it is larger. The sliders say the same to a keyboard. */
+/** The answer for every pair of the first two sliders, darker where it is larger. The sliders do the same from a keyboard. */
 export default function ComboMap({ id, locale, across, up, values, words, onPick }: Readonly<ComboMapProps>) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [grid, setGrid] = useState<ComboGrid>()
+  const pressed = useRef({ x: 0, y: 0 })
+  const [grid, setGrid] = useState<ComboGrid | 'failed'>()
   // The map only changes with the numbers it does not show.
   const rest = JSON.stringify({ ...values, [across.key]: 0, [up.key]: 0 })
 
@@ -34,7 +35,7 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
     const wait = window.setTimeout(() => {
       askLab({ type: 'combos', id, locale, values: JSON.parse(rest) as Values }, stop.signal)
         .then(setGrid)
-        .catch(() => undefined) // no worker, no map: the sliders do the same
+        .catch(() => setGrid('failed'))
     }, 120)
     return () => {
       window.clearTimeout(wait)
@@ -44,7 +45,7 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
 
   useEffect(() => {
     const pen = canvas.current?.getContext('2d')
-    if (!pen || !grid) return
+    if (!pen || !grid || grid === 'failed') return
     const { columns, rows, tones } = grid
     const paint = () => {
       pen.canvas.width = columns
@@ -61,21 +62,46 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
     return () => theme.disconnect()
   }, [grid])
 
-  const pick = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.type === 'pointermove' && !event.currentTarget.hasPointerCapture(event.pointerId)) return
+  if (grid === 'failed') return null // the sliders alone still do the sum
+
+  const pick = (event: MouseEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
-    if (event.type === 'pointerdown') event.currentTarget.setPointerCapture(event.pointerId)
     onPick({
       [across.key]: valueAt(across, (event.clientX - box.left) / box.width),
       [up.key]: valueAt(up, 1 - (event.clientY - box.top) / box.height),
     })
   }
 
+  // Picking on press would move the sliders under a finger that only wants to scroll, so a press waits for its click.
+  const press = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    pressed.current = { x: event.clientX, y: event.clientY }
+  }
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.buttons !== 1 || !event.currentTarget.hasPointerCapture(event.pointerId)) return
+    const { x, y } = pressed.current
+    const scrolls = event.pointerType === 'touch' && Math.abs(event.clientX - x) <= Math.abs(event.clientY - y)
+    if (!scrolls) pick(event)
+  }
+
+  const corner = (tone: number) => {
+    const index = grid?.tones.indexOf(tone) ?? 0
+    const [column, row] = grid ? [index % grid.columns, Math.floor(index / grid.columns)] : [0, 0]
+    return [
+      across.show(valueAt(across, column / ((grid?.columns ?? 2) - 1))),
+      up.show(valueAt(up, row / ((grid?.rows ?? 2) - 1))),
+    ] as const
+  }
+  const [[mostAcross, mostUp], [leastAcross, leastUp]] = [corner(1), corner(0)]
+  const alt = fill(words.alt, { across: across.label, up: up.label, mostAcross, mostUp, leastAcross, leastUp })
+
   return (
-    <div className="play__combos" aria-hidden="true">
+    <div className="play__combos">
       <p>{words.title}</p>
-      <span className="play__combos-up">{up.label}</span>
-      <div onPointerDown={pick} onPointerMove={pick}>
+      <span className="play__combos-up" aria-hidden="true">
+        {up.label}
+      </span>
+      <div role="img" aria-label={alt} onClick={pick} onPointerDown={press} onPointerMove={drag}>
         <canvas ref={canvas} />
         <i
           style={{
@@ -84,8 +110,10 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
           }}
         />
       </div>
-      <span className="play__combos-across">{across.label}</span>
-      <p className="play__combos-note">{words.note}</p>
+      <span className="play__combos-across" aria-hidden="true">
+        {across.label}
+      </span>
+      <p className="play__combos-note" aria-hidden="true">{words.note}</p>
     </div>
   )
 }
