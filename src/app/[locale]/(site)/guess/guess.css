@@ -355,6 +355,41 @@
   line-height: 1.35;
 }
 /* Sureness against closeness: a bar as long as the share that came close. */
+.guess__bets,
+.guess__crowd {
+  align-self: start;
+}
+.guess__crowd svg {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  overflow: visible;
+}
+.guess__crowd rect {
+  fill: var(--border-strong);
+}
+.guess__crowd rect[data-beaten] {
+  fill: var(--accent);
+}
+.guess__crowd line {
+  stroke: var(--fg);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.guess__crowd-scale {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-strong);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+.guess__crowd .guess__crowd-lead {
+  min-height: 1.5em;
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+.guess__crowd h2,
 .guess__bets h2 {
   margin: 0 0 0.75rem;
   font-size: var(--text-lg);
@@ -659,8 +694,17 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .guess__crowd rect {
+    transform-origin: 0 100%;
+    animation: guess-grow 500ms calc(var(--bin) * 14ms) var(--ease) both;
+  }
   .guess__trace {
     animation: guess-trace 1600ms 200ms var(--ease) both;
+  }
+}
+@keyframes guess-grow {
+  from {
+    transform: scaleY(0);
   }
 }
 @keyframes guess-trace {

@@ -30,3 +30,13 @@ test("a slow device gets fewer points, down to a floor", () => {
   assert.equal(nextCount(pointsFor(1280), 40), pointsFor(1280) / 2);
   assert.equal(nextCount(5_500, 200), 5_500);
 });
+
+test("the blind crowd lands where the sum says, and is the same crowd every time", async () => {
+  const { playBlind } = await import("../src/components/play/lab/blind.ts");
+  // An answer in the middle is missed by a quarter of the slider on average, one at the end by half.
+  const crowd = playBlind([0.5, 1], 0.375, 50_000);
+  assert.ok(Math.abs(crowd.average - 0.375) < 0.005);
+  assert.ok(Math.abs(crowd.beaten - 0.5) < 0.02);
+  assert.equal(crowd.bins.reduce((sum, size) => sum + size, 0), 50_000);
+  assert.deepEqual(playBlind([0.5, 1], 0.375, 50_000), crowd);
+});

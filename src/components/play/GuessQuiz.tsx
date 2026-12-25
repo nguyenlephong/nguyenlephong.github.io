@@ -10,6 +10,7 @@ import { pulseAt, showHills } from './field/field-link'
 import type { Hill } from './field/field-state'
 import GuessField from './field/GuessField'
 import { calibrate, clearGuesses, heightOf, loadGuesses, loadSureness, missOf, saveSureness, sideOf, withGuess, type Guesses, type Sure } from './guesses'
+import BlindCrowd from './BlindCrowd'
 import PlayFigure from './PlayFigure'
 import text from './play-text.json'
 import SendButton from './SendButton'
@@ -255,6 +256,12 @@ export default function GuessQuiz({ locale, copy, questions, children }: Readonl
                 {bets.verdict && <p>{copy[bets.verdict]}</p>}
               </div>
             )}
+            <BlindCrowd
+              locale={locale}
+              copy={copy}
+              answers={shots.map((each) => each?.to ?? 0)}
+              mine={shots.reduce((sum, each) => sum + Math.abs(each?.miss ?? 0), 0) / count}
+            />
             <div className="guess__next">
               <SendButton
                 what="quiz"
