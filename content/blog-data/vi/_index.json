@@ -113,6 +113,21 @@
   ],
   "posts": [
     {
+      "slug": "candidate-body-language-in-interviews",
+      "category": "culture",
+      "title": "Ứng viên run, né mắt: đừng chấm điểm, hỏi tiếp đi",
+      "summary": "Ứng viên né mắt thì bạn chỉ biết là họ né mắt, hết. Bài này có ba câu để hỏi tiếp, một phiếu chấm mẫu, và phần riêng cho bạn nếu người đang run là bạn.",
+      "date": "2026-12-25",
+      "readingMinutes": 12,
+      "tags": [
+        "Hiring",
+        "Engineering Leadership",
+        "Communication",
+        "Evidence"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
       "slug": "c4-model-an-gi-va-wishjar",
       "category": "architecture",
       "title": "Vẽ Ăn Gì và Wishjar bằng C4 model: chỗ nào sẵn sàng scale, chỗ nào chưa",

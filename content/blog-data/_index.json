@@ -113,6 +113,25 @@
   ],
   "posts": [
     {
+      "slug": "candidate-body-language-in-interviews",
+      "category": "culture",
+      "title": "Don't Score Candidates on Nerves or Eye Contact",
+      "summary": "When a candidate looks away, all you know is that they looked away. Three questions to ask next, a sample scorecard, and a part for you if you're the nervous one.",
+      "date": "2026-12-25",
+      "readingMinutes": 11,
+      "tags": [
+        "Hiring",
+        "Engineering Leadership",
+        "Communication",
+        "Evidence"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
       "slug": "c4-model-an-gi-va-wishjar",
       "category": "architecture",
       "title": "Ăn Gì and Wishjar in the C4 Model, Including What Won't Scale Yet",
