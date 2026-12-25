@@ -1,9 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
-import { loadOwnPath, type OwnStop } from './own-path'
 import { fillWords } from './paths-math'
+import { useOwnPath } from './use-own-path'
 
 interface OwnPathNavProps {
   slug: string
@@ -15,13 +14,7 @@ interface OwnPathNavProps {
 
 /** For an article on the path a reader has put together: its next stop. It takes the place of the path of the site. */
 export default function OwnPathNav({ slug, locale, home, words }: Readonly<OwnPathNavProps>) {
-  const [stops, setStops] = useState<OwnStop[]>([])
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setStops(loadOwnPath(locale)))
-    return () => window.cancelAnimationFrame(frame)
-  }, [locale])
-
+  const stops = useOwnPath(locale)
   const at = stops.findIndex((stop) => stop.slug === slug)
   if (at < 0) return null
   const next = stops[at + 1]

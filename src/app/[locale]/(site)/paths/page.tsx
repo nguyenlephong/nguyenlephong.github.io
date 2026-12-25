@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
 import NextStop from '@/components/paths/NextStop'
+import OwnLine from '@/components/paths/OwnLine'
 import OwnPath from '@/components/paths/OwnPath'
 import PathActions from '@/components/paths/PathActions'
 import StopCard from '@/components/paths/StopCard'
@@ -118,6 +119,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
             {copy.subject}
           </span>
           <TimeBudget
+            locale={locale}
             ends={lines.map(({ stops }) => stops.map(({ until }) => until))}
             longest={longest}
             words={{ ask: copy.timeAsk, have: copy.timeHave, fits: copy.timeFits, whole: copy.timeWhole }}
@@ -143,13 +145,12 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                 <span className="paths__length">{fillCopy(copy.short, { minutes })}</span>
               </li>
             ))}
-            <li className="paths__blank" style={{ '--row': lines.length, '--end': 0.3 } as CSSProperties}>
+            <OwnLine locale={locale} row={lines.length} longest={longest} short={copy.short}>
               <Branch row={lines.length} rows={rows} />
               <a href="#own" data-cross-link data-source="paths_menu_own">
                 {copy.own}
               </a>
-              <span className="paths__rail" aria-hidden="true" />
-            </li>
+            </OwnLine>
           </ul>
           {/* The same article on two lines: a dashed walk between them. */}
           <svg className="paths__changes" viewBox={`0 0 1 ${rows}`} preserveAspectRatio="none" aria-hidden="true">

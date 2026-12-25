@@ -79,7 +79,7 @@ test("a path becomes one reading a day, in lines a calendar accepts", async () =
 });
 
 test("a path of the reader's own survives a link, and a broken link adds nothing odd", async () => {
-  const { joinStops, moveStop, ownHash, parseOwnPath, readOwnHash } = await import(new URL("../src/components/paths/own-path.ts", import.meta.url));
+  const { endsOf, joinStops, moveStop, ownHash, parseOwnPath, readOwnHash } = await import(new URL("../src/components/paths/own-path.ts", import.meta.url));
   const stops = ["mua-nha", "ai-agents-next-frontier", "tdd"].map((slug) => ({ slug, href: `/notes/${slug}`, title: slug, minutes: 5 }));
   const slugs = (list) => list.map(({ slug }) => slug);
   assert.deepEqual(readOwnHash(`#${ownHash(stops)}`), slugs(stops));
@@ -88,8 +88,9 @@ test("a path of the reader's own survives a link, and a broken link adds nothing
   assert.deepEqual(slugs(moveStop(stops, "tdd", -1)), ["mua-nha", "tdd", "ai-agents-next-frontier"]);
   assert.deepEqual(moveStop(stops, "tdd", 1), stops);
   assert.deepEqual(joinStops(stops, stops), stops);
+  assert.deepEqual(endsOf(stops), [5, 10, 15]);
   assert.deepEqual(parseOwnPath(JSON.stringify([...stops, stops[0]])), stops);
-  const odd = [null, 4, "tdd", {}, { ...stops[0], href: "javascript:alert(1)" }, { ...stops[0], href: "//evil.example/notes/a" }, { ...stops[0], title: 5 }];
+  const odd = [null, 4, "tdd", {}, { ...stops[0], href: "javascript:alert(1)" }, { ...stops[0], href: "//evil.example/notes/a" }, { ...stops[0], title: 5 }, { ...stops[0], minutes: "5" }];
   assert.deepEqual(parseOwnPath(JSON.stringify(odd)), []);
   for (const raw of ["{oops", "{}", null]) assert.deepEqual(parseOwnPath(raw), []);
 });

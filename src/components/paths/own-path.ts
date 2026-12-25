@@ -8,8 +8,6 @@ export interface OwnStop {
   minutes: number
 }
 
-// By language: some articles exist in one only.
-const keyFor = (locale: string) => `own-path:v1:${locale}`
 export const MAX_STOPS = 12
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const HREF = /^\/(?:blog\/[a-z0-9-]+|notes)\/([a-z0-9-]+)$/
@@ -36,6 +34,12 @@ export const joinStops = (stops: readonly OwnStop[], more: readonly OwnStop[]): 
   ...more.filter(({ slug }) => !stops.some((stop) => stop.slug === slug)),
 ]
 
+/** Minutes gone by the end of each stop. */
+export function endsOf(stops: readonly { minutes: number }[]): number[] {
+  let gone = 0
+  return stops.map(({ minutes }) => (gone += minutes))
+}
+
 /** What is in storage may be anything: only addresses of articles on this site come out, each once. */
 export function parseOwnPath(raw: string | null): OwnStop[] {
   try {
@@ -44,28 +48,12 @@ export function parseOwnPath(raw: string | null): OwnStop[] {
     const stops = new Map<string, OwnStop>()
     for (const stop of saved as (Partial<OwnStop> | null)[]) {
       const { href, title, minutes } = stop ?? {}
-      if (typeof href !== 'string' || typeof title !== 'string' || typeof minutes !== 'number') continue
+      if (typeof href !== 'string' || typeof title !== 'string' || !Number.isFinite(minutes)) continue
       const slug = HREF.exec(href)?.[1]
-      if (slug) stops.set(slug, { slug, href, title, minutes })
+      if (slug) stops.set(slug, { slug, href, title, minutes: minutes! })
     }
     return [...stops.values()].slice(0, MAX_STOPS)
   } catch {
     return []
-  }
-}
-
-export function loadOwnPath(locale: string): OwnStop[] {
-  try {
-    return parseOwnPath(window.localStorage.getItem(keyFor(locale)))
-  } catch {
-    return [] // storage blocked: the path starts empty
-  }
-}
-
-export function saveOwnPath(locale: string, stops: readonly OwnStop[]): void {
-  try {
-    window.localStorage.setItem(keyFor(locale), JSON.stringify(stops))
-  } catch {
-    // quota or blocked storage: it still shows on this page
   }
 }

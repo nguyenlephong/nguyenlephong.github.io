@@ -145,6 +145,9 @@
   color: var(--fg-muted);
   font-size: var(--text-sm);
 }
+.paths__card :empty {
+  display: none;
+}
 .paths__card:hover b {
   color: var(--accent-strong);
 }

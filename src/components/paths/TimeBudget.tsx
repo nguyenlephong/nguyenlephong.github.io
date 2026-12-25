@@ -1,10 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { track } from '@/lib/analytics'
+import { endsOf } from './own-path'
 import { fillWords, fitsIn } from './paths-math'
+import { useOwnPath } from './use-own-path'
 
 interface TimeBudgetProps {
+  locale: string
   /** For each line of the map, the minutes gone by the end of each of its stops. */
   ends: readonly (readonly number[])[]
   /** The scale of the map, in minutes. */
@@ -13,7 +16,10 @@ interface TimeBudgetProps {
 }
 
 /** "I have 20 minutes": a handle on the map's own scale, and how far each line gets in that time. */
-export default function TimeBudget({ ends, longest, words }: Readonly<TimeBudgetProps>) {
+export default function TimeBudget({ locale, ends: given, longest, words }: Readonly<TimeBudgetProps>) {
+  const own = useOwnPath(locale)
+  // The reader's own line is the last one of the map.
+  const ends = useMemo(() => (own.length > 0 ? [...given, endsOf(own)] : given), [given, own])
   const box = useRef<HTMLDivElement>(null)
   const used = useRef(false)
   const [minutes, setMinutes] = useState(longest)

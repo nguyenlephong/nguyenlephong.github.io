@@ -5,9 +5,10 @@ import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 import type { GlobalSearchConfig } from '@/lib/content/search-index'
 import { askArticles, dismissArticles } from './ask-articles'
-import { joinStops, loadOwnPath, MAX_STOPS, moveStop, ownHash, readOwnHash, saveOwnPath, type OwnStop } from './own-path'
+import { joinStops, MAX_STOPS, moveStop, ownHash, readOwnHash, type OwnStop } from './own-path'
 import PathActions, { type PathActionWords } from './PathActions'
 import { fillWords } from './paths-math'
+import { saveOwnPath, useOwnPath } from './use-own-path'
 
 export interface OwnPathWords {
   find: string
@@ -39,7 +40,7 @@ const PAUSE_MS = 180
 /** The last line of the map: articles the reader picks and puts in order, or a path a friend has sent. */
 export default function OwnPath({ config, words, actions }: Readonly<OwnPathProps>) {
   const box = useRef<HTMLDivElement>(null)
-  const [mine, setMine] = useState<OwnStop[]>([])
+  const mine = useOwnPath(config.locale)
   /** From a link. It is shown in place of the reader's own path and never saved over it. */
   const [given, setGiven] = useState<OwnStop[]>([])
   const [gone, setGone] = useState(false)
@@ -64,10 +65,7 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
       setGone(sent.length === 0)
       setGiven(sent)
     }
-    const frame = window.requestAnimationFrame(() => {
-      setMine(loadOwnPath(config.locale))
-      void enter()
-    })
+    const frame = window.requestAnimationFrame(() => void enter())
     const linked = () => {
       if (window.location.hash.startsWith('#own=')) void enter()
       if (window.location.hash !== '#own') return
@@ -97,7 +95,6 @@ export default function OwnPath({ config, words, actions }: Readonly<OwnPathProp
   }, [config, query])
 
   const change = (next: OwnStop[], action: 'add' | 'move' | 'remove' | 'keep') => {
-    setMine(next)
     saveOwnPath(config.locale, next)
     track('paths_own', { action, stops: next.length })
   }
