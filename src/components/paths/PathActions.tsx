@@ -15,6 +15,8 @@ export interface PathActionWords {
 
 interface PathActionsProps {
   id: string
+  /** What the link opens, when that is more than the id. */
+  hash?: string
   /** "I want to buy a home: 5 stops, 61 minutes in all" */
   sentence: string
   /** `url` is a path here; the page adds its own origin. */
@@ -32,12 +34,12 @@ function saveFile(name: string, text: string) {
 }
 
 /** What a reader can take away from a path: a link for a friend, or a reminder a day. */
-export default function PathActions({ id, sentence, readings, words }: Readonly<PathActionsProps>) {
+export default function PathActions({ id, hash = id, sentence, readings, words }: Readonly<PathActionsProps>) {
   const [said, setSaid] = useState('')
 
   const send = async () => {
     const { origin, pathname } = window.location
-    const result = await shareText(`${sentence} ${origin}${pathname}#${id}`, window.matchMedia('(pointer: coarse)').matches)
+    const result = await shareText(`${sentence} ${origin}${pathname}#${hash}`, window.matchMedia('(pointer: coarse)').matches)
     setSaid(result === 'copied' ? words.sent : result === 'failed' ? words.sendFailed : '')
     track('paths_take', { action: 'send', path: id, result })
   }

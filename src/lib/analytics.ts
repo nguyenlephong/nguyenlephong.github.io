@@ -176,6 +176,8 @@ export type AnalyticsEvent =
   | 'paths_next'
   // A path taken away: action send | calendar, path id, result of the send
   | 'paths_take'
+  // The reader's own path: action add | move | remove | keep, number of stops. Never the words typed
+  | 'paths_own'
   // Quiz of every guess figure: finish { near, low, high }, question_send { figure | 'quiz', result }
   | 'guess_view'
   | 'guess_finish'

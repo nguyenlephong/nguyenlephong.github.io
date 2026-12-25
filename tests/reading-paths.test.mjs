@@ -76,3 +76,16 @@ test("a path becomes one reading a day, in lines a calendar accepts", async () =
   assert.ok(whole.includes("X-WR-CALNAME:Tôi\\, đang tính mua nhà\\; thật"));
   assert.ok(whole.some((line) => line === `URL:https://example.com${stops[0].href}`));
 });
+
+test("a path of the reader's own survives a link, and a broken link adds nothing odd", async () => {
+  const { addStops, moveStop, ownHash, parseOwnPath, readOwnHash } = await import(new URL("../src/components/paths/own-path.ts", import.meta.url));
+  const slugs = ["mua-nha", "ai-agents-next-frontier", "tdd"];
+  assert.deepEqual(readOwnHash(`#${ownHash(slugs)}`), slugs);
+  assert.deepEqual(readOwnHash("#own=a.<b>.a..B.-x.c-d"), ["a", "c-d"]);
+  for (const hash of ["", "#own", "#home", "#own="]) assert.deepEqual(readOwnHash(hash), []);
+  assert.deepEqual(moveStop(slugs, "tdd", -1), ["mua-nha", "tdd", "ai-agents-next-frontier"]);
+  assert.deepEqual(moveStop(slugs, "tdd", 1), slugs);
+  assert.equal(addStops(slugs, Array.from({ length: 30 }, (_, index) => `s${index}`)).length, 12);
+  assert.deepEqual(parseOwnPath('["tdd",4,"tdd",null]'), ["tdd"]);
+  assert.deepEqual(parseOwnPath("{oops"), []);
+});

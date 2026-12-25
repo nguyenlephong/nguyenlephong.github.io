@@ -43,7 +43,7 @@ export function readingCalendar(id: string, name: string, readings: readonly Rea
       `DTSTART:${start}`,
       `DURATION:PT${minutes}M`,
       `SUMMARY:${escapeText(title)}`,
-      `DESCRIPTION:${escapeText(`${note}\n${url}`)}`,
+      `DESCRIPTION:${escapeText(note ? `${note}\n${url}` : url)}`,
       `URL:${url}`,
       'BEGIN:VALARM',
       'ACTION:DISPLAY',

@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { SITE_URL } from '@/app/seo.config'
 import PageTracker from '@/components/analytics/PageTracker'
 import NextStop from '@/components/paths/NextStop'
+import OwnPath from '@/components/paths/OwnPath'
 import PathActions from '@/components/paths/PathActions'
 import StopCard from '@/components/paths/StopCard'
 import TimeBudget from '@/components/paths/TimeBudget'
@@ -13,6 +14,7 @@ import SectionBreadcrumbJsonLd from '@/components/seo/SectionBreadcrumbJsonLd'
 import { listPosts } from '@/lib/blog/data'
 import { fillCopy, interchanges, listReadingPaths, mapLines, readingPathCopy, READING_PATHS_PATH, type PathStop } from '@/lib/content/reading-paths'
 import { CONTENT_HUB_LOCALES, isContentHubLocale } from '@/lib/content/route-contract'
+import { globalSearchConfig } from '@/lib/content/global-search.server'
 import { listNotes } from '@/lib/notes/data'
 import { shareCard } from '@/lib/og/share-card'
 import { serializeJsonLd } from '@/lib/seo/json-ld'
@@ -41,6 +43,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
+/** From the subject to a line of the map; the box is one row high and the curve reaches out of it. */
+function Branch({ row, rows }: Readonly<{ row: number; rows: number }>) {
+  return (
+    <>
+      <svg className="paths__branch paths__branch--wide" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+        <path d={`M0 ${rows / 2 - row}C.55 ${rows / 2 - row} .45 .8 1 .8`} />
+      </svg>
+      <svg className="paths__branch paths__branch--tall" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+        <path d={`M.1 ${-row - 0.1}V.55Q.1 .8 1 .8`} />
+      </svg>
+    </>
+  )
+}
+
 /** Situations a reader may be in, each with a few articles in order. */
 export default async function ReadingPathsPage({ params }: Readonly<Props>) {
   const { locale } = await params
@@ -57,6 +73,15 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
     const at = changes.find((change) => change.slug === slug)?.at ?? []
     return paths.filter(({ id }) => id !== here && at.some((place) => place.id === id))
   }
+  const actions = {
+    send: copy.send,
+    sent: copy.sent,
+    sendFailed: copy.sendFailed,
+    daily: copy.daily,
+    dailyDone: copy.dailyDone,
+  }
+  /** Every path, and the one the reader puts together. */
+  const rows = lines.length + 1
   const totalOf = (stops: readonly PathStop[]) =>
     fillCopy(copy.total, { count: stops.length, minutes: stops.reduce((sum, { minutes }) => sum + minutes, 0) })
   const canonical = canonicalFor(locale, READING_PATHS_PATH)
@@ -95,13 +120,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           <ul>
             {lines.map(({ id, situation, minutes, end, stops }, row) => (
               <li key={id} style={{ '--row': row, '--end': end } as CSSProperties}>
-                {/* From the subject to this line; the box is one row high and the curve reaches out of it. */}
-                <svg className="paths__branch paths__branch--wide" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-                  <path d={`M0 ${lines.length / 2 - row}C.55 ${lines.length / 2 - row} .45 .8 1 .8`} />
-                </svg>
-                <svg className="paths__branch paths__branch--tall" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
-                  <path d={`M.1 ${-row - 0.1}V.55Q.1 .8 1 .8`} />
-                </svg>
+                <Branch row={row} rows={rows} />
                 <a href={`#${id}`} data-cross-link data-source={`paths_menu_${id}`}>
                   {situation}
                 </a>
@@ -119,9 +138,16 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                 <span className="paths__length">{fillCopy(copy.short, { minutes })}</span>
               </li>
             ))}
+            <li className="paths__blank" style={{ '--row': lines.length, '--end': 0.3 } as CSSProperties}>
+              <Branch row={lines.length} rows={rows} />
+              <a href="#own" data-cross-link data-source="paths_menu_own">
+                {copy.own}
+              </a>
+              <span className="paths__rail" aria-hidden="true" />
+            </li>
           </ul>
           {/* The same article on two lines: a dashed walk between them. */}
-          <svg className="paths__changes" viewBox={`0 0 1 ${lines.length}`} preserveAspectRatio="none" aria-hidden="true">
+          <svg className="paths__changes" viewBox={`0 0 1 ${rows}`} preserveAspectRatio="none" aria-hidden="true">
             {changes.flatMap(({ slug, at }) =>
               at.slice(1).map((to, index) => {
                 const from = at[index]!
@@ -162,13 +188,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
                 note: reason,
                 minutes,
               }))}
-              words={{
-                send: copy.send,
-                sent: copy.sent,
-                sendFailed: copy.sendFailed,
-                daily: copy.daily,
-                dailyDone: copy.dailyDone,
-              }}
+              words={actions}
             />
             <ol className="paths__stops">
               {stops.map((stop) => (
@@ -202,6 +222,33 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
             </ol>
           </section>
         ))}
+        <section id="own" className="paths__path" aria-labelledby="own-title">
+          <h2 id="own-title" className="paths__situation">
+            <span className="paths__spoken">{copy.subject} </span>
+            {copy.own}
+          </h2>
+          <p className="paths__reason">{copy.ownIntro}</p>
+          <OwnPath
+            config={globalSearchConfig(locale)}
+            actions={actions}
+            words={{
+              find: copy.ownFind,
+              none: copy.ownNone,
+              failed: copy.ownFailed,
+              add: copy.ownAdd,
+              up: copy.ownUp,
+              down: copy.ownDown,
+              remove: copy.ownRemove,
+              full: copy.ownFull,
+              given: copy.ownGiven,
+              gone: copy.ownGone,
+              keep: copy.ownKeep,
+              total: copy.total,
+              minutes: copy.minutes,
+              name: copy.ownName,
+            }}
+          />
+        </section>
       </div>
       <NextStop
         locale={locale}
