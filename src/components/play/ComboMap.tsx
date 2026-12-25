@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { fill, type Figure, type PlayId, type PlayLocale } from './figure'
 import { askLab } from './lab/ask-lab'
 import { valueAt, type ComboGrid } from './lab/combos'
@@ -64,7 +64,8 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
 
   if (grid === 'failed') return null // the sliders alone still do the sum
 
-  const pick = (event: MouseEvent<HTMLDivElement>) => {
+  // For a pointer only: with a keyboard, the two sliders under the map do the same.
+  const pick = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
     onPick({
       [across.key]: valueAt(across, (event.clientX - box.left) / box.width),
@@ -72,7 +73,8 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
     })
   }
 
-  // Picking on press would move the sliders under a finger that only wants to scroll, so a press waits for its click.
+  // Picking on press would move the sliders under a finger that only wants to scroll, so a press waits for its release.
+  // A press that turns into a scroll is cancelled and never gets there.
   const press = (event: PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId)
     pressed.current = { x: event.clientX, y: event.clientY }
@@ -82,6 +84,10 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
     const { x, y } = pressed.current
     const scrolls = event.pointerType === 'touch' && Math.abs(event.clientX - x) <= Math.abs(event.clientY - y)
     if (!scrolls) pick(event)
+  }
+
+  const release = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button === 0 && event.currentTarget.hasPointerCapture(event.pointerId)) pick(event)
   }
 
   const corner = (tone: number) => {
@@ -101,7 +107,7 @@ export default function ComboMap({ id, locale, across, up, values, words, onPick
       <span className="play__combos-up" aria-hidden="true">
         {up.label}
       </span>
-      <div role="img" aria-label={grid ? alt : words.title} onClick={pick} onPointerDown={press} onPointerMove={drag}>
+      <div role="img" aria-label={grid ? alt : words.title} onPointerDown={press} onPointerMove={drag} onPointerUp={release}>
         <canvas ref={canvas} />
         <i
           style={{
