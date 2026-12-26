@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { AppsCopyLocale, AppsPageCopy, BroomDemoItem } from '@/app/[locale]/(site)/apps/apps.data'
 import { loadGsap, MOTION_OK } from '@/components/motion/loadGsap'
 import { track } from '@/lib/analytics'
-import { createDust, type Dust } from './broomDust'
+import { bristles, createDust, type Dust } from './broomDust'
 
 interface BroomFloorProps {
   items: BroomDemoItem[]
@@ -25,7 +25,8 @@ const SPOTS: Record<string, [number, number, number, number]> = {
   'node-compile': [796, 338, 176, 462],
 }
 
-const BRISTLES = Array.from({ length: 23 }, (_, i) => (i - 11) / 11)
+const STRAW = ['#8a5a1c', '#d49a3a', '#f3cf7e']
+const BRISTLES = bristles(0)
 
 const formatSize = (gb: number, locale: AppsCopyLocale): string =>
   `${gb.toLocaleString(locale === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 1 })} GB`
@@ -191,13 +192,8 @@ export default function BroomFloor({ items, copy, locale }: Readonly<BroomFloorP
         <span ref={broomRef} className="broom-tool" aria-hidden="true">
           <svg viewBox="0 0 160 260" width="160" height="260">
             <g className="broom-bristles" fill="none" strokeLinecap="round">
-              {BRISTLES.map((t, i) => (
-                <path
-                  key={t}
-                  d={`M${80 + t * 13} 138 Q${80 + t * 34} 190 ${80 + t * 62} ${250 - t * t * 20 - (i % 3) * 5}`}
-                  stroke={['#8a5a1c', '#d49a3a', '#f3cf7e'][i % 3]}
-                  strokeWidth={4.6}
-                />
+              {BRISTLES.map((d, tone) => (
+                <path key={STRAW[tone]} d={d} stroke={STRAW[tone]} strokeWidth={4.6} />
               ))}
             </g>
             <path d="M75 6 Q80 0 85 6 L89 128 H71 Z" fill="#b9782b" />

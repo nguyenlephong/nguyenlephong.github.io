@@ -2,6 +2,7 @@
 // Grains rest as eight bronze-drum discs whose area follows their size. A pressed broom releases the ones the app
 // would delete, and released grains gather into the freed number. Everything else springs back to its disc.
 import type { BroomDemoItem } from '@/app/[locale]/(site)/apps/apps.data'
+import { CINNABAR, createPainter, EGGSHELL, GOLD } from './broomPaint'
 
 type Gsap = typeof import('gsap').gsap
 
@@ -28,22 +29,27 @@ export interface Dust {
   kill: () => void
 }
 
-// Lacquer pigments, dark to bright: gold leaf, then cinnabar for "hands off" and eggshell for "your call".
-const PIGMENTS = [
-  '#7a5118', '#b07a28', '#e3ad45', '#ffe9b0',
-  '#6e1d14', '#a92c1b', '#e04a2c', '#ff9d78',
-  '#6f675a', '#a89d88', '#d9ceb7', '#fffaf0',
-]
-const SHADES = 4
-const GOLD = 0
-const CINNABAR = 4
-const EGGSHELL = 8
-
 const HOME = 0
 const FLYING = 1
 const FREED = 2
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+
+const STRANDS = Array.from({ length: 23 }, (_, i) => (i - 11) / 11)
+
+/**
+ * The bristles as three paths, one per straw colour. `bend` moves the tips sideways while the roots stay inside the
+ * binding, so the head cannot come off the handle however fast the broom swings.
+ */
+export const bristles = (bend: number): string[] =>
+  [0, 1, 2].map((tone) =>
+    STRANDS.map((t, i) => {
+      if (i % 3 !== tone) return ''
+      const tipX = 80 + t * 62 + bend
+      const tipY = 250 - t * t * 20 - tone * 5 - Math.abs(bend) * 0.12
+      return `M${80 + t * 13} 138Q${(80 + t * 34 + bend * 0.25).toFixed(1)} 190 ${tipX.toFixed(1)} ${tipY.toFixed(1)}`
+    }).join('')
+  )
 
 /** Shade of a grain on a Dong Son drum face: a rayed star in the middle, then plain and sawtooth rings. */
 function drumShade(rho: number, theta: number): number {
@@ -56,10 +62,6 @@ function drumShade(rho: number, theta: number): number {
 }
 
 export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, onTry }: DustOptions): Dust | null {
-  const context = canvas.getContext('2d')
-  if (!context) return null
-  const ctx = context
-
   const discs = items.map((item) => ({ item, x: 0, y: 0, r: 0, from: 0, count: Math.round(item.gb * GRAINS_PER_GB) }))
   let n = 0
   for (const disc of discs) {
@@ -75,10 +77,14 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   const wait = new Float32Array(n)
   const shade = new Uint8Array(n)
   const pigment = new Uint8Array(n)
+  const look = new Uint8Array(n)
   const state = new Uint8Array(n)
   const touched = new Uint8Array(n)
   const owner = new Uint8Array(n)
   discs.forEach((disc, d) => owner.fill(d, disc.from, disc.from + disc.count))
+
+  const painter = createPainter(canvas, { x, y, look }, () => draw())
+  if (!painter) return null
 
   let width = 0
   let height = 0
@@ -92,20 +98,20 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   // `only` is the one disc a scripted stroke may take from; a hand-held broom (-1) takes from any.
   const head = { x: -999, y: -999, px: -999, py: -999, on: false, pressed: false, only: -1 }
 
+  const page = document.createElement('canvas')
+  const pen = page.getContext('2d', { willReadFrequently: true })
+  const family = getComputedStyle(floor).fontFamily
   /** Points that fill `text`, centred on (cx, cy). The type grows with the grain count, so its area stays honest too. */
   function spell(text: string, count: number, cx: number, cy: number, maxWidth: number, maxSize: number): number[] {
-    const page = document.createElement('canvas')
-    const pen = page.getContext('2d', { willReadFrequently: true })
     if (!pen) return []
-    const family = getComputedStyle(floor).fontFamily
-    const font = (px: number) => `800 ${px}px ${family}`
-    pen.font = font(100)
-    const widest = (maxWidth / pen.measureText(text).width) * 100
-    const px = Math.max(26, Math.min(widest, maxSize, Math.sqrt(count) * grain * 1.75))
-    pen.font = font(px)
-    page.width = Math.ceil(pen.measureText(text).width) + 4
-    page.height = Math.ceil(px * 1.1)
-    pen.font = font(px)
+    // Always read at 100px and scaled after, so a big screen costs no more than a small one.
+    const font = `800 100px ${family}`
+    pen.font = font
+    const wide = pen.measureText(text).width
+    const scale = Math.max(26, Math.min((maxWidth / wide) * 100, maxSize, Math.sqrt(count) * grain * 1.75)) / 100
+    page.width = Math.ceil(wide) + 4
+    page.height = 110
+    pen.font = font
     pen.textBaseline = 'middle'
     pen.fillText(text, 2, page.height / 2)
     const ink = pen.getImageData(0, 0, page.width, page.height).data
@@ -116,8 +122,8 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
     for (let i = 0; i < count; i += 1) {
       const at = inside[Math.floor(((i + Math.random()) / count) * inside.length)] ?? 0
       points.push(
-        cx - page.width / 2 + (at % page.width) + Math.random(),
-        cy - page.height / 2 + Math.floor(at / page.width) + Math.random()
+        cx + ((at % page.width) + Math.random() - page.width / 2) * scale,
+        cy + (Math.floor(at / page.width) + Math.random() - page.height / 2) * scale
       )
     }
     return points
@@ -165,23 +171,10 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   }
 
   function draw(): void {
-    ctx.clearRect(0, 0, width, height)
-    const lit = head.on ? 130 * 130 : 0
-    for (let p = 0; p < PIGMENTS.length; p += 1) {
-      ctx.fillStyle = PIGMENTS[p] as string
-      for (let i = 0; i < n; i += 1) {
-        let s = state[i] === HOME ? (shade[i] as number) : 2 + (i & 1)
-        const base = pigment[i] as number
-        // Skip most of the work: a grain only ever wears its own four shades.
-        if (p < base || p >= base + SHADES) continue
-        const gx = x[i] as number
-        const gy = y[i] as number
-        if (lit && s < 3 && (gx - head.x) ** 2 + (gy - head.y) ** 2 < lit) s += 1
-        if (base + s !== p) continue
-        const side = grain * (0.62 + s * 0.24)
-        ctx.fillRect(gx - side / 2, gy - side / 2, side, side)
-      }
+    for (let i = 0; i < n; i += 1) {
+      look[i] = (pigment[i] as number) + (state[i] === HOME ? (shade[i] as number) : 2 + (i & 1))
     }
+    painter?.draw(head)
   }
 
   function report(item: BroomDemoItem): void {
@@ -227,8 +220,7 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
     const reach = Math.max(30, width * 0.052)
     const sx = head.x - head.px
     const sy = head.y - head.py
-    const speed = Math.min(Math.hypot(sx, sy), 60)
-    if (!head.on || speed < 0.4) return
+    if (!head.on || Math.hypot(sx, sy) < 0.4) return
     const hits = new Uint16Array(discs.length)
     const length2 = sx * sx + sy * sy
     for (let i = 0; i < n; i += 1) {
@@ -241,9 +233,9 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
       const dy = gy - sy * along
       const d2 = dx * dx + dy * dy
       if (d2 > reach * reach) continue
-      const push = (1 - Math.sqrt(d2) / reach) * (head.pressed ? 0.62 : 0.2) * ratio
-      vx[i] = (vx[i] as number) + (sx * push + dx * 0.05) * (0.6 + Math.random() * 0.8)
-      vy[i] = (vy[i] as number) + (sy * push + dy * 0.05) * (0.6 + Math.random() * 0.8)
+      const push = (1 - Math.sqrt(d2) / reach) * (head.pressed ? 0.62 : 0.2)
+      vx[i] = (vx[i] as number) + (sx * push + dx * 0.05 * ratio) * (0.6 + Math.random() * 0.8)
+      vy[i] = (vy[i] as number) + (sy * push + dy * 0.05 * ratio) * (0.6 + Math.random() * 0.8)
       if (!head.pressed || state[i] !== HOME) continue
       const d = owner[i] as number
       if (head.only >= 0 && d !== head.only) continue
@@ -271,6 +263,7 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   function frame(_time: number, delta: number): void {
     const ratio = Math.min(delta / 16.7, 2)
     brush(ratio)
+    const swaying = sway(ratio)
     head.px = head.x
     head.py = head.y
     if (freed !== counted) {
@@ -309,7 +302,7 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
       energy += waiting ? 1 : Math.abs(vx[i] as number) + Math.abs(vy[i] as number)
     }
     draw()
-    if (energy < n * 0.004 && !head.on) stop()
+    if (energy < n * 0.004 && !swaying) stop()
   }
   function start(): void {
     // Until the opening, the grains hold the total still.
@@ -323,14 +316,22 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
     gsap.ticker.remove(frame)
   }
 
+  // Where the tray is on the page. Asking on every pointer move would make the browser lay out again.
+  let corner: [number, number] = [0, 0]
+  function locate(): void {
+    const box = floor.getBoundingClientRect()
+    corner = [box.left + window.scrollX, box.top + window.scrollY]
+  }
+
   function measure(): void {
+    locate()
     width = floor.clientWidth
     height = floor.clientHeight
     const ratio = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     grain = Math.max(1.25, Math.min(2.1, width / 560))
+    painter?.resize(width, height, grain)
     for (const disc of discs) {
       const box = floor.querySelector<HTMLElement>(`[data-item="${disc.item.id}"]`)
       if (!box) continue
@@ -353,44 +354,54 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   }
 
   // --- the broom itself ---
-  const move = gsap && {
-    x: gsap.quickTo(broom, 'x', { duration: 0.16, ease: 'power3.out' }),
-    y: gsap.quickTo(broom, 'y', { duration: 0.16, ease: 'power3.out' }),
-    lean: gsap.quickTo(broom.querySelector('svg'), 'rotation', { duration: 0.45, ease: 'power3.out' }),
-    bend: gsap.quickTo(broom.querySelector('.broom-bristles'), 'skewX', { duration: 0.35, ease: 'power2.out' }),
+  const handle = broom.querySelector('svg')
+  const straws = broom.querySelectorAll('.broom-bristles path')
+  const tool = { x: 0, y: 0, lean: 0, bend: 0, whip: 0 }
+  // 0 when the hand reaches for the broom, 1 a moment later. From then on it sits exactly under the pointer.
+  let grip = 1
+  let parking: gsap.core.Timeline | null = null
+
+  function place(): void {
+    broom.style.transform = `translate3d(${tool.x}px, ${tool.y}px, 0)`
   }
-  // A quickTo resumes from its own last value, so after another tween has moved the broom it needs the real one.
-  let carried = true
-  let parking: gsap.core.Tween | null = null
+
+  /** One frame of the broom: follow the hand, lean into the stroke, let the straw trail. True while it still moves. */
+  function sway(ratio: number): boolean {
+    if (head.on) {
+      grip = Math.min(1, grip + 0.1 * ratio)
+      tool.x += (head.x - tool.x) * grip
+      tool.y += (head.y - tool.y) * grip
+      place()
+    }
+    const speed = head.on ? Math.max(-40, Math.min(40, (head.x - head.px) / ratio)) : 0
+    tool.lean += (speed * 0.6 - tool.lean) * Math.min(1, 0.14 * ratio)
+    tool.whip = (tool.whip + (-speed * 1.1 - tool.bend) * 0.12 * ratio) * 0.78 ** ratio
+    tool.bend += tool.whip * ratio
+    if (handle) handle.style.transform = `rotate(${tool.lean.toFixed(2)}deg)`
+    bristles(tool.bend).forEach((d, tone) => straws[tone]?.setAttribute('d', d))
+    const still = Math.abs(tool.lean) + Math.abs(tool.bend) + Math.abs(tool.whip) < 0.1
+    return !still || speed !== 0 || (head.on && grip < 1)
+  }
+
   function hold(toX: number, toY: number): void {
-    if (!gsap || !move) return
-    const speed = Math.max(-40, Math.min(40, toX - head.x))
     if (!head.on) {
       head.px = toX
       head.py = toY
+      grip = 0
+      parking?.kill()
+      gsap?.set(broom, { autoAlpha: 1 })
     }
     head.x = toX
     head.y = toY
     head.on = true
-    if (carried) {
-      move.x(toX, Number(gsap.getProperty(broom, 'x')))
-      move.y(toY, Number(gsap.getProperty(broom, 'y')))
-      carried = false
-    } else {
-      move.x(toX)
-      move.y(toY)
-    }
-    move.lean(speed * 0.7)
-    move.bend(speed * 0.9)
     start()
   }
   function rest(): void {
     head.on = false
     head.pressed = false
     head.only = -1
-    if (!move) return
-    move.lean(0)
-    move.bend(0)
+    // Let the light go out and the straw come to rest.
+    start()
   }
 
   let stroke: gsap.core.Timeline | null = null
@@ -406,25 +417,18 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
   // Back to its corner. A phone has no free corner once the number is there, so the broom leaves the tray.
   function park(): void {
     if (!gsap) return
-    carried = true
-    parking = gsap.to(broom, {
-      x: width * 0.93,
-      y: height * (narrow() ? 1.05 : 0.94),
-      autoAlpha: narrow() ? 0 : 1,
-      delay: 0.35,
-      duration: 0.7,
-      ease: 'power3.inOut',
-    })
+    parking = gsap
+      .timeline({ delay: 0.35, defaults: { duration: 0.7, ease: 'power3.inOut' } })
+      .to(tool, { x: width * 0.93, y: height * (narrow() ? 1.05 : 0.94), onUpdate: place })
+      .to(broom, { autoAlpha: narrow() ? 0 : 1 }, 0)
   }
 
   let dragging = false
-  const at = (event: PointerEvent): [number, number] => {
-    const box = floor.getBoundingClientRect()
-    return [event.clientX - box.left, event.clientY - box.top]
-  }
+  const at = (event: PointerEvent): [number, number] => [event.pageX - corner[0], event.pageY - corner[1]]
   const onDown = (event: PointerEvent) => {
     if (event.button !== 0 || !opened) return
     stopStroke()
+    locate()
     dragging = true
     hold(...at(event))
     head.pressed = true
@@ -461,7 +465,10 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
     measure()
     if (gsap) {
       showTotal()
-      gsap.set(broom, { x: width * 0.9, y: height * 0.92 })
+      tool.x = width * 0.93
+      tool.y = height * 0.94
+      place()
+      floor.addEventListener('pointerenter', locate)
       floor.addEventListener('pointerdown', onDown)
       floor.addEventListener('pointermove', onMove)
       floor.addEventListener('pointerleave', onLeave)
@@ -506,7 +513,6 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
       stopStroke()
       const reach = disc.r + 26
       const path = { t: 0 }
-      carried = true
       stroke = gsap.timeline({
         onComplete: () => {
           finish(d)
@@ -518,7 +524,7 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
       })
       // Lift the broom over, then three strokes down the disc.
       stroke
-        .to(broom, { x: disc.x - reach, y: disc.y - disc.r * 0.6, duration: 0.32, ease: 'power2.inOut' })
+        .to(tool, { x: disc.x - reach, y: disc.y - disc.r * 0.7, duration: 0.32, ease: 'power2.inOut', onUpdate: place })
         .to(path, {
           t: 1,
           duration: 0.5 + disc.r / 260,
@@ -531,6 +537,7 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
               disc.x - Math.cos(path.t * Math.PI * 3) * reach,
               disc.y + (path.t * 2 - 1) * disc.r * 0.7
             )
+            grip = 1
             head.pressed = true
             head.only = d
           },
@@ -563,12 +570,14 @@ export function createDust({ floor, canvas, broom, items, gsap, size, onFreed, o
       stopStroke()
       stop()
       resize.disconnect()
+      painter.dispose()
+      floor.removeEventListener('pointerenter', locate)
       floor.removeEventListener('pointerdown', onDown)
       floor.removeEventListener('pointermove', onMove)
       floor.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
-      gsap?.killTweensOf([broom, broom.querySelector('svg'), broom.querySelector('.broom-bristles')])
+      gsap?.killTweensOf([broom, tool])
     },
   }
 }

@@ -686,6 +686,13 @@
   height: 0;
   pointer-events: none;
   visibility: hidden;
+  will-change: transform;
+}
+.broom-tool::before {
+  content: '';
+  position: absolute;
+  inset: -1rem -4.5rem;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
 }
 .broom-floor[data-open='dust'] .broom-tool { visibility: visible; }
 /* The bristle tips are the point that follows the hand. */
@@ -697,9 +704,7 @@
   height: auto;
   rotate: 18deg;
   transform-origin: 50% 92%;
-  filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.55));
 }
-.broom-bristles { transform-box: fill-box; transform-origin: 50% 0; }
 .broom-panel { display: grid; gap: 0.75rem; align-content: start; }
 .broom-freed { min-width: 15rem; margin: 0; color: var(--st-muted); font-weight: 600; }
 .broom-freed strong {
