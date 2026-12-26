@@ -319,7 +319,7 @@ test("scoped notes keep filename slug and localized index dates aligned", () => 
     {
       slug: "the-trap-of-information-consumption",
       date: "2026-09-22",
-      readingMinutes: { en: 4 },
+      readingMinutes: { en: 7, vi: 8 },
     },
     {
       slug: "work-messages-aggressive-bias",
