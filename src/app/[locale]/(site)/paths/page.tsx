@@ -7,6 +7,7 @@ import PageTracker from '@/components/analytics/PageTracker'
 import NextStop from '@/components/paths/NextStop'
 import OwnLine from '@/components/paths/OwnLine'
 import OwnPath from '@/components/paths/OwnPath'
+import PathsFlow from '@/components/paths/flow/PathsFlow'
 import PathActions from '@/components/paths/PathActions'
 import StopCard from '@/components/paths/StopCard'
 import TimeBudget from '@/components/paths/TimeBudget'
@@ -118,6 +119,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
           {fillWords(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
         </p>
         <nav className="paths__map" aria-label={copy.title}>
+          <PathsFlow scene="map" />
           <span className="paths__subject" aria-hidden="true">
             {copy.subject}
           </span>
@@ -177,6 +179,9 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
       </header>
 
       <div className="paths__lines">
+        <div className="paths__river">
+          <PathsFlow scene="river" />
+        </div>
         {/* Stays put while the situations pass: each heading joins it when it gets here. */}
         <span className="paths__rider" aria-hidden="true">
           {copy.subject}
