@@ -56,6 +56,10 @@ export function easeStreams(now: readonly Stream[], count: number, row: number, 
   })
 }
 
+/** With motion off a pick changes the light at once and moves no grain. */
+export const holdStreams = (count: number, row: number): Stream[] =>
+  Array.from({ length: count }, (_, index) => ({ travelled: 0, heat: row < 0 ? IDLE_HEAT : Number(index === row) }))
+
 export const easeHave = (now: number, to: number, seconds: number): number => towards(now, to, seconds, 12)
 
 /** Sharp enough for a grain, and never more pixels than a screen-sized canvas may hold in memory. */

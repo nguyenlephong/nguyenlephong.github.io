@@ -30,7 +30,14 @@ uniform vec3 high;
 uniform vec4 lines[${MAX_LINES}]; /* y, end, travelled, heat */
 out vec4 colour;
 
-float noise(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+/* Whole numbers, so a phone scatters the grains as evenly as a desktop. */
+float noise(float n) {
+  uint x = floatBitsToUint(n);
+  x = (x ^ (x >> 16)) * 0x45d9f3bu;
+  x = (x ^ (x >> 16)) * 0x45d9f3bu;
+  return float((x ^ (x >> 16)) >> 8) / 16777216.0;
+}
+float bell(float x) { return exp(-x * x); }
 void place(vec2 at, float alpha, float glow, float point) {
   colour = vec4(mix(rest, high, 0.35 + 0.65 * glow), alpha);
   gl_Position = alpha < 0.01 ? vec4(2.0, 2.0, 0.0, 1.0) : vec4(at / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
@@ -91,9 +98,9 @@ void main() {
   float front = 0.5 + 0.5 * cos(turn);
   /* A brighter stretch runs down every line now and then. */
   float train = fract((gone - line.z * 2.2) / 520.0 + line.x * 0.37);
-  float light = exp(-pow((train - 0.5) * 9.0, 2.0));
+  float light = bell((train - 0.5) * 9.0);
   float reached = 1.0 - smoothstep(-8.0, 26.0, at.x - (ruler.x + ruler.y * ruler.z));
-  float edge = ruler.z < 0.999 ? exp(-pow((at.x - ruler.x - ruler.y * ruler.z) / 9.0, 2.0)) : 0.0;
+  float edge = ruler.z < 0.999 ? bell((at.x - ruler.x - ruler.y * ruler.z) / 9.0) : 0.0;
 
   float glow = clamp(line.w * (0.45 + 0.55 * front) + light * 0.5 * front + edge * 0.8, 0.0, 1.0);
   float seen = step(gone, way) * step(gone, clock.w * longest * 1.05) * (1.0 - loose);

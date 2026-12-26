@@ -1,7 +1,7 @@
 // Owns one canvas of the reading paths: the grains on the map, or the currents behind the lists. The page only sends it messages.
 import { createFramePace } from '@/components/webgl/frame-pace'
 import { nextCount } from '@/components/play/field/field-state'
-import { easeHave, easeStreams, grainsFor, type FlowMessage, type FlowRequest, type Stream } from './flow-state'
+import { easeHave, easeStreams, grainsFor, holdStreams, type FlowMessage, type FlowRequest, type Stream } from './flow-state'
 import { createFlowRenderer, type FlowRenderer } from './flow-webgl'
 
 const REVEAL_SECONDS = 1.6
@@ -20,7 +20,7 @@ let count = 0
 
 const pace = createFramePace(
   (now, delta) => {
-    streams = easeStreams(streams, lines, reader.row, still ? 60 : delta)
+    streams = still ? holdStreams(lines, reader.row) : easeStreams(streams, lines, reader.row, delta)
     have = still ? reader.have : easeHave(have, reader.have, delta)
     shown = Math.min(1, shown + delta / REVEAL_SECONDS)
     renderer?.draw({

@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-26',
     title: 'Broom vào trang Ứng dụng, quét thử được ngay trên trang',
-    pulls: [150, 150],
+    pulls: [150, 151],
     changes: {
       feature: [
         'Trang Ứng dụng có thêm Broom, app dọn ổ đĩa cho Mac. Phần chơi thử là mâm sơn mài rắc bụi vàng, mỗi hạt là 10 MB trên một ổ đĩa thật.',

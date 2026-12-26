@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { easeHave, easeStreams, grainsFor, MAX_LINES, ratioFor } from "../src/components/paths/flow/flow-state.ts";
+import { easeHave, easeStreams, grainsFor, holdStreams, MAX_LINES, ratioFor } from "../src/components/paths/flow/flow-state.ts";
 import { readFileSync } from "node:fs";
 
 const run = (frames, row, from = [], seconds = 1) => {
@@ -25,6 +25,12 @@ test("the streams get as warm at 30 frames a second as at 120, and as far within
     assert.ok(Math.abs(stream.travelled - fast[row].travelled) < 1);
   });
   assert.ok(Math.abs(easeHave(1, 0.2, 5) - 0.2) < 1e-9);
+});
+
+test("with motion off a pick changes the light and moves no grain", () => {
+  const [calm, picked] = [holdStreams(3, -1), holdStreams(3, 1)];
+  assert.deepEqual(picked.map(({ travelled }) => travelled), calm.map(({ travelled }) => travelled));
+  assert.deepEqual(picked.map(({ heat }) => heat), [0, 1, 0]);
 });
 
 test("the shader has room for every line of the map and the reader's own, and a phone draws fewer grains", () => {
