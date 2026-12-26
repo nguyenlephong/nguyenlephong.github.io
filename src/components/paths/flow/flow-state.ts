@@ -15,15 +15,23 @@ export interface FlowMap {
   rows: readonly number[]
 }
 
+/** The currents behind the reading lists: one per section, quiet between the edges of the text. */
+export interface River {
+  left: number
+  right: number
+  lines: number
+}
+
 export type FlowMessage =
-  | { type: 'resize'; width: number; height: number; dpr: number; map: FlowMap }
+  | { type: 'resize'; width: number; height: number; dpr: number; map: FlowMap | River }
   | { type: 'theme'; dark: boolean }
   | { type: 'still'; still: boolean }
   | { type: 'active'; active: boolean }
-  /** `ends`: how far each path runs, 0 to 1. `have`: the reader's minutes on the same scale. `row`: the line in hand, or -1. */
+  /** `ends`: how far each path runs, 0 to 1. `have`: the reader's minutes on the same scale. `row`: the line in hand or being read, or -1. */
   | { type: 'reader'; ends: readonly number[]; have: number; row: number }
 
-export type FlowRequest = { type: 'init'; canvas: OffscreenCanvas; dark: boolean; still: boolean } | FlowMessage
+export type FlowScene = 'map' | 'river'
+export type FlowRequest = { type: 'init'; scene: FlowScene; canvas: OffscreenCanvas; dark: boolean; still: boolean } | FlowMessage
 
 export const MAX_LINES = 12
 
@@ -49,5 +57,9 @@ export function easeStreams(now: readonly Stream[], count: number, row: number, 
 }
 
 export const easeHave = (now: number, to: number, seconds: number): number => towards(now, to, seconds, 12)
+
+/** Sharp enough for a grain, and never more pixels than a screen-sized canvas may hold in memory. */
+export const ratioFor = (width: number, height: number, screen: number): number =>
+  Math.min(screen, 1.5, Math.sqrt(3_500_000 / Math.max(1, width * height)))
 
 export const grainsFor = (width: number): number => (width < 720 ? 10_000 : 32_000)

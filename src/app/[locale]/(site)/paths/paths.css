@@ -31,19 +31,38 @@
   display: grid;
   margin-top: clamp(1.75rem, 4vw, 3rem);
 }
-/* Grains running along the lines, drawn by a worker. It covers the map only and never widens the page. */
+/* Grains drawn by a worker. Neither canvas ever widens the page. */
 .paths__flow {
-  --out: max(-7rem, (100% - 100vw) / 2 + 8px);
   position: absolute;
-  inset: -3rem var(--out);
   z-index: -2;
   width: calc(100% - 2 * var(--out));
-  height: calc(100% + 6rem);
   contain: strict;
   visibility: hidden; /* no empty layer in the first paint */
   opacity: 0;
   pointer-events: none;
   transition: opacity 900ms;
+}
+/* On the lines of the map, and no further. */
+.paths__flow--map {
+  --out: max(-7rem, (100% - 100vw) / 2 + 8px);
+  inset: -3rem var(--out);
+  height: calc(100% + 6rem);
+}
+/* Behind the lists: one screen that stays while they pass, however long they are. */
+.paths__river {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.paths__flow--river {
+  --out: min(0px, (100% - 100vw) / 2 + 8px);
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100vh;
+  max-height: 100%;
+  margin-left: var(--out);
 }
 .paths__flow[data-on] {
   visibility: visible;
@@ -439,6 +458,8 @@
   /* Room for the subject; the stops sit under its middle. */
   --rider: calc(var(--type) * 1.6);
   --gap: clamp(0.6rem, 1.6vw, 1.25rem);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: var(--rider) minmax(0, 1fr);
   column-gap: var(--gap);

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { whenIdle } from '@/components/motion/loadGsap'
+import type { FlowScene } from './flow-state'
 
 /** A reader who saves data, a device short on cores, or a browser that cannot draw off the main thread: the map alone. */
 function canFlow(): boolean {
@@ -14,8 +15,8 @@ function canFlow(): boolean {
   )
 }
 
-/** Grains running along the lines of the map. Decoration: its code is fetched once the page is idle and the map is near. */
-export default function PathsFlow() {
+/** Grains on the lines of the map, or behind the lists. Decoration: its code is fetched once the page is idle and it is on screen. */
+export default function PathsFlow({ scene }: { scene: FlowScene }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -28,8 +29,8 @@ export default function PathsFlow() {
       view.disconnect()
       undo = whenIdle(() => {
         import('./mount-flow').then(
-          ({ mountFlow }) => {
-            if (!gone) undo = mountFlow(canvas)
+          ({ mountFlow, mountRiver }) => {
+            if (!gone) undo = (scene === 'map' ? mountFlow : mountRiver)(canvas)
           },
           () => undefined, // offline: the map does without
         )
@@ -41,7 +42,7 @@ export default function PathsFlow() {
       view.disconnect()
       undo()
     }
-  }, [])
+  }, [scene])
 
-  return <canvas ref={ref} className="paths__flow" aria-hidden="true" />
+  return <canvas ref={ref} className={`paths__flow paths__flow--${scene}`} aria-hidden="true" />
 }

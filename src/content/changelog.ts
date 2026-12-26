@@ -22,6 +22,8 @@ export const CHANGELOG: readonly ReleaseDay[] = [
       feature: [
         'Trang Ứng dụng có thêm Broom, app dọn ổ đĩa cho Mac. Phần chơi thử là mâm sơn mài rắc bụi vàng, mỗi hạt là 10 MB trên một ổ đĩa thật.',
         'Kéo chổi thì bụi dọn được ghép thành số GB lấy lại, còn thứ không nên xoá đổi sang đỏ rồi tự về chỗ. Dùng bàn phím cũng được.',
+        'Trang Lối đọc có hạt chạy theo từng lối trên bản đồ. Rê vào lối nào thì lối đó sáng lên, kéo số phút thì hạt mờ dần ở đoạn chưa đủ giờ đọc.',
+        'Phần danh sách bên dưới có chín dòng hạt chảy dọc hai bên, đọc tới lối nào thì dòng đó sáng.',
       ],
       content: ['Bài mới "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB", kèm các lệnh tự đo trên máy mình.'],
     },

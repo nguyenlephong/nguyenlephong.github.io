@@ -1,5 +1,5 @@
 import { coloursFor } from '@/components/play/field/field-renderer'
-import { MAX_LINES, type FlowMap, type Stream } from './flow-state'
+import { MAX_LINES, type FlowMap, type FlowScene, type River, type Stream } from './flow-state'
 
 export interface FlowFrame {
   time: number
@@ -13,17 +13,17 @@ export interface FlowFrame {
 }
 
 export interface FlowRenderer {
-  resize: (width: number, height: number, dpr: number, map: FlowMap) => void
+  resize: (width: number, height: number, dpr: number, map: FlowMap | River) => void
   draw: (frame: FlowFrame) => void
 }
 
 // A grain has no memory and no buffer: its number and the clock say where it is. A frame costs one draw call and the
 // uniforms below, a few hundred bytes.
-const VERTEX = /* glsl */ `#version 300 es
+const HEAD = /* glsl */ `#version 300 es
 precision highp float;
 uniform vec2 size;
 uniform vec4 clock;    /* time, dpr, dark, reveal */
-uniform vec4 branch;   /* start x, start y, rail x, tall */
+uniform vec4 branch;   /* map: start x, start y, rail x, tall. river: edges of the text */
 uniform vec4 ruler;    /* minute zero, scale, reader's minutes, rows */
 uniform vec3 rest;
 uniform vec3 high;
@@ -31,6 +31,14 @@ uniform vec4 lines[${MAX_LINES}]; /* y, end, travelled, heat */
 out vec4 colour;
 
 float noise(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+void place(vec2 at, float alpha, float glow, float point) {
+  colour = vec4(mix(rest, high, 0.35 + 0.65 * glow), alpha);
+  gl_Position = alpha < 0.01 ? vec4(2.0, 2.0, 0.0, 1.0) : vec4(at / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+  gl_PointSize = point * clock.y * 1.5;
+}
+`
+
+const MAP = /* glsl */ `${HEAD}
 vec2 bezier(vec2 a, vec2 b, vec2 c, vec2 d, float t) {
   float u = 1.0 - t;
   return u * u * u * a + 3.0 * u * u * t * b + 3.0 * u * t * t * c + t * t * t * d;
@@ -92,9 +100,40 @@ void main() {
   float alpha = seen * mix(0.22, 1.0, reached) * mix(0.16, 0.85, glow) * mix(1.0, 0.55, mist);
   alpha *= smoothstep(0.0, 26.0, gone);
 
-  colour = vec4(mix(rest, high, 0.35 + 0.65 * glow), alpha);
-  gl_Position = alpha < 0.01 ? vec4(2.0, 2.0, 0.0, 1.0) : vec4(at / size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
-  gl_PointSize = (0.7 + front * 0.75 + glow * 0.75) * clock.y * 1.5;
+  place(at, alpha, glow, 0.7 + front * 0.75 + glow * 0.75);
+}`
+
+// Every current is a ribbon of strands that turns as it falls: seen flat it is wide and dim, on edge narrow and bright.
+const RIVER = /* glsl */ `${HEAD}
+void main() {
+  float id = float(gl_VertexID);
+  int row = gl_VertexID % int(ruler.w);
+  vec4 line = lines[row];
+  float k = float(row), lane = size.x / ruler.w;
+  /* With room beside the text the currents keep to it, left and right in turn. Without, they share the whole width. */
+  float room = smoothstep(80.0, 150.0, branch.x);
+  float slot = (floor(k * 0.5) + 0.5) / ceil(ruler.w * 0.5);
+  float side = mod(k, 2.0) < 0.5 ? branch.x * slot : size.x - (size.x - branch.y) * slot;
+  float swing = mix(lane, clamp(branch.x * 0.6, 90.0, 260.0), room);
+  float a = noise(id + 1.0), b = noise(id * 1.7 + 3.0), c = noise(id * 2.3 + 7.0);
+
+  float fall = size.y * 1.1;
+  float y = fract(a + line.z * (0.7 + 0.6 * b) / fall) * fall - 0.05 * size.y;
+  float x = mix((k + 0.5) * lane, side, room)
+    + swing * 0.8 * sin(y * 0.0031 + k * 1.7 + clock.x * 0.05)
+    + swing * 0.35 * sin(y * 0.0067 - clock.x * 0.07 + k * 2.9);
+  float strand = (floor(c * 15.0) + 0.5) / 7.5 - 1.0 + (b - 0.5) * 0.07;
+  float turn = y * 0.0052 + k * 2.1 + clock.x * 0.11 + strand * 0.7;
+  x += strand * max(swing, 60.0) * 0.55 * cos(turn);
+  float front = 0.5 + 0.5 * sin(turn);
+
+  /* The words come first: behind them the water is only a hint. */
+  float words = smoothstep(branch.x - 70.0, branch.x + 10.0, x) * (1.0 - smoothstep(branch.y - 10.0, branch.y + 70.0, x));
+  float ends = smoothstep(0.0, 0.16, y / size.y) * (1.0 - smoothstep(0.84, 1.0, y / size.y));
+  ends *= smoothstep(0.0, 48.0, x) * (1.0 - smoothstep(size.x - 48.0, size.x, x));
+  float glow = clamp(line.w * (0.35 + 0.65 * front) + 0.2 * front, 0.0, 1.0);
+  float alpha = mix(0.17, 0.8, glow) * mix(0.45, 1.0, front) * mix(1.0, 0.15, words) * ends * clock.w;
+  place(vec2(x, y), alpha, glow, 0.7 + front * 0.6 + glow * 0.6);
 }`
 
 const FRAGMENT = /* glsl */ `#version 300 es
@@ -108,7 +147,7 @@ void main() {
   pixel = vec4(colour.rgb * alpha, alpha * mix(1.0, 0.35, darkness));
 }`
 
-export function createFlowRenderer(canvas: OffscreenCanvas): FlowRenderer | null {
+export function createFlowRenderer(canvas: OffscreenCanvas, scene: FlowScene): FlowRenderer | null {
   // Drawing thirty thousand grains without a GPU would take the processor from the page, so then there are none.
   const gl = canvas.getContext('webgl2', {
     alpha: true,
@@ -119,7 +158,7 @@ export function createFlowRenderer(canvas: OffscreenCanvas): FlowRenderer | null
   })
   const program = gl?.createProgram()
   if (!gl || !program) return null
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, scene === 'map' ? MAP : RIVER], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
     const shader = gl.createShader(type)
     if (!shader) return null
     gl.shaderSource(shader, source)
@@ -137,7 +176,7 @@ export function createFlowRenderer(canvas: OffscreenCanvas): FlowRenderer | null
     rest: at('rest'), high: at('high'), lines: at('lines'), darkness: at('darkness'),
   }
   const packed = new Float32Array(MAX_LINES * 4)
-  let map: FlowMap | undefined
+  let map: FlowMap | River | undefined
   let ratio = 1
 
   return {
@@ -148,19 +187,21 @@ export function createFlowRenderer(canvas: OffscreenCanvas): FlowRenderer | null
       canvas.height = Math.round(height * dpr)
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform2f(place.size, width, height)
-      gl.uniform4f(place.branch, next.start[0], next.start[1], next.rail, next.tall ? 1 : 0)
+      if ('rows' in next) gl.uniform4f(place.branch, next.start[0], next.start[1], next.rail, next.tall ? 1 : 0)
+      else gl.uniform4f(place.branch, next.left, next.right, 0, 0)
     },
     draw({ time, dark, count, ends, have, streams, reveal }) {
       gl.clear(gl.COLOR_BUFFER_BIT)
-      if (!map?.rows.length) return
-      const rows = Math.min(map.rows.length, MAX_LINES)
+      const rows = Math.min(streams.length, MAX_LINES)
+      if (!map || !rows) return
+      const { rows: heights = [], zero = 0, scale = 0 } = 'rows' in map ? map : {}
       for (let row = 0; row < rows; row += 1) {
         const { travelled, heat } = streams[row]!
-        packed.set([map.rows[row]!, ends[row] ?? 0, travelled, heat], row * 4)
+        packed.set([heights[row] ?? 0, ends[row] ?? 0, travelled, heat], row * 4)
       }
       const { rest, high } = coloursFor(dark)
       gl.uniform4f(place.clock, time, ratio, dark ? 1 : 0, reveal)
-      gl.uniform4f(place.ruler, map.zero, map.scale, have, rows)
+      gl.uniform4f(place.ruler, zero, scale, have, rows)
       gl.uniform3fv(place.rest, rest)
       gl.uniform3fv(place.high, high)
       gl.uniform4fv(place.lines, packed)

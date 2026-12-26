@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { easeHave, easeStreams, grainsFor, MAX_LINES } from "../src/components/paths/flow/flow-state.ts";
+import { easeHave, easeStreams, grainsFor, MAX_LINES, ratioFor } from "../src/components/paths/flow/flow-state.ts";
 import { readFileSync } from "node:fs";
 
 const run = (frames, row, from = [], seconds = 1) => {
@@ -31,4 +31,6 @@ test("the shader has room for every line of the map and the reader's own, and a 
   const { paths } = JSON.parse(readFileSync("src/content/reading-paths.json", "utf8"));
   assert.ok(paths.length + 1 <= MAX_LINES);
   assert.ok(grainsFor(375) < grainsFor(1280));
+  assert.equal(ratioFor(375, 800, 3), 1.5);
+  assert.ok(ratioFor(2560, 1440, 2) ** 2 * 2560 * 1440 <= 3_500_001);
 });

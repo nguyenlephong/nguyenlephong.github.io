@@ -1,4 +1,4 @@
-// Owns the canvas behind the map of reading paths. The page only sends it messages.
+// Owns one canvas of the reading paths: the grains on the map, or the currents behind the lists. The page only sends it messages.
 import { createFramePace } from '@/components/webgl/frame-pace'
 import { nextCount } from '@/components/play/field/field-state'
 import { easeHave, easeStreams, grainsFor, type FlowMessage, type FlowRequest, type Stream } from './flow-state'
@@ -41,7 +41,7 @@ const pace = createFramePace(
 function apply(message: FlowMessage) {
   switch (message.type) {
     case 'resize':
-      lines = message.map.rows.length
+      lines = 'rows' in message.map ? message.map.rows.length : message.map.lines
       count = grainsFor(message.width)
       renderer?.resize(message.width, message.height, message.dpr, message.map)
       pace.set({ ready: message.width > 0 && message.height > 0 })
@@ -71,7 +71,7 @@ addEventListener('message', ({ data }: MessageEvent<FlowRequest>) => {
   dark = data.dark
   still = data.still
   pace.set({ still })
-  renderer = createFlowRenderer(data.canvas)
+  renderer = createFlowRenderer(data.canvas, data.scene)
   postMessage(Boolean(renderer))
   // Nothing left to do without one: later messages go nowhere.
   if (!renderer) close()
