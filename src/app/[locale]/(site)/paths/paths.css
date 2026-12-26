@@ -42,11 +42,11 @@
   pointer-events: none;
   transition: opacity 900ms;
 }
-/* On the lines of the map, and no further. */
+/* The ground of the whole opening, with the map's lines on it. */
 .paths__flow--map {
-  --out: max(-7rem, (100% - 100vw) / 2 + 8px);
-  inset: -3rem var(--out);
-  height: calc(100% + 6rem);
+  --out: calc((100% - 100vw) / 2 + 8px);
+  inset: -7rem var(--out);
+  height: calc(100% + 13rem);
 }
 /* Behind the lists: one screen that stays while they pass, however long they are. */
 .paths__river {

@@ -106,6 +106,7 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
       })),
     })),
   }
+  const articles = listPosts(locale).length + listNotes(locale).length
 
   return (
     <main className="paths" data-content-locales={CONTENT_HUB_LOCALES.join(' ')} data-content-locale-fallback="/blog">
@@ -116,10 +117,10 @@ export default async function ReadingPathsPage({ params }: Readonly<Props>) {
       <header className="paths__head">
         <h1 className="paths__title">{copy.title}</h1>
         <p className="paths__intro">
-          {fillWords(copy.intro, { count: listPosts(locale).length + listNotes(locale).length })}
+          {fillWords(copy.intro, { count: articles })}
         </p>
         <nav className="paths__map" aria-label={copy.title}>
-          <PathsFlow scene="map" />
+          <PathsFlow scene="map" articles={articles} />
           <span className="paths__subject" aria-hidden="true">
             {copy.subject}
           </span>

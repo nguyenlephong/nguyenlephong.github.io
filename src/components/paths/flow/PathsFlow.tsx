@@ -16,7 +16,7 @@ function canFlow(): boolean {
 }
 
 /** Grains on the lines of the map, or behind the lists. Decoration: its code is fetched once the page is idle and it is on screen. */
-export default function PathsFlow({ scene }: { scene: FlowScene }) {
+export default function PathsFlow({ scene, articles }: { scene: FlowScene; articles?: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -44,5 +44,5 @@ export default function PathsFlow({ scene }: { scene: FlowScene }) {
     }
   }, [scene])
 
-  return <canvas ref={ref} className={`paths__flow paths__flow--${scene}`} aria-hidden="true" />
+  return <canvas ref={ref} className={`paths__flow paths__flow--${scene}`} data-articles={articles} aria-hidden="true" />
 }

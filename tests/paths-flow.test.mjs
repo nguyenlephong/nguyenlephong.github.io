@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { easeHave, easeStreams, grainsFor, holdStreams, MAX_LINES, ratioFor } from "../src/components/paths/flow/flow-state.ts";
+import { easeHave, easeStreams, grainsFor, holdStreams, MAX_LINES, mouldGrid, mouldSteps, ratioFor, spreadFood } from "../src/components/paths/flow/flow-state.ts";
 import { readFileSync } from "node:fs";
 
 const run = (frames, row, from = [], seconds = 1) => {
@@ -39,4 +39,35 @@ test("the shader has room for every line of the map and the reader's own, and a 
   assert.ok(grainsFor(375) < grainsFor(1280));
   assert.equal(ratioFor(375, 800, 3), 1.5);
   assert.ok(ratioFor(2560, 1440, 2) ** 2 * 2560 * 1440 <= 3_500_001);
+});
+
+test("every article gets a place on the ground, the same one each time and never under words", () => {
+  const words = [[100, 100, 400, 60], [900, 300, 80, 20]];
+  const food = spreadFood(300, 1500, 1000, words);
+  assert.deepEqual(food, spreadFood(300, 1500, 1000, words));
+  assert.ok(food.length > 270 && food.length < 300);
+  for (const [x, y, line] of food) {
+    assert.equal(line, -1);
+    assert.ok(x >= 0 && x < 1500 && y >= 0 && y < 1000);
+    assert.ok(!words.some(([left, top, w, h]) => x > left && x < left + w && y > top && y < top + h));
+  }
+  // No quarter of the ground is left empty.
+  for (const [left, top] of [[0, 0], [750, 0], [0, 500], [750, 500]]) {
+    assert.ok(food.filter(([x, y]) => x >= left && x < left + 750 && y >= top && y < top + 500).length > 50);
+  }
+});
+
+test("the mould takes the same steps a second at any frame rate, and its grid has a ceiling", () => {
+  for (const rate of [30, 60, 120, 144]) {
+    let [total, left] = [0, 0];
+    for (let frame = 0; frame < rate; frame++) {
+      const [steps, rest] = mouldSteps(1 / rate, left);
+      total += steps;
+      left = rest;
+    }
+    assert.ok(Math.abs(total - 60) <= 1, `${rate} Hz took ${total}`);
+  }
+  assert.equal(mouldSteps(5, 0)[0], 3);
+  assert.equal(mouldGrid(400, 600), 0.6);
+  assert.ok(mouldGrid(3840, 1600) ** 2 * 3840 * 1600 <= 420_001);
 });

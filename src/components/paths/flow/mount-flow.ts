@@ -1,4 +1,4 @@
-import { ratioFor, type FlowMap, type FlowMessage, type FlowRequest, type FlowScene, type River } from './flow-state'
+import { ratioFor, spreadFood, type FlowMap, type FlowMessage, type FlowRequest, type FlowScene, type Quiet, type River } from './flow-state'
 
 const numberIn = (element: HTMLElement, name: string) => Number(element.style.getPropertyValue(name))
 
@@ -17,13 +17,27 @@ function readMap(canvas: HTMLElement, list: HTMLElement): FlowMap | undefined {
   const width = first.offsetLeft - list.offsetLeft
   const height = first.offsetHeight
   const origin = first.offsetTop - top
+  const rows = lines.map((line) => line.offsetTop - top + line.offsetHeight * 0.8)
+  const start = tall ? ([rail - width * 0.9, origin - height * 0.1] as const) : ([rail - width, origin + (height * lines.length) / 2] as const)
+  const corner = canvas.getBoundingClientRect()
+  const words = canvas.closest('header')?.querySelectorAll('h1, p, label, li > a, .paths__length, .paths__subject') ?? []
+  const quiet = Array.from(words, (word): Quiet => {
+    const box = word.getBoundingClientRect()
+    return [box.left - corner.left, box.top - corner.top, box.width, box.height]
+  })
+  const meals = lines.flatMap((line, row) =>
+    Array.from(line.querySelectorAll<HTMLElement>('.paths__rail i'), (stop) =>
+      [rail + stop.offsetLeft + stop.offsetWidth / 2, rows[row]!, row] as const),
+  )
   return {
-    start: tall ? [rail - width * 0.9, origin - height * 0.1] : [rail - width, origin + (height * lines.length) / 2],
+    start,
     tall,
     rail,
     zero: rail + zero.offsetLeft + zero.offsetWidth / 2,
     scale: (last.offsetLeft - zero.offsetLeft) / numberIn(last, '--at'),
-    rows: lines.map((line) => line.offsetTop - top + line.offsetHeight * 0.8),
+    rows,
+    food: [...meals, ...spreadFood(Number(canvas.dataset['articles']) - meals.length, canvas.offsetWidth, canvas.offsetHeight, quiet)],
+    quiet,
   }
 }
 
@@ -94,18 +108,37 @@ export function mountFlow(canvas: HTMLCanvasElement): () => void {
     postReader()
   }
 
-  const sizes = new ResizeObserver(() => resize(readMap(canvas, list)))
+  // Where the canvas lies on the page, so following the pointer reads no layout.
+  let corner = { x: 0, y: 0 }
+  const measure = () => {
+    const { left, top } = canvas.getBoundingClientRect()
+    corner = { x: left + window.scrollX, y: top + window.scrollY }
+    resize(readMap(canvas, list))
+  }
+  const sizes = new ResizeObserver(measure)
   sizes.observe(canvas)
   sizes.observe(list)
   // The slider and the reader's own path write what they know into style attributes.
   const words = new MutationObserver(postReader)
   words.observe(nav, { attributes: true, attributeFilter: ['data-have', 'style'], subtree: true })
+  // The last line is the reader's own: its stops and its words come and go without a new size.
+  const own = new MutationObserver(measure)
+  if (list.lastElementChild) own.observe(list.lastElementChild, { childList: true, subtree: true })
   list.addEventListener('pointerover', ({ target }) => pick(target), { signal, passive: true })
   list.addEventListener('pointerleave', () => pick(null), { signal, passive: true })
   list.addEventListener('focusin', ({ target }) => pick(target), { signal })
   list.addEventListener('focusout', ({ relatedTarget }) => pick(relatedTarget), { signal })
+  const ground = canvas.closest('header') ?? nav
+  ground.addEventListener(
+    'pointermove',
+    ({ pageX, pageY, pointerType }) => {
+      if (pointerType === 'mouse') post({ type: 'pointer', x: pageX - corner.x, y: pageY - corner.y })
+    },
+    { signal, passive: true },
+  )
+  ground.addEventListener('pointerleave', () => post({ type: 'pointer', x: -999, y: -999 }), { signal, passive: true })
   postReader()
-  return () => close(sizes, words)
+  return () => close(sizes, words, own)
 }
 
 /** The currents behind the lists: the one of the section being read is lit. */

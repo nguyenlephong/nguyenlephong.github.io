@@ -17,20 +17,24 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-26',
     title: 'Broom vào trang Ứng dụng, quét thử được ngay trên trang',
-    pulls: [150, 152],
+    pulls: [150, 153],
     changes: {
       feature: [
         'Trang Ứng dụng có thêm Broom, app dọn ổ đĩa cho Mac. Phần chơi thử là mâm sơn mài rắc bụi vàng, mỗi hạt là 10 MB trên một ổ đĩa thật.',
         'Kéo chổi thì bụi dọn được ghép thành số GB lấy lại, còn thứ không nên xoá đổi sang đỏ rồi tự về chỗ. Dùng bàn phím cũng được.',
         'Trang Lối đọc có hạt chạy theo từng lối trên bản đồ. Rê vào lối nào thì lối đó sáng lên, kéo số phút thì hạt mờ dần ở đoạn chưa đủ giờ đọc.',
         'Phần danh sách bên dưới có chín dòng hạt chảy dọc hai bên, đọc tới lối nào thì dòng đó sáng.',
+        'Nền bản đồ Lối đọc là một mạng nấm nhầy mọc ra từ chữ "Bạn", tự dò đường giữa các bài và bò theo con trỏ. Điện thoại không có chỗ nên chỉ giữ hạt trên từng lối.',
       ],
       content: [
         'Bài mới "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB", kèm các lệnh tự đo trên máy mình.',
         'Viết lại 173 bài và ghi chú theo giọng của mình: một ví dụ đi suốt bài, số liệu tính lại, nghiên cứu dời xuống phần tham khảo.',
         'Trang Lối đọc gọi người đọc là "Bạn" thay cho "Tôi".',
       ],
-      fix: ['Mở lại bài đang đọc dở thì về đúng chỗ cũ, kể cả khi cuộn trước lúc trang tải xong hoặc rời trang thật nhanh.'],
+      fix: [
+        'Mở lại bài đang đọc dở thì về đúng chỗ cũ, kể cả khi cuộn trước lúc trang tải xong hoặc rời trang thật nhanh.',
+        'Ai ghé trang chủ trước rồi mở Lối đọc thì thấy hạt của trang chủ thay cho hạt trên từng lối. Lỗi nằm ở phần lưu trang để đọc offline, ảnh hưởng mọi phần chạy nền của site, nay đã hết.',
+      ],
     },
   },
   {
