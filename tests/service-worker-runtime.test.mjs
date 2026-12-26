@@ -170,6 +170,22 @@ test('installRequiredShell adds only the requested locale shells to the required
   assert.deepEqual(requested, ['/offline-manifest.json', '/404.html', '/vi.html', '/vi/offline.html'])
 })
 
+test('a kept worker script starts under the address the page asked for', async (t) => {
+  const { outDir, source } = await buildFixture(t)
+  // Every worker of a build shares one script; what tells them apart is after the "#", and a cached response
+  // that still knows its own address hands the next worker the first one's part.
+  const kept = new Response('boot')
+  Object.defineProperty(kept, 'url', { value: `${ORIGIN}/_next/static/chunks/app.js#params=home` })
+  const cache = { match: async () => kept, put: async () => {} }
+  const store = { has: () => true, get: () => cache, values: () => [cache], keys: () => [] }
+  const { dispatch } = createWorker({ source, outDir, store })
+  for (const name of ['app', 'from-an-older-build']) {
+    const url = `${ORIGIN}/_next/static/chunks/${name}.js#params=paths`
+    const script = await dispatch('fetch', { request: { method: 'GET', mode: 'same-origin', destination: 'worker', url } })
+    assert.equal(script.url, '', name)
+  }
+})
+
 test('first install caches only the open locale and reuses the HTTP cache', async (t) => {
   const { manifest, outDir, source } = await buildFixture(t)
   assert.equal(manifest.shared.shell.includes('/resume.pdf'), false, '<a href> targets are not shell assets')

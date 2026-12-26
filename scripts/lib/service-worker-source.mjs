@@ -262,11 +262,13 @@ self.addEventListener('fetch', (event) => {
     const cacheKey = ownedSameOriginCacheKey(url);
     if (!cacheKey && !url.search && url.pathname.startsWith('/_next/static/')) {
       // A tab still on the previous build asks for chunks this build no longer owns.
-      event.respondWith(previousGenerationOrNetwork(request, url));
+      event.respondWith(previousGenerationOrNetwork(request, url).then((response) => forWorker(request, response)));
       return;
     }
     if (!cacheKey) return;
-    event.respondWith(cacheFirst(request, CONTENT_CACHE, cacheKey, [SHELL_CACHE]));
+    event.respondWith(
+      cacheFirst(request, CONTENT_CACHE, cacheKey, [SHELL_CACHE]).then((response) => forWorker(request, response)),
+    );
   }
 });
 
@@ -612,6 +614,13 @@ async function handleNavigation(request, url) {
       headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });
   }
+}
+
+// Every web worker of a build starts from one script and reads its own part after the "#" of its address. A cached
+// response brings the address it was first fetched with, so without this the second worker would run the first one.
+// A response without an address leaves the worker the one the page asked for.
+function forWorker(request, response) {
+  return request.destination === 'worker' ? new Response(response.body, response) : response;
 }
 
 async function previousGenerationOrNetwork(request, url) {
