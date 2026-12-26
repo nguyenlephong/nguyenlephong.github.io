@@ -781,7 +781,7 @@ export after the Broom stage) and hard gates:
 | Home | 3 | 59,457 | 12,313 | 12,416 |
 | About | 3 | 40,598 | 8,916 | 9,344 |
 | Gallery | 3 | 39,163 | 8,184 | 8,448 |
-| Apps | 3 | 47,257 | 11,051 | 11,264 |
+| Apps | 3 | 47,325 | 11,177 | 11,264 |
 | English practice | 3 | 38,627 | 8,022 | 8,320 |
 | Offline | 3 | 27,042 | 6,410 | 6,656 |
 | Blog archive | 4 | 51,781 | 10,709 | 11,136 |

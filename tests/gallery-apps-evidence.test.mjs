@@ -139,13 +139,13 @@ test("/apps Broom demo frees only what the app would, and never offers a downloa
 
   const floor = read("src/components/apps/BroomFloor.tsx");
   assert.match(floor, /track\('apps_demo_interact', \{ app_id: 'broom', action: 'sweep'/);
-  assert.match(floor, /prefers-reduced-motion: reduce/);
+  assert.match(floor, /matchMedia\(MOTION_OK\)/);
+  assert.match(floor, /else begin\(null\)/, "reduced motion draws each state at once");
+  for (const i of items) assert.match(floor, new RegExp(`['\\s]${i.id}['\\s:]`), `${i.id} has a place on the tray`);
+  // One grain is 10 MB, so every size must be a whole number of grains.
+  for (const i of items) for (const gb of [i.gb, i.frees]) assert.ok(Math.abs(gb * 100 - Math.round(gb * 100)) < 1e-6, i.id);
   assert.match(floor, /aria-live="polite"/);
   assert.doesNotMatch(floor, /setInterval/);
-  const css = read("src/app/[locale]/(site)/apps/apps.css");
-  const motionAt = css.indexOf("@media (prefers-reduced-motion: no-preference)");
-  assert.ok(css.slice(motionAt).includes("animation: broom-swing"));
-  assert.doesNotMatch(css.slice(0, motionAt), /animation: broom-/);
 });
 
 test("/apps Wishjar demo uses real library lines and deep-links to the same wish", async () => {

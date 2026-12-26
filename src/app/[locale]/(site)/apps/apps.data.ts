@@ -153,7 +153,7 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     openWish: 'Open this one in Wishjar',
     broom: {
       floor: 'Things on the disk',
-      start: 'Eight things from my own disk. Tap the ones you would dare to delete.',
+      start: 'Each grain is 10 MB of my own disk. Drag the broom through it, or press whatever you would dare to delete.',
       freed: 'Freed',
       auto: 'Let Broom sweep',
       reset: 'Put it all back',
@@ -184,7 +184,7 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     openWish: 'Mở câu này trên Wishjar',
     broom: {
       floor: 'Các món trên ổ đĩa',
-      start: 'Tám món lấy từ ổ đĩa của tôi. Chạm vào món bạn dám xoá.',
+      start: 'Mỗi hạt bụi là 10 MB trên ổ đĩa của tôi. Kéo chổi quét thử, hoặc bấm vào món bạn dám xoá.',
       freed: 'Trống thêm',
       auto: 'Để Broom quét',
       reset: 'Bày lại từ đầu',
