@@ -128,7 +128,7 @@ Every page is drawn the way its owner would present a system he runs. A section 
 
 Density follows the work. The hero and lists are dense; figures (the capability map, the career route, the Studio lifecycle line, the system map) get the most air and are the visual peaks. One aqua does all the signalling: the active node, the live edge, a hovered link. Everything else is ink at three strengths. Depth is almost absent; structure comes from rules, alignment and the line that threads the parts in order.
 
-Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); `/guess` carries the second (its ground, below). Both draw in a worker, and no other surface has a backdrop.
+Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); `/guess` carries the second (its ground, below) and the map of `/paths` the third (its streams, below). All draw in a worker, and no other surface has a backdrop.
 
 **Key Characteristics:**
 - Nodes and dashed edges in place of cards; a boxed container exists only as a node inside a figure.
@@ -240,6 +240,13 @@ A handle on the same scale answers "how far do I get in N minutes": a stop that 
 A full-width slider over 20 ticks, the number being set above it at up to 10rem with its unit at a quarter of that. The ruler keeps its place when the answer comes: the answer leaves the guess and travels while the number counts along (1.1s, once), and with reduced motion it is simply there. The quiz ends on a line through every miss.
 
 Behind it lies the **ground**: 44,000 points (14,000 on a phone) in rows running to a horizon, moved by a WebGPU compute shader, or drawn by WebGL2 where there is none. It is the one place where depth is drawn, and it always says something: it rises where the reader's guess stands, walks to the answer, and ends as twelve misses side by side. It is `aria-hidden`, starts when the page is idle, stops after 40 quiet seconds, holds still with reduced motion, stays away with data saving on, and recedes to 28% behind the list of articles. Text over it carries a halo in the page colour.
+
+### Streams (`/paths`)
+Grains run along the lines of the map, from the subject to the end of every path: 32,000 of them, 10,000 on a phone, wound around each line like the threads of a rope. They say what the map says. The line in hand lights up and runs faster, and the grains fade past the minutes the reader has. Under the names of the situations they hang below the line, so no grain sits behind a word. The canvas covers the map and nothing else.
+
+Behind the lists the same lines run down the page as nine currents, ribbons of strands that turn as they fall. The one whose section is being read is lit. On a wide screen they keep to the space beside the text; behind words they drop to 15% of their strength. That canvas is one screen, held in place while the lists pass, and never more than 3.5 million pixels.
+
+Each canvas is `aria-hidden`, its code is fetched when the page is idle, it draws nothing while it is off screen or after 40 quiet seconds, holds still with reduced motion, and stays away with data saving on, without a GPU, or on fewer than four cores.
 
 ### Checklist Step
 A row on a hairline: a 15px square tick (1.5px subtle-ink border, 3px radius) that fills ink with an inset ground ring when done, and the step text dims to muted ink. State is stored locally; the default unchecked page reads complete.

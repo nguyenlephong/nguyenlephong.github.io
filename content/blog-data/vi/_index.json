@@ -113,6 +113,22 @@
   ],
   "posts": [
     {
+      "slug": "broom-o-cung-mac-day-vi-dau",
+      "category": "perspectives",
+      "title": "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB",
+      "summary": "Năm món nặng trên Mac của dev: cache Go, kho pnpm, swap, Simulator, Docker. Món nào xoá được, lấy lại bao nhiêu, gõ lệnh gì để xem, và vì sao mình làm Broom.",
+      "date": "2026-12-26",
+      "readingMinutes": 5,
+      "tags": [
+        "Side Projects",
+        "Product Engineering",
+        "Developer Tools",
+        "Performance",
+        "Privacy"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
       "slug": "duolingo-streak-vs-real-learning",
       "category": "ways-of-working",
       "title": "Streak Duolingo 1.054 ngày, năm 2024 học 2,5 phút mỗi ngày",

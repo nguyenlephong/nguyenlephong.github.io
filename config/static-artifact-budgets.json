@@ -230,8 +230,8 @@
         "apps": {
           "html": "en/apps.html",
           "maxStylesheetCount": 3,
-          "maxGzipBytes": 11776,
-          "maxBrotliBytes": 10368,
+          "maxGzipBytes": 12800,
+          "maxBrotliBytes": 11264,
           "requiredOwners": ["apps"],
           "allowedOwners": ["apps"]
         },

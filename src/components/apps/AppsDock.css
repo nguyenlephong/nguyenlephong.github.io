@@ -134,7 +134,7 @@
 }
 
 /* ---------------------------------------------------------
-   Hero icons: the same three icons as the dock, large. apps.css sizes their box (--hero-icon, min-height).
+   Hero icons: the same icons as the dock, large. apps.css sizes their box (--hero-icon, min-height).
    --------------------------------------------------------- */
 .apps-hero-apps {
   position: relative;
@@ -142,7 +142,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+  gap: clamp(1rem, 2vw, 2rem);
   padding-bottom: 2.5rem;
 }
 .apps-hero-app {
@@ -156,6 +156,7 @@
 /* A loose cluster, not a row of tiles. */
 .apps-hero-app:nth-child(2) { margin-top: 3.25rem; }
 .apps-hero-app:nth-child(3) { margin-top: 1rem; }
+.apps-hero-app:nth-child(4) { margin-top: 2.5rem; }
 .apps-hero-fly,
 .apps-hero-drag,
 .apps-hero-bob { display: block; }
@@ -174,7 +175,8 @@
 [data-app='glance'] .apps-hero-icon::after { font-size: calc(var(--hero-icon) * 0.38); }
 .apps-hero-name { font-size: var(--text-sm); font-weight: 600; }
 @media (max-width: 640px) {
-  .apps-hero-apps { justify-content: flex-start; padding-bottom: 0; }
+  .apps-hero-apps { justify-content: space-between; gap: 0.5rem; padding-bottom: 0; }
   .apps-hero-app:nth-child(2) { margin-top: 1.5rem; }
   .apps-hero-app:nth-child(3) { margin-top: 0.5rem; }
+  .apps-hero-app:nth-child(4) { margin-top: 1.25rem; }
 }
