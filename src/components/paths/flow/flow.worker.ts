@@ -11,6 +11,7 @@ const STILL = { time: 4, reveal: 1 }
 let renderer: FlowRenderer | null = null
 let reader: Extract<FlowMessage, { type: 'reader' }> = { type: 'reader', ends: [], have: 1, row: -1 }
 let lines = 0
+let pointer: readonly [number, number] = [-999, -999]
 let streams: Stream[] = []
 let have = 1
 let shown = 0
@@ -24,10 +25,12 @@ const pace = createFramePace(
     have = still ? reader.have : easeHave(have, reader.have, delta)
     shown = Math.min(1, shown + delta / REVEAL_SECONDS)
     renderer?.draw({
+      delta: still ? 0 : Math.max(delta, 1e-3),
       dark,
       count,
       ends: reader.ends,
       have,
+      pointer,
       streams,
       ...(still ? STILL : { time: now / 1000, reveal: 1 - (1 - shown) ** 3 }),
     })
@@ -55,6 +58,9 @@ function apply(message: FlowMessage) {
       break
     case 'active':
       pace.set({ active: message.active })
+      break
+    case 'pointer':
+      pointer = [message.x, message.y]
       break
     case 'reader':
       reader = message

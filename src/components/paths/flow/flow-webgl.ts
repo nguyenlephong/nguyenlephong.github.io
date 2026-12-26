@@ -1,12 +1,16 @@
 import { coloursFor } from '@/components/play/field/field-renderer'
+import { createMould } from './mould-webgl'
 import { MAX_LINES, type FlowMap, type FlowScene, type River, type Stream } from './flow-state'
 
 export interface FlowFrame {
   time: number
+  /** Seconds since the last frame; zero for a still picture. */
+  delta: number
   dark: boolean
   count: number
   ends: readonly number[]
   have: number
+  pointer: readonly [x: number, y: number]
   streams: readonly Stream[]
   /** 0 to 1: how far the streams have run out of the subject. */
   reveal: number
@@ -182,6 +186,8 @@ export function createFlowRenderer(canvas: OffscreenCanvas, scene: FlowScene): F
     size: at('size'), clock: at('clock'), branch: at('branch'), ruler: at('ruler'),
     rest: at('rest'), high: at('high'), lines: at('lines'), darkness: at('darkness'),
   }
+  const mould = scene === 'map' ? createMould(gl) : null
+  const heats = new Float32Array(MAX_LINES)
   const packed = new Float32Array(MAX_LINES * 4)
   let map: FlowMap | River | undefined
   let ratio = 1
@@ -192,20 +198,26 @@ export function createFlowRenderer(canvas: OffscreenCanvas, scene: FlowScene): F
       ratio = dpr
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
+      // On a phone the words fill the map and leave the mould no room.
+      if ('rows' in next && !next.tall) mould?.resize(width, height, next)
       gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.useProgram(program)
       gl.uniform2f(place.size, width, height)
       if ('rows' in next) gl.uniform4f(place.branch, next.start[0], next.start[1], next.rail, next.tall ? 1 : 0)
       else gl.uniform4f(place.branch, next.left, next.right, 0, 0)
     },
-    draw({ time, dark, count, ends, have, streams, reveal }) {
+    draw({ time, delta, dark, count, ends, have, pointer, streams, reveal }) {
       gl.clear(gl.COLOR_BUFFER_BIT)
       const rows = Math.min(streams.length, MAX_LINES)
       if (!map || !rows) return
       const { rows: heights = [], zero = 0, scale = 0 } = 'rows' in map ? map : {}
       for (let row = 0; row < rows; row += 1) {
         const { travelled, heat } = streams[row]!
+        heats[row] = heat
         packed.set([heights[row] ?? 0, ends[row] ?? 0, travelled, heat], row * 4)
       }
+      if (!('tall' in map && map.tall)) mould?.draw({ time, delta, dark, count, heat: heats, reach: zero + scale * have + 1, pointer })
+      gl.useProgram(program)
       const { rest, high } = coloursFor(dark)
       gl.uniform4f(place.clock, time, ratio, dark ? 1 : 0, reveal)
       gl.uniform4f(place.ruler, zero, scale, have, rows)
