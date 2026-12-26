@@ -857,10 +857,10 @@
       "slug": "when-boundaries-need-examples-more-than-names",
       "category": "architecture",
       "title": "Ghi rõ ai sở hữu địa chỉ và số điện thoại của khách",
-      "summary": "Một tài liệu phân quyền sở hữu nghe rất ổn, sáu ticket về địa chỉ và số điện thoại mà nó không trả lời được, rồi bản thứ hai viết lại từ chính các ví dụ.",
+      "summary": "Một tài liệu phân quyền sở hữu nghe rất ổn mà bí trước sáu ticket về địa chỉ và số điện thoại. Bản viết lại từ chính các ticket đó, và cách thử tài liệu bạn có.",
       "date": "2026-10-18",
-      "updated": "2026-12-23",
-      "readingMinutes": 6,
+      "updated": "2026-12-26",
+      "readingMinutes": 12,
       "tags": [
         "Software Architecture",
         "Boundaries",
@@ -1271,10 +1271,10 @@
       "slug": "human-feedback-loops-for-ai-work",
       "category": "ai",
       "title": "Làm sao để trợ lý AI thôi lặp lại đúng một lỗi?",
-      "summary": "Một file AGENTS.md giả định qua bốn phiên bản: cú trượt đằng sau mỗi lần sửa, diff cụ thể, và lúc một dòng dặn dò phải đổi thành một bước check trong CI.",
+      "summary": "Một file AGENTS.md giả định qua bốn phiên bản: cú trượt đằng sau mỗi lần sửa, diff cụ thể, và cách biết dòng nào nên đổi thành bước check chạy trong CI.",
       "date": "2026-10-03",
-      "updated": "2026-12-23",
-      "readingMinutes": 6,
+      "updated": "2026-12-26",
+      "readingMinutes": 10,
       "tags": [
         "AI",
         "LLM",
@@ -1829,10 +1829,10 @@
       "slug": "async-communication-for-remote-teams",
       "category": "culture",
       "title": "Làm việc async thế nào cho hiệu quả trong remote team",
-      "summary": "Làm việc async thế nào cho hiệu quả: một câu hỏi gửi dở và gửi đúng qua hai múi giờ, việc nào cần gọi, và bản thoả thuận một trang để team chép về dùng.",
+      "summary": "Lệch múi giờ thì mỗi câu hỏi lại tốn một ngày. Cách viết tin đầu tiên để khỏi bị hỏi lại, lúc nào nên gọi luôn, và bản thoả thuận một trang để team chép về.",
       "date": "2026-07-31",
-      "updated": "2026-12-23",
-      "readingMinutes": 6,
+      "updated": "2026-12-26",
+      "readingMinutes": 10,
       "tags": [
         "Văn hoá kỹ thuật",
         "Remote Work",
@@ -2762,10 +2762,10 @@
       "slug": "tdd-bdd-ddd-driven-development",
       "category": "ways-of-working",
       "title": "TDD vs BDD vs DDD vs ATDD: khác nhau ở đâu, bắt đầu từ cái nào",
-      "summary": "BDD sinh ra từ TDD và mượn chữ then chốt của DDD. Mỗi cách đặt cái gì lên trước, một con bug freeship 200k với ba nguyên nhân, và team nên bắt đầu từ đâu.",
+      "summary": "TDD, BDD, DDD mỗi cái chặn một nguyên nhân khác nhau của cùng một con bug freeship 200k. Bảng chạy thử cho thấy cái nào bỏ sót gì và team nên bắt đầu từ đâu.",
       "date": "2026-06-09",
-      "updated": "2026-12-22",
-      "readingMinutes": 17,
+      "updated": "2026-12-26",
+      "readingMinutes": 19,
       "tags": [
         "TDD",
         "BDD",
@@ -3192,8 +3192,8 @@
     {
       "slug": "sitting-with-the-problem",
       "title": "Một con bug và ba lời giải thích nghe khớp mà sai",
-      "summary": "Tiệm sách cũ bán một cuốn hai lần. Chuyện debug có code chạy được: cầm máu cho nhanh, rồi giữ câu hỏi vì sao còn mở, đừng chốt ở phỏng đoán đầu tiên.",
-      "readingMinutes": 8,
+      "summary": "Tiệm sách cũ bán một cuốn hai lần. Chuyện debug có code chạy được: cầm máu cho nhanh, thử từng lời giải thích, tới khi bật tắt được con bug mới gọi là xong.",
+      "readingMinutes": 11,
       "tags": [
         "Leadership",
         "Management",
@@ -3202,7 +3202,7 @@
         "Engineering Culture"
       ],
       "date": "2026-07-06",
-      "updated": "2026-12-23"
+      "updated": "2026-12-26"
     },
     {
       "slug": "pull-dont-push",
@@ -3475,10 +3475,10 @@
       "slug": "serverless-trade-offs-and-truths",
       "category": "architecture",
       "title": "Serverless có rẻ không? Cách tính điểm hoà vốn",
-      "summary": "Lambda hết rẻ hơn server nhỏ từ mức nào, tính bằng giá Singapore tháng 12/2026, kèm handler chịu được một message giao hai lần đã chạy thử cả đường lỗi.",
+      "summary": "Lambda hết rẻ hơn server nhỏ từ mức nào, tính bằng giá Singapore tháng 12/2026, và những khoản phép chia bỏ sót: queue, log, giờ cao điểm, ngày tệ nhất.",
       "date": "2026-09-05",
-      "updated": "2026-12-23",
-      "readingMinutes": 10,
+      "updated": "2026-12-26",
+      "readingMinutes": 15,
       "tags": [
         "Software Architecture",
         "Serverless",
@@ -3912,10 +3912,10 @@
       "slug": "art-of-meaningful-commit-message",
       "category": "perspectives",
       "title": "Cách viết commit message tốt, có ví dụ trước và sau",
-      "summary": "Cách viết commit message: ví dụ trước và sau, chuẩn Conventional Commits, và git blame, log -S, bisect, revert được lợi gì khi message viết đàng hoàng.",
+      "summary": "Cách viết commit message tốt: ví dụ trước và sau, Conventional Commits, và những gì git blame, log -S, bisect, revert trả lại khi message có ghi vì sao.",
       "date": "2026-08-15",
-      "updated": "2026-12-23",
-      "readingMinutes": 6,
+      "updated": "2026-12-26",
+      "readingMinutes": 11,
       "tags": [
         "Software Engineering",
         "Git",
