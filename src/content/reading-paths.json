@@ -5,12 +5,12 @@
       "metaDescription": "New lead, system design interview, buying a home in Vietnam, leaving a job: eight situations, each with a few posts in the order worth reading them.",
       "title": "Start from where you are",
       "intro": "There are {count} posts and notes here, too many to pick from. Finish the sentence below and I'll hand you a few, in the order I'd read them.",
-      "subject": "I",
+      "subject": "You",
       "minutes": "{minutes} min read",
       "short": "{minutes} min",
       "key": "Each dot is one article. The line after it is as long as the reading time. A double ring is an article on two paths.",
-      "timeAsk": "How many minutes do I have? Drag to see.",
-      "timeHave": "I have {minutes} minutes",
+      "timeAsk": "How long do you have? Drag to see.",
+      "timeHave": "You have {minutes} minutes",
       "timeFits": "{fits} of {count}",
       "timeWhole": "{whole} of {count} paths fit in full",
       "also": "Change here for:",
@@ -19,7 +19,7 @@
         "send": "Send this path",
         "sent": "Path and link copied",
         "sendFailed": "Copying was blocked. Copy the link from the address bar.",
-        "daily": "One article a day, in my calendar",
+        "daily": "One article a day, in your calendar",
         "dailyDone": "Open the downloaded file to add the reminders, at 8 pm from tomorrow.",
         "offline": "Keep for offline",
         "offlineWait": "Saved {saved} of {count}…",
@@ -27,9 +27,9 @@
         "offlineSome": "Saved {saved} of {count}. Check the connection and try again.",
         "offlineNone": "This browser could not save them. Private windows often cannot."
       },
-      "own": "want to pick my own articles",
+      "own": "want to pick your own articles",
       "ownWords": {
-        "name": "My reading path",
+        "name": "A hand-picked reading path",
         "find": "Find an article",
         "none": "Nothing matches. Try one shorter word.",
         "failed": "The list of articles did not load. Check the connection and type again.",
@@ -40,8 +40,8 @@
         "full": "{count} articles is a full path. Remove one to add another.",
         "given": "A friend picked these for you.",
         "gone": "The articles in this link are not here any more.",
-        "keep": "Add them to my own path",
-        "back": "See my own path",
+        "keep": "Add them to your own path",
+        "back": "See your own path",
         "noRoom": "Yours has {mine} already, and a path holds {count}."
       },
       "ownIntro": "Look up a word, pick a few articles, put them in your order. The list stays in this browser, and a link carries it to a friend.",
@@ -56,18 +56,18 @@
       "metaDescription": "Vừa lên lead, sắp phỏng vấn system design, đang tính mua nhà, sắp nghỉ việc: tám hoàn cảnh, mỗi hoàn cảnh vài bài xếp sẵn theo thứ tự nên đọc.",
       "title": "Bắt đầu từ chuyện của bạn",
       "intro": "Ở đây có {count} bài, nhiều quá để tự chọn. Bạn nối tiếp câu dưới đây, mình đưa vài bài theo đúng thứ tự mình sẽ đọc.",
-      "subject": "Tôi",
+      "subject": "Bạn",
       "minutes": "{minutes} phút đọc",
       "short": "{minutes} phút",
       "key": "Mỗi chấm là một bài. Đoạn đường sau chấm dài bao nhiêu là đọc hết bấy nhiêu phút. Vòng kép là bài nằm trên hai lối.",
-      "timeAsk": "Tôi có bao nhiêu phút? Kéo thử xem.",
-      "timeHave": "Tôi có {minutes} phút",
+      "timeAsk": "Bạn có bao nhiêu phút? Kéo thử xem.",
+      "timeHave": "Bạn có {minutes} phút",
       "timeFits": "{fits}/{count} bài",
       "timeWhole": "Đọc trọn được {whole} trên {count} lối",
       "also": "Từ đây rẽ sang:",
       "total": "{count} chặng, tổng cộng {minutes} phút",
       "actions": {
-        "send": "Gửi lối này cho bạn",
+        "send": "Gửi lối này cho bạn bè",
         "sent": "Đã chép lối đọc kèm link",
         "sendFailed": "Trình duyệt chặn sao chép. Bạn chép link trên thanh địa chỉ nhé.",
         "daily": "Nhắc mỗi ngày một bài",
@@ -80,7 +80,7 @@
       },
       "own": "muốn tự xếp một lối",
       "ownWords": {
-        "name": "Lối đọc mình tự xếp",
+        "name": "Lối đọc tự xếp",
         "find": "Tìm bài",
         "none": "Không có bài nào khớp. Bạn thử một từ ngắn hơn nhé.",
         "failed": "Chưa tải được danh sách bài. Bạn kiểm tra mạng rồi gõ lại nhé.",
@@ -91,8 +91,8 @@
         "full": "{count} bài là đầy một lối. Bỏ bớt một bài để thêm bài khác.",
         "given": "Bạn của bạn chọn mấy bài này cho bạn.",
         "gone": "Mấy bài trong link này không còn ở đây nữa.",
-        "keep": "Thêm vào lối của tôi",
-        "back": "Xem lối của tôi",
+        "keep": "Thêm vào lối của bạn",
+        "back": "Xem lối của bạn",
         "noRoom": "Lối của bạn đã có {mine} bài, gộp thêm thì quá {count}."
       },
       "ownIntro": "Tìm một từ, chọn vài bài, xếp theo thứ tự bạn muốn. Danh sách chỉ nằm trên máy bạn, muốn đưa cho ai thì gửi link.",
@@ -224,7 +224,7 @@
     },
     {
       "id": "burnout",
-      "en": "am running on empty at work",
+      "en": "are running on empty at work",
       "vi": "đang cạn sức vì công việc",
       "stops": [
         {
@@ -251,7 +251,7 @@
     },
     {
       "id": "ai",
-      "en": "want AI's help without losing my skills",
+      "en": "want AI's help without losing your skills",
       "vi": "muốn dùng AI mà không cùn tay nghề",
       "stops": [
         {
@@ -271,8 +271,8 @@
         },
         {
           "slug": "using-ai-without-outsourcing-judgment",
-          "en": "Six studies on whether your own skills fade.",
-          "vi": "Sáu nghiên cứu về chuyện dùng AI thì tay nghề có kém đi không."
+          "en": "Which parts of the work to keep doing yourself, so your skills don't fade.",
+          "vi": "Phần nào nên tự làm, để dùng AI mà tay nghề không kém đi."
         }
       ]
     },
@@ -294,7 +294,7 @@
         {
           "slug": "quy-khan-cap-tu-a-den-z",
           "en": "Cash for a bad month, kept where it still earns.",
-          "vi": "Khoản phòng thân, để ở chỗ rút gấp không mất lãi."
+          "vi": "Khoản phòng thân, để ở chỗ rút gấp ít mất lãi."
         },
         {
           "slug": "thoat-no-thong-minh",
@@ -310,7 +310,7 @@
     },
     {
       "id": "leaving",
-      "en": "am about to leave my job in Vietnam",
+      "en": "are about to leave your job in Vietnam",
       "vi": "sắp nghỉ việc",
       "stops": [
         {

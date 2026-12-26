@@ -15,7 +15,7 @@ interface TimeBudgetProps {
   words: { ask: string; have: string; fits: string; whole: string }
 }
 
-/** "I have 20 minutes": a handle on the map's own scale, and how far each line gets in that time. */
+/** "You have 20 minutes": a handle on the map's own scale, and how far each line gets in that time. */
 export default function TimeBudget({ locale, ends: given, longest, words }: Readonly<TimeBudgetProps>) {
   const own = useOwnPath(locale)
   // The reader's own line is the last one of the map.

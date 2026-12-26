@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-26',
     title: 'Broom vào trang Ứng dụng, quét thử được ngay trên trang',
-    pulls: [150, 151],
+    pulls: [150, 152],
     changes: {
       feature: [
         'Trang Ứng dụng có thêm Broom, app dọn ổ đĩa cho Mac. Phần chơi thử là mâm sơn mài rắc bụi vàng, mỗi hạt là 10 MB trên một ổ đĩa thật.',
@@ -25,7 +25,12 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Trang Lối đọc có hạt chạy theo từng lối trên bản đồ. Rê vào lối nào thì lối đó sáng lên, kéo số phút thì hạt mờ dần ở đoạn chưa đủ giờ đọc.',
         'Phần danh sách bên dưới có chín dòng hạt chảy dọc hai bên, đọc tới lối nào thì dòng đó sáng.',
       ],
-      content: ['Bài mới "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB", kèm các lệnh tự đo trên máy mình.'],
+      content: [
+        'Bài mới "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB", kèm các lệnh tự đo trên máy mình.',
+        'Viết lại 173 bài và ghi chú theo giọng của mình: một ví dụ đi suốt bài, số liệu tính lại, nghiên cứu dời xuống phần tham khảo.',
+        'Trang Lối đọc gọi người đọc là "Bạn" thay cho "Tôi".',
+      ],
+      fix: ['Mở lại bài đang đọc dở thì về đúng chỗ cũ, kể cả khi cuộn trước lúc trang tải xong hoặc rời trang thật nhanh.'],
     },
   },
   {

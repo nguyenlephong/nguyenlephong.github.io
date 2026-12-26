@@ -667,6 +667,11 @@
   width: 100%;
   height: auto;
 }
+/* drawn for a phone; full article width would double them on a desktop */
+.blog-figure > svg[viewBox^='0 0 360 '] {
+  max-width: 30rem;
+  margin-inline: auto;
+}
 .blog-figure img,
 .blog-figure canvas {
   display: block;

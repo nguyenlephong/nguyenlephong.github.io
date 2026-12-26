@@ -55,18 +55,48 @@ export async function verifyVisitorActions(browser, origin) {
         await page.waitForTimeout(300);
       };
       const leaveTheSite = (page) => page.goto("about:blank");
-      const comeBack = (leave) => inPage(ARTICLE, {}, async (page) => {
-        const left = await page.evaluate(() => {
-          window.scrollTo(0, document.documentElement.scrollHeight * 0.45);
-          return window.scrollY;
-        });
+      const scrollDown = (page) => page.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight * 0.45);
+        return window.scrollY;
+      });
+      const scrollAndWait = async (page) => {
+        const y = await scrollDown(page);
         await page.waitForTimeout(100);
+        return y;
+      };
+      // A busy phone: the reader leaves before the browser has reported the scroll.
+      const scrollUnreported = async (page) => {
+        await page.evaluate(() => window.addEventListener("scroll", (event) => event.stopImmediatePropagation(), { capture: true }));
+        return scrollAndWait(page);
+      };
+      // A slow phone: the reader is down the page before any script has run, and does not scroll again.
+      const scrollBeforeScripts = async (page) => {
+        const scripts = "**/_next/static/**/*.js";
+        let release;
+        const held = new Promise((resolve) => { release = resolve; });
+        await page.route(scripts, async (route) => { await held; await route.fallback(); });
+        await page.goto(`${origin}${ARTICLE}`, { waitUntil: "commit" });
+        await page.locator("footer").last().waitFor({ state: "attached" });
+        const y = await scrollDown(page);
+        release();
+        await page.locator(".nav-search-kbd").first().waitFor({ state: "attached" });
+        await page.waitForLoadState("networkidle");
+        await page.unroute(scripts);
+        return y;
+      };
+      const comeBack = (leave, scroll = scrollAndWait) => inPage(ARTICLE, {}, async (page) => {
+        const left = await scroll(page);
         await leave(page);
         await page.goto(`${origin}${ARTICLE}`);
         await page.locator(".resume-pill__action").click();
         await page.waitForFunction((y) => Math.abs(window.scrollY - y) < window.innerHeight, left);
       });
-      await Promise.all([comeBack(leaveByLink), comeBack(leaveTheSite)]);
+      await Promise.all([
+        comeBack(leaveByLink),
+        comeBack(leaveTheSite),
+        comeBack(leaveTheSite, scrollUnreported),
+        comeBack(leaveTheSite, scrollBeforeScripts)
+      ]);
     },
 
     async "a reaction shows as chosen, and a second press takes it back"() {

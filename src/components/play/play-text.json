@@ -92,7 +92,7 @@
       "alt": "After {years} the balance says {balance}, which buys what {buys} buys today."
     },
     "safety-fund": {
-      "question": "You lose your job this year. Essentials cost 20 million VND a month, and you have paid unemployment insurance for 4 years on a 30 million salary. How much do you need saved to last 6 months?",
+      "question": "You lose your job. Essentials cost 20 million VND a month, and you have paid unemployment insurance for 4 years on a 30 million salary. How much do you need saved to last 6 months?",
       "lead": "{fund}, or {share} of expenses.",
       "rest": "Insurance pays {benefit} a month for {paid} months, starting in month two.",
       "restNone": "With no insurance payments, all {months} months come out of your own savings.",
@@ -267,7 +267,7 @@
       "alt": "Sau {years}, số dư báo {balance} nhưng chỉ mua được bằng {buys} hôm nay."
     },
     "safety-fund": {
-      "question": "Bạn mất việc trong năm nay. Chi thiết yếu 20 triệu một tháng, đã đóng bảo hiểm thất nghiệp 4 năm trên mức lương 30 triệu. Muốn trụ được 6 tháng thì phải có sẵn bao nhiêu?",
+      "question": "Bạn vừa mất việc. Chi thiết yếu 20 triệu một tháng, đã đóng bảo hiểm thất nghiệp 4 năm trên mức lương 30 triệu. Muốn trụ được 6 tháng thì phải có sẵn bao nhiêu?",
       "lead": "{fund}, bằng {share} chi tiêu.",
       "rest": "Bảo hiểm trả {benefit} mỗi tháng trong {paid} tháng, bắt đầu từ tháng thứ hai.",
       "restNone": "Không có bảo hiểm trả thì cả {months} tháng đều là tiền của bạn.",

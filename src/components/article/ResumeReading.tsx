@@ -77,13 +77,15 @@ export default function ResumeReading({ kind, title, minutes }: Readonly<ResumeR
       }
     }
 
-    let scrolled = false
     let timer = 0
     const startY = window.scrollY
+    // On a slow phone the reader is already down the page before this runs; a #heading link puts them there itself.
+    let scrolled = startY > 0 && !url.hash
     const save = () => {
       window.clearTimeout(timer)
       // After an in-site link the DOM already holds the next article; measuring it would overwrite this one.
-      if (!scrolled || window.location.pathname !== path) return
+      // A busy phone may not have reported the scroll yet, so the position counts too.
+      if ((!scrolled && window.scrollY === startY) || window.location.pathname !== path) return
       const now = measure()
       if (!now) return
       saveEntry({ path, title, kind, minutes, progress: Math.round(now.progress * 1000) / 1000, heading: now.heading, at: Date.now() })
