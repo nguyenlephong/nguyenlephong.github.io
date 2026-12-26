@@ -15,6 +15,18 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-26',
+    title: 'Broom vào trang Ứng dụng, quét thử được ngay trên trang',
+    pulls: [150, 150],
+    changes: {
+      feature: [
+        'Trang Ứng dụng có thêm Broom, app dọn ổ đĩa cho Mac. Phần chơi thử là mâm sơn mài rắc bụi vàng, mỗi hạt là 10 MB trên một ổ đĩa thật.',
+        'Kéo chổi thì bụi dọn được ghép thành số GB lấy lại, còn thứ không nên xoá đổi sang đỏ rồi tự về chỗ. Dùng bàn phím cũng được.',
+      ],
+      content: ['Bài mới "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB", kèm các lệnh tự đo trên máy mình.'],
+    },
+  },
+  {
     date: '2026-12-25',
     title: 'Mở bài nhanh hơn, tìm kiếm hiểu tiếng Việt và xem ảnh dễ hơn trên điện thoại',
     pulls: [145, 149],

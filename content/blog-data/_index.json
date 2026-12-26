@@ -113,6 +113,26 @@
   ],
   "posts": [
     {
+      "slug": "broom-o-cung-mac-day-vi-dau",
+      "category": "perspectives",
+      "title": "My Mac Is Full, and Deleting 6.1 GB Would Free Only 2.3",
+      "summary": "Five heavy things on a developer Mac: Go cache, pnpm store, swap, simulators, Docker. What each really gives back, the commands to check, and why I built Broom.",
+      "date": "2026-12-26",
+      "readingMinutes": 5,
+      "tags": [
+        "Side Projects",
+        "Product Engineering",
+        "Developer Tools",
+        "Performance",
+        "Privacy"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
       "slug": "duolingo-streak-vs-real-learning",
       "category": "ways-of-working",
       "title": "My 1,054-Day Duolingo Streak, at 2.5 Minutes a Day in 2024",

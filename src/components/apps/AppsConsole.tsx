@@ -13,6 +13,7 @@ import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import dynamic from 'next/dynamic'
 import { missingChunk } from '@/components/missing-chunk'
+import BroomFloor from './BroomFloor'
 import DishReel from './DishReel'
 import GlanceDemo from './GlanceDemo'
 import WishJar from './WishJar'
@@ -224,6 +225,8 @@ function AppStage({ app, position, copy, copyLocale }: Readonly<AppStageProps>) 
           />
         </div>
       )}
+
+      {app.broomDemo && <BroomFloor items={app.broomDemo} copy={copy.broom} locale={copyLocale} />}
 
       <div className="apps-stage-actions">
         {app.hotkeys.length > 0 && (

@@ -77,8 +77,11 @@ export default async function AppsPage({ params }: Props) {
         softwareVersion: a.version,
         applicationCategory: a.category,
         operatingSystem: a.platforms.join(', '),
-        url: a.homepage ?? a.links.repo,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        url: a.homepage ?? a.links.repo ?? `${localization.canonical}#app-${a.id}`,
+        // An app nobody can get yet carries no offer.
+        ...((a.homepage || a.links.download) && {
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        }),
       },
     })),
   }

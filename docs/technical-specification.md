@@ -773,15 +773,15 @@ The same complete export records public initial CSS by route. Before the split,
 all non-content routes loaded 122,511 raw / 19,439 Brotli bytes in two files;
 Blog loaded 172,786 / 27,474 in three, and Notes loaded 187,507 / 30,800 in
 four. Route ownership produces the following measurements (refreshed from the
-2026-11-13 complete export; About from the 2026-11-21 export, Apps from the 2026-11-23
-export after the Wishjar stage) and hard gates:
+2026-11-13 complete export; About from the 2026-11-21 export, Apps from the 2026-12-26
+export after the Broom stage) and hard gates:
 
 | Public route | Stylesheets | Measured raw | Measured Brotli | Brotli gate |
 |--------------|-------------:|-------------:|----------------:|-------------:|
 | Home | 3 | 59,457 | 12,313 | 12,416 |
 | About | 3 | 40,598 | 8,916 | 9,344 |
 | Gallery | 3 | 39,163 | 8,184 | 8,448 |
-| Apps | 3 | 43,447 | 10,060 | 10,368 |
+| Apps | 3 | 47,365 | 11,194 | 11,264 |
 | English practice | 3 | 38,627 | 8,022 | 8,320 |
 | Offline | 3 | 27,042 | 6,410 | 6,656 |
 | Blog archive | 4 | 51,781 | 10,709 | 11,136 |
