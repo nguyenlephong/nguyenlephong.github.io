@@ -798,8 +798,8 @@
     {
       "slug": "programming-abstractions",
       "title": "Abstraction là một ván cược: đừng trừu tượng hoá quá sớm",
-      "summary": "Mỗi abstraction là một ván cược. Thắng thì thay đổi sau xếp lên dễ, thua thì sửa gì cũng khó. Vì sao abstraction sớm tốn kém, và cách lùi lại khi lỡ cược sai.",
-      "readingMinutes": 5,
+      "summary": "Mỗi abstraction là một ván cược, kèo thường nghiêng về phía thua. Một hàm gửi tin gánh thêm kênh thứ hai ra sao, cách gỡ từng bước, và lúc nào nên gom sớm.",
+      "readingMinutes": 7,
       "cardSummary": "Mỗi abstraction là một ván cược. Cược càng sớm càng nên khiêm tốn.",
       "tags": [
         "Kỹ thuật phần mềm",
@@ -807,7 +807,7 @@
         "Thiết kế code"
       ],
       "date": "2026-08-24",
-      "updated": "2026-12-22"
+      "updated": "2026-12-26"
     },
     {
       "slug": "programming-beacons",
@@ -1919,11 +1919,11 @@
     {
       "slug": "quy-khan-cap-tu-a-den-z",
       "title": "Quỹ khẩn cấp bao nhiêu là đủ và nên để ở đâu?",
-      "summary": "Quỹ khẩn cấp bao nhiêu là đủ khi bạn đã đóng bảo hiểm thất nghiệp? Bảng tính theo luật 2026, mức trần trợ cấp và chỗ để tiền không mất lãi khi rút gấp.",
+      "summary": "Quỹ khẩn cấp bao nhiêu là đủ khi đã đóng bảo hiểm thất nghiệp? Cách tính theo luật 2026, đi từng tháng với một ví dụ, và chỗ để tiền ít mất lãi khi rút gấp.",
       "cardSummary": "Con số 3–6 tháng chi tiêu chưa tính BHTN. Tính phần trợ cấp đỡ được rồi mới để dành.",
       "date": "2026-07-04",
-      "updated": "2026-12-22",
-      "readingMinutes": 7,
+      "updated": "2026-12-26",
+      "readingMinutes": 13,
       "tags": [
         "Tài chính cá nhân",
         "Quỹ khẩn cấp",
