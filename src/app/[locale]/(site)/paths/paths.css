@@ -198,7 +198,7 @@
 .paths__map ul:is(:hover, :focus-within) li:not(:hover, :focus-within) {
   opacity: 0.3;
 }
-/* "I have N minutes": a handle on the scale of the lines, and what is past it steps back. */
+/* "You have N minutes": a handle on the scale of the lines, and what is past it steps back. */
 .paths__time {
   position: relative;
   box-sizing: border-box;

@@ -168,7 +168,7 @@ export type AnalyticsEvent =
   | 'link_preview_open'
   // Reading paths by situation; stops and menu picks reuse the cross-link event with source `paths_*`
   | 'paths_view'
-  // First drag of the "I have N minutes" handle on a visit
+  // First drag of the "You have N minutes" handle on a visit
   | 'paths_time'
   // A dot of the map opened to see which article it is: path id, article path
   | 'paths_stop'
