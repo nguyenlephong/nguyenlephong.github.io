@@ -62,7 +62,7 @@ test("/apps lists shipped apps only, with localized copy and no console controls
   const { apps, appsPageCopy, appsCopyLocale } = await import(
     "../src/app/[locale]/(site)/apps/apps.data.ts"
   );
-  assert.deepEqual(apps.map((a) => a.id), ["an-gi", "wishjar", "glance"]);
+  assert.deepEqual(apps.map((a) => a.id), ["an-gi", "wishjar", "glance", "broom"]);
   // The dish reel's CTA (UTM-tagged, see the demo test) is the way into Ăn Gì; no second site link.
   const anGi = apps.find((a) => a.id === "an-gi");
   assert.equal(anGi.links.site, undefined);
@@ -117,6 +117,35 @@ test("/apps demos land on live Ăn Gì dish pages and track every play", async (
   for (const d of anGi.dishes) {
     assert.ok(existsSync(`public/apps/an-gi/covers/${d.slug}.webp`), `missing cover for ${d.slug}`);
   }
+});
+
+test("/apps Broom demo frees only what the app would, and never offers a download it does not have", async () => {
+  const { apps, appsPageCopy } = await import("../src/app/[locale]/(site)/apps/apps.data.ts");
+  const broom = apps.find((a) => a.id === "broom");
+  const items = broom.broomDemo;
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  for (const i of items) {
+    if (i.verdict === "sweep") assert.equal(i.frees, i.gb, i.id);
+    else if (i.verdict === "partial") assert.ok(i.frees > 0 && i.frees < i.gb, i.id);
+    else assert.equal(i.frees, 0, i.id);
+    for (const locale of ["en", "vi"]) assert.ok(appsPageCopy[locale].broom.verdicts[i.verdict], `${locale} ${i.verdict}`);
+  }
+  assert.equal(items.find((i) => i.id === "volumes").verdict, "refuse", "Broom never deletes Docker volumes");
+  for (const locale of ["en", "vi"]) assert.match(appsPageCopy[locale].broom.done, /\{left\}/);
+  // The repo is private: no link may promise a download or the source.
+  assert.deepEqual(Object.keys(broom.links), ["article"]);
+  assert.ok(existsSync(`content/blog-data/posts/${broom.links.article.split("/").at(-1)}.json`));
+  assert.ok(existsSync("public/apps/broom/icon.webp"));
+
+  const floor = read("src/components/apps/BroomFloor.tsx");
+  assert.match(floor, /track\('apps_demo_interact', \{ app_id: 'broom', action: 'sweep'/);
+  assert.match(floor, /prefers-reduced-motion: reduce/);
+  assert.match(floor, /aria-live="polite"/);
+  assert.doesNotMatch(floor, /setInterval/);
+  const css = read("src/app/[locale]/(site)/apps/apps.css");
+  const motionAt = css.indexOf("@media (prefers-reduced-motion: no-preference)");
+  assert.ok(css.slice(motionAt).includes("animation: broom-swing"));
+  assert.doesNotMatch(css.slice(0, motionAt), /animation: broom-/);
 });
 
 test("/apps Wishjar demo uses real library lines and deep-links to the same wish", async () => {

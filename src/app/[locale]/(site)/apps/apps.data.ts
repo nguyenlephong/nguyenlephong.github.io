@@ -58,6 +58,19 @@ export interface GlanceDemo {
   phrases: { source: string; target: string }[]
 }
 
+// Broom demo: things found on a developer's disk. `frees` is what deleting really gives back, in GB.
+// Sizes were measured on the author's Mac in December 2026.
+type BroomVerdict = 'sweep' | 'partial' | 'ask' | 'refuse'
+
+export interface BroomDemoItem {
+  id: string
+  gb: number
+  frees: number
+  verdict: BroomVerdict
+  name: Record<AppsCopyLocale, string>
+  reason: Record<AppsCopyLocale, string>
+}
+
 export interface AppShowcaseItem {
   id: string
   name: string
@@ -76,6 +89,7 @@ export interface AppShowcaseItem {
   dishes?: DishDemo[]
   wishDemo?: WishDemo
   glanceDemo?: GlanceDemo
+  broomDemo?: BroomDemoItem[]
   copy: Record<AppsCopyLocale, AppCopy>
 }
 
@@ -103,6 +117,17 @@ export interface AppsPageCopy {
   wishOccasion: string
   // Primary CTA under the wish card.
   openWish: string
+  broom: {
+    floor: string
+    start: string
+    freed: string
+    auto: string
+    reset: string
+    // {left} is the size Broom leaves alone, unit included.
+    done: string
+    note: string
+    verdicts: Record<BroomVerdict, string>
+  }
 }
 
 export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
@@ -126,6 +151,16 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     wishFor: 'Send to',
     wishOccasion: 'Occasion',
     openWish: 'Open this one in Wishjar',
+    broom: {
+      floor: 'Things on the disk',
+      start: 'Eight things from my own disk. Tap the ones you would dare to delete.',
+      freed: 'Freed',
+      auto: 'Let Broom sweep',
+      reset: 'Put it all back',
+      done: 'Broom took only what the tools can rebuild. The other {left} is your call, or was never trash.',
+      note: 'Sizes measured on my Mac in December 2026, at different times. Nothing on your machine is touched.',
+      verdicts: { sweep: 'gone', partial: 'partly gone', ask: 'your call', refuse: 'hands off' },
+    },
   },
   vi: {
     title: 'Ứng dụng tôi làm',
@@ -147,6 +182,16 @@ export const appsPageCopy: Record<AppsCopyLocale, AppsPageCopy> = {
     wishFor: 'Gửi cho',
     wishOccasion: 'Dịp',
     openWish: 'Mở câu này trên Wishjar',
+    broom: {
+      floor: 'Các món trên ổ đĩa',
+      start: 'Tám món lấy từ ổ đĩa của tôi. Chạm vào món bạn dám xoá.',
+      freed: 'Trống thêm',
+      auto: 'Để Broom quét',
+      reset: 'Bày lại từ đầu',
+      done: 'Broom chỉ lấy những món tool tự tạo lại được. {left} còn lại thì phải hỏi bạn, hoặc vốn chẳng phải rác.',
+      note: 'Dung lượng đo trên máy tôi trong tháng 12/2026, mỗi món một lúc. Máy của bạn không bị đụng tới.',
+      verdicts: { sweep: 'quét được', partial: 'được một phần', ask: 'phải hỏi bạn', refuse: 'không đụng' },
+    },
   },
 }
 
@@ -364,6 +409,108 @@ export const apps: AppShowcaseItem[] = [
           'Dịch Anh sang Việt hoặc ngược lại, đổi chiều trong Settings.',
           'Nằm trên menu bar, không chiếm chỗ ở Dock. File tải về chưa tới 1\u00a0MB.',
           'Chữ bạn chọn chỉ đi tới engine dịch (mặc định là Google Translate). Glance không có server riêng.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'broom',
+    name: 'Broom',
+    status: 'beta',
+    version: 'v0.8.0',
+    platforms: ['macOS 14+'],
+    stack: ['Swift', 'SwiftUI'],
+    category: 'UtilitiesApplication',
+    hotkeys: [],
+    // No download or source link: the repo is private and there is no public build yet.
+    links: {
+      article: '/blog/perspectives/broom-o-cung-mac-day-vi-dau',
+    },
+    broomDemo: [
+      {
+        id: 'simulators', gb: 29, frees: 0, verdict: 'ask',
+        name: { vi: 'Simulator iOS', en: 'iOS simulators' },
+        reason: {
+          vi: 'Máy ảo có thể đang giữ tài khoản test, xoá là mất luôn, không qua Thùng rác. Broom liệt kê ra và để bạn chọn.',
+          en: 'A simulator may hold test accounts, and deleting it skips the Trash. Broom lists them and lets you choose.',
+        },
+      },
+      {
+        id: 'swap', gb: 28, frees: 0, verdict: 'refuse',
+        name: { vi: 'Swap của macOS', en: 'macOS swap' },
+        reason: {
+          vi: 'File này của macOS, không phải để xoá tay. Broom chỉ ra chương trình ngốn bộ nhớ, tắt nó thì swap thường giảm theo.',
+          en: 'These files belong to macOS. Broom names the program eating the memory. Quit it and swap usually shrinks.',
+        },
+      },
+      {
+        id: 'go-build', gb: 26.9, frees: 26.9, verdict: 'sweep',
+        name: { vi: 'Cache build Go', en: 'Go build cache' },
+        reason: {
+          vi: 'Go tự tạo lại được. Lần build sau sẽ chậm hơn, đổi lấy 26,9 GB.',
+          en: 'Go rebuilds it by itself. The next build is slower, in exchange for 26.9 GB.',
+        },
+      },
+      {
+        id: 'pnpm', gb: 6.1, frees: 2.3, verdict: 'partial',
+        name: { vi: 'Kho pnpm', en: 'pnpm store' },
+        reason: {
+          vi: 'Xoá 6,1 GB mà chỉ trống thêm 2,3 GB. Phần còn lại vẫn nằm trên ổ vì các project đang dùng chung file.',
+          en: 'Delete 6.1 GB, get 2.3 GB back. The rest stays on disk because your projects share the same files.',
+        },
+      },
+      {
+        id: 'volumes', gb: 4.1, frees: 0, verdict: 'refuse',
+        name: { vi: 'Volume Docker', en: 'Docker volumes' },
+        reason: {
+          vi: 'Database chạy trong container thường cất dữ liệu ở đây. Broom cho xem dung lượng, còn nút xoá volume thì không có.',
+          en: 'Databases in containers usually keep their data here. Broom shows the size and has no button to delete a volume.',
+        },
+      },
+      {
+        id: 'old-node', gb: 4, frees: 0, verdict: 'ask',
+        name: { vi: 'Node 22 cũ', en: 'Old Node 22' },
+        reason: {
+          vi: 'Bản này còn gói cài bằng npm i -g. Broom kê tên những gói sẽ mất rồi để bạn quyết.',
+          en: 'It still holds packages from npm i -g. Broom lists what you would lose and leaves it to you.',
+        },
+      },
+      {
+        id: 'derived-data', gb: 3.4, frees: 3.4, verdict: 'sweep',
+        name: { vi: 'DerivedData của Xcode', en: 'Xcode DerivedData' },
+        reason: {
+          vi: 'File build tạm, Xcode tự tạo lại. Xcode đang mở thì Broom khoá món này.',
+          en: 'Temporary build files that Xcode recreates. While Xcode is open, Broom locks this one.',
+        },
+      },
+      {
+        id: 'node-compile', gb: 1.2, frees: 1.2, verdict: 'sweep',
+        name: { vi: 'Cache biên dịch Node', en: 'Node compile cache' },
+        reason: {
+          vi: 'Node cất lại để lần sau khởi động nhanh hơn. Xoá xong, lần chạy sau nó tự tạo lại.',
+          en: 'Node keeps it to start faster, and writes it again on the next run.',
+        },
+      },
+    ],
+    copy: {
+      en: {
+        tagline: 'Cleans up a developer’s Mac. It shows what filled the disk and how much you really get back, before it deletes anything.',
+        hardware: 'Apple Silicon',
+        facts: [
+          'One screen answers “where did my disk go”: caches, forgotten projects, simulators, Docker, and the program that made swap grow.',
+          'Only things a tool can rebuild are ticked for you. Your own files go to the Trash by default, and the log has a Restore button.',
+          'It refuses to delete browser profiles, SSH keys, mail and Docker volumes, even if you ask.',
+          'It has no network code, and a test fails if any appears. The interface is in Vietnamese, and there is no public download yet.',
+        ],
+      },
+      vi: {
+        tagline: 'App dọn ổ cứng Mac cho dev. Nói rõ ổ đầy vì đâu, xoá xong trống thêm bao nhiêu, rồi mới xoá.',
+        hardware: 'Apple Silicon',
+        facts: [
+          'Một màn hình trả lời câu “ổ đầy vì đâu”: cache, project bỏ quên, Simulator, Docker và cả chương trình làm swap phình ra.',
+          'Chỉ chọn sẵn những thứ tool tự tạo lại được. File của bạn mặc định vào Thùng rác, lỡ tay thì mở Nhật ký bấm Khôi phục.',
+          'Hồ sơ trình duyệt, khoá SSH, mail, volume Docker thì Broom từ chối xoá, kể cả khi bạn bảo xoá.',
+          'Không có dòng code mạng nào, lỡ có thì test báo đỏ ngay. Giao diện tiếng Việt, hiện chưa có bản tải công khai.',
         ],
       },
     },
