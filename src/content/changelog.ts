@@ -15,6 +15,18 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-27',
+    title: 'Sáu bài về con người trong team, viết lại cho có cảm xúc',
+    pulls: [154, 154],
+    changes: {
+      content: [
+        'Viết lại sáu bài: khéo ở công sở, burnout, làm dev một mình, tử tế ở công sở, team đa dạng, team bận mà lạc hướng. Mỗi bài mở bằng một cảm giác quen thuộc và đi theo một câu chuyện từ đầu tới cuối.',
+        'Nghiên cứu và số liệu trong các bài đó dời xuống phần tham khảo.',
+        'Hai bài lấy lại tựa đầu tiên: "Khéo ở công sở mà vẫn giữ được mình" và "Nỗi cô đơn khi làm phần mềm một mình".',
+      ],
+    },
+  },
+  {
     date: '2026-12-26',
     title: 'Broom vào trang Ứng dụng, quét thử được ngay trên trang',
     pulls: [150, 153],
