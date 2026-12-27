@@ -1448,11 +1448,11 @@
     {
       "slug": "loneliness-of-the-solo-developer",
       "category": "perspectives",
-      "title": "Làm dev một mình: một tháng bình thường thì hỏng chỗ nào",
-      "summary": "Dự án chỉ có một dev thì thiếu nhất là người hỏi lại. Một tháng bịa ra để thấy viết ra giấy thay được phần nào, còn phần nào phải nhờ người thật hoặc chừa đường lui.",
+      "title": "Nỗi cô đơn khi làm phần mềm một mình",
+      "summary": "Sửa xong bug lúc mười một giờ đêm mà không có ai để khoe. Đi qua một tháng làm dev một mình, xem trang giấy đỡ được khúc nào và khúc nào phải cần người.",
       "date": "2026-09-22",
-      "updated": "2026-12-25",
-      "readingMinutes": 9,
+      "updated": "2026-12-27",
+      "readingMinutes": 11,
       "tags": [
         "Solo Developer",
         "Reflection",
@@ -2958,9 +2958,9 @@
       "slug": "how-to-be-a-kind-engineer",
       "category": "culture",
       "title": "Tử tế ở công sở: viết lại sáu tin nhắn chỉ mới dễ nghe",
-      "summary": "Sáu tin nhắn một người dễ mến vẫn gửi ở công ty, từ \"LGTM\" tới \"Mình lo được\", mỗi cái viết lại cho tử tế kèm lý do vì sao bản đó giúp được nhiều hơn.",
+      "summary": "Ai cũng thấy cọng rau dính răng bạn mà không ai nói. Chuyện người dễ mến nhất team với sáu tin nhắn, từ \"LGTM\" tới \"Mình lo được\", và bản tử tế của từng tin.",
       "date": "2026-05-31",
-      "updated": "2026-12-23",
+      "updated": "2026-12-27",
       "readingMinutes": 13,
       "tags": [
         "Văn hoá kỹ thuật",
@@ -3163,8 +3163,8 @@
     {
       "slug": "over-managed-and-under-led",
       "title": "Board xanh hết mà không ai biết đang xây cái này để làm gì",
-      "summary": "Một ngày thứ Ba bịa trên lịch của bạn lead, đi từng ô: team thừa quản lý, thiếu dẫn dắt đưa hướng đi trở lại ra sao mà vẫn giữ estimate, board, tiến độ.",
-      "readingMinutes": 8,
+      "summary": "Mẹ hỏi Khoa làm cái đó để làm gì, Khoa không trả lời được, mà người lead cũng vậy. Chuyện một team bận rộn, board xanh hết, đi tìm lại câu trả lời của mình.",
+      "readingMinutes": 10,
       "tags": [
         "Leadership",
         "Management",
@@ -3173,7 +3173,7 @@
         "Engineering Culture"
       ],
       "date": "2026-07-03",
-      "updated": "2026-12-23"
+      "updated": "2026-12-27"
     },
     {
       "slug": "vision-without-craft",
@@ -3510,10 +3510,10 @@
       "slug": "building-diverse-engineering-teams",
       "category": "culture",
       "title": "Team đa dạng có thật sự làm việc hiệu quả hơn không?",
-      "summary": "Chỉ khi điều mỗi người biết riêng được nói ra và làm đổi quyết định. Vì sao cả phòng gật là đáng lo, tuyển theo cultural add ra sao và nghiên cứu nói gì.",
+      "summary": "Mai biết bản thiết kế sai chỗ nào nhưng thấy ai cũng gật nên thôi, rồi có khách lỡ tàu. Team đa dạng chỉ hơn khi điều mỗi người biết được nói ra.",
       "date": "2026-09-05",
-      "updated": "2026-12-25",
-      "readingMinutes": 11,
+      "updated": "2026-12-27",
+      "readingMinutes": 14,
       "tags": [
         "Engineering Culture",
         "Diversity",
@@ -3795,10 +3795,10 @@
       "slug": "handling-burnout-before-it-happens",
       "category": "culture",
       "title": "Nhận ra burnout từ sớm, trước khi cả team đuối",
-      "summary": "WHO định nghĩa burnout ra sao, tín hiệu sớm nào nhìn thấy ngay trên lịch on-call, cách đưa khối lượng việc ra bàn, xếp lịch hồi phục và khi nào nên đi khám.",
+      "summary": "Người ít phải lo nhất team bỗng nhắn xin nghỉ. Kéo ngược channel lại thì dấu hiệu burnout đã nằm đó từ lâu, và đây là những việc cả team làm được khi vẫn còn kịp.",
       "date": "2026-08-21",
-      "updated": "2026-12-22",
-      "readingMinutes": 11,
+      "updated": "2026-12-27",
+      "readingMinutes": 12,
       "tags": [
         "Engineering Culture",
         "Burnout",
