@@ -45,6 +45,20 @@ A December 2026 audit of the Google-indexed posts found that the rewrites had co
 - Rhythm: mix long and short paragraphs, allow an aside or a dry half-joke where a person would make one, and never end two paragraphs in a row on an aphorism.
 - Several posts in one series or category must not share an opening move, ending move or worked example. When a fact from the evidence ledger fits more than one post, use it in one and link from the others.
 
+## Feeling and flow: posts about people
+
+Phong stopped reading the 23 December version of `navigating-office-politics`: no emotion, rough, disconnected. It passed every ban below and still failed. It opened with the verdict, moved characters around as holders of estimates, and split the argument into a timetable with two tables. He approved the 27 December rewrite, so use that post as the model when the subject is people (politics, burnout, trust, loneliness, conflict, silence, feedback). Technical how-tos keep the answer-first shape.
+
+- Start from the feeling that sends someone to this post, in one concrete moment they know. The advice comes after they feel understood.
+- Characters want something, fear something and react. If a name can be swapped for "stakeholder A", the scene is not written yet.
+- One story, carried through. Each paragraph picks up where the last one stopped. Read only the first sentence of every paragraph in order: it should still make sense.
+- Prose before tables. At most a handful of numbers, only those the story turns on. Never make the reader do sums to follow a conflict.
+- Let sentences run when the thought runs. A row of short verdicts reads like meeting minutes.
+- Name feelings in plain words ("buồn", "ngượng", "nhói", "it stings"). The mood-word ban is about filler, not about feeling.
+- Let the character lose sometimes, and say it hurts.
+- Studies and frameworks go to the references at the end, unless the argument falls without them.
+- The labeled made-up story is still labeled, and still never becomes something Phong did.
+
 ## Hard bans (both locales)
 
 Run `node scripts/report-content-tone.mjs --slug <slug> --strict` before calling a post done. It catches the mechanical ones (em dash, contrast framing, staged openers, mood words, AI vocabulary) and reports "biến X thành Y" and semicolons without failing. Check the rest by reading:
