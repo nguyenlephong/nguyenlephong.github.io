@@ -16,15 +16,16 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-28',
-    title: 'Bốn mươi bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
-    pulls: [155, 159],
+    title: 'Năm mươi bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
+    pulls: [155, 160],
     changes: {
       content: [
         'Viết lại mười bài: làm rõ yêu cầu khi phỏng vấn, nghĩ mãi không quyết được, xin giúp đỡ, kèm junior, postmortem không đổ lỗi, đánh giá cuối năm, 1:1, AI và các vai trong team, giữ thói quen, sửa legacy code. Mỗi bài mở bằng một cảm giác quen thuộc và đi theo một câu chuyện.',
         'Viết lại thêm mười bài về AI và cách làm việc: AI workflow, ba cấp độ dùng AI, dùng AI mà không gửi luôn cái đầu, câu trả lời AI nghe quá trơn, daily standup, pull request, status update, estimate, xin chen việc giữa sprint, làm việc async.',
         'Viết lại thêm mười bài kỹ thuật và làm việc nhóm: TDD, BDD, DDD, micro-frontend, chia code theo feature hay layer, monolith hay microservices, dependency injection, dùng AI đọc codebase, cắt nhỏ thay đổi do AI viết, commit message, mentor junior, góp ý cho đồng nghiệp.',
         'Viết lại thêm mười bài: port và adapter, so sánh Clean, Onion và Hexagonal, scale database, dữ liệu trong hệ thống nhiều service, RAG, giảm hallucination, hỏi AI đã đọc gì, dùng AI để tìm mà vẫn tự quyết, OKR cho team kỹ thuật, làm ở công ty lớn.',
-        'Các prompt, template, config và lệnh mẫu trong ba mươi bài sau được một lượt soát riêng, chỗ nào chép về dễ hỏng thì đã sửa.',
+        'Viết lại thêm mười bài: màn hình nói thật khi dữ liệu trễ, API gateway, eventual consistency, saga, giao AI viết nháp đầu, dùng AI để refactor, AI agent, generative AI hằng ngày, TDD có đáng công, báo cáo với sếp không làm kỹ thuật.',
+        'Các prompt, template, config và lệnh mẫu trong bốn mươi bài sau được một lượt soát riêng, chỗ nào chép về dễ hỏng thì đã sửa.',
         'Các mẫu để chép trong mười bài đầu (action sau sự cố, bản review, bảng eval, ghi chú chọn database) được soát lại để chép về là dùng được.',
       ],
       fix: [
