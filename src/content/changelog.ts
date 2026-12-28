@@ -16,10 +16,16 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-28',
-    title: 'Nền hạt biết nghỉ khi không ai động vào, máy đỡ nóng',
-    pulls: [155, 155],
+    title: 'Mười bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
+    pulls: [155, 156],
     changes: {
+      content: [
+        'Viết lại mười bài: làm rõ yêu cầu khi phỏng vấn, nghĩ mãi không quyết được, xin giúp đỡ, kèm junior, postmortem không đổ lỗi, đánh giá cuối năm, 1:1, AI và các vai trong team, giữ thói quen, sửa legacy code. Mỗi bài mở bằng một cảm giác quen thuộc và đi theo một câu chuyện.',
+        'Các mẫu để chép trong mười bài đó (action sau sự cố, bản review, bảng eval, ghi chú chọn database) được soát lại để chép về là dùng được.',
+      ],
       fix: [
+        'Chữ trong bài blog và ghi chú rộng bằng hình, bảng và khối code, không còn lệch về bên trái.',
+        'Hai bảng cùng tiêu đề cột trong một bài giờ có tên riêng, người dùng trình đọc màn hình phân biệt được.',
         'Nền hạt ở trang chủ và trang Ảnh chậm dần rồi đứng yên sau 40 giây không ai động vào. Động chuột hay cuộn trang là chạy tiếp.',
         'Nền ở trang chủ, Ảnh, Lối đọc và /guess chạy tiếp đúng từ hình đang dừng, không còn nhảy sang hình khác.',
       ],
