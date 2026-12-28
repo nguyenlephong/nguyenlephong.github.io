@@ -128,7 +128,7 @@ Every page is drawn the way its owner would present a system he runs. A section 
 
 Density follows the work. The hero and lists are dense; figures (the capability map, the career route, the Studio lifecycle line, the system map) get the most air and are the visual peaks. One aqua does all the signalling: the active node, the live edge, a hovered link. Everything else is ink at three strengths. Depth is almost absent; structure comes from rules, alignment and the line that threads the parts in order.
 
-Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); `/guess` carries the second (its ground, below) and the map of `/paths` the third (its streams and its mould, below). All draw in a worker, and no other surface has a backdrop.
+Motion is authored once per section and always additive: the default state is the final state, so a reader with reduced motion or no JavaScript sees the complete page. The homepage carries one ambient layer (a WebGL particle field behind the hero and map); `/guess` carries the second (its ground, below) and the map of `/paths` the third (its streams and its mould, below). All draw in a worker, and no other surface has a backdrop. An ambient layer moves for a reader, not for an empty chair: left alone it slows down and stops after 40 seconds, draws nothing while it rests, and goes on from the same picture at the next scroll or pointer move.
 
 **Key Characteristics:**
 - Nodes and dashed edges in place of cards; a boxed container exists only as a node inside a figure.
