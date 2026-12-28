@@ -73,6 +73,12 @@ test("scrolling tables become named focusable regions; empty headers become cell
   assert.match(enhanceArticleTables('<div class="blog-table-wrap"></div>', "xx"), /aria-label="Table"/);
 });
 
+test("tables with the same headers get different region names", () => {
+  const table = '<div class="blog-table-wrap"><table><tr><th>Give</th><th>Keep</th></tr></table></div>';
+  const labels = Array.from(enhanceArticleTables(table.repeat(3), "en").matchAll(/aria-label="([^"]*)"/g), (m) => m[1]);
+  assert.deepEqual(labels, ["Table: Give, Keep", "Table: Give, Keep (2)", "Table: Give, Keep (3)"]);
+});
+
 test("feed items never repeat a category (MEP-41)", () => {
   assert.deepEqual(uniqueFeedCategories(["Ways of Working", "ways of working ", "", "Process"]), [
     "Ways of Working",
