@@ -299,7 +299,7 @@ html[data-reading-background] .notes-reading {
 
 .notes-reading .blog-content > p {
   font-family: var(--notes-font);
-  font-size: 1.075rem;
+  font-size: max(1.075rem, 1em);
   line-height: 1.85;
   color: color-mix(in oklab, var(--ink) 92%, var(--ink-soft));
 }

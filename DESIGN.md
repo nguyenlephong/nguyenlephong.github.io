@@ -179,7 +179,7 @@ The hue is PANTONE 14-4812 Aqua Splash, Pantone's Color of the Year 2027 (sRGB `
 - **Headline** (650, `clamp(2rem, 1.4rem + 2vw, 2.75rem)`, 1.1, -0.02em): homepage section titles, written as claims. Studio index chapters run larger (800, up to 3.25rem).
 - **Title** (700, up to 2rem, 1.15, -0.02em): a part or block heading inside a page.
 - **Lede** (500, 1.125 to 1.375rem, 1.4): the reader's question beside a Studio title, the hero claim; ink, not muted.
-- **Body** (400, 1rem, 1.6; leads at 1.0625rem with 1.6 to 1.65): prose capped at 62 to 64ch.
+- **Body** (400, 1rem, 1.6; leads at 1.0625rem with 1.6 to 1.65): prose capped at 62 to 64ch. Article bodies are the exception: prose fills the 760px reading column, so text, figures and tables share both edges.
 - **Label** (550 to 650, 0.875rem): node titles, crumbs, small headings inside figures.
 - **Meta Mono** (400, 0.8125rem, tabular numerals; 0.75rem for stage labels): dates, counts, stage names, version tags.
 
