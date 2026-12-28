@@ -15,6 +15,17 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-29',
+    title: 'Mười bài viết lại về review code, ADR, bảo mật và startup',
+    pulls: [161, 161],
+    changes: {
+      content: [
+        'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
+        'Lệnh, script và template trong mười bài này được soát riêng và chạy lại, chỗ nào chép về dễ hỏng thì đã sửa.',
+      ],
+    },
+  },
+  {
     date: '2026-12-28',
     title: 'Năm mươi bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
     pulls: [155, 160],
