@@ -16,6 +16,7 @@ async function measure(browser, reducedMotion) {
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
     deviceScaleFactor,
+    colorScheme: "dark",
     reducedMotion: reducedMotion ? "reduce" : "no-preference"
   });
   const page = await context.newPage();
@@ -60,7 +61,6 @@ async function measure(browser, reducedMotion) {
   });
 
   await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
-  await page.getByRole("radio", { name: "Dark theme" }).click();
   await page.waitForTimeout(4200);
   await page.evaluate(() => {
     window.__heroAnimationPerf.callbackDurations.length = 0;
@@ -113,18 +113,57 @@ async function measure(browser, reducedMotion) {
   };
 }
 
-const browser = await chromium.launch({
-  headless: true,
-  args: [
-    "--disable-background-timer-throttling",
-    "--disable-backgrounding-occluded-windows",
-    "--disable-renderer-backgrounding"
-  ]
-});
+const launch = () =>
+  chromium.launch({
+    headless: true,
+    args: [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ]
+  });
+
+/**
+ * CPU time of a whole page, in ms per second. Frames drawn in a worker cost the main thread nothing, so the numbers
+ * above cannot see them; the renderer and GPU processes can. Each page gets its own browser, and with it its own GPU process.
+ */
+async function measureRest(path) {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor });
+    const cdp = await browser.newBrowserCDPSession();
+    const cpuSeconds = async () => {
+      const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
+      return processInfo
+        .filter(({ type }) => type === "renderer" || type === "GPU")
+        .reduce((sum, { cpuTime }) => sum + cpuTime, 0);
+    };
+    const sample = async () => {
+      const [from, startedAt] = [await cpuSeconds(), performance.now()];
+      await page.waitForTimeout(5_000);
+      return Math.round(((await cpuSeconds()) - from) / ((performance.now() - startedAt) / 1e6));
+    };
+    await page.goto(new URL(path, targetUrl).href, { waitUntil: "load" });
+    await page.waitForTimeout(8_000);
+    const moving = await sample();
+    // The backdrop rests 40 s after the last thing that happened to it.
+    await page.waitForTimeout(32_000);
+    const resting = await sample();
+    const renderer = await page
+      .locator("canvas[data-particle-renderer]")
+      .getAttribute("data-particle-renderer");
+    return { path, renderer, movingCpuMsPerSecond: moving, restingCpuMsPerSecond: resting };
+  } finally {
+    await browser.close();
+  }
+}
+
+const browser = await launch();
 
 try {
   const active = await measure(browser, false);
   const reduced = await measure(browser, true);
+  const rest = await Promise.all(["/vi", "/vi/gallery"].map(measureRest));
   const extraBusyPercent = Number(
     Math.max(0, active.raf.busyPercent - reduced.raf.busyPercent).toFixed(1)
   );
@@ -132,7 +171,9 @@ try {
     extraBusyPercentMax: 12,
     rafP95MsMax: 16,
     longTaskMsMaxExclusive: 50,
-    activeCallbacksMin: 30
+    activeCallbacksMin: 30,
+    // GSAP's ScrollTrigger keeps an empty frame loop of its own, about 16 on an M-series Mac.
+    restingCpuMsPerSecondMax: 30
   };
   // With OffscreenCanvas support the frame loop runs in a worker, so the main
   // thread should see no particle rAF work at all.
@@ -145,11 +186,18 @@ try {
       reduced.raf.callbacks === 0 &&
       extraBusyPercent <= budgets.extraBusyPercentMax &&
       active.raf.p95Ms <= budgets.rafP95MsMax &&
-      active.longTasks.maxMs < budgets.longTaskMsMaxExclusive,
+      active.longTasks.maxMs < budgets.longTaskMsMaxExclusive &&
+      rest.every(
+        ({ renderer, movingCpuMsPerSecond, restingCpuMsPerSecond }) =>
+          renderer?.startsWith("webgl-") &&
+          restingCpuMsPerSecond <= budgets.restingCpuMsPerSecondMax &&
+          restingCpuMsPerSecond < movingCpuMsPerSecond
+      ),
     budgets,
     extraBusyPercent,
     active,
-    reduced
+    reduced,
+    rest
   };
 
   console.log(JSON.stringify(result, null, 2));
