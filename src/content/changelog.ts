@@ -16,12 +16,14 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-28',
-    title: 'Mười bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
-    pulls: [155, 156],
+    title: 'Hai mươi bài blog viết lại, chữ canh đều hai mép, nền hạt biết nghỉ',
+    pulls: [155, 157],
     changes: {
       content: [
         'Viết lại mười bài: làm rõ yêu cầu khi phỏng vấn, nghĩ mãi không quyết được, xin giúp đỡ, kèm junior, postmortem không đổ lỗi, đánh giá cuối năm, 1:1, AI và các vai trong team, giữ thói quen, sửa legacy code. Mỗi bài mở bằng một cảm giác quen thuộc và đi theo một câu chuyện.',
-        'Các mẫu để chép trong mười bài đó (action sau sự cố, bản review, bảng eval, ghi chú chọn database) được soát lại để chép về là dùng được.',
+        'Viết lại thêm mười bài về AI và cách làm việc: AI workflow, ba cấp độ dùng AI, dùng AI mà không gửi luôn cái đầu, câu trả lời AI nghe quá trơn, daily standup, pull request, status update, estimate, xin chen việc giữa sprint, làm việc async.',
+        'Các prompt, template và tin nhắn mẫu trong mười bài sau được một lượt soát riêng, chỗ nào dán về dễ hỏng thì đã sửa.',
+        'Các mẫu để chép trong mười bài đầu (action sau sự cố, bản review, bảng eval, ghi chú chọn database) được soát lại để chép về là dùng được.',
       ],
       fix: [
         'Chữ trong bài blog và ghi chú rộng bằng hình, bảng và khối code, không còn lệch về bên trái.',
