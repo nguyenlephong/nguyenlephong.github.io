@@ -20,7 +20,7 @@ let still = false
 let count = 0
 
 const pace = createFramePace(
-  (now, delta) => {
+  (clock, delta) => {
     streams = still ? holdStreams(lines, reader.row) : easeStreams(streams, lines, reader.row, delta)
     have = still ? reader.have : easeHave(have, reader.have, delta)
     shown = Math.min(1, shown + delta / REVEAL_SECONDS)
@@ -32,7 +32,7 @@ const pace = createFramePace(
       have,
       pointer,
       streams,
-      ...(still ? STILL : { time: now / 1000, reveal: 1 - (1 - shown) ** 3 }),
+      ...(still ? STILL : { time: clock, reveal: 1 - (1 - shown) ** 3 }),
     })
   },
   // A device that cannot keep up gets fewer grains, never a slower page.

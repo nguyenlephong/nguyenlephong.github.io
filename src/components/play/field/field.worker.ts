@@ -10,23 +10,24 @@ const NOWHERE = { x: 9, y: 9 }
 let renderer: FieldRenderer | null = null
 let hills: Hill[] = []
 let target: readonly Hill[] = []
-let pulse = { at: -100_000, x: 0.5, strength: 0 }
+let pulse = { age: 100, x: 0.5, strength: 0 }
 let pointer = NOWHERE
 let dark = false
 let still = false
 let count = 0
 const waiting: FieldMessage[] = []
 
-const paint = (now: number, delta: number) => {
+const paint = (clock: number, delta: number) => {
+  pulse.age += delta
   hills = still ? [...target] : easeHills(hills, target, delta)
   renderer?.draw({
-    time: still ? 4 : now / 1000,
+    time: still ? 4 : clock,
     delta,
     still,
     dark,
     count,
     hills,
-    pulse: { age: still ? 100 : (now - pulse.at) / 1000, x: pulse.x, strength: pulse.strength },
+    pulse: still ? { ...pulse, age: 100 } : pulse,
     pointer: still ? NOWHERE : pointer,
   })
 }
@@ -57,7 +58,7 @@ const apply = (message: FieldMessage) => {
       target = message.hills
       break
     case 'pulse':
-      pulse = { at: performance.now(), x: message.x, strength: message.strength }
+      pulse = { age: 0, x: message.x, strength: message.strength }
       break
     case 'pointer':
       pointer = { x: message.x, y: message.y }

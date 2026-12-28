@@ -4,6 +4,7 @@
 // blocks its thread for hundreds of milliseconds, which is why the worker
 // path is preferred.
 
+import { RESTING_MS, tempo } from "./frame-pace";
 import { clamp, type ParticleCanvas, type ParticleFrame } from "./particle-gl";
 
 export const TARGET_FRAME_MS = 1000 / 24;
@@ -115,6 +116,10 @@ export function createParticleEngine(
   let scrollProgress = 0;
   let scrollActiveUntil = 0;
   let lastDrawTime = performance.now();
+  let touched = lastDrawTime;
+  // The scene's own clock, in seconds. It stops with the frames, so the field
+  // goes on from the picture it stopped at instead of jumping to a new one.
+  let clock = 0;
 
   const canAnimate = () =>
     !destroyed && !reducedMotion && active && !contextLost;
@@ -123,9 +128,10 @@ export function createParticleEngine(
     if (!width || !height || contextLost || destroyed) return;
     const frameDelta = clamp(now - lastDrawTime, 0, 100);
     lastDrawTime = now;
+    clock += (frameDelta / 1000) * tempo(now - touched);
     scene.draw({
       now,
-      elapsed: reducedMotion ? settings.reducedTime : now / 1000,
+      elapsed: reducedMotion ? settings.reducedTime : clock,
       frameDelta,
       width,
       height,
@@ -151,6 +157,7 @@ export function createParticleEngine(
 
   function queueFrame() {
     if (!canAnimate() || frame || frameTimer) return;
+    if (performance.now() - touched >= RESTING_MS) return;
 
     const frameDelay =
       performance.now() < scrollActiveUntil ? 0 : TARGET_FRAME_MS;
@@ -203,13 +210,16 @@ export function createParticleEngine(
 
   const apply = (message: ParticleEngineMessage) => {
     if (destroyed) return;
+    touched = performance.now();
+    // Nothing was moving: the pause is not part of the next frame.
+    if (!frame && !frameTimer) lastDrawTime = touched;
     switch (message.type) {
       case "resize":
         resize(message.width, message.height, message.dpr);
         return;
       case "theme":
         dark = message.dark;
-        draw(performance.now());
+        redraw();
         return;
       case "motion":
         reducedMotion = message.reducedMotion;
@@ -227,9 +237,11 @@ export function createParticleEngine(
         return;
       case "pointer":
         if (!reducedMotion) scene.pointerMove?.(message.sample);
+        queueFrame();
         return;
       case "pointerLeave":
         scene.pointerLeave?.();
+        queueFrame();
         return;
       case "resetPointer":
         scene.resetMotion?.();
