@@ -528,10 +528,7 @@
 .blog-content > ul,
 .blog-content > ol {
   margin: 0 0 1.3rem;
-  /* Body measure stays near 70 characters inside the 760px column (MEP-41);
-     figures, tables and code keep the full width. em, not ch: Inter's digits
-     are wider than its average letter, so 68ch would still run ~90 per line. */
-  max-width: 32.5em;
+  /* No narrower cap here: prose ends on the same edge as figures, tables and code. */
 }
 
 .blog-content h2,

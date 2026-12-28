@@ -320,6 +320,7 @@ const TABLE_WORD: Record<string, string> = {
  */
 export function enhanceArticleTables(html: string, locale: string): string {
   const word = TABLE_WORD[locale] ?? TABLE_WORD["en"];
+  const seen = new Map<string, number>();
 
   return html
     .replace(EMPTY_TABLE_HEADER_PATTERN, "<td$1></td>")
@@ -331,7 +332,10 @@ export function enhanceArticleTables(html: string, locale: string): string {
       )
         .filter(Boolean)
         .slice(0, 3);
-      const label = headers.length > 0 ? `${word}: ${headers.join(", ")}` : word;
+      const name = headers.length > 0 ? `${word}: ${headers.join(", ")}` : word;
+      const count = (seen.get(name) ?? 0) + 1;
+      seen.set(name, count);
+      const label = count > 1 ? `${name} (${count})` : name;
       return `<div class="blog-table-wrap" tabindex="0" role="region" aria-label="${escapeAttribute(label)}">`;
     });
 }
