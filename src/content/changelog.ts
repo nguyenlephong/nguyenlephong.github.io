@@ -15,6 +15,20 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-28',
+    title: 'Nền hạt biết nghỉ khi không ai động vào, máy đỡ nóng',
+    pulls: [155, 155],
+    changes: {
+      fix: [
+        'Nền hạt ở trang chủ và trang Ảnh chậm dần rồi đứng yên sau 40 giây không ai động vào. Động chuột hay cuộn trang là chạy tiếp.',
+        'Nền ở trang chủ, Ảnh, Lối đọc và /guess chạy tiếp đúng từ hình đang dừng, không còn nhảy sang hình khác.',
+      ],
+      base: [
+        'Bài kiểm tra hiệu năng của trang chủ chạy lại được, và đo thêm mức CPU khi nền đã nghỉ.',
+      ],
+    },
+  },
+  {
     date: '2026-12-27',
     title: 'Sáu bài về con người trong team, viết lại cho có cảm xúc',
     pulls: [154, 154],
