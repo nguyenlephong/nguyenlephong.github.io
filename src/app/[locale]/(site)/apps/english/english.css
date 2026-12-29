@@ -36,7 +36,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.42fr);
   gap: clamp(1.5rem, 1rem + 3vw, 3rem);
   align-items: end;
-  padding-block: clamp(1rem, 1rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-block: 1rem 1.5rem;
   border-bottom: 1px solid var(--divider);
 }
 .english-back {
@@ -44,7 +44,7 @@
   align-items: center;
   gap: 0.4rem;
   width: fit-content;
-  margin-bottom: 1rem;
+  margin: 0 0.75rem 1rem 0;
 }
 .english-back svg {
   width: 16px;
@@ -52,20 +52,12 @@
 }
 .english-eyebrow { color: var(--fg-muted); }
 .english-hero h1 {
-  max-width: 13ch;
-  margin: 1rem 0 1rem;
+  margin: 0.75rem 0;
   color: var(--fg);
-  font-size: var(--text-hero);
+  font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem);
   font-weight: 760;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: 0;
-}
-.english-hero p {
-  max-width: 68ch;
-  margin: 0;
-  color: var(--fg-muted);
-  font-size: var(--text-lg);
-  line-height: 1.7;
 }
 .english-session-panel {
   display: grid;
@@ -107,7 +99,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 0.8rem;
   color: var(--fg-muted);
   background: color-mix(in oklab, var(--bg-elevated) 90%, var(--bg-muted));
@@ -128,32 +120,21 @@
 }
 .english-workbench {
   display: grid;
-  grid-template-columns: minmax(245px, 0.32fr) minmax(0, 0.94fr) minmax(300px, 0.42fr);
+  grid-template-columns: minmax(245px, 0.32fr) minmax(0, 1fr) minmax(300px, 0.42fr);
   gap: 1rem;
   align-items: start;
 }
 .english-rail,
 .english-study-card,
-.english-practice {
+.english-practice,
+.english-deck {
   background: color-mix(in oklab, var(--bg-elevated) 92%, var(--bg-muted));
   border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: var(--shadow-sm);
 }
-.english-rail {
-  position: sticky;
-  top: 96px;
-  overflow: hidden;
-}
-.english-panel-head {
-  display: grid;
-  gap: 0.2rem;
-  padding: 1rem;
-  border-bottom: 1px solid var(--divider);
-}
-.english-panel-head span,
+.english-rail { overflow: hidden; }
 .english-card-topline,
-.english-practice-kicker,
 .english-meaning-box span,
 .english-answer-input span,
 .english-review-strip span {
@@ -161,47 +142,43 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
-.english-panel-head strong {
-  color: var(--fg);
-  font-size: var(--text-sm);
-}
-.english-slang-list {
+.english-topic-list {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.2rem;
+  max-height: calc(100dvh - 112px);
   padding: 0.6rem;
+  overflow-y: auto;
 }
-.english-slang-item {
+.english-topic {
   display: grid;
-  gap: 0.35rem;
-  width: 100%;
-  min-height: 98px;
-  padding: 0.85rem;
-  color: inherit;
+  gap: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: var(--text-sm);
   text-align: left;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 7px;
   cursor: pointer;
-  transition: background var(--d-fast), border-color var(--d-fast), transform var(--d-fast);
+  transition: background var(--d-fast), border-color var(--d-fast);
 }
-.english-slang-item:hover,
-.english-slang-item.is-active {
-  background: var(--bg-muted);
-  border-color: var(--border-strong);
-}
-.english-slang-item.is-active { transform: translateX(2px); }
-.english-slang-term {
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: var(--text-lg);
-  font-weight: 800;
-  letter-spacing: 0;
-}
-.english-slang-meaning {
+.english-topic strong + span {
   color: var(--fg-muted);
-  font-size: var(--text-sm);
-  line-height: 1.45;
+  font-size: var(--text-xs);
 }
+.english-deck summary {
+  padding: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.english-slang-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 0.35rem;
+  padding: 0 0.6rem 0.6rem;
+}
+.english-slang-item { align-content: start; }
 .english-slang-flags {
   display: flex;
   flex-wrap: wrap;
@@ -221,13 +198,18 @@
   color: oklch(64% 0.17 154);
 }
 .english-study-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
+/* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
+.english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
 .english-card-topline {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
+  min-height: 52px;
+  padding: 0 1rem;
   border-bottom: 1px solid var(--divider);
 }
 .english-term-row {
@@ -244,10 +226,13 @@
   margin: 0;
   color: var(--fg);
   font-family: var(--font-mono);
-  font-size: 5.8rem;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem);
   font-weight: 850;
-  line-height: 0.9;
-  letter-spacing: 0;
+  line-height: 1.1;
+}
+.is-quiz .english-term-row h2 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 .english-term-row p {
   max-width: 52ch;
@@ -278,18 +263,10 @@
   width: 18px;
   height: 18px;
 }
-.english-icon-button--small {
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
-}
 .english-answer {
-  display: none;
+  display: grid;
   gap: 1rem;
   padding: clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
-}
-.english-answer.is-visible {
-  display: grid;
 }
 .english-meaning-box {
   display: grid;
@@ -340,13 +317,26 @@
 }
 .english-hidden-answer {
   display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   color: var(--fg-subtle);
-  border-bottom: 1px solid var(--divider);
 }
-.english-hidden-answer svg {
+/* Cả vùng úp là nút mở. Nhãn nằm trên cùng để thấy ngay, không phải cuộn. */
+button.english-hidden-answer {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button.english-hidden-answer:focus-visible { outline-offset: -2px; }
+.english-hidden-answer > svg {
+  flex: 0 0 auto;
   width: 17px;
   height: 17px;
   color: var(--accent);
@@ -355,14 +345,19 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-top: auto;
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   border-top: 1px solid var(--divider);
 }
-.english-card-actions .btn svg,
+.english-study-card .btn svg,
 .english-session-actions .btn svg,
 .english-practice-block .btn svg {
   width: 16px;
   height: 16px;
+}
+.english-side {
+  display: grid;
+  gap: 1rem;
 }
 .english-practice {
   display: grid;
@@ -371,22 +366,25 @@
 }
 .english-mode-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.45rem;
 }
 .english-mode-grid button {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  min-height: 74px;
-  padding: 0.75rem;
+  min-height: 44px;
+  padding: 0;
   color: var(--fg-muted);
-  text-align: left;
-  background: transparent;
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 7px;
   cursor: pointer;
   transition: background var(--d-fast), border-color var(--d-fast), color var(--d-fast);
 }
+.english-topic:hover,
+.english-topic.is-active,
 .english-mode-grid button:hover,
 .english-mode-grid button.is-active {
   color: var(--fg);
@@ -402,6 +400,8 @@
   font-size: var(--text-sm);
   font-weight: 700;
 }
+.english-study-card,
+.english-practice-card { scroll-margin-top: 96px; }
 .english-practice-card {
   display: grid;
   gap: 1rem;
@@ -409,16 +409,6 @@
   background: var(--bg-muted);
   border: 1px solid var(--border);
   border-radius: 8px;
-}
-.english-practice-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.english-practice-kicker svg {
-  width: 16px;
-  height: 16px;
-  color: oklch(64% 0.17 154);
 }
 .english-practice-block {
   display: grid;
@@ -430,13 +420,6 @@
   font-size: var(--text-lg);
   font-weight: 650;
   line-height: 1.45;
-}
-.english-big-term {
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 3.4rem;
-  line-height: 0.95;
-  letter-spacing: 0;
 }
 .english-answer-input {
   display: grid;
@@ -469,12 +452,13 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 7px;
-  font-family: var(--font-mono);
-  font-weight: 800;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
   transition: border-color var(--d-fast), background var(--d-fast), transform var(--d-fast);
 }
-.english-choice-grid button:hover {
+.english-choice-grid button:not(:disabled):hover {
   border-color: var(--border-strong);
   transform: translateY(-1px);
 }
@@ -533,11 +517,13 @@
   .english-workbench {
     grid-template-columns: 1fr;
   }
-  .english-rail {
-    position: static;
+  .english-keys { display: none; }
+  .english-topic-list {
+    display: flex;
+    overflow-x: auto;
   }
-  .english-slang-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .english-topic {
+    flex: 0 0 auto;
   }
 }
 
@@ -545,41 +531,27 @@
   .english-page .container {
     width: min(var(--layout-container-max), 100% - 1.25rem);
   }
-  .english-session-panel {
-    grid-template-columns: 1fr;
+  .english-hero {
+    gap: 0.5rem;
+    padding-block: 0.5rem 0;
+    border: 0;
   }
+  .english-mode-grid svg { display: none; }
   .english-session-panel div {
-    min-height: 72px;
-    border-right: 0;
-    border-bottom: 1px solid var(--divider);
+    min-height: 0;
+    padding: 0.75rem;
   }
-  .english-session-panel div:last-child {
-    border-bottom: 0;
+  .english-session-panel strong {
+    font-size: var(--text-xl);
   }
-  .english-slang-list,
-  .english-mode-grid,
   .english-choice-grid {
     grid-template-columns: 1fr;
   }
-  .english-term-row,
-  .english-card-topline {
-    flex-direction: column;
-  }
-  .english-term-row h2 {
-    font-size: 3.8rem;
-  }
-  .english-big-term {
-    font-size: 2.8rem;
-  }
-  .english-card-actions,
-  .english-session-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .english-card-actions .btn,
-  .english-session-actions .btn,
-  .english-practice-block .btn {
+  .english-workbench:not(.is-quiz) .english-study-card { min-height: 516px; }
+  .english-page .btn {
+    flex: 1 1 40%;
+    min-height: 44px;
     justify-content: center;
-    width: 100%;
   }
+  .english-card-topline .btn { flex: none; }
 }

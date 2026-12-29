@@ -11,6 +11,10 @@ import { shareCard } from '@/lib/og/share-card'
 import { resolveStaticPageLocalization } from '@/lib/seo/static-page-localization'
 import './english.css'
 
+// Trang chỉ có tiếng Việt, ở locale nào cũng vậy.
+const TITLE = 'E-Slang: ôn từ tiếng Anh đã học'
+const DESCRIPTION = 'Lật thẻ, điền từ, quiz và nghe. Từ nào hay quên thì gặp lại sớm hơn.'
+
 type Props = { params: Promise<{ locale: string }> }
 
 export function generateStaticParams() {
@@ -23,22 +27,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { contentLocale } = resolveStaticPageLocalization('apps', locale)
   const appsSeo = await getTranslations({ locale: contentLocale, namespace: 'SEO.apps' })
   return {
-    title: 'E-Slang Practice',
-    description:
-      'A private static English slang practice app with flashcards, fill-in-the-blank prompts, quick quizzes, and text-to-speech.',
+    title: TITLE,
+    description: DESCRIPTION,
     alternates: { canonical: `/${locale}/apps/english` },
     robots: { index: false, follow: false },
     openGraph: {
-      title: 'E-Slang Practice',
-      description: 'A private English slang practice console.',
+      title: TITLE,
+      description: DESCRIPTION,
       url: absoluteUrl(`/${locale}/apps/english`),
       type: 'website',
       images: [shareCard(contentLocale, '/apps', appsSeo('title'))],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'E-Slang Practice',
-      description: 'A private English slang practice console.',
+      title: TITLE,
+      description: DESCRIPTION,
     },
   }
 }

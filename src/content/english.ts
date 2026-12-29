@@ -1,4 +1,4 @@
-interface SlangExample {
+export interface SlangExample {
   text: string
   highlight: string
   note?: string
@@ -36,7 +36,7 @@ export const englishSlangDeck: SlangEntry[] = [
         highlight: 'ghosted',
       },
       {
-        text: 'I asked him for his number, but he just ghosted me.',
+        text: 'We exchanged numbers, but then he just ghosted me.',
         highlight: 'ghosted',
       },
       {
@@ -83,7 +83,7 @@ export const englishSlangDeck: SlangEntry[] = [
     ],
     examples: [
       {
-        text: "He's so salty that he didn't get the promotion instead of me.",
+        text: "He's so salty that I got the promotion instead of him.",
         highlight: 'salty',
       },
       {

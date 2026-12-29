@@ -16,9 +16,13 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
-    title: 'Chín mươi lượt viết lại, bảy mươi bài sau viết ở ngôi thứ nhất',
-    pulls: [161, 174],
+    title: 'E-Slang để ôn từ đã học, chín mươi lượt viết lại bài blog',
+    pulls: [161, 175],
     changes: {
+      feature: [
+        'E-Slang ở /apps/english có 258 thẻ từ kho tiếng Anh đã học, bốn cách ôn: lật thẻ, điền từ, quiz và nghe. Từ nhớ thì gặp thưa dần, từ quên thì quay lại ngay trong lượt.',
+        'Bấm nhầm thì chấm lại được. Hết lượt có danh sách từ vừa quên, bộ "Từ khó" gom những từ hay quên, và tiến độ chép được sang máy khác.',
+      ],
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
         'Viết lại thêm mười bài: brief cho tính năng AI, bắt AI nói ra giả định, đưa demo AI lên production, điều AI không biết nếu chỉ đọc prompt, chat dài thì AI quên, review code cho người đọc sau, thấy chỗ vướng trước khi thành đổ lỗi, observability, hexagonal architecture, feature flag.',

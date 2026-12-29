@@ -383,7 +383,7 @@ test("the resume button and the English result states keep one owner", async () 
   ]);
   assert.equal((globals.match(/\.nav-resume-btn\s*\{/g) ?? []).length, 1);
 
-  assert.match(englishApp, /english-result--\$\{blankResult\}/);
+  assert.match(englishApp, /english-result--\$\{result\}/);
   assert.match(englishCss, /\.english-result--correct\s*\{/);
   assert.match(englishCss, /\.english-result--wrong\s*\{/);
 });

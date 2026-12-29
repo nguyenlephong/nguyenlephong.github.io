@@ -67,6 +67,8 @@ export type AnalyticsEvent =
   // apps_app_select: the dock at the bottom of /apps, { app_id, position, source: 'apps_dock' } (was the MEP-57 picker).
   // apps_filter_click (search and platform filter) was deleted with those controls.
   | 'apps_app_select'
+  // Bộ thẻ ở /apps/english: { topic_id, mode }.
+  | 'english_practice_topic_select'
   | 'english_practice_select_slang'
   | 'english_practice_next'
   | 'english_practice_shuffle'
@@ -75,7 +77,9 @@ export type AnalyticsEvent =
   | 'english_practice_mode_change'
   | 'english_practice_reveal'
   | 'english_practice_answer'
+  | 'english_practice_undo'
   | 'english_practice_tts'
+  | 'english_practice_transfer'
   // Gallery
   | 'gallery_view'
   // filter: all | bonbon | recognition | education | outside | earlier (MEP-29; was certificates/awards/projects/activities)
