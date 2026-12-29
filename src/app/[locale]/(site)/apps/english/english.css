@@ -139,7 +139,6 @@
   overflow: hidden;
 }
 .english-card-topline,
-.english-practice-kicker,
 .english-meaning-box span,
 .english-answer-input span,
 .english-review-strip span {
@@ -211,9 +210,6 @@
 /* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
 .english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
 .english-card-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
   padding: 1rem;
   border-bottom: 1px solid var(--divider);
 }
@@ -397,16 +393,6 @@
   background: var(--bg-muted);
   border: 1px solid var(--border);
   border-radius: 8px;
-}
-.english-practice-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.english-practice-kicker svg {
-  width: 16px;
-  height: 16px;
-  color: oklch(64% 0.17 154);
 }
 .english-practice-block {
   display: grid;

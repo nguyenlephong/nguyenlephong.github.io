@@ -55,13 +55,12 @@ const SPEECH_TEXT = {
 const modeItems: Array<{
   id: PracticeMode
   label: string
-  short: string
   icon: IconType
 }> = [
-  { id: 'flashcard', label: 'Flashcard', short: 'Lật thẻ', icon: LuLayers },
-  { id: 'blank', label: 'Fill blank', short: 'Điền từ', icon: LuKeyboard },
-  { id: 'choice', label: 'Quiz', short: 'Chọn từ', icon: LuListChecks },
-  { id: 'listen', label: 'Listen', short: 'Nghe', icon: LuHeadphones },
+  { id: 'flashcard', label: 'Lật thẻ', icon: LuLayers },
+  { id: 'blank', label: 'Điền từ', icon: LuKeyboard },
+  { id: 'choice', label: 'Quiz', icon: LuListChecks },
+  { id: 'listen', label: 'Nghe', icon: LuHeadphones },
 ]
 
 const TOPICS: EnglishTopic[] = [{ id: 'slang', label: 'Slang', entries: englishSlangDeck }, ...noteTopics]
@@ -129,8 +128,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // undefined: hết lượt.
   const activeEntry = ENTRY_BY_ID.get(sessionOrder[activeIndex] ?? '')
   const activeExample = activeEntry?.examples[exampleIndex] ?? activeEntry?.examples[0]
-  const activeMode = modeItems.find((item) => item.id === mode) ?? modeItems[0]
-  const ActiveModeIcon = activeMode.icon
   const isHard = activeEntry !== undefined && progress.hard.includes(activeEntry.id)
   // Thẻ mở sẵn thì quiz bên cạnh thành ra lộ đáp án.
   const isCovered = mode !== 'flashcard' && !graded
@@ -514,8 +511,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
         <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
           <div className="english-card-topline">
-            <span>{activeMode.label}</span>
-            <span>{activeEntry?.tone ?? topicLabel}</span>
+            {activeEntry?.tone ?? topicLabel}
           </div>
 
           {!activeEntry && (
@@ -679,7 +675,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   onClick={() => changeMode(item.id)}
                 >
                   <Icon aria-hidden="true" />
-                  <span>{item.short}</span>
+                  <span>{item.label}</span>
                 </button>
               )
             })}
@@ -687,11 +683,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
           {activeEntry && activeExample && (
             <div ref={questionRef} tabIndex={-1} className="english-practice-card">
-              <div className="english-practice-kicker">
-                <ActiveModeIcon aria-hidden="true" />
-                <span>{activeMode.label}</span>
-              </div>
-
               {mode === 'flashcard' && (
                 <div className="english-practice-block">
                   <p className="english-practice-question">Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn.</p>

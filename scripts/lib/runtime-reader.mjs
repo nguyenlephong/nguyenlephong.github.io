@@ -339,7 +339,7 @@ export async function verifyReaderControls(browser, origin) {
         assert.equal(await lap.innerText(), "2/6", "a forgotten card must come back in the same session");
 
         // The answer is on screen now, so another mode must not ask for the same card again.
-        await page.getByRole("tab", { name: "Chọn từ" }).click();
+        await page.getByRole("tab", { name: "Quiz" }).click();
         assert.equal(await lap.innerText(), "3/6");
         await page.locator(".english-choice-grid button").first().click();
         await page
@@ -374,7 +374,7 @@ export async function verifyReaderControls(browser, origin) {
           await page.getByRole("button", { name: "Bỏ qua" }).click();
         }
         await page.getByRole("button", { name: "Mở đáp án" }).click();
-        await tab("Chọn từ").click();
+        await tab("Quiz").click();
         await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
       });
     },
