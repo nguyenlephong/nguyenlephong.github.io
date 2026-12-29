@@ -74,7 +74,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [showAnswer, setShowAnswer] = useState(false)
   // Mỗi lượt thẻ chỉ chấm một lần: sau đó đáp án đã mở.
   const [graded, setGraded] = useState(false)
-  const [canTapGrade, setCanTapGrade] = useState(false)
+  const [canTapCard, setCanTapCard] = useState(false)
   const [blankInput, setBlankInput] = useState('')
   const [result, setResult] = useState<ResultState>('idle')
   const [choiceOptions, setChoiceOptions] = useState<string[]>([])
@@ -372,13 +372,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Nút chấm hiện ra ngay dưới ngón tay vừa mở thẻ, nên chờ một nhịp để chạm đúp không thành chấm.
+  // Hàng nút dời tới ngay dưới ngón tay vừa mở thẻ, nên chờ một nhịp để chạm đúp không thành chấm hay bỏ qua.
   useEffect(() => {
     if (!showAnswer) return
-    const timer = window.setTimeout(() => setCanTapGrade(true), 350)
+    const timer = window.setTimeout(() => setCanTapCard(true), 350)
     return () => {
       window.clearTimeout(timer)
-      setCanTapGrade(false)
+      setCanTapCard(false)
     }
   }, [showAnswer])
 
@@ -569,11 +569,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           )}
           {showAnswer && mode === 'flashcard' && (
             <>
-              <button type="button" className="btn btn-secondary" disabled={!canTapGrade} onClick={() => grade(false)}>
+              <button type="button" className="btn btn-secondary" disabled={!canTapCard} onClick={() => grade(false)}>
                 <LuX aria-hidden="true" />
                 Chưa nhớ
               </button>
-              <button type="button" className="btn btn-primary" disabled={!canTapGrade} onClick={() => grade(true)}>
+              <button type="button" className="btn btn-primary" disabled={!canTapCard} onClick={() => grade(true)}>
                 <LuCheck aria-hidden="true" />
                 Nhớ rồi
               </button>
@@ -584,6 +584,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               type="button"
               className={isHard ? 'btn btn-secondary' : 'btn btn-ghost'}
               aria-pressed={isHard}
+              disabled={showAnswer && !canTapCard}
               onClick={toggleHard}
             >
               <LuTarget aria-hidden="true" />
@@ -591,7 +592,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             </button>
           )}
           {!graded && (
-            <button type="button" className="btn btn-ghost" onClick={nextEntry}>
+            <button type="button" className="btn btn-ghost" disabled={showAnswer && !canTapCard} onClick={nextEntry}>
               Bỏ qua
               <LuArrowRight aria-hidden="true" />
             </button>

@@ -466,17 +466,25 @@ export async function verifyReaderControls(browser, origin) {
     async "a double tap on a closed English card never grades it"() {
       await inPage("/vi/apps/english", { viewport: { width: 390, height: 664 } }, async (page) => {
         const reveal = page.getByRole("button", { name: "Mở đáp án" });
-        for (const spot of [0.1, 0.5, 0.9]) {
+        const term = page.locator("#english-active-term");
+        await reveal.waitFor({ timeout: 3000 });
+        // The clock stands still between the two taps, so a slow machine cannot turn them into two separate ones.
+        await page.clock.install();
+        for (const spot of [0.1, 0.5, 0.9, 0.98]) {
           await reveal.waitFor({ timeout: 3000 });
           await reveal.scrollIntoViewIfNeeded();
           const box = await reveal.boundingBox();
           const top = Math.max(box.y, 80);
           const y = top + (Math.min(box.y + box.height, 660) - top) * spot;
           for (const x of [100, 290]) {
+            const opened = await term.innerText();
+            await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
             await page.mouse.click(x, y);
             await page.waitForTimeout(120);
             await page.mouse.click(x, y);
-            await page.waitForTimeout(400);
+            await page.waitForTimeout(100);
+            await page.clock.resume();
+            assert.equal(await term.innerText(), opened, `skipped at ${x}, ${Math.round(y)}`);
             assert.equal(await page.evaluate(() => localStorage.getItem("english-review:v1")), null, `graded at ${x}, ${Math.round(y)}`);
             await page.getByRole("button", { name: "Lượt mới" }).evaluate((button) => button.click());
             await reveal.waitFor({ timeout: 3000 });
