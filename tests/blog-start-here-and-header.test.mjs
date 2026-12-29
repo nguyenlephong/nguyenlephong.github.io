@@ -129,9 +129,9 @@ test("back to top is one tap and floating controls step aside at the footer", ()
     [readerCss, ".blog-reader-tools", ".blog-reader-tools--visible"],
     [blogCss, ".blog-share-dock", ".blog-share-dock--visible"]
   ]) {
-    // visibility transitions discretely, so one duration keeps the fade in both directions.
+    // Fading out, visibility waits for the fade; fading in, it turns visible at once so Tab can reach the controls.
     assert.match(rule(css, hidden), /visibility: hidden;[\s\S]*opacity (0\.\d+s)[\s\S]*visibility \1;/);
-    assert.match(rule(css, shown), /visibility: visible;/);
+    assert.match(rule(css, shown), /visibility: visible;[\s\S]*visibility 0s;/);
   }
   // At the footer the reader tools only fade: they are last in the tab order, and keyboard focus shows them again.
   const atFooter = rule(readerCss, ".blog-reader-tools--at-footer:not(:has(:focus-visible))".replace(/[()]/g, "\\$&"));
