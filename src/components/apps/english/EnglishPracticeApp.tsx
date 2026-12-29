@@ -507,11 +507,15 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   useEffect(() => {
     if (!moveFocus.current) return
     moveFocus.current = false
+    // Vừa mở thẻ hay vừa trả lời: kết quả và nút tiếp theo có thể còn nằm dưới mép màn hình.
+    if (graded || showAnswer || scrollToCard.current) {
+      const block = scrollToCard.current ? 'start' : 'nearest'
+      ;(isQuiz ? questionRef : cardRef).current?.scrollIntoView({ block })
+    }
+    scrollToCard.current = false
     if (graded && document.activeElement === inputRef.current) return
     const next = !activeEntry || mode === 'flashcard' ? cardRef : graded ? nextRef : mode === 'blank' ? inputRef : questionRef
     next.current?.focus({ preventScroll: true })
-    if (scrollToCard.current) (isQuiz ? questionRef : cardRef).current?.scrollIntoView()
-    scrollToCard.current = false
   })
 
   useEffect(() => {

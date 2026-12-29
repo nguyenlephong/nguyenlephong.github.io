@@ -440,6 +440,29 @@ export async function verifyReaderControls(browser, origin) {
         assert.match(await deck.innerText(), /Tất cả/);
       });
     },
+    async "an English answer brings its result and next step into view"() {
+      await inPage("/vi/apps/english", { viewport: { width: 390, height: 664 } }, async (page) => {
+        const inView = (name) =>
+          page.waitForFunction(
+            (label) => {
+              const button = [...document.querySelectorAll(".english-workbench button")].find((item) => item.textContent.includes(label));
+              const box = button?.getBoundingClientRect();
+              return box && box.top > 72 && box.bottom <= innerHeight;
+            },
+            name,
+            { timeout: 3000 },
+          );
+        await page.locator("summary").click();
+        await page.locator(".english-slang-item", { hasText: "Stamina" }).click();
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.getByRole("button", { name: "Mở đáp án" }).evaluate((button) => button.click());
+        await inView("Nhớ rồi");
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Quiz" }).click();
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.locator(".english-choice-grid button").first().evaluate((button) => button.click());
+        await inView("Tiếp theo");
+      });
+    },
     async "a closed English card does not hint at the meaning"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");
