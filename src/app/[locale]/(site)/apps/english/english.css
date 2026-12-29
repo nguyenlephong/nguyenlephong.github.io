@@ -334,6 +334,7 @@ button.english-hidden-answer {
   font: inherit;
   cursor: pointer;
 }
+button.english-hidden-answer:focus-visible { outline-offset: -2px; }
 .english-hidden-answer > svg {
   flex: 0 0 auto;
   width: 17px;

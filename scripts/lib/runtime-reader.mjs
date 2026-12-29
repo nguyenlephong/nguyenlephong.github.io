@@ -463,6 +463,27 @@ export async function verifyReaderControls(browser, origin) {
         await inView("Tiếp theo");
       });
     },
+    async "a double tap on a closed English card never grades it"() {
+      await inPage("/vi/apps/english", { viewport: { width: 390, height: 664 } }, async (page) => {
+        const reveal = page.getByRole("button", { name: "Mở đáp án" });
+        for (const spot of [0.1, 0.5, 0.9]) {
+          await reveal.waitFor({ timeout: 3000 });
+          await reveal.scrollIntoViewIfNeeded();
+          const box = await reveal.boundingBox();
+          const top = Math.max(box.y, 80);
+          const y = top + (Math.min(box.y + box.height, 660) - top) * spot;
+          for (const x of [100, 290]) {
+            await page.mouse.click(x, y);
+            await page.waitForTimeout(120);
+            await page.mouse.click(x, y);
+            await page.waitForTimeout(400);
+            assert.equal(await page.evaluate(() => localStorage.getItem("english-review:v1")), null, `graded at ${x}, ${Math.round(y)}`);
+            await page.getByRole("button", { name: "Lượt mới" }).evaluate((button) => button.click());
+            await reveal.waitFor({ timeout: 3000 });
+          }
+        }
+      });
+    },
     async "a closed English card does not hint at the meaning"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");

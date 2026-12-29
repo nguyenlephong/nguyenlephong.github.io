@@ -41,6 +41,7 @@ import {
   isDue,
   isNearMiss,
   isSolid,
+  LAST_KEY,
   loadProgress,
   loadLast,
   mergeProgress,
@@ -53,6 +54,7 @@ import {
   saveProgress,
   SESSION_SIZE,
   shuffle,
+  spellOut,
   type Progress,
 } from './review'
 
@@ -119,6 +121,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [showAnswer, setShowAnswer] = useState(false)
   // Mỗi lượt thẻ chỉ chấm một lần: sau đó đáp án đã mở.
   const [graded, setGraded] = useState(false)
+  const [canTapGrade, setCanTapGrade] = useState(false)
   const [blankInput, setBlankInput] = useState('')
   const [result, setResult] = useState<ResultState>('idle')
   const [choiceOptions, setChoiceOptions] = useState<string[]>([])
@@ -421,7 +424,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const accepted = answers.some((answer) => sameAnswer(blankInput, answer))
     // Nhắc một lần, sửa rồi mà vẫn sai thì chấm. Lỡ bấm Enter hai lần thì vẫn chỉ là một lần nhắc.
     if (result === 'near' && normalized === lastTypo.current) return
-    if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, normalizeAnswer(answer)))) {
+    if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, normalizeAnswer(answer)) || isNearMiss(spellOut(blankInput), spellOut(answer)))) {
       lastTypo.current = normalized
       setResult('near')
       return
@@ -476,6 +479,16 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Nút chấm hiện ra ngay dưới ngón tay vừa mở thẻ, nên chờ một nhịp để chạm đúp không thành chấm.
+  useEffect(() => {
+    if (!showAnswer) return
+    const timer = window.setTimeout(() => setCanTapGrade(true), 350)
+    return () => {
+      window.clearTimeout(timer)
+      setCanTapGrade(false)
+    }
+  }, [showAnswer])
+
   const hasStarted = today > 0
   useEffect(() => {
     if (hasStarted) saveLast(mode, topicId)
@@ -492,7 +505,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   useEffect(() => {
     const refresh = (event: Event): void => {
       if (document.hidden) return
-      if (event.type === 'storage') setUndo(null)
+      if (event instanceof StorageEvent) {
+        if (event.key === LAST_KEY) return
+        setUndo(null)
+      }
       setProgress(latestProgress())
       setToday(dayNumber(new Date()))
     }
@@ -747,11 +763,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           )}
           {showAnswer && mode === 'flashcard' && (
             <>
-              <button type="button" className="btn btn-secondary" onClick={() => grade(false)}>
+              <button type="button" className="btn btn-secondary" disabled={!canTapGrade} onClick={() => grade(false)}>
                 <LuX aria-hidden="true" />
                 Chưa nhớ
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => grade(true)}>
+              <button type="button" className="btn btn-primary" disabled={!canTapGrade} onClick={() => grade(true)}>
                 <LuCheck aria-hidden="true" />
                 Nhớ rồi
               </button>

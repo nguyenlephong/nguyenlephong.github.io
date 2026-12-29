@@ -95,7 +95,7 @@ const LONG_FORMS: Array<[RegExp, string]> = [
   [/'ve\b/g, ' have'],
   [/\b(it|that|what|how|who|where|there|here)'s\b/g, '$1 is'],
 ]
-const spellOut = (value: string): string =>
+export const spellOut = (value: string): string =>
   normalizeAnswer(
     LONG_FORMS.reduce((text, [short, long]) => text.replace(short, long), value.toLowerCase().replace(/’/g, "'"))
   )
@@ -160,7 +160,7 @@ export function saveProgress(progress: Progress): boolean {
   }
 }
 
-const LAST_KEY = 'english-review:last'
+export const LAST_KEY = 'english-review:last'
 
 /** Cách ôn và bộ thẻ lần trước. Mất cũng không sao, trang tự về mặc định. */
 export function loadLast(): { mode?: unknown; topicId?: unknown } {
