@@ -466,10 +466,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             <span className="eyebrow-dot" aria-hidden="true" /> E-Slang practice
           </span>
           <h1>Ôn lại những từ đã học.</h1>
-          <p>
-            Mỗi lượt lấy tối đa {SESSION_SIZE} thẻ. Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên
-            thì quay lại ngay trong lượt.
-          </p>
         </div>
 
         <div className="english-session-panel" role="group" aria-label="Lượt ôn">
@@ -492,21 +488,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </div>
       </header>
 
-      <div className="english-warmup" role="group" aria-label="Câu nghe thử">
-        {warmupLines.map((line) => (
-          <button key={line} type="button" onClick={() => speak(line)}>
-            <LuVolume2 aria-hidden="true" />
-            <span lang="en">{line}</span>
-          </button>
-        ))}
-      </div>
-
       <div className={mode === 'flashcard' ? 'english-workbench' : 'english-workbench is-quiz'}>
         <section className="english-rail" aria-label="Bộ thẻ">
-          <div className="english-panel-head">
-            <span>Bộ thẻ</span>
-            <strong>{ALL_ENTRIES.length} thẻ</strong>
-          </div>
           <div className="english-topic-list">
             {topicItems.map(({ id, label, entries }) => {
               const { due, unseen } = countOf(entries)
@@ -801,15 +784,27 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <div className="english-review-strip">
             <LuBookOpen aria-hidden="true" />
             <div>
-              <span>Tiến độ</span>
+              <span>Lịch ôn</span>
+              <p>
+                Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên thì quay lại ngay trong lượt.
+              </p>
               <p>
                 {canSave
-                  ? 'Lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
+                  ? 'Tiến độ lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
                   : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
               </p>
             </div>
           </div>
         </section>
+      </div>
+
+      <div className="english-warmup" role="group" aria-label="Câu nghe thử">
+        {warmupLines.map((line) => (
+          <button key={line} type="button" onClick={() => speak(line)}>
+            <LuVolume2 aria-hidden="true" />
+            <span lang="en">{line}</span>
+          </button>
+        ))}
       </div>
 
       <details className="english-deck" onToggle={(event) => setListOpen(event.currentTarget.open)}>

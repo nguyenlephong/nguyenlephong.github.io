@@ -59,13 +59,6 @@
   line-height: 1.15;
   letter-spacing: 0;
 }
-.english-hero p {
-  max-width: 68ch;
-  margin: 0;
-  color: var(--fg-muted);
-  font-size: var(--text-lg);
-  line-height: 1.7;
-}
 .english-session-panel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -145,13 +138,6 @@
   top: 96px;
   overflow: hidden;
 }
-.english-panel-head {
-  display: grid;
-  gap: 0.2rem;
-  padding: 1rem;
-  border-bottom: 1px solid var(--divider);
-}
-.english-panel-head span,
 .english-card-topline,
 .english-practice-kicker,
 .english-meaning-box span,
@@ -161,14 +147,10 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
-.english-panel-head strong {
-  color: var(--fg);
-  font-size: var(--text-sm);
-}
 .english-topic-list {
   display: grid;
   gap: 0.2rem;
-  max-height: calc(100dvh - 190px);
+  max-height: calc(100dvh - 112px);
   padding: 0.6rem;
   overflow-y: auto;
 }
@@ -552,6 +534,10 @@
 @media (max-width: 700px) {
   .english-page .container {
     width: min(var(--layout-container-max), 100% - 1.25rem);
+  }
+  .english-hero {
+    gap: 0.5rem;
+    padding-block: 0.5rem 1rem;
   }
   .english-session-panel div {
     min-height: 0;
