@@ -13,7 +13,7 @@ export interface EnglishTopic {
 interface CardExtra {
   /** Cách trả lời khác vẫn đúng. */
   also?: string[]
-  /** Hiện dưới từ trước khi mở đáp án: phiên âm, sắc thái. Không để lộ nghĩa. */
+  /** Phiên âm (bắt đầu bằng "/") hiện ngay dưới từ. Sắc thái thì hiện sau khi mở thẻ. */
   hint?: string
   lines?: string[]
   /** Câu ví dụ có sẵn trong note; mặc định là câu soạn thêm. */
@@ -108,6 +108,9 @@ export const noteTopics: EnglishTopic[] = [
     ['Wasted', 'Say khướt', 'He was so [wasted] that he forgot his own address.', { also: ['drunk', 'hammered'], lines: ['Slang. Lịch sự hơn: very drunk.'] }],
     ['Knock down', 'Đánh gục', 'The first punch [knocked me down].', { also: ['knocked me out'] }],
     ['No way', 'Không thể nào', '[No way]! You met her in person?', { also: ["I can't believe it"], lines: ["Cách khác: I can't believe it."] }],
+    ['Agreed', 'Đồng ý, nhất trí', '[Agreed]. We leave at six.', { also: ['deal', 'I agree', 'okay'] }],
+    ['Give it to me', 'Đưa nó cho tôi', "That's my phone. [Give it to me]!", { also: ['give me that', 'give that to me', 'hand it over'], lines: ['Cách khác: Give me that. Nhờ lịch sự thì thêm please.'] }],
+    ['Out with the old, in with the new', 'Bỏ cái cũ, đón cái mới', 'We are buying new chairs. [Out with the old, in with the new]!', { also: ['new one in, old one out'], lines: ['Giấy nhớ ghi là New one in, old one out. Người bản xứ quen nói câu trên thẻ hơn.'] }],
     ['Take a nap', 'Chợp mắt một lát', "I'm going to [take a nap] after lunch.", { also: ['have a nap'] }],
     ['Up to now', 'Cho đến bây giờ', '[Up to now], nobody has complained.', { also: ['until now', 'so far', 'to date'] }],
     ['Addicted to', 'Nghiện', "She's [addicted to] coffee.", { also: ['hooked on'], lines: ['Sau to là danh từ hoặc V-ing: addicted to playing games.'] }],
