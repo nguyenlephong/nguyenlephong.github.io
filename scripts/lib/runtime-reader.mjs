@@ -416,6 +416,19 @@ export async function verifyReaderControls(browser, origin) {
         await topic.getByText("1 thẻ tới hạn").waitFor({ timeout: 3000 });
       });
     },
+    async "an emptied deck of hard English words says how to fill it"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const card = page.locator(".english-study-card");
+        const mark = card.getByRole("button", { name: "Từ khó" });
+        await mark.click();
+        await page.locator(".english-topic", { hasText: "Từ khó" }).click();
+        await mark.click();
+        await page.getByRole("button", { name: "Lượt mới" }).click();
+        await card.getByText("Chưa có từ khó nào").waitFor({ timeout: 3000 });
+        await card.getByRole("button", { name: "Ôn tất cả" }).click();
+        await card.getByRole("button", { name: "Mở đáp án" }).waitFor({ timeout: 3000 });
+      });
+    },
     async "one wrong letter in an English blank gets a second try"() {
       await inPage("/vi/apps/english", { viewport: { width: 390, height: 700 } }, async (page) => {
         const result = page.locator(".english-practice-card [role=status]");

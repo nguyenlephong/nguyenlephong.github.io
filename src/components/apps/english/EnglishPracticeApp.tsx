@@ -95,6 +95,22 @@ function buildTermChoices(entry: SlangEntry): string[] {
   return shuffle([entry.term, ...pickDistractors(entry, TOPICS)])
 }
 
+/** Lời trên thẻ khi không còn thẻ nào để hỏi. */
+function finishedCopy(size: number, { due, unseen }: { due: number; unseen: number }, reviewed: boolean) {
+  if (size === 0) {
+    return { title: 'Chưa có từ khó nào', text: 'Gặp từ hay quên, bạn bấm "Từ khó" trên thẻ để gom về đây.', action: 'Ôn tất cả' }
+  }
+  if (due + unseen === 0) {
+    return {
+      title: reviewed ? 'Xong lượt này' : 'Hôm nay xong rồi',
+      text: 'Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.',
+      action: 'Ôn thêm',
+    }
+  }
+  const left = [due > 0 && `${due} thẻ tới hạn`, unseen > 0 && `${unseen} thẻ chưa ôn`].filter(Boolean).join(' và ')
+  return { title: reviewed ? 'Xong lượt này' : 'Có thẻ để ôn', text: `Bộ này còn ${left}.`, action: 'Ôn lượt tiếp' }
+}
+
 interface EnglishPracticeAppProps {
   locale: string
 }
@@ -574,6 +590,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     </button>
   )
 
+  const finished = finishedCopy(topicEntries.length, topicCount, sessionOrder.length > 0)
+
   const studyCard = (
     <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
       <div className="english-card-topline">
@@ -590,18 +608,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         <>
           <div className="english-term-row">
             <div>
-              <h2 id="english-active-term">
-                {sessionOrder.length > 0
-                  ? 'Xong lượt này'
-                  : topicCount.due + topicCount.unseen > 0
-                    ? 'Có thẻ để ôn'
-                    : 'Hôm nay xong rồi'}
-              </h2>
-              <p>
-                {topicCount.due + topicCount.unseen > 0
-                  ? `Bộ này còn ${topicCount.due} thẻ tới hạn và ${topicCount.unseen} thẻ chưa ôn.`
-                  : `Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.`}
-              </p>
+              <h2 id="english-active-term">{finished.title}</h2>
+              <p>{finished.text}</p>
             </div>
           </div>
           {missed.length > 0 && (
@@ -610,17 +618,19 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               <div className="english-context-lines">{missed.map((id) => entryButton(ENTRY_BY_ID.get(id)))}</div>
             </div>
           )}
-          {topicEntries.length > 0 && (
-            <div className="english-card-actions">
-              <button type="button" className="btn btn-primary" onClick={() => {
+          <div className="english-card-actions">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
                 moveFocus.current = true
-                startSession(topicId, true)
-              }}>
-                {topicCount.due + topicCount.unseen > 0 ? 'Ôn lượt tiếp' : 'Ôn thêm'}
-                <LuArrowRight aria-hidden="true" />
-              </button>
-            </div>
-          )}
+                startSession(topicEntries.length > 0 ? topicId : 'all', true)
+              }}
+            >
+              {finished.action}
+              <LuArrowRight aria-hidden="true" />
+            </button>
+          </div>
         </>
       )}
 
