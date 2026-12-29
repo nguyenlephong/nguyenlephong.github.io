@@ -327,6 +327,8 @@ export async function verifyReaderControls(browser, origin) {
 
         await card.getByRole("button", { name: "Mở đáp án" }).click();
         await card.getByRole("button", { name: "Nhớ rồi" }).click();
+        const focused = () => page.evaluate(() => document.activeElement?.className ?? "");
+        assert.equal(await focused(), "english-study-card", "grading must not drop the keyboard focus");
         await page.getByRole("button", { name: "Điền từ" }).or(page.getByRole("tab", { name: "Điền từ" })).click();
         assert.equal(await page.locator(".english-term-row").count(), 0, "the card gave the answer away");
         const input = page.locator(".english-answer-input input");
@@ -342,6 +344,8 @@ export async function verifyReaderControls(browser, origin) {
         await page
           .locator(".english-practice-card [role=status]", { hasText: /^(Đúng rồi|Chưa đúng)/ })
           .waitFor({ timeout: 3000 });
+        await page.keyboard.press("Enter");
+        assert.equal(await lap.innerText().then((text) => text.split("/")[0]), "4", "Enter must open the next card");
 
         await page.clock.setFixedTime(Date.now() + 86_400_000);
         await page.reload({ waitUntil: "networkidle" });

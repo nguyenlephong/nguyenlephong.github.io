@@ -106,6 +106,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [listOpen, setListOpen] = useState(false)
   const [speechStatus, setSpeechStatus] = useState('')
   const cardRef = useRef<HTMLElement>(null)
+  const questionRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  // Nút vừa bấm biến mất cùng thẻ cũ, nên phải đưa focus tới chỗ làm tiếp.
+  const moveFocus = useRef(false)
 
   const entriesOf = (id: string, hard = progress.hard): SlangEntry[] => {
     if (id === 'all') return ALL_ENTRIES
@@ -202,6 +207,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   const nextEntry = (): void => {
     if (!activeEntry) return
+    moveFocus.current = true
     const next = ENTRY_BY_ID.get(sessionOrder[activeIndex + 1] ?? '')
     openCard(sessionOrder, activeIndex + 1)
     if (!next) return
@@ -238,6 +244,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   const grade = (known: boolean, answer?: string): void => {
     if (!activeEntry || graded) return
+    moveFocus.current = true
     const { id, term } = activeEntry
     const day = dayNumber(new Date())
     updateProgress((saved) => ({ ...saved, reviews: gradeCard(saved.reviews, id, known, day) }))
@@ -291,6 +298,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       grade(false)
       return
     }
+    moveFocus.current = true
     setShowAnswer(!showAnswer)
     track('english_practice_reveal', {
       app_id: 'e-slang',
@@ -345,6 +353,14 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!moveFocus.current) return
+    moveFocus.current = false
+    if (graded && document.activeElement === inputRef.current) return
+    const next = !activeEntry || mode === 'flashcard' ? cardRef : graded ? nextRef : mode === 'blank' ? inputRef : questionRef
+    next.current?.focus({ preventScroll: true })
+  })
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -484,7 +500,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </div>
         </section>
 
-        <article ref={cardRef} className="english-study-card" aria-labelledby="english-active-term">
+        <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
           <div className="english-card-topline">
             <span>{activeMode.label}</span>
             <span>{activeEntry?.tone ?? topicLabel}</span>
@@ -651,7 +667,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </div>
 
           {activeEntry && activeExample && (
-            <div className="english-practice-card">
+            <div ref={questionRef} tabIndex={-1} className="english-practice-card">
               <div className="english-practice-kicker">
                 <ActiveModeIcon aria-hidden="true" />
                 <span>{activeMode.label}</span>
@@ -675,6 +691,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   <label className="english-answer-input">
                     <span>Câu trả lời</span>
                     <input
+                      ref={inputRef}
                       value={blankInput}
                       readOnly={graded}
                       onChange={(event) => setBlankInput(event.target.value)}
@@ -723,7 +740,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                     {resultText()}
                   </p>
                   {graded && (
-                    <button type="button" className="btn btn-primary" onClick={nextEntry}>
+                    <button ref={nextRef} type="button" className="btn btn-primary" onClick={nextEntry}>
                       Tiếp theo
                       <LuArrowRight aria-hidden="true" />
                     </button>
