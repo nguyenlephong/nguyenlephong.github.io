@@ -335,6 +335,10 @@ export async function verifyReaderControls(browser, origin) {
         await page.locator(".english-result--wrong").waitFor({ timeout: 3000 });
         assert.equal(await lap.innerText(), "2/6", "a forgotten card must come back in the same session");
 
+        // The answer is on screen now, so another mode must not ask for the same card again.
+        await page.getByRole("tab", { name: "Chọn đáp án" }).click();
+        assert.equal(await lap.innerText(), "3/6");
+
         await page.clock.setFixedTime(Date.now() + 86_400_000);
         await page.reload({ waitUntil: "networkidle" });
         await page

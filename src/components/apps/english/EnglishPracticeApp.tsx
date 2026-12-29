@@ -181,13 +181,14 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const selectEntry = (entry: SlangEntry): void => {
+    const index = graded ? activeIndex + 1 : activeIndex
     const order = [
-      ...sessionOrder.slice(0, activeIndex),
+      ...sessionOrder.slice(0, index),
       entry.id,
-      ...sessionOrder.slice(activeIndex).filter((id) => id !== entry.id),
+      ...sessionOrder.slice(index).filter((id) => id !== entry.id),
     ]
     setSessionOrder(order)
-    openCard(order, activeIndex)
+    openCard(order, index)
     cardRef.current?.scrollIntoView({ block: 'start' })
     track('english_practice_select_slang', {
       app_id: 'e-slang',
@@ -261,7 +262,17 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   const changeMode = (nextMode: PracticeMode): void => {
     setMode(nextMode)
-    openCard(sessionOrder, activeIndex)
+    const id = sessionOrder[activeIndex]
+    if (graded) {
+      openCard(sessionOrder, activeIndex + 1)
+    } else if (showAnswer && id) {
+      // Đã thấy đáp án nên không hỏi lại ngay: đưa thẻ xuống cuối lượt.
+      const order = [...sessionOrder.slice(0, activeIndex), ...sessionOrder.slice(activeIndex + 1), id]
+      setSessionOrder(order)
+      openCard(order, activeIndex)
+    } else {
+      openCard(sessionOrder, activeIndex)
+    }
     track('english_practice_mode_change', {
       app_id: 'e-slang',
       mode: nextMode,
