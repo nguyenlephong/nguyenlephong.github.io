@@ -16,8 +16,8 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
-    title: 'Tám mươi lượt viết lại, sáu mươi bài sau viết ở ngôi thứ nhất',
-    pulls: [161, 173],
+    title: 'Chín mươi lượt viết lại, bảy mươi bài sau viết ở ngôi thứ nhất',
+    pulls: [161, 174],
     changes: {
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
@@ -29,6 +29,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Và mười bài về kiến trúc với cách làm việc: observability, monolith hay microservices, ADR, database per service, eventual consistency, hexagonal architecture, chia code theo feature hay layer, commit message, offer startup, shift-left security.',
         'Thêm mười bài nữa: API gateway, scale database, dependency injection, ví dụ hexagonal bằng TypeScript, micro-frontend, saga, so sánh Clean, Onion và Hexagonal, TDD với BDD và DDD, tra cứu bằng AI, daily standup. Bài nào không có chuyện thật thì vào thẳng vấn đề.',
         'Và mười bài về AI với chuyện làm chung: kèm người, đưa demo AI lên production, estimate task, chạy LLM ở máy mình, đạo đức trong sản phẩm AI, RAG, friction log, làm việc async, đánh giá cuối năm, LLM hiểu được tới đâu. Mỗi bài đi theo một ví dụ từ đầu tới cuối, và ghi rõ đó là ví dụ đặt ra.',
+        'Mười bài cuối của lượt này: điều AI không biết nếu chỉ đọc prompt, OKR cho team kỹ thuật, postmortem không đổ lỗi, báo cáo với sếp không làm kỹ thuật, biến comment review thành trí nhớ của team, làm ở công ty lớn, 1:1, giao AI viết nháp đầu, review cho người đọc sau, xin giúp đỡ. Bài nào có mẫu để chép thì mẫu nằm ngay trong bài.',
         'Bài mới "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm", kèm mẫu năm dòng và nguyên một năm điền sẵn cho engineer 5 năm kinh nghiệm. Viết lại lần hai theo một mạch: tờ mục tiêu là lá thư gửi cho mình của một tối tháng Ba, đọc tới đâu cầm bút viết tới đó.',
       ],
       fix: [
