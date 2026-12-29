@@ -221,9 +221,13 @@
   color: oklch(64% 0.17 154);
 }
 .english-study-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   scroll-margin-top: 96px;
 }
+/* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
+.english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
 .english-card-topline {
   display: flex;
   justify-content: space-between;
@@ -283,11 +287,6 @@
   width: 18px;
   height: 18px;
 }
-.english-icon-button--small {
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
-}
 .english-answer {
   display: grid;
   gap: 1rem;
@@ -342,11 +341,12 @@
 }
 .english-hidden-answer {
   display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   color: var(--fg-subtle);
-  border-bottom: 1px solid var(--divider);
 }
 .english-hidden-answer svg {
   flex: 0 0 auto;
@@ -358,6 +358,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-top: auto;
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   border-top: 1px solid var(--divider);
 }

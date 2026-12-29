@@ -606,7 +606,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   <div key={`${activeEntry.id}-${index}`} className="english-example-row">
                     <button
                       type="button"
-                      className="english-icon-button english-icon-button--small"
+                      className="english-icon-button"
                       onClick={() => speak(example.text)}
                       aria-label={`Nghe ví dụ ${index + 1}`}
                     >
