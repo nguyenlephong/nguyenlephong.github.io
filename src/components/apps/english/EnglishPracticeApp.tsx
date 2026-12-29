@@ -485,6 +485,26 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </div>
       </header>
 
+      <div className="english-mode-grid" role="tablist" aria-label="Cách ôn">
+        {modeItems.map((item) => {
+          const Icon = item.icon
+          const isActive = item.id === mode
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={isActive ? 'is-active' : undefined}
+              onClick={() => changeMode(item.id)}
+            >
+              <Icon aria-hidden="true" />
+              <span>{item.label}</span>
+            </button>
+          )
+        })}
+      </div>
+
       <div className={mode === 'flashcard' ? 'english-workbench' : 'english-workbench is-quiz'}>
         <section className="english-rail" aria-label="Bộ thẻ">
           <div className="english-topic-list">
@@ -661,26 +681,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </article>
 
         <section className="english-practice" aria-label="Luyện tập">
-          <div className="english-mode-grid" role="tablist" aria-label="Cách ôn">
-            {modeItems.map((item) => {
-              const Icon = item.icon
-              const isActive = item.id === mode
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={isActive ? 'is-active' : undefined}
-                  onClick={() => changeMode(item.id)}
-                >
-                  <Icon aria-hidden="true" />
-                  <span>{item.label}</span>
-                </button>
-              )
-            })}
-          </div>
-
           {activeEntry && activeExample && (
             <div ref={questionRef} tabIndex={-1} className="english-practice-card">
               {mode === 'flashcard' && (
