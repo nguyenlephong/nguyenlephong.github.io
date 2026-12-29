@@ -16,14 +16,15 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
-    title: 'Ba mươi bài viết lại, mười bài sau kể bằng chuyện thật',
-    pulls: [161, 163],
+    title: 'Bốn mươi lượt viết lại, hai mươi bài sau kể bằng chuyện thật',
+    pulls: [161, 164],
     changes: {
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
         'Viết lại thêm mười bài: brief cho tính năng AI, bắt AI nói ra giả định, đưa demo AI lên production, điều AI không biết nếu chỉ đọc prompt, chat dài thì AI quên, review code cho người đọc sau, thấy chỗ vướng trước khi thành đổ lỗi, observability, hexagonal architecture, feature flag.',
         'Lệnh, script và template trong hai mươi bài này được soát riêng và chạy lại, chỗ nào chép về dễ hỏng thì đã sửa.',
         'Viết lại mười bài bằng ngôi thứ nhất, từ việc thật thay cho nhân vật đặt ra: bắt AI nói ra giả định, AI agent, AI workflow, TDD, cắt nhỏ thay đổi do AI viết, viết pull request, review code tử tế, màn hình nói thật khi dữ liệu trễ, sự đều đặn, dùng AI mà vẫn hiểu việc mình làm.',
+        'Viết lại thêm mười bài theo cách đó: dùng AI hằng ngày, ba cấp độ dùng AI, chat dài thì AI quên, câu trả lời AI nghe quá trơn, dùng AI đọc codebase, legacy code, nghĩ mãi không quyết, đổi scope giữa sprint, status update, góp ý cho đồng nghiệp. Hai bài về quyết định và scope có tựa mới.',
       ],
     },
   },
