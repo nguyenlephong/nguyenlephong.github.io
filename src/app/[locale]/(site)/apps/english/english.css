@@ -133,11 +133,7 @@
   border-radius: 8px;
   box-shadow: var(--shadow-sm);
 }
-.english-rail {
-  position: sticky;
-  top: 96px;
-  overflow: hidden;
-}
+.english-rail { overflow: hidden; }
 .english-card-topline,
 .english-meaning-box span,
 .english-answer-input span,
@@ -509,9 +505,6 @@
   .english-hero,
   .english-workbench {
     grid-template-columns: 1fr;
-  }
-  .english-rail {
-    position: static;
   }
   .english-keys { display: none; }
   .english-topic-list {
