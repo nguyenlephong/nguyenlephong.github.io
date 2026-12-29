@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { englishSlangDeck } from "../src/content/english.ts";
+import { noteTopics } from "../src/content/english-notes.ts";
+import {
+  dayNumber,
+  gradeCard,
+  isDue,
+  isSolid,
+  parseProgress,
+  pickDistractors,
+  pickSession,
+  SESSION_SIZE
+} from "../src/components/apps/english/review.ts";
+
+const topics = [{ id: "slang", label: "Slang", entries: englishSlangDeck }, ...noteTopics];
+const cards = topics.flatMap(({ entries }) => entries);
+
+test("every card can be asked in every mode", () => {
+  assert.equal(new Set(cards.map(({ id }) => id)).size, cards.length);
+  for (const card of cards) {
+    assert.ok(card.term && card.meaning && card.examples.length > 0, card.id);
+    for (const { text, highlight } of card.examples) {
+      // The blank replaces the first match, and must not leave the answer elsewhere in the sentence.
+      assert.equal(text.toLowerCase().split(highlight.toLowerCase()).length, 2, `${card.id}: ${text}`);
+      assert.doesNotMatch(text, /[[\]]/, card.id);
+    }
+  }
+});
+
+test("quiz choices never hold a second right answer", () => {
+  for (const card of cards) {
+    const picked = pickDistractors(card, topics);
+    assert.equal(new Set([card.term, ...picked]).size, 4, card.id);
+    for (const term of picked) {
+      assert.ok(!card.acceptedAnswers.includes(term), `${card.id}: ${term}`);
+    }
+  }
+});
+
+test("a remembered card waits longer each time, a forgotten one starts over", () => {
+  let reviews = {};
+  let today = 100;
+  const waits = [];
+  for (let round = 0; round < 7; round += 1) {
+    reviews = gradeCard(reviews, "a", true, today);
+    waits.push(reviews.a.due - today);
+    assert.equal(isSolid(reviews.a), round >= 3);
+    today = reviews.a.due;
+  }
+  assert.deepEqual(waits, [1, 3, 7, 14, 30, 60, 60]);
+  assert.equal(gradeCard(reviews, "a", true, today - 1), reviews, "early practice keeps the schedule");
+  reviews = gradeCard(reviews, "a", false, today);
+  assert.ok(isDue(reviews.a, today));
+  assert.equal(gradeCard(reviews, "a", true, today).a.due, today + 1);
+});
+
+test("a session takes due cards first, then unseen ones, and skips the rest", () => {
+  const ids = Array.from({ length: 40 }, (_, index) => `c${index}`);
+  const reviews = { c0: { box: 0, due: 9 }, c1: { box: 2, due: 10 }, c2: { box: 0, due: 11 } };
+  const session = pickSession(ids, reviews, 10);
+  assert.equal(session.length, SESSION_SIZE);
+  assert.deepEqual(session.slice(0, 2).sort(), ["c0", "c1"]);
+  assert.ok(!session.includes("c2"));
+});
+
+test("the day turns at local midnight and broken storage reads as empty", () => {
+  assert.equal(dayNumber(new Date(2026, 11, 30, 0, 1)) - dayNumber(new Date(2026, 11, 29, 23, 59)), 1);
+  const empty = { reviews: {}, hard: [] };
+  for (const raw of [null, "null", "not json", "[]", '{"reviews":3,"hard":"x"}']) {
+    assert.deepEqual(parseProgress(raw), empty);
+  }
+  assert.deepEqual(
+    parseProgress('{"reviews":{"a":{"box":1,"due":5},"b":null,"c":{"box":99,"due":1}},"hard":["a",3]}'),
+    { reviews: { a: { box: 1, due: 5 } }, hard: ["a"] }
+  );
+});

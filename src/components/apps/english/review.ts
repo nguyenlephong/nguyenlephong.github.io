@@ -1,0 +1,106 @@
+// Lịch ôn lặp lại ngắt quãng (Leitner), chỉ lưu trên trình duyệt này. Hàm thuần đứng trước để test nạp thẳng file.
+import type { SlangEntry } from '@/content/english'
+import type { EnglishTopic } from '@/content/english-notes'
+
+export const SESSION_SIZE = 20
+/** Số ngày chờ sau mỗi lần nhớ đúng liên tiếp. */
+const INTERVALS = [1, 3, 7, 14, 30, 60]
+/** Nhớ đúng bốn lần liên tiếp, trải ra ít nhất 11 ngày, thì coi là nhớ chắc. */
+const SOLID_BOX = 3
+
+interface Review {
+  /** -1: vừa quên. */
+  box: number
+  /** Ngày tới hạn, đếm theo `dayNumber`. */
+  due: number
+}
+
+export type Reviews = Readonly<Record<string, Review>>
+
+export interface Progress {
+  reviews: Reviews
+  hard: readonly string[]
+}
+
+export const EMPTY_PROGRESS: Progress = { reviews: {}, hard: [] }
+
+/** Ngày theo giờ địa phương, để qua nửa đêm là sang ngày ôn mới. */
+export const dayNumber = (date: Date): number =>
+  Math.floor((date.getTime() - date.getTimezoneOffset() * 60_000) / 86_400_000)
+
+export const isDue = (review: Review | undefined, today: number): boolean => review !== undefined && review.due <= today
+export const isSolid = (review: Review | undefined): boolean => review !== undefined && review.box >= SOLID_BOX
+
+/** Quên thì về đầu. Nhớ thì lên một hộp, nhưng ôn sớm hơn hạn thì giữ nguyên lịch. */
+export function gradeCard(reviews: Reviews, id: string, known: boolean, today: number): Reviews {
+  if (!known) return { ...reviews, [id]: { box: -1, due: today } }
+  const last = reviews[id]
+  if (last && !isDue(last, today)) return reviews
+  const box = Math.min((last?.box ?? -1) + 1, INTERVALS.length - 1)
+  return { ...reviews, [id]: { box, due: today + INTERVALS[box]! } }
+}
+
+export function shuffle<T>(items: readonly T[]): T[] {
+  const next = [...items]
+  for (let i = next.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[next[i], next[j]] = [next[j]!, next[i]!]
+  }
+  return next
+}
+
+/** Một lượt: thẻ tới hạn trước, còn chỗ thì thêm thẻ chưa ôn lần nào. */
+export function pickSession(ids: readonly string[], reviews: Reviews, today: number): string[] {
+  const due = ids.filter((id) => isDue(reviews[id], today))
+  const unseen = ids.filter((id) => !(id in reviews))
+  return [...shuffle(due), ...shuffle(unseen)].slice(0, SESSION_SIZE)
+}
+
+/** Ba đáp án nhiễu, không bao giờ cùng nghĩa hay cũng là đáp án đúng. */
+export function pickDistractors(entry: SlangEntry, topics: readonly EnglishTopic[]): string[] {
+  const home = topics.find(({ entries }) => entries.includes(entry))
+  const answers = new Set([entry.term, ...entry.acceptedAnswers].map((term) => term.toLowerCase()))
+  const wrong = (entries: readonly SlangEntry[]) =>
+    shuffle(entries.filter((other) => other.meaning !== entry.meaning && !answers.has(other.term.toLowerCase())))
+  const near = home && !home.lookalike ? wrong(home.entries) : []
+  const far = wrong(topics.filter((topic) => topic !== home).flatMap(({ entries }) => entries))
+  return [...new Set([...near, ...far].map(({ term }) => term))].slice(0, 3)
+}
+
+export function parseProgress(raw: string | null): Progress {
+  try {
+    const saved = JSON.parse(raw ?? '{}') as { reviews?: Record<string, Review | null>; hard?: unknown } | null
+    const reviews = Object.entries(saved?.reviews ?? {}).filter(
+      (entry): entry is [string, Review] => {
+        const review = entry[1]
+        return (
+          Number.isInteger(review?.due) && Number.isInteger(review?.box) && review!.box >= -1 && review!.box < INTERVALS.length
+        )
+      }
+    )
+    const hard = Array.isArray(saved?.hard) ? saved.hard.filter((id): id is string => typeof id === 'string') : []
+    return { reviews: Object.fromEntries(reviews), hard }
+  } catch {
+    return EMPTY_PROGRESS
+  }
+}
+
+const KEY = 'english-review:v1'
+
+/** null khi trình duyệt chặn storage: lượt ôn vẫn chạy, chỉ là không được lưu. */
+export function loadProgress(): Progress | null {
+  try {
+    return parseProgress(window.localStorage.getItem(KEY))
+  } catch {
+    return null
+  }
+}
+
+export function saveProgress(progress: Progress): boolean {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(progress))
+    return true
+  } catch {
+    return false
+  }
+}

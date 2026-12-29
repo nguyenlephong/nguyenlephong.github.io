@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { IconType } from 'react-icons'
 import {
   LuArrowLeft,
@@ -14,9 +14,9 @@ import {
   LuListChecks,
   LuRotateCcw,
   LuShuffle,
-  LuSparkles,
   LuTarget,
   LuVolume2,
+  LuX,
 } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
 import {
@@ -24,8 +24,23 @@ import {
   warmupLines,
   type SlangEntry,
 } from '@/content/english'
+import { noteTopics, type EnglishTopic } from '@/content/english-notes'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
+import {
+  dayNumber,
+  EMPTY_PROGRESS,
+  gradeCard,
+  isDue,
+  isSolid,
+  loadProgress,
+  pickDistractors,
+  pickSession,
+  saveProgress,
+  SESSION_SIZE,
+  shuffle,
+  type Progress,
+} from './review'
 
 type PracticeMode = 'flashcard' | 'blank' | 'choice' | 'listen'
 type ResultState = 'idle' | 'correct' | 'wrong'
@@ -42,14 +57,10 @@ const modeItems: Array<{
   { id: 'listen', label: 'Listen', short: 'Nghe câu', icon: LuHeadphones },
 ]
 
-function shuffle<T>(items: T[]): T[] {
-  const next = [...items]
-  for (let i = next.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[next[i], next[j]] = [next[j], next[i]]
-  }
-  return next
-}
+const TOPICS: EnglishTopic[] = [{ id: 'slang', label: 'Slang', entries: englishSlangDeck }, ...noteTopics]
+const ALL_ENTRIES = TOPICS.flatMap(({ entries }) => entries)
+const ENTRY_BY_ID = new Map(ALL_ENTRIES.map((entry) => [entry.id, entry]))
+const idsOf = (entries: readonly SlangEntry[]): string[] => entries.map(({ id }) => id)
 
 function randomExampleIndex(entry: SlangEntry): number {
   return Math.floor(Math.random() * entry.examples.length)
@@ -59,6 +70,7 @@ function normalizeAnswer(value: string): string {
   return value
     .trim()
     .toLowerCase()
+    .replace(/-/g, ' ')
     .replace(/[^a-z0-9\s]/g, '')
     .replace(/\s+/g, ' ')
 }
@@ -68,14 +80,7 @@ function blankSentence(sentence: string, highlight: string): string {
 }
 
 function buildTermChoices(entry: SlangEntry): string[] {
-  const distractors = shuffle(
-    englishSlangDeck.filter((item) => item.id !== entry.id).map((item) => item.term)
-  ).slice(0, 3)
-  return shuffle([entry.term, ...distractors])
-}
-
-function getEntryById(id: string): SlangEntry {
-  return englishSlangDeck.find((entry) => entry.id === id) ?? englishSlangDeck[0]
+  return shuffle([entry.term, ...pickDistractors(entry, TOPICS)])
 }
 
 interface EnglishPracticeAppProps {
@@ -84,59 +89,119 @@ interface EnglishPracticeAppProps {
 
 export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) {
   const [mode, setMode] = useState<PracticeMode>('flashcard')
-  const [sessionOrder, setSessionOrder] = useState(() => englishSlangDeck.map((entry) => entry.id))
+  const [topicId, setTopicId] = useState('all')
+  const [sessionOrder, setSessionOrder] = useState(() => idsOf(ALL_ENTRIES).slice(0, SESSION_SIZE))
   const [activeIndex, setActiveIndex] = useState(0)
   const [exampleIndex, setExampleIndex] = useState(0)
   const [showAnswer, setShowAnswer] = useState(false)
+  // Mỗi lượt thẻ chỉ chấm một lần: sau đó đáp án đã mở.
+  const [graded, setGraded] = useState(false)
   const [blankInput, setBlankInput] = useState('')
   const [blankResult, setBlankResult] = useState<ResultState>('idle')
-  const [choiceOptions, setChoiceOptions] = useState(() => buildTermChoices(englishSlangDeck[0]))
+  const [choiceOptions, setChoiceOptions] = useState<string[]>([])
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
-  const [listenChoice, setListenChoice] = useState<string | null>(null)
-  const [completedIds, setCompletedIds] = useState<Set<string>>(() => new Set())
-  const [hardIds, setHardIds] = useState<Set<string>>(() => new Set())
+  const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
+  const [canSave, setCanSave] = useState(true)
+  const [today, setToday] = useState(0)
+  const [listOpen, setListOpen] = useState(false)
   const [speechStatus, setSpeechStatus] = useState('')
+  const cardRef = useRef<HTMLElement>(null)
 
-  const activeEntry = useMemo(
-    () => getEntryById(sessionOrder[activeIndex] ?? englishSlangDeck[0].id),
-    [activeIndex, sessionOrder]
-  )
-  const activeExample = activeEntry.examples[exampleIndex] ?? activeEntry.examples[0]
+  const entriesOf = (id: string, hard = progress.hard): SlangEntry[] => {
+    if (id === 'all') return ALL_ENTRIES
+    if (id === 'hard') return ALL_ENTRIES.filter((entry) => hard.includes(entry.id))
+    return TOPICS.find((topic) => topic.id === id)?.entries ?? []
+  }
+
+  // undefined: hết lượt.
+  const activeEntry = ENTRY_BY_ID.get(sessionOrder[activeIndex] ?? '')
+  const activeExample = activeEntry?.examples[exampleIndex] ?? activeEntry?.examples[0]
   const activeMode = modeItems.find((item) => item.id === mode) ?? modeItems[0]
   const ActiveModeIcon = activeMode.icon
-  const progressLabel = `${activeIndex + 1}/${sessionOrder.length}`
-  const completionPercent = Math.round((completedIds.size / englishSlangDeck.length) * 100)
+  const isHard = activeEntry !== undefined && progress.hard.includes(activeEntry.id)
+  // Thẻ mở sẵn thì quiz bên cạnh thành ra lộ đáp án.
+  const isCovered = mode !== 'flashcard' && !graded
 
-  const refreshChallenge = (entry: SlangEntry, nextMode = mode): void => {
-    setExampleIndex(randomExampleIndex(entry))
+  const countOf = (entries: readonly SlangEntry[]) => ({
+    due: entries.filter(({ id }) => isDue(progress.reviews[id], today)).length,
+    unseen: entries.filter(({ id }) => !(id in progress.reviews)).length,
+  })
+  const total = countOf(ALL_ENTRIES)
+  const solidCount = ALL_ENTRIES.filter(({ id }) => isSolid(progress.reviews[id])).length
+  const topicEntries = entriesOf(topicId)
+  const topicCount = countOf(topicEntries)
+  const topicItems = [
+    { id: 'all', label: 'Tất cả', entries: ALL_ENTRIES },
+    ...(progress.hard.length > 0 || topicId === 'hard'
+      ? [{ id: 'hard', label: 'Từ khó', entries: entriesOf('hard') }]
+      : []),
+    ...TOPICS,
+  ]
+  const topicLabel = topicItems.find(({ id }) => id === topicId)?.label ?? ''
+
+  const openCard = (order: readonly string[], index: number): void => {
+    const entry = ENTRY_BY_ID.get(order[index] ?? '')
+    setActiveIndex(index)
     setBlankInput('')
     setBlankResult('idle')
     setSelectedChoice(null)
-    setListenChoice(null)
-    setChoiceOptions(buildTermChoices(entry))
-    setShowAnswer(nextMode !== 'flashcard')
+    setShowAnswer(false)
+    setGraded(false)
     setSpeechStatus('')
+    if (!entry) return
+    setExampleIndex(randomExampleIndex(entry))
+    setChoiceOptions(buildTermChoices(entry))
   }
 
-  const selectEntry = (entryId: string): void => {
-    const nextIndex = sessionOrder.indexOf(entryId)
-    const resolvedIndex = nextIndex >= 0 ? nextIndex : 0
-    const nextEntry = getEntryById(entryId)
-    setActiveIndex(resolvedIndex)
-    refreshChallenge(nextEntry)
+  // Tab khác có thể đã ôn thêm, nên luôn đọc lại bản đã lưu trước khi sửa.
+  const updateProgress = (change: (saved: Progress) => Progress): void => {
+    const next = change(loadProgress() ?? progress)
+    setProgress(next)
+    setCanSave(saveProgress(next))
+  }
+
+  const startSession = (nextTopicId = topicId, extra = false): void => {
+    const saved = loadProgress()
+    const current = saved ?? progress
+    const day = dayNumber(new Date())
+    const ids = idsOf(entriesOf(nextTopicId, current.hard))
+    const planned = pickSession(ids, current.reviews, day)
+    const order = extra && planned.length === 0 ? shuffle(ids).slice(0, SESSION_SIZE) : planned
+    setProgress(current)
+    setCanSave(saved !== null)
+    setToday(day)
+    setTopicId(nextTopicId)
+    setSessionOrder(order)
+    openCard(order, 0)
+  }
+
+  const selectTopic = (nextTopicId: string): void => {
+    startSession(nextTopicId)
+    track('english_practice_topic_select', { app_id: 'e-slang', topic_id: nextTopicId, mode, locale })
+  }
+
+  const selectEntry = (entry: SlangEntry): void => {
+    const order = [
+      ...sessionOrder.slice(0, activeIndex),
+      entry.id,
+      ...sessionOrder.slice(activeIndex).filter((id) => id !== entry.id),
+    ]
+    setSessionOrder(order)
+    openCard(order, activeIndex)
+    cardRef.current?.scrollIntoView({ block: 'start' })
     track('english_practice_select_slang', {
       app_id: 'e-slang',
-      slang_id: nextEntry.id,
-      slang_term: nextEntry.term,
+      slang_id: entry.id,
+      slang_term: entry.term,
       locale,
     })
   }
 
   const nextEntry = (): void => {
-    const nextIndex = (activeIndex + 1) % sessionOrder.length
-    const next = getEntryById(sessionOrder[nextIndex])
-    setActiveIndex(nextIndex)
-    refreshChallenge(next)
+    if (!activeEntry) return
+    const next = ENTRY_BY_ID.get(sessionOrder[activeIndex + 1] ?? '')
+    openCard(sessionOrder, activeIndex + 1)
+    if (!next) return
     track('english_practice_next', {
       app_id: 'e-slang',
       slang_id: next.id,
@@ -147,60 +212,72 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const shuffleSession = (): void => {
-    const nextOrder = shuffle(englishSlangDeck.map((entry) => entry.id))
-    const first = getEntryById(nextOrder[0])
-    setSessionOrder(nextOrder)
-    setActiveIndex(0)
-    refreshChallenge(first)
+    startSession(topicId, true)
     track('english_practice_shuffle', { app_id: 'e-slang', mode, locale })
   }
 
   const resetSession = (): void => {
-    const order = englishSlangDeck.map((entry) => entry.id)
+    const order = [...new Set(sessionOrder)]
     setSessionOrder(order)
-    setCompletedIds(new Set())
-    setHardIds(new Set())
-    setActiveIndex(0)
-    refreshChallenge(englishSlangDeck[0])
+    openCard(order, 0)
     track('english_practice_reset', { app_id: 'e-slang', locale })
   }
 
   const toggleHard = (): void => {
-    setHardIds((current) => {
-      const next = new Set(current)
-      if (next.has(activeEntry.id)) next.delete(activeEntry.id)
-      else next.add(activeEntry.id)
-      return next
-    })
-    track('english_practice_mark_hard', {
-      app_id: 'e-slang',
-      slang_id: activeEntry.id,
-      slang_term: activeEntry.term,
-      locale,
-    })
+    if (!activeEntry) return
+    const { id, term } = activeEntry
+    updateProgress((saved) => ({
+      ...saved,
+      hard: isHard ? saved.hard.filter((other) => other !== id) : [...new Set([...saved.hard, id])],
+    }))
+    track('english_practice_mark_hard', { app_id: 'e-slang', slang_id: id, slang_term: term, locale })
   }
 
-  const markCompleted = (entry = activeEntry): void => {
-    setCompletedIds((current) => {
-      const next = new Set(current)
-      next.add(entry.id)
-      return next
+  const grade = (known: boolean, answer?: string): void => {
+    if (!activeEntry || graded) return
+    const { id, term } = activeEntry
+    const day = dayNumber(new Date())
+    updateProgress((saved) => ({ ...saved, reviews: gradeCard(saved.reviews, id, known, day) }))
+    setToday(day)
+    // Quên thì gặp lại ở cuối lượt.
+    const order = known || sessionOrder.includes(id, activeIndex + 1) ? sessionOrder : [...sessionOrder, id]
+    setSessionOrder(order)
+    if (mode === 'flashcard') {
+      openCard(order, activeIndex + 1)
+    } else {
+      setGraded(true)
+      setShowAnswer(true)
+    }
+    track('english_practice_answer', {
+      app_id: 'e-slang',
+      mode,
+      slang_id: id,
+      slang_term: term,
+      answer,
+      correct: known,
+      locale,
     })
   }
 
   const changeMode = (nextMode: PracticeMode): void => {
     setMode(nextMode)
-    refreshChallenge(activeEntry, nextMode)
+    openCard(sessionOrder, activeIndex)
     track('english_practice_mode_change', {
       app_id: 'e-slang',
       mode: nextMode,
-      slang_id: activeEntry.id,
+      slang_id: activeEntry?.id,
       locale,
     })
   }
 
   const revealAnswer = (): void => {
-    setShowAnswer((current) => !current)
+    if (!activeEntry) return
+    // Mở thẻ khi chưa trả lời quiz là chưa nhớ.
+    if (isCovered) {
+      grade(false)
+      return
+    }
+    setShowAnswer(!showAnswer)
     track('english_practice_reveal', {
       app_id: 'e-slang',
       slang_id: activeEntry.id,
@@ -211,36 +288,18 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const checkBlank = (): void => {
+    if (!activeEntry || !activeExample || !blankInput.trim()) return
     const normalized = normalizeAnswer(blankInput)
     const accepted = [...activeEntry.acceptedAnswers, activeExample.highlight].some(
       (answer) => normalizeAnswer(answer) === normalized
     )
     setBlankResult(accepted ? 'correct' : 'wrong')
-    if (accepted) markCompleted()
-    track('english_practice_answer', {
-      app_id: 'e-slang',
-      mode: 'blank',
-      slang_id: activeEntry.id,
-      slang_term: activeEntry.term,
-      correct: accepted,
-      locale,
-    })
+    grade(accepted)
   }
 
-  const chooseTerm = (term: string, source: 'choice' | 'listen'): void => {
-    const correct = term === activeEntry.term
-    if (source === 'choice') setSelectedChoice(term)
-    else setListenChoice(term)
-    if (correct) markCompleted()
-    track('english_practice_answer', {
-      app_id: 'e-slang',
-      mode: source,
-      slang_id: activeEntry.id,
-      slang_term: activeEntry.term,
-      answer: term,
-      correct,
-      locale,
-    })
+  const chooseTerm = (term: string): void => {
+    setSelectedChoice(term)
+    grade(term === activeEntry?.term, term)
   }
 
   const speak = (text: string): void => {
@@ -260,15 +319,15 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     window.speechSynthesis.speak(utterance)
     track('english_practice_tts', {
       app_id: 'e-slang',
-      slang_id: activeEntry.id,
-      slang_term: activeEntry.term,
+      slang_id: activeEntry?.id,
+      slang_term: activeEntry?.term,
       locale,
     })
   }
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      shuffleSession()
+      startSession()
     }, 0)
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -288,7 +347,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       }
       // Space on a focused control presses that control.
       const onControl = target instanceof Element && target.closest('button, a, summary, [role="button"]')
-      if (event.key === ' ' && !onControl) {
+      if (event.key === ' ' && !onControl && mode === 'flashcard') {
         event.preventDefault()
         revealAnswer()
       }
@@ -299,16 +358,15 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeEntry.id, activeIndex, mode, sessionOrder, showAnswer])
+  })
 
-  const choiceGrid = (selected: string | null, source: 'choice' | 'listen') => (
+  const choiceGrid = (
     <div className="english-choice-grid">
       {choiceOptions.map((term) => {
-        const isSelected = selected === term
-        const isCorrect = term === activeEntry.term
+        const isSelected = selectedChoice === term
+        const isCorrect = term === activeEntry?.term
         const stateClass =
-          selected && isCorrect
+          graded && isCorrect
             ? 'is-correct'
             : isSelected && !isCorrect
               ? 'is-wrong'
@@ -318,7 +376,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             key={term}
             type="button"
             className={stateClass}
-            onClick={() => chooseTerm(term, source)}
+            disabled={graded}
+            onClick={() => chooseTerm(term)}
           >
             {term}
           </button>
@@ -338,25 +397,29 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <span className="eyebrow english-eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" /> E-Slang practice
           </span>
-          <h1>Học slang bằng cách nhớ, điền, nghe, và lặp lại.</h1>
+          <h1>Ôn lại những từ đã học.</h1>
           <p>
-            Static content vẫn có thể thành một buổi học mới mỗi lần: shuffle câu hỏi,
-            đảo đáp án, nghe câu ví dụ, và đánh dấu những từ cần ôn lại.
+            Mỗi lượt lấy tối đa {SESSION_SIZE} thẻ. Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên
+            thì quay lại ngay trong lượt.
           </p>
         </div>
 
         <div className="english-session-panel" aria-label="Session summary">
           <div>
-            <span>Lượt học</span>
-            <strong>{progressLabel}</strong>
+            <span>Lượt này</span>
+            <strong>
+              {Math.min(activeIndex + 1, sessionOrder.length)}/{sessionOrder.length}
+            </strong>
           </div>
           <div>
-            <span>Đã xong</span>
-            <strong>{completionPercent}%</strong>
+            <span>Tới hạn ôn</span>
+            <strong>{total.due}</strong>
           </div>
           <div>
-            <span>Từ khó</span>
-            <strong>{hardIds.size}</strong>
+            <span>Nhớ chắc</span>
+            <strong>
+              {solidCount}/{ALL_ENTRIES.length}
+            </strong>
           </div>
         </div>
       </header>
@@ -370,40 +433,27 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         ))}
       </div>
 
-      <div className="english-workbench">
-        <section className="english-rail" aria-label="Slang index">
+      <div className={mode === 'flashcard' ? 'english-workbench' : 'english-workbench is-quiz'}>
+        <section className="english-rail" aria-label="Bộ thẻ">
           <div className="english-panel-head">
             <span>Bộ thẻ</span>
-            <strong>{englishSlangDeck.length} thẻ slang</strong>
+            <strong>{ALL_ENTRIES.length} thẻ</strong>
           </div>
-          <div className="english-slang-list">
-            {englishSlangDeck.map((entry) => {
-              const isActive = entry.id === activeEntry.id
-              const isDone = completedIds.has(entry.id)
-              const isHard = hardIds.has(entry.id)
+          <div className="english-topic-list">
+            {topicItems.map(({ id, label, entries }) => {
+              const { due, unseen } = countOf(entries)
+              const isActive = id === topicId
               return (
                 <button
-                  key={entry.id}
+                  key={id}
                   type="button"
-                  className={isActive ? 'english-slang-item is-active' : 'english-slang-item'}
+                  className={isActive ? 'english-topic is-active' : 'english-topic'}
                   aria-pressed={isActive}
-                  onClick={() => selectEntry(entry.id)}
+                  onClick={() => selectTopic(id)}
                 >
-                  <span className="english-slang-term">{entry.term}</span>
-                  <span className="english-slang-meaning">{entry.meaning}</span>
-                  <span className="english-slang-flags">
-                    {isDone && (
-                      <span>
-                        <LuCheck aria-hidden="true" />
-                        Xong
-                      </span>
-                    )}
-                    {isHard && (
-                      <span>
-                        <LuTarget aria-hidden="true" />
-                        Khó
-                      </span>
-                    )}
+                  <strong>{label}</strong>
+                  <span>
+                    {due > 0 ? `${due} thẻ tới hạn` : unseen > 0 ? `${unseen} thẻ chưa ôn` : 'Hôm nay xong rồi'}
                   </span>
                 </button>
               )
@@ -411,86 +461,149 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </div>
         </section>
 
-        <article className="english-study-card" aria-labelledby="english-active-term">
+        <article ref={cardRef} className="english-study-card" aria-labelledby="english-active-term">
           <div className="english-card-topline">
             <span>{activeMode.label}</span>
-            <span>{activeEntry.tone}</span>
+            <span>{activeEntry?.tone ?? topicLabel}</span>
           </div>
 
-          <div className="english-term-row">
-            <div>
-              <h2 id="english-active-term">{activeEntry.term}</h2>
-              <p>{activeEntry.memoryHook}</p>
-            </div>
-            <button
-              type="button"
-              className="english-icon-button"
-              onClick={() => speak(activeEntry.term)}
-              aria-label={`Listen to ${activeEntry.term}`}
-            >
-              <LuVolume2 aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className={showAnswer ? 'english-answer is-visible' : 'english-answer'}>
-            <div className="english-meaning-box">
-              <span>Meaning</span>
-              <strong>{activeEntry.meaning}</strong>
-            </div>
-
-            {activeEntry.contextLines.length > 0 && (
-              <div className="english-context-lines">
-                {activeEntry.contextLines.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            )}
-
-            <div className="english-example-list">
-              {activeEntry.examples.map((example, index) => (
-                <div key={`${activeEntry.id}-${index}`} className="english-example-row">
-                  <button
-                    type="button"
-                    className="english-icon-button english-icon-button--small"
-                    onClick={() => speak(example.text)}
-                    aria-label={`Listen to example ${index + 1}`}
-                  >
-                    <LuVolume2 aria-hidden="true" />
-                  </button>
+          {!activeEntry && (
+            <>
+              <div className="english-term-row">
+                <div>
+                  <h2 id="english-active-term" className="english-term--long">
+                    {sessionOrder.length > 0 ? 'Xong lượt này' : 'Hôm nay xong rồi'}
+                  </h2>
                   <p>
-                    {example.text}
-                    {example.note && <span>{example.note}</span>}
+                    {topicCount.due + topicCount.unseen > 0
+                      ? `Bộ này còn ${topicCount.due} thẻ tới hạn và ${topicCount.unseen} thẻ chưa ôn.`
+                      : `Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.`}
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
+              {topicEntries.length > 0 && (
+                <div className="english-card-actions">
+                  <button type="button" className="btn btn-primary" onClick={() => startSession(topicId, true)}>
+                    {topicCount.due + topicCount.unseen > 0 ? 'Ôn lượt tiếp' : 'Ôn thêm'}
+                    <LuArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </>
+          )}
 
-          {!showAnswer && (
+          {activeEntry && isCovered && (
             <div className="english-hidden-answer">
               <LuEye aria-hidden="true" />
-              <span>Tự xem nghĩa sau khi thử nhớ trong đầu.</span>
+              <span id="english-active-term">Thẻ đang úp. Bạn trả lời xong thì thẻ sẽ mở.</span>
             </div>
           )}
 
-          <div className="english-card-actions">
-            <button type="button" className="btn btn-secondary" onClick={revealAnswer}>
+          {activeEntry && !isCovered && (
+            <div className="english-term-row">
+              <div>
+                <h2 id="english-active-term" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
+                  {activeEntry.term}
+                </h2>
+                {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
+              </div>
+              <button
+                type="button"
+                className="english-icon-button"
+                onClick={() => speak(activeEntry.term)}
+                aria-label={`Listen to ${activeEntry.term}`}
+              >
+                <LuVolume2 aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {activeEntry && showAnswer && (
+            <div className="english-answer">
+              <div className="english-meaning-box">
+                <span>Nghĩa</span>
+                <strong>{activeEntry.meaning}</strong>
+              </div>
+
+              {activeEntry.contextLines.length > 0 && (
+                <div className="english-context-lines">
+                  {activeEntry.contextLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              )}
+
+              <div className="english-example-list">
+                {activeEntry.examples.map((example, index) => (
+                  <div key={`${activeEntry.id}-${index}`} className="english-example-row">
+                    <button
+                      type="button"
+                      className="english-icon-button english-icon-button--small"
+                      onClick={() => speak(example.text)}
+                      aria-label={`Listen to example ${index + 1}`}
+                    >
+                      <LuVolume2 aria-hidden="true" />
+                    </button>
+                    <p>
+                      {example.text}
+                      {example.note && <span>{example.note}</span>}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeEntry && !isCovered && !showAnswer && (
+            <div className="english-hidden-answer">
               <LuEye aria-hidden="true" />
-              {showAnswer ? 'Ẩn đáp án' : 'Mở đáp án'}
-            </button>
-            <button
-              type="button"
-              className={hardIds.has(activeEntry.id) ? 'btn btn-primary' : 'btn btn-ghost'}
-              onClick={toggleHard}
-            >
-              <LuTarget aria-hidden="true" />
-              {hardIds.has(activeEntry.id) ? 'Đang ôn' : 'Đánh dấu khó'}
-            </button>
-            <button type="button" className="btn btn-primary" onClick={nextEntry}>
-              Tiếp theo
-              <LuArrowRight aria-hidden="true" />
-            </button>
-          </div>
+              <span>Thử nhớ nghĩa trong đầu rồi hãy mở.</span>
+            </div>
+          )}
+
+          {activeEntry && (
+            <div className="english-card-actions">
+              {!showAnswer && (
+                <button
+                  type="button"
+                  className={isCovered ? 'btn btn-secondary' : 'btn btn-primary'}
+                  onClick={revealAnswer}
+                >
+                  <LuEye aria-hidden="true" />
+                  {isCovered ? 'Chưa nhớ, mở thẻ' : 'Mở đáp án'}
+                </button>
+              )}
+              {showAnswer && mode === 'flashcard' && (
+                <>
+                  <button type="button" className="btn btn-secondary" onClick={() => grade(false)}>
+                    <LuX aria-hidden="true" />
+                    Chưa nhớ
+                  </button>
+                  <button type="button" className="btn btn-primary" onClick={() => grade(true)}>
+                    <LuCheck aria-hidden="true" />
+                    Nhớ rồi
+                  </button>
+                </>
+              )}
+              {!isCovered && (
+                <button
+                  type="button"
+                  className={isHard ? 'btn btn-secondary' : 'btn btn-ghost'}
+                  aria-pressed={isHard}
+                  onClick={toggleHard}
+                >
+                  <LuTarget aria-hidden="true" />
+                  Từ khó
+                </button>
+              )}
+              {!graded && (
+                <button type="button" className="btn btn-ghost" onClick={nextEntry}>
+                  Bỏ qua
+                  <LuArrowRight aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
         </article>
 
         <section className="english-practice" aria-label="Practice panel">
@@ -514,103 +627,144 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             })}
           </div>
 
-          <div className="english-practice-card">
-            <div className="english-practice-kicker">
-              <ActiveModeIcon aria-hidden="true" />
-              <span>{activeMode.label}</span>
-            </div>
-
-            {mode === 'flashcard' && (
-              <div className="english-practice-block">
-                <p className="english-practice-question">Nhìn từ này, nói nghĩa bằng lời của anh.</p>
-                <strong className="english-big-term">{activeEntry.term}</strong>
-                <button type="button" className="btn btn-secondary" onClick={revealAnswer}>
-                  <LuSparkles aria-hidden="true" />
-                  Kiểm tra trí nhớ
-                </button>
+          {activeEntry && activeExample && (
+            <div className="english-practice-card">
+              <div className="english-practice-kicker">
+                <ActiveModeIcon aria-hidden="true" />
+                <span>{activeMode.label}</span>
               </div>
-            )}
 
-            {mode === 'blank' && (
-              <div className="english-practice-block">
-                <p className="english-practice-question">
-                  {blankSentence(activeExample.text, activeExample.highlight)}
-                </p>
-                <label className="english-answer-input">
-                  <span>Câu trả lời</span>
-                  <input
-                    value={blankInput}
-                    onChange={(event) => {
-                      setBlankInput(event.target.value)
-                      setBlankResult('idle')
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') checkBlank()
-                    }}
-                    placeholder="Type the missing word"
-                    autoCapitalize="off"
-                    autoComplete="off"
-                    spellCheck={false}
-                  />
-                </label>
-                <button type="button" className="btn btn-primary" onClick={checkBlank}>
-                  <LuCheck aria-hidden="true" />
-                  Check
-                </button>
-                {blankResult !== 'idle' && (
-                  <p className={`english-result english-result--${blankResult}`} aria-live="polite">
-                    {blankResult === 'correct'
-                      ? 'Đúng rồi. Đọc lại cả câu một lần.'
-                      : `Chưa đúng. Đáp án tự nhiên ở câu này là "${activeExample.highlight}".`}
+              {mode === 'flashcard' && (
+                <div className="english-practice-block">
+                  <p className="english-practice-question">Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn.</p>
+                  <p className="english-speech-status">
+                    Mở đáp án rồi tự chấm. Bấm phím cách để mở, phím N để bỏ qua.
                   </p>
-                )}
-              </div>
-            )}
+                </div>
+              )}
 
-            {mode === 'choice' && (
-              <div className="english-practice-block">
-                <p className="english-practice-question">{activeEntry.meaning}</p>
-                {choiceGrid(selectedChoice, 'choice')}
-              </div>
-            )}
+              {mode === 'blank' && (
+                <div className="english-practice-block">
+                  <p className="english-practice-question">
+                    {blankSentence(activeExample.text, activeExample.highlight)}
+                  </p>
+                  <p className="english-speech-status">Gợi ý: {activeEntry.meaning}</p>
+                  <label className="english-answer-input">
+                    <span>Câu trả lời</span>
+                    <input
+                      value={blankInput}
+                      readOnly={graded}
+                      onChange={(event) => setBlankInput(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                        if (graded) nextEntry()
+                        else checkBlank()
+                      }}
+                      placeholder="Điền từ còn thiếu"
+                      autoCapitalize="off"
+                      autoComplete="off"
+                      spellCheck={false}
+                    />
+                  </label>
+                  {!graded && (
+                    <button type="button" className="btn btn-primary" onClick={checkBlank}>
+                      <LuCheck aria-hidden="true" />
+                      Kiểm tra
+                    </button>
+                  )}
+                  {blankResult !== 'idle' && (
+                    <p className={`english-result english-result--${blankResult}`} role="status">
+                      {blankResult === 'correct'
+                        ? 'Đúng rồi. Đọc lại cả câu một lần.'
+                        : `Chưa đúng. Đáp án tự nhiên ở câu này là "${activeExample.highlight}".`}
+                    </p>
+                  )}
+                </div>
+              )}
 
-            {mode === 'listen' && (
-              <div className="english-practice-block">
-                <p className="english-practice-question">Nghe câu ví dụ, chọn slang xuất hiện trong câu.</p>
-                <button type="button" className="btn btn-secondary" onClick={() => speak(activeExample.text)}>
-                  <LuHeadphones aria-hidden="true" />
-                  Phát câu
-                </button>
-                {choiceGrid(listenChoice, 'listen')}
-                {speechStatus && <p className="english-speech-status">{speechStatus}</p>}
-              </div>
-            )}
-          </div>
+              {mode === 'choice' && (
+                <div className="english-practice-block">
+                  <p className="english-practice-question">{activeEntry.meaning}</p>
+                  {choiceGrid}
+                </div>
+              )}
+
+              {mode === 'listen' && (
+                <div className="english-practice-block">
+                  <p className="english-practice-question">Nghe câu ví dụ, chọn từ khớp với câu đó.</p>
+                  <button type="button" className="btn btn-secondary" onClick={() => speak(activeExample.text)}>
+                    <LuHeadphones aria-hidden="true" />
+                    Phát câu
+                  </button>
+                  {choiceGrid}
+                  {speechStatus && <p className="english-speech-status">{speechStatus}</p>}
+                </div>
+              )}
+              {graded && (
+                <div className="english-practice-block">
+                  <button type="button" className="btn btn-primary" onClick={nextEntry}>
+                    Tiếp theo
+                    <LuArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="english-session-actions">
             <button type="button" className="btn btn-secondary" onClick={shuffleSession}>
               <LuShuffle aria-hidden="true" />
-              Xáo trộn
+              Lượt mới
             </button>
             <button type="button" className="btn btn-ghost" onClick={resetSession}>
               <LuRotateCcw aria-hidden="true" />
-              Làm lại
+              Làm lại lượt này
             </button>
           </div>
 
           <div className="english-review-strip">
             <LuBookOpen aria-hidden="true" />
             <div>
-              <span>Review loop</span>
+              <span>Tiến độ</span>
               <p>
-                {hardIds.size > 0
-                  ? `${hardIds.size} từ đang nằm trong nhóm cần ôn lại.`
-                  : 'Chưa có từ khó. Đánh dấu khi anh thấy cần lặp lại.'}
+                {canSave
+                  ? 'Lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
+                  : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
               </p>
             </div>
           </div>
         </section>
       </div>
+
+      <details className="english-deck" onToggle={(event) => setListOpen(event.currentTarget.open)}>
+        <summary>
+          Xem cả bộ: {topicLabel} ({topicEntries.length} thẻ)
+        </summary>
+        {listOpen && (
+          <div className="english-slang-list">
+            {topicEntries.map((entry) => (
+              <button key={entry.id} type="button" className="english-topic english-slang-item" onClick={() => selectEntry(entry)}>
+                <strong>{entry.term}</strong>
+                <span>{entry.meaning}</span>
+                <span className="english-slang-flags">
+                  {isSolid(progress.reviews[entry.id]) && (
+                    <span>
+                      <LuCheck aria-hidden="true" />
+                      Nhớ chắc
+                    </span>
+                  )}
+                  {progress.hard.includes(entry.id) && (
+                    <span>
+                      <LuTarget aria-hidden="true" />
+                      Khó
+                    </span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </details>
     </section>
   )
 }
