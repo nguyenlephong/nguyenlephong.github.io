@@ -688,7 +688,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   {blankResult !== 'idle' && (
                     <p className={`english-result english-result--${blankResult}`} role="status">
                       {blankResult === 'correct'
+                        ? normalizeAnswer(blankInput) === normalizeAnswer(activeExample.highlight)
                         ? 'Đúng rồi. Đọc lại cả câu một lần.'
+                        : `Cũng đúng. Từ trên thẻ là "${activeExample.highlight}".`
                         : `Chưa đúng. Đáp án tự nhiên ở câu này là "${activeExample.highlight}".`}
                     </p>
                   )}

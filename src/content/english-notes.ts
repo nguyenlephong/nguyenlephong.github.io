@@ -25,27 +25,36 @@ type Card = [term: string, meaning: string, example: string, extra?: CardExtra]
 
 const slug = (term: string): string => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-function topic(id: string, label: string, cards: Card[], lookalike = false): EnglishTopic {
+interface TopicOptions {
+  lookalike?: boolean
+  /** Tên thẻ là tên thì, không điền được vào câu: chỉ nhận đúng chỗ trống. */
+  termIsLabel?: boolean
+}
+
+function topic(id: string, label: string, cards: Card[], { lookalike, termIsLabel }: TopicOptions = {}): EnglishTopic {
   return {
     id,
     label,
     lookalike,
-    entries: cards.map(([term, meaning, example, { also = [], hint = '', lines = [], fromNote = false } = {}]) => ({
-      id: `${id}-${slug(term)}`,
-      term,
-      meaning,
-      tone: label,
-      memoryHook: hint,
-      contextLines: lines,
-      examples: [
-        {
-          text: example.replace(/[[\]]/g, ''),
-          highlight: /\[(.+)\]/.exec(example)?.[1] ?? term,
-          note: fromNote ? undefined : 'Ví dụ soạn thêm',
-        },
-      ],
-      acceptedAnswers: [term, ...also],
-    })),
+    entries: cards.map(([term, meaning, example, { also = [], hint = '', lines = [], fromNote = false } = {}]) => {
+      const highlight = /\[(.+)\]/.exec(example)?.[1] ?? term
+      return {
+        id: `${id}-${slug(term)}`,
+        term,
+        meaning,
+        tone: label,
+        memoryHook: hint,
+        contextLines: lines,
+        examples: [
+          {
+            text: example.replace(/[[\]]/g, ''),
+            highlight,
+            note: fromNote ? undefined : 'Ví dụ soạn thêm',
+          },
+        ],
+        acceptedAnswers: [termIsLabel ? highlight : term, ...also],
+      }
+    }),
   }
 }
 
@@ -110,7 +119,7 @@ export const noteTopics: EnglishTopic[] = [
     ['Excuse me a moment', 'Xin phép một chút (khi bạn cần rời đi)', '[Excuse me a moment], I have to take this call.', { also: ['excuse me for a moment'] }],
     ['Hold on', 'Chờ tôi chút nhé', '[Hold on] for a moment.', { also: ['hang on', 'wait'], fromNote: true }],
     ['Just take a minute', 'Chỉ một phút là xong', 'This will [just take a minute].', { also: ['only take a minute', 'just take a second'], fromNote: true }],
-  ], true),
+  ], { lookalike: true }),
   topic('opinion', 'Các cách nói "theo tôi thì"', [
     ['In my book', 'Theo tôi thì (thân mật)', '[In my book], being late is rude.', { also: ['in my opinion', 'in my view'] }],
     ['Personally speaking', 'Nói theo ý kiến cá nhân', '[Personally speaking], I prefer the old design.', { also: ['personally'] }],
@@ -118,7 +127,7 @@ export const noteTopics: EnglishTopic[] = [
     ['It seems to me that', 'Dường như với tôi thì', '[It seems to me that] nobody read the email.'],
     ['As I see it', 'Theo tôi thấy', '[As I see it], we have two choices.', { also: ['as far as I see it', 'the way I see it', 'in my opinion', 'in my view'], lines: ['Note ghi "As far as I see it", cách này tự nhiên hơn.'] }],
     ["As far as I'm concerned", 'Đối với tôi', "[As far as I'm concerned], the case is closed.", { also: ['in my opinion', 'in my view'] }],
-  ], true),
+  ], { lookalike: true }),
   topic('words', 'Từ trong giấy nhớ', [
     ['Explore', 'Khám phá', "Let's [explore] the old town this afternoon."],
     ['Basically', 'Về căn bản', "It's [basically] the same phone with a new name.", { also: ['essentially'] }],
@@ -332,7 +341,7 @@ export const noteTopics: EnglishTopic[] = [
     ['Future continuous', 'Tương lai tiếp diễn (động từ study)', 'I [will be studying] English.', { fromNote: true }],
     ['Future perfect', 'Tương lai hoàn thành (động từ study)', 'I [will have studied] English.', { fromNote: true }],
     ['Future perfect continuous', 'Tương lai hoàn thành tiếp diễn (động từ study)', 'I [will have been studying] English.', { fromNote: true }],
-  ]),
+  ], { termIsLabel: true }),
   topic('newyear', 'Lời chúc năm mới', [
     ['Come true', 'Thành sự thật', 'May all your New Year wishes [come true].', { fromNote: true }],
     ['Best wishes', 'Những lời chúc tốt đẹp nhất', '[Best wishes] for a happy and successful New Year.', { fromNote: true }],

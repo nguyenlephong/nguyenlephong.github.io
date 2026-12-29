@@ -44,6 +44,9 @@ test("answers that mean the same are accepted", () => {
   assert.ok(accepts("toeic-abide-by", "obey"));
   // A receipt comes after the payment, so it is not the invoice.
   assert.ok(!accepts("toeic-invoice", "receipt"));
+  // "I present simple English" is not a sentence.
+  assert.ok(!accepts("tenses-present-simple", "Present simple"));
+  assert.ok(accepts("tenses-present-simple", "study"));
   for (const { id, acceptedAnswers } of cards) {
     assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
   }
