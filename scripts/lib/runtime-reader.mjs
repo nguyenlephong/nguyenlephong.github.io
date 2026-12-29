@@ -355,6 +355,28 @@ export async function verifyReaderControls(browser, origin) {
           .waitFor({ timeout: 3000 });
       });
     },
+    async "changing the English mode never asks for the word that was just on screen"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const lap = page.locator(".english-session-panel strong").first();
+        const term = page.locator(".english-term-row h2");
+        const tab = (name) => page.getByRole("tab", { name });
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        const seen = await term.innerText();
+        await tab("Điền từ").click();
+        await page.getByRole("button", { name: "Chưa nhớ, mở thẻ" }).click();
+        assert.notEqual(await term.innerText(), seen, "the quiz asked for the word on the open card");
+        await tab("Điền từ").click();
+        assert.equal(await lap.innerText(), "1/6", "pressing the active mode must do nothing");
+
+        await tab("Nhớ nghĩa").click();
+        while (!/^(\d+)\/\1$/.test(await lap.innerText())) {
+          await page.getByRole("button", { name: "Bỏ qua" }).click();
+        }
+        await page.getByRole("button", { name: "Mở đáp án" }).click();
+        await tab("Chọn đáp án").click();
+        await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
+      });
+    },
     async "a full storage keeps the English session going and says so"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         await page.evaluate(() => {

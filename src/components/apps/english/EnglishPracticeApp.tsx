@@ -159,8 +159,12 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   // Tab khác có thể đã ôn thêm, nên luôn đọc lại bản đã lưu trước khi sửa.
-  // Lần lưu trước hỏng thì bản đã lưu là bản cũ: giữ bản đang có trong trang.
-  const latestProgress = (): Progress => (canSave && loadProgress()) || progress
+  // Lần lưu trước hỏng thì bản đã lưu thiếu những lần chấm chỉ có trong trang.
+  const latestProgress = (): Progress => {
+    const saved = loadProgress()
+    if (!saved) return progress
+    return canSave ? saved : { ...progress, reviews: { ...saved.reviews, ...progress.reviews } }
+  }
 
   const updateProgress = (change: (saved: Progress) => Progress): void => {
     const next = change(latestProgress())
@@ -271,12 +275,14 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const changeMode = (nextMode: PracticeMode): void => {
+    if (nextMode === mode) return
     setMode(nextMode)
     const id = sessionOrder[activeIndex]
-    if (graded) {
+    const isLast = activeIndex === sessionOrder.length - 1
+    if (graded || (showAnswer && isLast)) {
       openCard(sessionOrder, activeIndex + 1)
-    } else if (showAnswer && id) {
-      // Đã thấy đáp án nên không hỏi lại ngay: đưa thẻ xuống cuối lượt.
+    } else if (id && !isLast) {
+      // Từ hoặc nghĩa đang hiện sẵn nên không hỏi lại ngay: đưa thẻ xuống cuối lượt.
       const order = [...sessionOrder.slice(0, activeIndex), ...sessionOrder.slice(activeIndex + 1), id]
       setSessionOrder(order)
       openCard(order, activeIndex)
@@ -396,7 +402,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (mode !== 'blank') return 'Đúng rồi.'
     return normalizeAnswer(blankInput) === normalizeAnswer(target)
       ? 'Đúng rồi. Đọc lại cả câu một lần.'
-      : `Cũng đúng. Từ trên thẻ là "${target}".`
+      : `Cũng đúng. Câu trên thẻ dùng "${target}".`
   }
 
   const choiceGrid = (
