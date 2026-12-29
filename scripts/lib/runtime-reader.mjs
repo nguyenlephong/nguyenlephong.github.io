@@ -472,11 +472,12 @@ export async function verifyReaderControls(browser, origin) {
         await page.clock.install();
         for (const spot of [0.1, 0.5, 0.9, 0.98]) {
           await reveal.waitFor({ timeout: 3000 });
-          await reveal.scrollIntoViewIfNeeded();
+          await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
           const box = await reveal.boundingBox();
           const top = Math.max(box.y, 80);
           const y = top + (Math.min(box.y + box.height, 660) - top) * spot;
           for (const x of [100, 290]) {
+            await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
             const opened = await term.innerText();
             await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 1000)));
             await page.mouse.click(x, y);
