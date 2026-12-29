@@ -32,6 +32,7 @@ import { ADDED_EXAMPLE_NOTE, noteTopics, type EnglishTopic } from '@/content/eng
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
+  blankSentence,
   dayNumber,
   decodeProgress,
   EMPTY_PROGRESS,
@@ -88,10 +89,6 @@ function normalizeAnswer(value: string): string {
     .replace(/-/g, ' ')
     .replace(/[^a-z0-9\s]/g, '')
     .replace(/\s+/g, ' ')
-}
-
-function blankSentence(sentence: string, highlight: string): string {
-  return sentence.replace(highlight, '_____')
 }
 
 function buildTermChoices(entry: SlangEntry): string[] {

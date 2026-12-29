@@ -73,6 +73,10 @@ export function pickDistractors(entry: SlangEntry, topics: readonly EnglishTopic
   return [...new Set([...near, ...far].map(({ term }) => term))].slice(0, 3)
 }
 
+/** Mỗi từ thiếu là một ô trống, để biết cần điền mấy từ. */
+export const blankSentence = (sentence: string, highlight: string): string =>
+  sentence.replace(highlight, highlight.replace(/\S+/g, '____'))
+
 /** Lệch đúng một chữ: thừa, thiếu, sai, hoặc đảo hai chữ liền nhau. Từ dưới 5 chữ thì dễ thành từ khác nên không xét. */
 export function isNearMiss(answer: string, target: string): boolean {
   if (answer === target || target.length < 5) return false

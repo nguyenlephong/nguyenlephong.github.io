@@ -3,6 +3,7 @@ import test from "node:test";
 import { englishSlangDeck } from "../src/content/english.ts";
 import { noteTopics } from "../src/content/english-notes.ts";
 import {
+  blankSentence,
   dayNumber,
   decodeProgress,
   EMPTY_PROGRESS,
@@ -55,6 +56,11 @@ test("answers that mean the same are accepted", () => {
   for (const { id, acceptedAnswers } of cards) {
     assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
   }
+});
+
+test("a blank shows how many words are missing", () => {
+  assert.equal(blankSentence("Can you take my picture?", "take my picture"), "Can you ____ ____ ____?");
+  assert.equal(blankSentence("She's a novice.", "novice"), "She's a ____.");
 });
 
 test("one wrong letter is a near miss, another word is not", () => {
