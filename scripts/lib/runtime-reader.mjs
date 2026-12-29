@@ -324,6 +324,7 @@ export async function verifyReaderControls(browser, origin) {
         const lap = page.locator(".english-session-panel strong").first();
         await page.locator(".english-topic", { hasText: "chờ chút" }).click();
         assert.equal(await lap.innerText(), "1/5");
+        assert.equal(await card.locator("h2").evaluate((term) => term.closest("[lang]").lang), "en");
 
         await card.getByRole("button", { name: "Mở đáp án" }).click();
         await card.getByRole("button", { name: "Nhớ rồi" }).click();

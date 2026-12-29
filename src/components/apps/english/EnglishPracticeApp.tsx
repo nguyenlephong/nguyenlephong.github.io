@@ -442,6 +442,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <button
             key={term}
             type="button"
+            lang="en"
             className={stateClass}
             disabled={graded}
             onClick={() => chooseTerm(term)}
@@ -454,7 +455,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   )
 
   return (
-    <section className="english-console" aria-label="E-Slang English practice app">
+    <section className="english-console" lang="vi" aria-label="Ôn từ tiếng Anh">
       <header className="english-hero">
         <div className="english-hero-copy">
           <Link href={APP_ROUTE.APPS} className="page-back english-back">
@@ -471,7 +472,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </p>
         </div>
 
-        <div className="english-session-panel" aria-label="Session summary">
+        <div className="english-session-panel" role="group" aria-label="Lượt ôn">
           <div>
             <span>Lượt này</span>
             <strong>
@@ -491,11 +492,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </div>
       </header>
 
-      <div className="english-warmup" aria-label="Warm-up phrases">
+      <div className="english-warmup" role="group" aria-label="Câu nghe thử">
         {warmupLines.map((line) => (
           <button key={line} type="button" onClick={() => speak(line)}>
             <LuVolume2 aria-hidden="true" />
-            <span>{line}</span>
+            <span lang="en">{line}</span>
           </button>
         ))}
       </div>
@@ -569,7 +570,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           {activeEntry && !isCovered && (
             <div className="english-term-row">
               <div>
-                <h2 id="english-active-term" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
+                <h2 id="english-active-term" lang="en" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
                   {activeEntry.term}
                 </h2>
                 {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
@@ -578,7 +579,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                 type="button"
                 className="english-icon-button"
                 onClick={() => speak(activeEntry.term)}
-                aria-label={`Listen to ${activeEntry.term}`}
+                aria-label="Nghe từ này"
               >
                 <LuVolume2 aria-hidden="true" />
               </button>
@@ -607,13 +608,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                       type="button"
                       className="english-icon-button english-icon-button--small"
                       onClick={() => speak(example.text)}
-                      aria-label={`Listen to example ${index + 1}`}
+                      aria-label={`Nghe ví dụ ${index + 1}`}
                     >
                       <LuVolume2 aria-hidden="true" />
                     </button>
-                    <p>
+                    <p lang="en">
                       {example.text}
-                      {example.note && <span>{example.note}</span>}
+                      {example.note && <span lang="vi">{example.note}</span>}
                     </p>
                   </div>
                 ))}
@@ -680,8 +681,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           )}
         </article>
 
-        <section className="english-practice" aria-label="Practice panel">
-          <div className="english-mode-grid" role="tablist" aria-label="Practice modes">
+        <section className="english-practice" aria-label="Luyện tập">
+          <div className="english-mode-grid" role="tablist" aria-label="Cách ôn">
             {modeItems.map((item) => {
               const Icon = item.icon
               const isActive = item.id === mode
@@ -719,7 +720,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
               {mode === 'blank' && (
                 <div className="english-practice-block">
-                  <p className="english-practice-question">
+                  <p className="english-practice-question" lang="en">
                     {blankSentence(activeExample.text, activeExample.highlight)}
                   </p>
                   <p className="english-speech-status">Gợi ý: {activeEntry.meaning}</p>
@@ -727,6 +728,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                     <span>Câu trả lời</span>
                     <input
                       ref={inputRef}
+                      lang="en"
                       value={blankInput}
                       readOnly={graded}
                       onChange={(event) => setBlankInput(event.target.value)}
@@ -818,7 +820,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <div className="english-slang-list">
             {topicEntries.map((entry) => (
               <button key={entry.id} type="button" className="english-topic english-slang-item" onClick={() => selectEntry(entry)}>
-                <strong>{entry.term}</strong>
+                <strong lang="en">{entry.term}</strong>
                 <span>{entry.meaning}</span>
                 <span className="english-slang-flags">
                   {isSolid(progress.reviews[entry.id]) && (
