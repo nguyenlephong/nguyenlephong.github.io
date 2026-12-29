@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
     title: 'Bảy mươi lượt viết lại, năm mươi bài sau viết ở ngôi thứ nhất',
-    pulls: [161, 170],
+    pulls: [161, 171],
     changes: {
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
@@ -28,7 +28,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Thêm mười bài nữa: giảm hallucination, hỏi nguồn AI đang dựa vào, năm phút đầu của buổi system design, acceptance criteria, cognitive debt, AI và từng vai trò trong team, kèm dev mới, refactor bằng AI, trunk-based, feature flag. Bài kèm dev mới có tựa mới, xoay quanh chuyện chọn bài thử việc.',
         'Và mười bài về kiến trúc với cách làm việc: observability, monolith hay microservices, ADR, database per service, eventual consistency, hexagonal architecture, chia code theo feature hay layer, commit message, offer startup, shift-left security.',
         'Thêm mười bài nữa: API gateway, scale database, dependency injection, ví dụ hexagonal bằng TypeScript, micro-frontend, saga, so sánh Clean, Onion và Hexagonal, TDD với BDD và DDD, tra cứu bằng AI, daily standup. Bài nào không có chuyện thật thì vào thẳng vấn đề.',
-        'Bài mới "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm", kèm mẫu năm dòng và nguyên một năm điền sẵn cho engineer 5 năm kinh nghiệm.',
+        'Bài mới "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm", kèm mẫu năm dòng và nguyên một năm điền sẵn cho engineer 5 năm kinh nghiệm. Viết lại lần hai theo một mạch: tờ mục tiêu là lá thư gửi cho mình của một tối tháng Ba, đọc tới đâu cầm bút viết tới đó.',
       ],
       fix: [
         'Trên máy chậm, phím Tab có lúc nhảy qua nút công cụ đọc ở cuối bài. Nay nút nhận phím ngay khi vừa hiện.',
