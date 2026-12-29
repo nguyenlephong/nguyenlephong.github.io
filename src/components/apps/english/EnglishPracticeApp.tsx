@@ -130,6 +130,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // Nút vừa bấm biến mất cùng thẻ cũ, nên phải đưa focus tới chỗ làm tiếp.
   const moveFocus = useRef(false)
   const scrollToCard = useRef(false)
+  const lastTypo = useRef('')
 
   const entriesOf = (id: string, hard = progress.hard): SlangEntry[] => {
     if (id === 'all') return ALL_ENTRIES
@@ -216,6 +217,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const selectTopic = (nextTopicId: string): void => {
+    moveFocus.current = true
     startSession(nextTopicId)
     track('english_practice_topic_select', { app_id: 'e-slang', topic_id: nextTopicId, mode, locale })
   }
@@ -256,6 +258,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const shuffleSession = (): void => {
+    moveFocus.current = true
     startSession(topicId, true)
     track('english_practice_shuffle', { app_id: 'e-slang', mode, locale })
   }
@@ -264,6 +267,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const order = [...new Set(sessionOrder)]
     setMissed([])
     setSessionOrder(order)
+    moveFocus.current = true
     openCard(order, 0)
     track('english_practice_reset', { app_id: 'e-slang', locale })
   }
@@ -333,6 +337,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (other) {
       const incoming = other
       updateProgress((saved) => mergeProgress(saved, incoming))
+      setUndo(null)
       setTransferNote(`Đã gộp ${Object.keys(incoming.reviews).length} thẻ từ máy kia.`)
     }
     track('english_practice_transfer', { app_id: 'e-slang', action: 'paste', ok: other !== null, locale })
@@ -353,6 +358,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const changeMode = (nextMode: PracticeMode): void => {
     if (nextMode === mode) return
     setMode(nextMode)
+    moveFocus.current = true
     const id = sessionOrder[activeIndex]
     const isLast = activeIndex === sessionOrder.length - 1
     if (graded || (showAnswer && isLast)) {
@@ -396,8 +402,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const normalized = normalizeAnswer(blankInput)
     const answers = [...activeEntry.acceptedAnswers, activeExample.highlight].map(normalizeAnswer)
     const accepted = answers.includes(normalized)
-    // Chỉ nhắc một lần, lần sau thì chấm.
+    // Nhắc một lần, sửa rồi mà vẫn sai thì chấm. Lỡ bấm Enter hai lần thì vẫn chỉ là một lần nhắc.
+    if (result === 'near' && normalized === lastTypo.current) return
     if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, answer))) {
+      lastTypo.current = normalized
       setResult('near')
       return
     }
@@ -449,8 +457,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   // Tab để mở qua đêm, hoặc vừa ôn ở tab khác.
   useEffect(() => {
-    const refresh = (): void => {
+    const refresh = (event: Event): void => {
       if (document.hidden) return
+      if (event.type === 'storage') setUndo(null)
       setProgress(latestProgress())
       setToday(dayNumber(new Date()))
     }
@@ -582,7 +591,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <div className="english-term-row">
             <div>
               <h2 id="english-active-term">
-                {sessionOrder.length > 0 ? 'Xong lượt này' : 'Hôm nay xong rồi'}
+                {sessionOrder.length > 0
+                  ? 'Xong lượt này'
+                  : topicCount.due + topicCount.unseen > 0
+                    ? 'Có thẻ để ôn'
+                    : 'Hôm nay xong rồi'}
               </h2>
               <p>
                 {topicCount.due + topicCount.unseen > 0

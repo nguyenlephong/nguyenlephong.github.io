@@ -387,10 +387,13 @@ export async function verifyReaderControls(browser, origin) {
           await page.getByRole("button", { name: "Nhớ rồi" }).click();
         }
         await topic.getByText("Hôm nay xong rồi").waitFor({ timeout: 3000 });
+        await topic.click();
+        await page.getByRole("heading", { name: "Hôm nay xong rồi" }).waitFor({ timeout: 3000 });
         await page.clock.setFixedTime(Date.now() + 86_400_000);
         await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
         await topic.getByText("5 thẻ tới hạn").waitFor({ timeout: 3000 });
         await page.getByRole("button", { name: "Ôn lượt tiếp" }).waitFor({ timeout: 3000 });
+        assert.equal(await page.getByRole("heading", { name: "Hôm nay xong rồi" }).count(), 0);
       });
     },
     async "English progress can be carried to another browser"() {
@@ -404,8 +407,12 @@ export async function verifyReaderControls(browser, origin) {
         await page.evaluate(() => localStorage.clear());
         await page.reload({ waitUntil: "networkidle" });
         await topic.getByText("5 thẻ chưa ôn").waitFor({ timeout: 3000 });
+        await page.getByRole("button", { name: "Mở đáp án" }).click();
+        await page.getByRole("button", { name: "Nhớ rồi" }).click();
+        await page.evaluate(() => localStorage.clear());
         await page.getByRole("button", { name: "Dán tiến độ" }).click();
         await page.getByText("Đã gộp 1 thẻ").waitFor({ timeout: 3000 });
+        assert.equal(await page.getByRole("button", { name: "Chấm lại" }).count(), 0);
         await topic.getByText("1 thẻ tới hạn").waitFor({ timeout: 3000 });
       });
     },
@@ -422,7 +429,8 @@ export async function verifyReaderControls(browser, origin) {
         }, undefined, { timeout: 3000 });
         await input.fill("acommodation");
         await input.press("Enter");
-        assert.match(await result.innerText(), /^Gần đúng/);
+        await input.press("Enter");
+        assert.match(await result.innerText(), /^Gần đúng/, "a second Enter must not grade the same typo");
         await input.fill("accommodation");
         await input.press("Enter");
         assert.match(await result.innerText(), /^Đúng rồi/);
@@ -469,7 +477,6 @@ export async function verifyReaderControls(browser, origin) {
               .map(({ properties }) => properties.correct)
           );
         await page.locator(".english-topic", { hasText: "chờ chút" }).click();
-        await page.locator("h1").click();
         await page.keyboard.press("2");
         assert.deepEqual(await answers(), [], "a closed card cannot be graded");
         await page.keyboard.press("Space");
