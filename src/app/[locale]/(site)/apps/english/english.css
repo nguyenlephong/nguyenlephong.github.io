@@ -205,7 +205,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  scroll-margin-top: 96px;
 }
 /* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
 .english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
@@ -394,6 +393,8 @@
   font-size: var(--text-sm);
   font-weight: 700;
 }
+.english-study-card,
+.english-practice-card { scroll-margin-top: 96px; }
 .english-practice-card {
   display: grid;
   gap: 1rem;

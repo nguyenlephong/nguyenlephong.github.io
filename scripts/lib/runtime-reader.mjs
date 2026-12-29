@@ -410,12 +410,16 @@ export async function verifyReaderControls(browser, origin) {
       });
     },
     async "one wrong letter in an English blank gets a second try"() {
-      await inPage("/vi/apps/english", {}, async (page) => {
+      await inPage("/vi/apps/english", { viewport: { width: 390, height: 700 } }, async (page) => {
         const result = page.locator(".english-practice-card [role=status]");
         const input = page.locator(".english-answer-input input");
         await page.getByRole("tab", { name: "Điền từ" }).click();
         await page.locator(".english-deck summary").click();
         await page.locator(".english-slang-item", { hasText: "Accommodation" }).click();
+        await page.waitForFunction(() => {
+          const { top, bottom } = document.querySelector(".english-answer-input").getBoundingClientRect();
+          return top > 72 && bottom < innerHeight;
+        }, undefined, { timeout: 3000 });
         await input.fill("acommodation");
         await input.press("Enter");
         assert.match(await result.innerText(), /^Gần đúng/);

@@ -127,6 +127,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const nextRef = useRef<HTMLButtonElement>(null)
   // Nút vừa bấm biến mất cùng thẻ cũ, nên phải đưa focus tới chỗ làm tiếp.
   const moveFocus = useRef(false)
+  const scrollToCard = useRef(false)
 
   const entriesOf = (id: string, hard = progress.hard): SlangEntry[] => {
     if (id === 'all') return ALL_ENTRIES
@@ -225,7 +226,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     ]
     setSessionOrder(order)
     openCard(order, index)
-    cardRef.current?.scrollIntoView({ block: 'start' })
+    moveFocus.current = true
+    scrollToCard.current = true
     track('english_practice_select_slang', {
       app_id: 'e-slang',
       slang_id: entry.id,
@@ -460,6 +462,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (graded && document.activeElement === inputRef.current) return
     const next = !activeEntry || mode === 'flashcard' ? cardRef : graded ? nextRef : mode === 'blank' ? inputRef : questionRef
     next.current?.focus({ preventScroll: true })
+    if (scrollToCard.current) (isQuiz ? questionRef : cardRef).current?.scrollIntoView()
+    scrollToCard.current = false
   })
 
   useEffect(() => {
