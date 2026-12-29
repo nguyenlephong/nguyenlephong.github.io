@@ -318,6 +318,31 @@ export async function verifyReaderControls(browser, origin) {
         assert.equal(await button.getAttribute("aria-pressed"), "true");
       });
     },
+    async "the English app covers a quiz card, saves the grade and brings the card back the next day"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const card = page.locator(".english-study-card");
+        const lap = page.locator(".english-session-panel strong").first();
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        assert.equal(await lap.innerText(), "1/5");
+
+        await card.getByRole("button", { name: "Mở đáp án" }).click();
+        await card.getByRole("button", { name: "Nhớ rồi" }).click();
+        await page.getByRole("button", { name: "Điền từ" }).or(page.getByRole("tab", { name: "Điền từ" })).click();
+        assert.equal(await page.locator(".english-term-row").count(), 0, "the card gave the answer away");
+        const input = page.locator(".english-answer-input input");
+        await input.fill("something else");
+        await input.press("Enter");
+        await page.locator(".english-result--wrong").waitFor({ timeout: 3000 });
+        assert.equal(await lap.innerText(), "2/6", "a forgotten card must come back in the same session");
+
+        await page.clock.setFixedTime(Date.now() + 86_400_000);
+        await page.reload({ waitUntil: "networkidle" });
+        await page
+          .locator(".english-topic", { hasText: "chờ chút" })
+          .getByText("2 thẻ tới hạn")
+          .waitFor({ timeout: 3000 });
+      });
+    },
     async "read time keeps what was read before a tab switch"() {
       await inPage(PUBLIC_ARTICLE, {}, async (page) => {
         await page.waitForTimeout(1000);
