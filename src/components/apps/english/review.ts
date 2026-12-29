@@ -110,3 +110,37 @@ export function saveProgress(progress: Progress): boolean {
     return false
   }
 }
+
+/** Hộp và hạn cho biết thẻ được ôn lần cuối ngày nào. */
+const lastReviewed = ({ box, due }: Review): number => due - (INTERVALS[box] ?? 0)
+
+/** Gộp tiến độ hai máy: mỗi thẻ lấy lần ôn mới hơn. Cùng ngày thì lấy bản ít nhớ hơn. */
+export function mergeProgress(here: Progress, other: Progress): Progress {
+  const reviews = { ...here.reviews }
+  for (const [id, review] of Object.entries(other.reviews)) {
+    const mine = reviews[id]
+    const newer = mine ? lastReviewed(review) - lastReviewed(mine) : 1
+    if (!mine || newer > 0 || (newer === 0 && review.box < mine.box)) reviews[id] = review
+  }
+  return { reviews, hard: [...new Set([...here.hard, ...other.hard])] }
+}
+
+const pipe = (bytes: BlobPart, through: CompressionStream | DecompressionStream): Response =>
+  new Response(new Blob([bytes]).stream().pipeThrough(through))
+
+/** Đoạn mã để gửi sang máy khác. 257 thẻ thì dài khoảng 3.500 ký tự. */
+export async function encodeProgress(progress: Progress): Promise<string> {
+  const packed = await pipe(JSON.stringify(progress), new CompressionStream('gzip')).arrayBuffer()
+  return btoa(String.fromCharCode(...new Uint8Array(packed)))
+}
+
+/** null khi đoạn dán vào không phải mã tiến độ, hoặc bị thiếu một phần. */
+export async function decodeProgress(code: string): Promise<Progress | null> {
+  try {
+    const packed = Uint8Array.from(atob(code), (char) => char.charCodeAt(0))
+    const progress = parseProgress(await pipe(packed, new DecompressionStream('gzip')).text())
+    return Object.keys(progress.reviews).length + progress.hard.length > 0 ? progress : null
+  } catch {
+    return null
+  }
+}

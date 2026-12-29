@@ -4,9 +4,13 @@ import { englishSlangDeck } from "../src/content/english.ts";
 import { noteTopics } from "../src/content/english-notes.ts";
 import {
   dayNumber,
+  decodeProgress,
+  EMPTY_PROGRESS,
+  encodeProgress,
   gradeCard,
   isDue,
   isSolid,
+  mergeProgress,
   parseProgress,
   pickDistractors,
   pickSession,
@@ -88,4 +92,23 @@ test("the day turns at local midnight and broken storage reads as empty", () => 
     parseProgress('{"reviews":{"a":{"box":1,"due":5},"b":null,"c":{"box":99,"due":1}},"hard":["a",3]}'),
     { reviews: { a: { box: 1, due: 5 } }, hard: ["a"] }
   );
+});
+
+test("progress moves to another device and keeps the newer review of each card", async () => {
+  const here = { reviews: { a: { box: 1, due: 103 }, b: { box: 0, due: 105 }, same: { box: 0, due: 101 } }, hard: ["a"] };
+  // a: here on day 100, there on day 102. b: here on day 104, there on day 100. same: both on day 100.
+  const there = {
+    reviews: { a: { box: -1, due: 102 }, b: { box: 3, due: 114 }, c: { box: 0, due: 101 }, same: { box: -1, due: 100 } },
+    hard: ["c"]
+  };
+  const received = await decodeProgress(` ${await encodeProgress(there)}\n`);
+  assert.deepEqual(received, there);
+  assert.deepEqual(mergeProgress(here, received), {
+    reviews: { a: there.reviews.a, b: here.reviews.b, c: there.reviews.c, same: there.reviews.same },
+    hard: ["a", "c"]
+  });
+  const code = await encodeProgress(there);
+  for (const broken of ["", "hello", code.slice(0, -20), await encodeProgress(EMPTY_PROGRESS)]) {
+    assert.equal(await decodeProgress(broken), null);
+  }
 });

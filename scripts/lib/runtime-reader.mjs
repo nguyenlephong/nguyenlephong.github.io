@@ -393,6 +393,22 @@ export async function verifyReaderControls(browser, origin) {
         await page.getByRole("button", { name: "Ôn lượt tiếp" }).waitFor({ timeout: 3000 });
       });
     },
+    async "English progress can be carried to another browser"() {
+      await inPage("/vi/apps/english", { permissions: ["clipboard-read", "clipboard-write"] }, async (page) => {
+        const topic = page.locator(".english-topic", { hasText: "chờ chút" });
+        await topic.click();
+        await page.getByRole("button", { name: "Mở đáp án" }).click();
+        await page.getByRole("button", { name: "Chưa nhớ" }).click();
+        await page.getByRole("button", { name: "Chép tiến độ" }).click();
+        await page.getByText("Đã chép.").waitFor({ timeout: 3000 });
+        await page.evaluate(() => localStorage.clear());
+        await page.reload({ waitUntil: "networkidle" });
+        await topic.getByText("5 thẻ chưa ôn").waitFor({ timeout: 3000 });
+        await page.getByRole("button", { name: "Dán tiến độ" }).click();
+        await page.getByText("Đã gộp 1 thẻ").waitFor({ timeout: 3000 });
+        await topic.getByText("1 thẻ tới hạn").waitFor({ timeout: 3000 });
+      });
+    },
     async "a wrong tap on an English card can be taken back"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");

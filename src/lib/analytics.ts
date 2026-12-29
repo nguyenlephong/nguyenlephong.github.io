@@ -79,6 +79,7 @@ export type AnalyticsEvent =
   | 'english_practice_answer'
   | 'english_practice_undo'
   | 'english_practice_tts'
+  | 'english_practice_transfer'
   // Gallery
   | 'gallery_view'
   // filter: all | bonbon | recognition | education | outside | earlier (MEP-29; was certificates/awards/projects/activities)

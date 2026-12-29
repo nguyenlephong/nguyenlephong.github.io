@@ -6,6 +6,8 @@ import {
   LuArrowLeft,
   LuArrowRight,
   LuBookOpen,
+  LuClipboardCopy,
+  LuClipboardPaste,
   LuCheck,
   LuEye,
   LuHeadphones,
@@ -30,11 +32,14 @@ import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
   dayNumber,
+  decodeProgress,
   EMPTY_PROGRESS,
+  encodeProgress,
   gradeCard,
   isDue,
   isSolid,
   loadProgress,
+  mergeProgress,
   pickDistractors,
   pickSession,
   restoreCard,
@@ -113,6 +118,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
   const [canSave, setCanSave] = useState(true)
   const [today, setToday] = useState(0)
+  const [transferNote, setTransferNote] = useState('')
   const [listOpen, setListOpen] = useState(false)
   const [speech, setSpeech] = useState<keyof typeof SPEECH_TEXT>('idle')
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
@@ -291,6 +297,36 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       correct: known,
       locale,
     })
+  }
+
+  const copyProgress = async (): Promise<void> => {
+    let copied = true
+    try {
+      // Safari chỉ cho chép ngay trong cú bấm, nên đưa promise vào thay vì đợi mã xong rồi mới chép.
+      const code = encodeProgress(latestProgress()).then((text) => new Blob([text], { type: 'text/plain' }))
+      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': code })])
+      setTransferNote('Đã chép. Gửi đoạn mã sang máy kia, chép lại ở đó rồi bấm "Dán tiến độ".')
+    } catch {
+      copied = false
+      setTransferNote('Trình duyệt không cho chép.')
+    }
+    track('english_practice_transfer', { app_id: 'e-slang', action: 'copy', ok: copied, locale })
+  }
+
+  const pasteProgress = async (): Promise<void> => {
+    let other: Progress | null = null
+    try {
+      other = await decodeProgress(await navigator.clipboard.readText())
+      setTransferNote('Đoạn vừa dán không phải mã tiến độ, hoặc bị thiếu một phần.')
+    } catch {
+      setTransferNote('Trình duyệt không cho đọc phần vừa chép.')
+    }
+    if (other) {
+      const incoming = other
+      updateProgress((saved) => mergeProgress(saved, incoming))
+      setTransferNote(`Đã gộp ${Object.keys(incoming.reviews).length} thẻ từ máy kia.`)
+    }
+    track('english_practice_transfer', { app_id: 'e-slang', action: 'paste', ok: other !== null, locale })
   }
 
   const undoGrade = (): void => {
@@ -839,11 +875,24 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                 </p>
                 <p>
                   {canSave
-                    ? 'Tiến độ lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
+                    ? 'Tiến độ lưu trên trình duyệt này. Muốn ôn tiếp ở máy khác hoặc giữ một bản, bạn chép tiến độ rồi dán lại.'
                     : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
                 </p>
               </div>
             </div>
+            <div className="english-session-actions">
+              <button type="button" className="btn btn-ghost" onClick={copyProgress}>
+                <LuClipboardCopy aria-hidden="true" />
+                Chép tiến độ
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={pasteProgress}>
+                <LuClipboardPaste aria-hidden="true" />
+                Dán tiến độ
+              </button>
+            </div>
+            <p className="english-speech-status" role="status">
+              {transferNote}
+            </p>
           </section>
         </div>
       </div>
