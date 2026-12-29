@@ -13,6 +13,7 @@ import {
   isNearMiss,
   isSolid,
   mergeProgress,
+  normalizeAnswer,
   parseProgress,
   pickDistractors,
   pickSession,
@@ -57,6 +58,11 @@ test("answers that mean the same are accepted", () => {
   for (const { id, acceptedAnswers } of cards) {
     assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
   }
+});
+
+test("no word is a card in two decks", () => {
+  const terms = [englishSlangDeck, ...noteTopics.map(({ entries }) => entries)].flat().map(({ term }) => normalizeAnswer(term));
+  assert.deepEqual(terms.filter((term, index) => terms.indexOf(term) !== index), []);
 });
 
 test("short and long forms are the same answer", () => {

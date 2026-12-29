@@ -172,7 +172,7 @@ export function mergeProgress(here: Progress, other: Progress): Progress {
 const pipe = (bytes: BlobPart, through: CompressionStream | DecompressionStream): Response =>
   new Response(new Blob([bytes]).stream().pipeThrough(through))
 
-/** Đoạn mã để gửi sang máy khác. 257 thẻ thì dài khoảng 3.500 ký tự. */
+/** Đoạn mã để gửi sang máy khác. Hơn 250 thẻ thì dài khoảng 3.500 ký tự. */
 export async function encodeProgress(progress: Progress): Promise<string> {
   const packed = await pipe(JSON.stringify(progress), new CompressionStream('gzip')).arrayBuffer()
   return btoa(String.fromCharCode(...new Uint8Array(packed)))
