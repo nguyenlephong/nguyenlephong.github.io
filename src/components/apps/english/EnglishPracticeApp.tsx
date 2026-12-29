@@ -5,38 +5,30 @@ import type { IconType } from 'react-icons'
 import {
   LuArrowLeft,
   LuArrowRight,
-  LuBookOpen,
-  LuClipboardCopy,
-  LuClipboardPaste,
   LuCheck,
   LuEye,
   LuHeadphones,
   LuKeyboard,
   LuLayers,
   LuListChecks,
-  LuRotateCcw,
-  LuShuffle,
   LuTarget,
   LuUndo2,
   LuVolume2,
   LuX,
 } from 'react-icons/lu'
 import { APP_ROUTE } from '@/app/app.const'
-import {
-  englishSlangDeck,
-  warmupLines,
-  type SlangEntry,
-  type SlangExample,
-} from '@/content/english'
-import { ADDED_EXAMPLE_NOTE, noteTopics, type EnglishTopic } from '@/content/english-notes'
+import { warmupLines, type SlangEntry, type SlangExample } from '@/content/english'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
+import AnswerDetails from './AnswerDetails'
+import { ALL_ENTRIES, buildTermChoices, ENTRY_BY_ID, finishedCopy, idsOf, randomExampleIndex, soundOf, TOPICS } from './deck'
+import ChoiceGrid from './ChoiceGrid'
+import EntryButton from './EntryButton'
+import FinishedCard from './FinishedCard'
 import {
   blankSentence,
   dayNumber,
-  decodeProgress,
   EMPTY_PROGRESS,
-  encodeProgress,
   gradeCard,
   isDue,
   isNearMiss,
@@ -46,7 +38,6 @@ import {
   loadLast,
   mergeProgress,
   normalizeAnswer,
-  pickDistractors,
   pickSession,
   restoreCard,
   sameAnswer,
@@ -57,56 +48,18 @@ import {
   spellOut,
   type Progress,
 } from './review'
+import SessionTools from './SessionTools'
+import { SPEECH_TEXT, useSpeech } from './useSpeech'
 
 type PracticeMode = 'flashcard' | 'blank' | 'choice' | 'listen'
 type ResultState = 'idle' | 'near' | 'correct' | 'wrong'
 
-const SPEECH_TEXT = {
-  idle: '',
-  playing: 'Đang phát...',
-  failed: 'Không phát được âm thanh lúc này.',
-  unsupported: 'Trình duyệt này chưa hỗ trợ đọc thành tiếng.',
-}
-
-const modeItems: Array<{
-  id: PracticeMode
-  label: string
-  icon: IconType
-}> = [
+const modeItems: Array<{ id: PracticeMode; label: string; icon: IconType }> = [
   { id: 'flashcard', label: 'Lật thẻ', icon: LuLayers },
   { id: 'blank', label: 'Điền từ', icon: LuKeyboard },
   { id: 'choice', label: 'Quiz', icon: LuListChecks },
   { id: 'listen', label: 'Nghe', icon: LuHeadphones },
 ]
-
-const TOPICS: EnglishTopic[] = [{ id: 'slang', label: 'Slang', entries: englishSlangDeck }, ...noteTopics]
-const ALL_ENTRIES = TOPICS.flatMap(({ entries }) => entries)
-const ENTRY_BY_ID = new Map(ALL_ENTRIES.map((entry) => [entry.id, entry]))
-const idsOf = (entries: readonly SlangEntry[]): string[] => entries.map(({ id }) => id)
-
-function randomExampleIndex(entry: SlangEntry): number {
-  return Math.floor(Math.random() * entry.examples.length)
-}
-
-function buildTermChoices(entry: SlangEntry): string[] {
-  return shuffle([entry.term, ...pickDistractors(entry, TOPICS)])
-}
-
-/** Lời trên thẻ khi không còn thẻ nào để hỏi. */
-function finishedCopy(size: number, { due, unseen }: { due: number; unseen: number }, reviewed: boolean) {
-  if (size === 0) {
-    return { title: 'Chưa có từ khó nào', text: 'Gặp từ hay quên, bạn bấm "Từ khó" trên thẻ để gom về đây.', action: 'Ôn tất cả' }
-  }
-  if (due + unseen === 0) {
-    return {
-      title: reviewed ? 'Xong lượt này' : 'Hôm nay xong rồi',
-      text: 'Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.',
-      action: 'Ôn thêm',
-    }
-  }
-  const left = [due > 0 && `${due} thẻ tới hạn`, unseen > 0 && `${unseen} thẻ chưa ôn`].filter(Boolean).join(' và ')
-  return { title: reviewed ? 'Xong lượt này' : 'Có thẻ để ôn', text: `Bộ này còn ${left}.`, action: 'Ôn lượt tiếp' }
-}
 
 interface EnglishPracticeAppProps {
   locale: string
@@ -134,10 +87,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [canSave, setCanSave] = useState(true)
   // 0: chưa đọc tiến độ, thẻ và các con số chưa có gì để hiện.
   const [today, setToday] = useState(0)
-  const [transferNote, setTransferNote] = useState('')
   const [listOpen, setListOpen] = useState(false)
-  const [speech, setSpeech] = useState<keyof typeof SPEECH_TEXT>('idle')
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
+  const { speech, play, stopSpeech } = useSpeech()
   const cardRef = useRef<HTMLElement>(null)
   const topicListRef = useRef<HTMLDivElement>(null)
   const questionRef = useRef<HTMLDivElement>(null)
@@ -157,10 +108,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // undefined: hết lượt.
   const activeEntry = ENTRY_BY_ID.get(sessionOrder[activeIndex] ?? '')
   const activeExample = activeEntry?.examples[exampleIndex] ?? activeEntry?.examples[0]
-  // Phiên âm thì hiện luôn. Dòng gợi nhớ gần như nói ra nghĩa nên chỉ hiện khi đã mở thẻ.
-  const hook = activeEntry?.memoryHook ?? ''
-  const sound = hook.startsWith('/') ? hook : ''
-  const usageLines = [sound ? '' : hook, ...(activeEntry?.contextLines ?? [])].filter(Boolean)
+  const sound = soundOf(activeEntry)
   const isHard = activeEntry !== undefined && progress.hard.includes(activeEntry.id)
   // Thẻ mở sẵn thì quiz bên cạnh thành ra lộ đáp án.
   const isCovered = mode !== 'flashcard' && !graded
@@ -182,13 +130,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     ...TOPICS,
   ]
   const topicLabel = topicItems.find(({ id }) => id === topicId)?.label ?? ''
-
-  const stopSpeech = (): void => {
-    // Bỏ câu đang đọc trước khi cancel, vì cancel làm chính câu đó báo lỗi.
-    utteranceRef.current = null
-    window.speechSynthesis?.cancel()
-    setSpeech('idle')
-  }
 
   const openCard = (order: readonly string[], index: number): SlangExample | undefined => {
     const entry = ENTRY_BY_ID.get(order[index] ?? '')
@@ -332,37 +273,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     })
   }
 
-  const copyProgress = async (): Promise<void> => {
-    let copied = true
-    try {
-      // Safari chỉ cho chép ngay trong cú bấm, nên đưa promise vào thay vì đợi mã xong rồi mới chép.
-      const code = encodeProgress(latestProgress()).then((text) => new Blob([text], { type: 'text/plain' }))
-      await navigator.clipboard.write([new ClipboardItem({ 'text/plain': code })])
-      setTransferNote('Đã chép. Gửi đoạn mã sang máy kia, chép lại ở đó rồi bấm "Dán tiến độ".')
-    } catch {
-      copied = false
-      setTransferNote('Trình duyệt không cho chép.')
-    }
-    track('english_practice_transfer', { app_id: 'e-slang', action: 'copy', ok: copied, locale })
-  }
-
-  const pasteProgress = async (): Promise<void> => {
-    let other: Progress | null = null
-    try {
-      other = await decodeProgress(await navigator.clipboard.readText())
-      setTransferNote('Đoạn vừa dán không phải mã tiến độ, hoặc bị thiếu một phần.')
-    } catch {
-      setTransferNote('Trình duyệt không cho đọc phần vừa chép.')
-    }
-    if (other) {
-      const incoming = other
-      updateProgress((saved) => mergeProgress(saved, incoming))
-      setUndo(null)
-      setTransferNote(`Đã gộp ${Object.keys(incoming.reviews).length} thẻ từ máy kia.`)
-    }
-    track('english_practice_transfer', { app_id: 'e-slang', action: 'paste', ok: other !== null, locale })
-  }
-
   const undoGrade = (): void => {
     if (!undo) return
     const { id, before, order, index } = undo
@@ -439,24 +349,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   /** `entry` null: câu nghe thử, không thuộc thẻ nào. */
   const speak = (text: string, entry: SlangEntry | null | undefined = activeEntry): void => {
-    if (!('speechSynthesis' in window)) {
-      setSpeech('unsupported')
-      return
-    }
-
-    stopSpeech()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'en-US'
-    utterance.rate = 0.92
-    utterance.pitch = 1
-    const report = (status: keyof typeof SPEECH_TEXT) => () => {
-      if (utteranceRef.current === utterance) setSpeech(status)
-    }
-    utterance.onstart = report('playing')
-    utterance.onend = report('idle')
-    utterance.onerror = report('failed')
-    utteranceRef.current = utterance
-    window.speechSynthesis.speak(utterance)
+    if (!play(text)) return
     track('english_practice_tts', {
       app_id: 'e-slang',
       slang_id: entry?.id,
@@ -579,55 +472,19 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       : `Cũng đúng. Câu này dùng "${target}".`
   }
 
-  const choiceGrid = (
-    <div className="english-choice-grid">
-      {choiceOptions.map((term) => {
-        const isSelected = selectedChoice === term
-        const isCorrect = term === activeEntry?.term
-        const stateClass =
-          graded && isCorrect
-            ? 'is-correct'
-            : isSelected && !isCorrect
-              ? 'is-wrong'
-              : ''
-        return (
-          <button
-            key={term}
-            type="button"
-            lang="en"
-            className={stateClass}
-            disabled={graded}
-            onClick={() => chooseTerm(term)}
-          >
-            {term}
-          </button>
-        )
-      })}
-    </div>
+  const entryButton = (entry: SlangEntry) => (
+    <EntryButton
+      key={entry.id}
+      entry={entry}
+      isSolid={isSolid(progress.reviews[entry.id])}
+      isHard={progress.hard.includes(entry.id)}
+      onSelect={selectEntry}
+    />
   )
 
-  const entryButton = (entry?: SlangEntry) => entry && (
-    <button key={entry.id} type="button" className="english-topic english-slang-item" onClick={() => selectEntry(entry)}>
-      <strong lang="en">{entry.term}</strong>
-      <span>{entry.meaning}</span>
-      <span className="english-slang-flags">
-        {isSolid(progress.reviews[entry.id]) && (
-          <span>
-            <LuCheck aria-hidden="true" />
-            Nhớ chắc
-          </span>
-        )}
-        {progress.hard.includes(entry.id) && (
-          <span>
-            <LuTarget aria-hidden="true" />
-            Khó
-          </span>
-        )}
-      </span>
-    </button>
+  const choiceGrid = activeEntry && (
+    <ChoiceGrid options={choiceOptions} answer={activeEntry.term} selected={selectedChoice} graded={graded} onChoose={chooseTerm} />
   )
-
-  const finished = finishedCopy(topicEntries.length, topicCount, sessionOrder.length > 0)
 
   const studyCard = (
     <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
@@ -648,30 +505,12 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       )}
 
       {today > 0 && !activeEntry && (
-        <>
-          <div className="english-term-row">
-            <div>
-              <h2 id="english-active-term">{finished.title}</h2>
-              <p>{finished.text}</p>
-            </div>
-          </div>
-          {missed.length > 0 && (
-            <div className="english-answer">
-              <p className="english-practice-question">Bạn vừa quên {missed.length} từ. Đọc lại một lượt nhé.</p>
-              <div className="english-context-lines">{missed.map((id) => entryButton(ENTRY_BY_ID.get(id)))}</div>
-            </div>
-          )}
-          <div className="english-card-actions">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => shuffleSession('finished', topicEntries.length > 0 ? topicId : 'all')}
-            >
-              {finished.action}
-              <LuArrowRight aria-hidden="true" />
-            </button>
-          </div>
-        </>
+        <FinishedCard
+          {...finishedCopy(topicEntries.length, topicCount, sessionOrder.length > 0)}
+          onContinue={() => shuffleSession('finished', topicEntries.length > 0 ? topicId : 'all')}
+        >
+          {missed.length > 0 && missed.flatMap((id) => ENTRY_BY_ID.get(id) ?? []).map(entryButton)}
+        </FinishedCard>
       )}
 
       {activeEntry && isCovered && (
@@ -700,41 +539,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </div>
       )}
 
-      {activeEntry && showAnswer && (
-        <div className="english-answer">
-          <div className="english-meaning-box">
-            <span>Nghĩa</span>
-            <strong>{activeEntry.meaning}</strong>
-          </div>
 
-          {usageLines.length > 0 && (
-            <div className="english-context-lines">
-              {usageLines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          )}
-
-          <div className="english-example-list">
-            {activeEntry.examples.map((example, index) => (
-              <div key={`${activeEntry.id}-${index}`} className="english-example-row">
-                <button
-                  type="button"
-                  className="english-icon-button"
-                  onClick={() => speak(example.text)}
-                  aria-label={`Nghe ví dụ ${index + 1}`}
-                >
-                  <LuVolume2 aria-hidden="true" />
-                </button>
-                <p lang="en">
-                  {example.text}
-                  {example.note && <span lang={example.note === ADDED_EXAMPLE_NOTE ? 'vi' : 'en'}>{example.note}</span>}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {activeEntry && showAnswer && <AnswerDetails entry={activeEntry} onSpeak={speak} />}
 
       {activeEntry && !isCovered && !showAnswer && (
         <button type="button" className="english-hidden-answer" onClick={revealAnswer}>
@@ -955,52 +761,18 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         <div className="english-side">
           {isQuiz && studyCard}
 
-          <section className="english-practice" aria-label="Lượt ôn và lịch ôn">
-            {!isQuiz && (
-              <p className="english-speech-status english-keys">
-                Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn rồi mới mở. Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, Z để chấm
-                lại, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn, phím cách để nghe lại.
-              </p>
-            )}
-            <div className="english-session-actions">
-              <button type="button" className="btn btn-secondary" onClick={() => shuffleSession('panel')}>
-                <LuShuffle aria-hidden="true" />
-                Lượt mới
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={resetSession}>
-                <LuRotateCcw aria-hidden="true" />
-                Làm lại lượt này
-              </button>
-            </div>
-
-            <div className="english-review-strip">
-              <LuBookOpen aria-hidden="true" />
-              <div>
-                <span>Lịch ôn</span>
-                <p>
-                  Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên thì quay lại ngay trong lượt.
-                </p>
-                <p>
-                  {canSave
-                    ? 'Tiến độ lưu trên trình duyệt này. Muốn ôn tiếp ở máy khác hoặc giữ một bản, bạn chép tiến độ rồi dán lại.'
-                    : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
-                </p>
-              </div>
-            </div>
-            <div className="english-session-actions">
-              <button type="button" className="btn btn-ghost" onClick={copyProgress}>
-                <LuClipboardCopy aria-hidden="true" />
-                Chép tiến độ
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={pasteProgress}>
-                <LuClipboardPaste aria-hidden="true" />
-                Dán tiến độ
-              </button>
-            </div>
-            <p className="english-speech-status" role="status">
-              {transferNote}
-            </p>
-          </section>
+          <SessionTools
+            canSave={canSave}
+            showKeys={!isQuiz}
+            locale={locale}
+            onShuffle={() => shuffleSession('panel')}
+            onReset={resetSession}
+            readProgress={latestProgress}
+            onMerge={(incoming) => {
+              updateProgress((saved) => mergeProgress(saved, incoming))
+              setUndo(null)
+            }}
+          />
         </div>
       </div>
 
