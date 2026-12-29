@@ -167,6 +167,20 @@ export async function verifyVisitorActions(browser, origin) {
       });
     },
 
+    async "Tab reaches the reader tools before their fade in has run"() {
+      await inPage(ARTICLE, {}, async (page, context) => {
+        // A stopped animation clock stands in for a machine too busy to draw the fade.
+        const devtools = await context.newCDPSession(page);
+        await devtools.send("Animation.enable");
+        await devtools.send("Animation.setPlaybackRate", { playbackRate: 0 });
+        await page.reload({ waitUntil: "load" });
+        await page.locator(".app-footer a").first().focus();
+        await page.locator(".blog-reader-tools--visible.blog-reader-tools--at-footer").waitFor({ state: "attached" });
+        await page.keyboard.press("Shift+Tab");
+        assert.equal(await page.evaluate(() => document.activeElement?.className), "blog-reader-tools__trigger");
+      });
+    },
+
     async "Next in the gallery shows the next picture"() {
       await inPage("/en/gallery", { viewport: { width: 1280, height: 900 } }, async (page) => {
         // Certificates link out to their issuer; only pictures open here.

@@ -16,8 +16,8 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
-    title: 'Năm mươi lượt viết lại, ba mươi bài sau kể bằng chuyện thật',
-    pulls: [161, 165],
+    title: 'Chín mươi lượt viết lại, bảy mươi bài sau viết ở ngôi thứ nhất',
+    pulls: [161, 174],
     changes: {
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
@@ -26,6 +26,14 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Viết lại mười bài bằng ngôi thứ nhất, từ việc thật thay cho nhân vật đặt ra: bắt AI nói ra giả định, AI agent, AI workflow, TDD, cắt nhỏ thay đổi do AI viết, viết pull request, review code tử tế, màn hình nói thật khi dữ liệu trễ, sự đều đặn, dùng AI mà vẫn hiểu việc mình làm.',
         'Viết lại thêm mười bài theo cách đó: dùng AI hằng ngày, ba cấp độ dùng AI, chat dài thì AI quên, câu trả lời AI nghe quá trơn, dùng AI đọc codebase, legacy code, nghĩ mãi không quyết, đổi scope giữa sprint, status update, góp ý cho đồng nghiệp. Hai bài về quyết định và scope có tựa mới.',
         'Thêm mười bài nữa: giảm hallucination, hỏi nguồn AI đang dựa vào, năm phút đầu của buổi system design, acceptance criteria, cognitive debt, AI và từng vai trò trong team, kèm dev mới, refactor bằng AI, trunk-based, feature flag. Bài kèm dev mới có tựa mới, xoay quanh chuyện chọn bài thử việc.',
+        'Và mười bài về kiến trúc với cách làm việc: observability, monolith hay microservices, ADR, database per service, eventual consistency, hexagonal architecture, chia code theo feature hay layer, commit message, offer startup, shift-left security.',
+        'Thêm mười bài nữa: API gateway, scale database, dependency injection, ví dụ hexagonal bằng TypeScript, micro-frontend, saga, so sánh Clean, Onion và Hexagonal, TDD với BDD và DDD, tra cứu bằng AI, daily standup. Bài nào không có chuyện thật thì vào thẳng vấn đề.',
+        'Và mười bài về AI với chuyện làm chung: kèm người, đưa demo AI lên production, estimate task, chạy LLM ở máy mình, đạo đức trong sản phẩm AI, RAG, friction log, làm việc async, đánh giá cuối năm, LLM hiểu được tới đâu. Mỗi bài đi theo một ví dụ từ đầu tới cuối, và ghi rõ đó là ví dụ đặt ra.',
+        'Mười bài cuối của lượt này: điều AI không biết nếu chỉ đọc prompt, OKR cho team kỹ thuật, postmortem không đổ lỗi, báo cáo với sếp không làm kỹ thuật, biến comment review thành trí nhớ của team, làm ở công ty lớn, 1:1, giao AI viết nháp đầu, review cho người đọc sau, xin giúp đỡ. Bài nào có mẫu để chép thì mẫu nằm ngay trong bài.',
+        'Bài mới "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm", kèm mẫu năm dòng và nguyên một năm điền sẵn cho engineer 5 năm kinh nghiệm. Viết lại lần hai theo một mạch: tờ mục tiêu là lá thư gửi cho mình của một tối tháng Ba, đọc tới đâu cầm bút viết tới đó.',
+      ],
+      fix: [
+        'Trên máy chậm, phím Tab có lúc nhảy qua nút công cụ đọc ở cuối bài. Nay nút nhận phím ngay khi vừa hiện.',
       ],
     },
   },

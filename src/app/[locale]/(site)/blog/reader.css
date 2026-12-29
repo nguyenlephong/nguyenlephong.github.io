@@ -155,8 +155,9 @@ html[data-reading-background='night'] {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  /* Hidden controls leave the tab order. visibility is discrete: it flips to
-     visible at the start of a fade in and to hidden at the end of a fade out. */
+  /* Hidden controls leave the tab order. visibility waits for the end of a fade
+     out, but turns visible at once: on a busy machine a fade in that has not
+     started yet would keep Tab from reaching the controls. */
   visibility: hidden;
   transition:
     opacity 0.25s ease,
@@ -168,6 +169,10 @@ html[data-reading-background='night'] {
   transform: none;
   pointer-events: auto;
   visibility: visible;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s;
 }
 /* Step aside while the site footer is on screen so nothing sits on its links. The controls come last in the
    tab order, where the footer is always on screen: they stay focusable, and keyboard focus shows them. */

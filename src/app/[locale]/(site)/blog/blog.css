@@ -1231,8 +1231,8 @@
   gap: 0.55rem;
   opacity: 0;
   pointer-events: none;
-  /* Hidden controls leave the tab order. visibility is discrete: it flips to
-     visible at the start of a fade in and to hidden at the end of a fade out. */
+  /* Hidden controls leave the tab order. visibility waits for the end of a fade
+     out, but turns visible at once (see .blog-reader-tools in reader.css). */
   visibility: hidden;
   transition:
     opacity 0.3s ease,
@@ -1243,6 +1243,10 @@
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
 }
 .blog-share-dock__actions {
   position: relative;
