@@ -692,18 +692,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
         {!isQuiz && studyCard}
 
-        <section className="english-practice" aria-label="Luyện tập">
-          {activeEntry && activeExample && (
+        {isQuiz && activeExample && (
+          <section className="english-practice" aria-label="Luyện tập">
             <div ref={questionRef} tabIndex={-1} className="english-practice-card">
-              {mode === 'flashcard' && (
-                <div className="english-practice-block">
-                  <p className="english-practice-question">Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn.</p>
-                  <p className="english-speech-status">
-                    Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
-                  </p>
-                </div>
-              )}
-
               {mode === 'blank' && (
                 <div className="english-practice-block">
                   <p className="english-practice-question" lang="en">
@@ -757,56 +748,64 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                 </div>
               )}
               {/* Dòng kết quả có sẵn trong trang thì trình đọc màn hình mới đọc khi nó đổi. */}
-              {mode !== 'flashcard' && (
-                <div className="english-practice-block">
-                  <p className={`english-result english-result--${result}`} role="status">
-                    {resultText()}
-                  </p>
-                  {graded && (
-                    <button
-                      ref={nextRef}
-                      type="button"
-                      className="btn btn-primary"
-                      onKeyDown={(event) => event.repeat && event.preventDefault()}
-                      onClick={nextEntry}
-                    >
-                      Tiếp theo
-                      <LuArrowRight aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-              )}
+              <div className="english-practice-block">
+                <p className={`english-result english-result--${result}`} role="status">
+                  {resultText()}
+                </p>
+                {graded && (
+                  <button
+                    ref={nextRef}
+                    type="button"
+                    className="btn btn-primary"
+                    onKeyDown={(event) => event.repeat && event.preventDefault()}
+                    onClick={nextEntry}
+                  >
+                    Tiếp theo
+                    <LuArrowRight aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             </div>
-          )}
+          </section>
+        )}
 
-          <div className="english-session-actions">
-            <button type="button" className="btn btn-secondary" onClick={shuffleSession}>
-              <LuShuffle aria-hidden="true" />
-              Lượt mới
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={resetSession}>
-              <LuRotateCcw aria-hidden="true" />
-              Làm lại lượt này
-            </button>
-          </div>
+        <div className="english-side">
+          {isQuiz && studyCard}
 
-          <div className="english-review-strip">
-            <LuBookOpen aria-hidden="true" />
-            <div>
-              <span>Lịch ôn</span>
-              <p>
-                Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên thì quay lại ngay trong lượt.
+          <section className="english-practice" aria-label="Lượt ôn và lịch ôn">
+            {!isQuiz && (
+              <p className="english-speech-status english-keys">
+                Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn rồi mới mở. Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, N để bỏ
+                qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
               </p>
-              <p>
-                {canSave
-                  ? 'Tiến độ lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
-                  : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
-              </p>
+            )}
+            <div className="english-session-actions">
+              <button type="button" className="btn btn-secondary" onClick={shuffleSession}>
+                <LuShuffle aria-hidden="true" />
+                Lượt mới
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={resetSession}>
+                <LuRotateCcw aria-hidden="true" />
+                Làm lại lượt này
+              </button>
             </div>
-          </div>
-        </section>
 
-        {isQuiz && studyCard}
+            <div className="english-review-strip">
+              <LuBookOpen aria-hidden="true" />
+              <div>
+                <span>Lịch ôn</span>
+                <p>
+                  Từ nào bạn nhớ thì hôm khác mới gặp lại, càng nhớ càng thưa. Từ nào quên thì quay lại ngay trong lượt.
+                </p>
+                <p>
+                  {canSave
+                    ? 'Tiến độ lưu trên trình duyệt này. Đổi máy hoặc xoá dữ liệu trang thì phải ôn lại từ đầu.'
+                    : 'Trình duyệt đang chặn lưu trữ, đóng tab là mất tiến độ.'}
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
 
       <div className="english-warmup" role="group" aria-label="Câu nghe thử">

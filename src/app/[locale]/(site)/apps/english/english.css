@@ -237,7 +237,7 @@
   line-height: 1.1;
 }
 .is-quiz .english-term-row h2 {
-  font-size: 1.7rem;
+  font-size: 1.25rem;
   overflow-wrap: anywhere;
 }
 .english-term-row p {
@@ -349,6 +349,10 @@
 .english-practice-block .btn svg {
   width: 16px;
   height: 16px;
+}
+.english-side {
+  display: grid;
+  gap: 1rem;
 }
 .english-practice {
   display: grid;
@@ -509,8 +513,7 @@
   .english-rail {
     position: static;
   }
-  /* Chỉ có hướng dẫn phím bấm. */
-  .english-workbench:not(.is-quiz) .english-practice-card { display: none; }
+  .english-keys { display: none; }
   .english-topic-list {
     display: flex;
     overflow-x: auto;
