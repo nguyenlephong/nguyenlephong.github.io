@@ -40,6 +40,12 @@ export function gradeCard(reviews: Reviews, id: string, known: boolean, today: n
   return { ...reviews, [id]: { box, due: today + INTERVALS[box]! } }
 }
 
+/** Trả thẻ về đúng trạng thái trước khi chấm. */
+export function restoreCard(reviews: Reviews, id: string, before: Review | undefined): Reviews {
+  const { [id]: _graded, ...others } = reviews
+  return before ? { ...others, [id]: before } : others
+}
+
 export function shuffle<T>(items: readonly T[]): T[] {
   const next = [...items]
   for (let i = next.length - 1; i > 0; i -= 1) {

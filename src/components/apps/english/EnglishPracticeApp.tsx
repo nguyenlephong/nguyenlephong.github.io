@@ -15,6 +15,7 @@ import {
   LuRotateCcw,
   LuShuffle,
   LuTarget,
+  LuUndo2,
   LuVolume2,
   LuX,
 } from 'react-icons/lu'
@@ -36,6 +37,7 @@ import {
   loadProgress,
   pickDistractors,
   pickSession,
+  restoreCard,
   saveProgress,
   SESSION_SIZE,
   shuffle,
@@ -106,6 +108,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [result, setResult] = useState<ResultState>('idle')
   const [choiceOptions, setChoiceOptions] = useState<string[]>([])
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
+  // Chỉ lùi được lần chấm vừa xong, khi chưa làm gì khác.
+  const [undo, setUndo] = useState<{ id: string; before?: Progress['reviews'][string]; order: string[]; index: number } | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
   const [canSave, setCanSave] = useState(true)
   const [today, setToday] = useState(0)
@@ -165,6 +169,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     setSelectedChoice(null)
     setShowAnswer(false)
     setGraded(false)
+    setUndo(null)
     stopSpeech()
     if (!entry) return
     setExampleIndex(randomExampleIndex(entry))
@@ -271,6 +276,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     setSessionOrder(order)
     if (mode === 'flashcard') {
       openCard(order, activeIndex + 1)
+      setUndo({ id, before: progress.reviews[id], order: sessionOrder, index: activeIndex })
     } else {
       setGraded(true)
       setResult(known ? 'correct' : 'wrong')
@@ -285,6 +291,17 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       correct: known,
       locale,
     })
+  }
+
+  const undoGrade = (): void => {
+    if (!undo) return
+    const { id, before, order, index } = undo
+    updateProgress((saved) => ({ ...saved, reviews: restoreCard(saved.reviews, id, before) }))
+    setSessionOrder(order)
+    openCard(order, index)
+    setShowAnswer(true)
+    moveFocus.current = true
+    track('english_practice_undo', { app_id: 'e-slang', slang_id: id, locale })
   }
 
   const changeMode = (nextMode: PracticeMode): void => {
@@ -395,7 +412,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
         target instanceof HTMLSelectElement
-      if (!activeEntry || isTyping || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+      if (isTyping || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.key.toLowerCase() === 'z') undoGrade()
+      if (!activeEntry) return
 
       // Space on a focused control presses that control.
       const onControl = target instanceof Element && target.closest('button, a, summary, [role="button"]')
@@ -460,6 +479,12 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
       <div className="english-card-topline">
         {activeEntry?.tone ?? topicLabel}
+        {undo && (
+          <button type="button" className="btn btn-ghost" onClick={undoGrade}>
+            <LuUndo2 aria-hidden="true" />
+            Chấm lại
+          </button>
+        )}
       </div>
 
       {!activeEntry && (
@@ -775,8 +800,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <section className="english-practice" aria-label="Lượt ôn và lịch ôn">
             {!isQuiz && (
               <p className="english-speech-status english-keys">
-                Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn rồi mới mở. Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, N để bỏ
-                qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
+                Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn rồi mới mở. Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, Z để chấm
+                lại, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
               </p>
             )}
             <div className="english-session-actions">

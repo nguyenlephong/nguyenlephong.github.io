@@ -378,6 +378,27 @@ export async function verifyReaderControls(browser, origin) {
         await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
       });
     },
+    async "a wrong tap on an English card can be taken back"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const card = page.locator(".english-study-card");
+        const press = (name) => card.getByRole("button", { name }).click();
+        const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("english-review:v1") ?? "{}").reviews ?? {});
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        const first = await card.locator("h2").innerText();
+        assert.equal(await card.getByRole("button", { name: "Chấm lại" }).count(), 0);
+        await press("Mở đáp án");
+        await press("Chưa nhớ");
+        await page.keyboard.press("z");
+        assert.equal(await card.locator("h2").innerText(), first);
+        await press("Chưa nhớ");
+        await press("Chấm lại");
+        assert.equal(await card.locator("h2").innerText(), first);
+        assert.deepEqual(await saved(), {});
+        assert.equal(await page.locator(".english-session-panel strong").first().innerText(), "1/5");
+        await press("Nhớ rồi");
+        assert.deepEqual(Object.values(await saved()).map(({ box }) => box), [0]);
+      });
+    },
     async "the English app can be reviewed with the keyboard alone"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const lap = page.locator(".english-session-panel strong").first();

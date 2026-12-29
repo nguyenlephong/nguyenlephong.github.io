@@ -77,6 +77,7 @@ export type AnalyticsEvent =
   | 'english_practice_mode_change'
   | 'english_practice_reveal'
   | 'english_practice_answer'
+  | 'english_practice_undo'
   | 'english_practice_tts'
   // Gallery
   | 'gallery_view'

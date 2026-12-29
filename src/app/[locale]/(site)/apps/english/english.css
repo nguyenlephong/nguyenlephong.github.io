@@ -210,7 +210,11 @@
 /* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
 .english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
 .english-card-topline {
-  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 1rem;
   border-bottom: 1px solid var(--divider);
 }
 .english-term-row {
@@ -543,6 +547,7 @@
     justify-content: center;
   }
   /* Thẻ úp hay mở đều hai hàng nút. */
+  .english-card-topline .btn { flex: none; }
   .english-card-actions .btn:first-child:nth-last-child(-n + 3) {
     flex-basis: 100%;
   }
