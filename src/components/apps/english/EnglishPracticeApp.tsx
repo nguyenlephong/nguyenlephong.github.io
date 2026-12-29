@@ -58,10 +58,10 @@ const modeItems: Array<{
   short: string
   icon: IconType
 }> = [
-  { id: 'flashcard', label: 'Flashcard', short: 'Nhớ nghĩa', icon: LuLayers },
+  { id: 'flashcard', label: 'Flashcard', short: 'Lật thẻ', icon: LuLayers },
   { id: 'blank', label: 'Fill blank', short: 'Điền từ', icon: LuKeyboard },
-  { id: 'choice', label: 'Quiz', short: 'Chọn đáp án', icon: LuListChecks },
-  { id: 'listen', label: 'Listen', short: 'Nghe câu', icon: LuHeadphones },
+  { id: 'choice', label: 'Quiz', short: 'Chọn từ', icon: LuListChecks },
+  { id: 'listen', label: 'Listen', short: 'Nghe', icon: LuHeadphones },
 ]
 
 const TOPICS: EnglishTopic[] = [{ id: 'slang', label: 'Slang', entries: englishSlangDeck }, ...noteTopics]
