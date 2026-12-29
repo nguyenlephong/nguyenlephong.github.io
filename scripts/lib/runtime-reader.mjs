@@ -504,6 +504,17 @@ export async function verifyReaderControls(browser, origin) {
         await card.locator(".english-icon-button").first().click();
         await page.evaluate(() => window.__spoken.at(-1).onerror({ error: "synthesis-failed" }));
         await failure.waitFor({ timeout: 3000 });
+
+        const spoken = () => page.evaluate(() => window.__spoken.length);
+        await page.getByRole("tab", { name: "Nghe" }).click();
+        const before = await spoken();
+        await page.getByRole("button", { name: "Phát câu" }).click();
+        await page.locator(".english-choice-grid button").first().click();
+        assert.equal(await spoken(), before + 1);
+        await page.getByRole("button", { name: "Tiếp theo" }).click();
+        assert.equal(await spoken(), before + 2, "the next sentence must play by itself");
+        await page.keyboard.press("Space");
+        assert.equal(await spoken(), before + 3, "Space must play the sentence again");
       });
     },
     async "a full storage keeps the English session going and says so"() {

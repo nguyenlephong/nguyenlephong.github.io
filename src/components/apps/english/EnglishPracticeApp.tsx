@@ -26,6 +26,7 @@ import {
   englishSlangDeck,
   warmupLines,
   type SlangEntry,
+  type SlangExample,
 } from '@/content/english'
 import { ADDED_EXAMPLE_NOTE, noteTopics, type EnglishTopic } from '@/content/english-notes'
 import { Link } from '@/i18n/navigation'
@@ -167,7 +168,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     setSpeech('idle')
   }
 
-  const openCard = (order: readonly string[], index: number): void => {
+  const openCard = (order: readonly string[], index: number): SlangExample | undefined => {
     const entry = ENTRY_BY_ID.get(order[index] ?? '')
     setActiveIndex(index)
     setBlankInput('')
@@ -177,9 +178,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     setGraded(false)
     setUndo(null)
     stopSpeech()
-    if (!entry) return
-    setExampleIndex(randomExampleIndex(entry))
+    if (!entry) return undefined
+    const example = randomExampleIndex(entry)
+    setExampleIndex(example)
     setChoiceOptions(buildTermChoices(entry))
+    return entry.examples[example]
   }
 
   // Tab khác có thể đã ôn thêm, nên luôn đọc lại bản đã lưu trước khi sửa.
@@ -237,8 +240,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (!activeEntry) return
     moveFocus.current = true
     const next = ENTRY_BY_ID.get(sessionOrder[activeIndex + 1] ?? '')
-    openCard(sessionOrder, activeIndex + 1)
+    const example = openCard(sessionOrder, activeIndex + 1)
     if (!next) return
+    if (mode === 'listen' && example) speak(example.text, next)
     track('english_practice_next', {
       app_id: 'e-slang',
       slang_id: next.id,
@@ -395,7 +399,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     grade(term === activeEntry?.term, term)
   }
 
-  const speak = (text: string): void => {
+  const speak = (text: string, entry = activeEntry): void => {
     if (!('speechSynthesis' in window)) {
       setSpeech('unsupported')
       return
@@ -416,8 +420,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     window.speechSynthesis.speak(utterance)
     track('english_practice_tts', {
       app_id: 'e-slang',
-      slang_id: activeEntry?.id,
-      slang_term: activeEntry?.term,
+      slang_id: entry?.id,
+      slang_term: entry?.term,
       locale,
     })
   }
@@ -469,9 +473,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
       // Space on a focused control presses that control.
       const onControl = target instanceof Element && target.closest('button, a, summary, [role="button"]')
-      if (event.key === ' ' && !onControl && mode === 'flashcard') {
+      if (event.key === ' ' && !onControl && (mode === 'flashcard' || mode === 'listen')) {
         event.preventDefault()
-        revealAnswer()
+        if (mode === 'flashcard') revealAnswer()
+        else if (activeExample) speak(activeExample.text)
       }
       if (event.key.toLowerCase() === 'n') {
         nextEntry()
@@ -852,7 +857,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             {!isQuiz && (
               <p className="english-speech-status english-keys">
                 Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn rồi mới mở. Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, Z để chấm
-                lại, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
+                lại, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn, phím cách để nghe lại.
               </p>
             )}
             <div className="english-session-actions">
