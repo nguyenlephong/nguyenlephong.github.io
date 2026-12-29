@@ -466,7 +466,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         <>
           <div className="english-term-row">
             <div>
-              <h2 id="english-active-term" className="english-term--long">
+              <h2 id="english-active-term">
                 {sessionOrder.length > 0 ? 'Xong lượt này' : 'Hôm nay xong rồi'}
               </h2>
               <p>
@@ -500,7 +500,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       {activeEntry && !isCovered && (
         <div className="english-term-row">
           <div>
-            <h2 id="english-active-term" lang="en" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
+            <h2 id="english-active-term" lang="en">
               {activeEntry.term}
             </h2>
             {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
