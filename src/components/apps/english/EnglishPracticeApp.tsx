@@ -477,11 +477,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (hasStarted) saveLast(mode, topicId)
   }, [hasStarted, mode, topicId])
 
-  // Trên điện thoại, bộ thẻ lần trước có thể nằm ngoài mép phải của hàng cuộn ngang.
+  // Trên điện thoại, bộ thẻ lần trước có thể nằm ngoài mép phải của hàng cuộn ngang. Chừa 48px cho thấy bên trái còn bộ khác.
   useEffect(() => {
     const list = topicListRef.current
     const active = list?.querySelector<HTMLElement>('.is-active')
-    if (hasStarted && list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft
+    if (hasStarted && list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft - 48
   }, [hasStarted])
 
   // Tab để mở qua đêm, hoặc vừa ôn ở tab khác.
