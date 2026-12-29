@@ -38,6 +38,7 @@ import {
   encodeProgress,
   gradeCard,
   isDue,
+  isNearMiss,
   isSolid,
   loadProgress,
   mergeProgress,
@@ -51,7 +52,7 @@ import {
 } from './review'
 
 type PracticeMode = 'flashcard' | 'blank' | 'choice' | 'listen'
-type ResultState = 'idle' | 'correct' | 'wrong'
+type ResultState = 'idle' | 'near' | 'correct' | 'wrong'
 
 const SPEECH_TEXT = {
   idle: '',
@@ -388,9 +389,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const checkBlank = (): void => {
     if (!activeEntry || !activeExample || !blankInput.trim()) return
     const normalized = normalizeAnswer(blankInput)
-    const accepted = [...activeEntry.acceptedAnswers, activeExample.highlight].some(
-      (answer) => normalizeAnswer(answer) === normalized
-    )
+    const answers = [...activeEntry.acceptedAnswers, activeExample.highlight].map(normalizeAnswer)
+    const accepted = answers.includes(normalized)
+    // Chỉ nhắc một lần, lần sau thì chấm.
+    if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, answer))) {
+      setResult('near')
+      return
+    }
     grade(accepted)
   }
 
@@ -496,6 +501,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   const resultText = (): string => {
     if (result === 'idle' || !activeEntry || !activeExample) return ''
+    if (result === 'near') return 'Gần đúng, lệch một chữ. Bạn sửa lại rồi kiểm tra lần nữa.'
     const target = mode === 'blank' ? activeExample.highlight : activeEntry.term
     if (result === 'wrong') return `${blankInput || selectedChoice ? 'Chưa đúng. ' : ''}Đáp án là "${target}".`
     if (mode !== 'blank') return 'Đúng rồi.'

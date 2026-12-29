@@ -9,6 +9,7 @@ import {
   encodeProgress,
   gradeCard,
   isDue,
+  isNearMiss,
   isSolid,
   mergeProgress,
   parseProgress,
@@ -53,6 +54,15 @@ test("answers that mean the same are accepted", () => {
   assert.ok(accepts("tenses-present-simple", "study"));
   for (const { id, acceptedAnswers } of cards) {
     assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
+  }
+});
+
+test("one wrong letter is a near miss, another word is not", () => {
+  for (const typo of ["acommodation", "accomodation", "accommodatoin", "accommodations", "accommodetion"]) {
+    assert.ok(isNearMiss(typo, "accommodation"), typo);
+  }
+  for (const [answer, target] of [["accommodation", "accommodation"], ["send", "lend"], ["housing", "accommodation"], ["", "until"]]) {
+    assert.ok(!isNearMiss(answer, target), `${answer} / ${target}`);
   }
 });
 

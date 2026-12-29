@@ -73,6 +73,20 @@ export function pickDistractors(entry: SlangEntry, topics: readonly EnglishTopic
   return [...new Set([...near, ...far].map(({ term }) => term))].slice(0, 3)
 }
 
+/** Lệch đúng một chữ: thừa, thiếu, sai, hoặc đảo hai chữ liền nhau. Từ dưới 5 chữ thì dễ thành từ khác nên không xét. */
+export function isNearMiss(answer: string, target: string): boolean {
+  if (answer === target || target.length < 5) return false
+  let i = 0
+  while (answer[i] === target[i]) i += 1
+  const swapped = answer[i] === target[i + 1] && answer[i + 1] === target[i]
+  return (
+    answer.slice(i + 1) === target.slice(i + 1) ||
+    answer.slice(i) === target.slice(i + 1) ||
+    answer.slice(i + 1) === target.slice(i) ||
+    (swapped && answer.slice(i + 2) === target.slice(i + 2))
+  )
+}
+
 export function parseProgress(raw: string | null): Progress {
   try {
     const saved = JSON.parse(raw ?? '{}') as { reviews?: Record<string, Review | null>; hard?: unknown } | null

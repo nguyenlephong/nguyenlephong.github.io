@@ -409,6 +409,21 @@ export async function verifyReaderControls(browser, origin) {
         await topic.getByText("1 thẻ tới hạn").waitFor({ timeout: 3000 });
       });
     },
+    async "one wrong letter in an English blank gets a second try"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const result = page.locator(".english-practice-card [role=status]");
+        const input = page.locator(".english-answer-input input");
+        await page.getByRole("tab", { name: "Điền từ" }).click();
+        await page.locator(".english-deck summary").click();
+        await page.locator(".english-slang-item", { hasText: "Accommodation" }).click();
+        await input.fill("acommodation");
+        await input.press("Enter");
+        assert.match(await result.innerText(), /^Gần đúng/);
+        await input.fill("accommodation");
+        await input.press("Enter");
+        assert.match(await result.innerText(), /^Đúng rồi/);
+      });
+    },
     async "a wrong tap on an English card can be taken back"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");
