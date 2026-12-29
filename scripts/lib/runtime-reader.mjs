@@ -330,7 +330,7 @@ export async function verifyReaderControls(browser, origin) {
         await card.getByRole("button", { name: "Nhớ rồi" }).click();
         const focused = () => page.evaluate(() => document.activeElement?.className ?? "");
         assert.equal(await focused(), "english-study-card", "grading must not drop the keyboard focus");
-        await page.getByRole("button", { name: "Điền từ" }).or(page.getByRole("tab", { name: "Điền từ" })).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Điền từ" }).click();
         assert.equal(await page.locator(".english-term-row").count(), 0, "the card gave the answer away");
         const input = page.locator(".english-answer-input input");
         await input.fill("something else");
@@ -339,7 +339,7 @@ export async function verifyReaderControls(browser, origin) {
         assert.equal(await lap.innerText(), "2/6", "a forgotten card must come back in the same session");
 
         // The answer is on screen now, so another mode must not ask for the same card again.
-        await page.getByRole("tab", { name: "Quiz" }).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Quiz" }).click();
         assert.equal(await lap.innerText(), "3/6");
         await page.locator(".english-choice-grid button").first().click();
         await page
@@ -360,7 +360,7 @@ export async function verifyReaderControls(browser, origin) {
       await inPage("/vi/apps/english", {}, async (page) => {
         const lap = page.locator(".english-session-panel strong").first();
         const term = page.locator(".english-term-row h2");
-        const tab = (name) => page.getByRole("tab", { name });
+        const tab = (name) => page.locator(".english-mode-grid").getByRole("button", { name });
         await page.locator(".english-topic", { hasText: "chờ chút" }).click();
         const seen = await term.innerText();
         await tab("Điền từ").click();
@@ -445,7 +445,7 @@ export async function verifyReaderControls(browser, origin) {
       await inPage("/vi/apps/english", { viewport: { width: 390, height: 700 } }, async (page) => {
         const result = page.locator(".english-practice-card [role=status]");
         const input = page.locator(".english-answer-input input");
-        await page.getByRole("tab", { name: "Điền từ" }).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Điền từ" }).click();
         await page.locator(".english-deck summary").click();
         await page.locator(".english-slang-item", { hasText: "Accommodation" }).click();
         await page.waitForFunction(() => {
@@ -515,7 +515,7 @@ export async function verifyReaderControls(browser, origin) {
         await page.keyboard.down("n");
         await page.keyboard.up("n");
         assert.equal(await lap.innerText(), "4/6", "a held key must skip one card only");
-        await page.locator(".english-mode-grid button", { hasText: "Quiz" }).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Quiz" }).click();
         await page.keyboard.press("3");
         assert.equal((await answers()).length, 3);
         const clipped = await page.locator(".english-study-card").evaluate((card) => {
@@ -567,7 +567,7 @@ export async function verifyReaderControls(browser, origin) {
         await failure.waitFor({ timeout: 3000 });
 
         const spoken = () => page.evaluate(() => window.__spoken.length);
-        await page.getByRole("tab", { name: "Nghe" }).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Nghe" }).click();
         const before = await spoken();
         await page.getByRole("button", { name: "Phát câu" }).click();
         await page.locator(".english-choice-grid button").first().click();

@@ -795,7 +795,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </div>
       </header>
 
-      <div className="english-mode-grid" role="tablist" aria-label="Cách ôn">
+      <div className="english-mode-grid" role="group" aria-label="Cách ôn">
         {modeItems.map((item) => {
           const Icon = item.icon
           const isActive = item.id === mode
@@ -803,8 +803,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             <button
               key={item.id}
               type="button"
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               className={isActive ? 'is-active' : undefined}
               onClick={() => changeMode(item.id)}
             >
