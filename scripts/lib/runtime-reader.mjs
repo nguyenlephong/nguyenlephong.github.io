@@ -378,6 +378,21 @@ export async function verifyReaderControls(browser, origin) {
         await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
       });
     },
+    async "an English tab left open overnight shows what is due in the morning"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const topic = page.locator(".english-topic", { hasText: "chờ chút" });
+        await topic.click();
+        for (let card = 0; card < 5; card += 1) {
+          await page.getByRole("button", { name: "Mở đáp án" }).click();
+          await page.getByRole("button", { name: "Nhớ rồi" }).click();
+        }
+        await topic.getByText("Hôm nay xong rồi").waitFor({ timeout: 3000 });
+        await page.clock.setFixedTime(Date.now() + 86_400_000);
+        await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+        await topic.getByText("5 thẻ tới hạn").waitFor({ timeout: 3000 });
+        await page.getByRole("button", { name: "Ôn lượt tiếp" }).waitFor({ timeout: 3000 });
+      });
+    },
     async "a wrong tap on an English card can be taken back"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");

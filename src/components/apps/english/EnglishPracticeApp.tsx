@@ -397,6 +397,21 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Tab để mở qua đêm, hoặc vừa ôn ở tab khác.
+  useEffect(() => {
+    const refresh = (): void => {
+      if (document.hidden) return
+      setProgress(latestProgress())
+      setToday(dayNumber(new Date()))
+    }
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('storage', refresh)
+    return () => {
+      document.removeEventListener('visibilitychange', refresh)
+      window.removeEventListener('storage', refresh)
+    }
+  })
+
   useEffect(() => {
     if (!moveFocus.current) return
     moveFocus.current = false
