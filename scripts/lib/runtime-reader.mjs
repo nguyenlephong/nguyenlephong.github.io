@@ -347,6 +347,23 @@ export async function verifyReaderControls(browser, origin) {
           .waitFor({ timeout: 3000 });
       });
     },
+    async "a full storage keeps the English session going and says so"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        await page.evaluate(() => {
+          Storage.prototype.setItem = () => {
+            throw new DOMException("full", "QuotaExceededError");
+          };
+        });
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        for (let card = 0; card < 5; card += 1) {
+          await page.getByRole("button", { name: "Mở đáp án" }).click();
+          await page.getByRole("button", { name: "Nhớ rồi" }).click();
+        }
+        await page.locator(".english-topic", { hasText: "chờ chút" }).getByText("Hôm nay xong rồi").waitFor({ timeout: 3000 });
+        await page.locator(".english-topic", { hasText: "Slang" }).click();
+        await page.locator(".english-review-strip", { hasText: "chặn lưu trữ" }).waitFor({ timeout: 3000 });
+      });
+    },
     async "read time keeps what was read before a tab switch"() {
       await inPage(PUBLIC_ARTICLE, {}, async (page) => {
         await page.waitForTimeout(1000);

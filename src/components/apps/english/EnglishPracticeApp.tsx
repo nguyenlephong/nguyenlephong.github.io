@@ -154,21 +154,23 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   // Tab khác có thể đã ôn thêm, nên luôn đọc lại bản đã lưu trước khi sửa.
+  // Lần lưu trước hỏng thì bản đã lưu là bản cũ: giữ bản đang có trong trang.
+  const latestProgress = (): Progress => (canSave && loadProgress()) || progress
+
   const updateProgress = (change: (saved: Progress) => Progress): void => {
-    const next = change(loadProgress() ?? progress)
+    const next = change(latestProgress())
     setProgress(next)
     setCanSave(saveProgress(next))
   }
 
   const startSession = (nextTopicId = topicId, extra = false): void => {
-    const saved = loadProgress()
-    const current = saved ?? progress
+    const current = latestProgress()
     const day = dayNumber(new Date())
     const ids = idsOf(entriesOf(nextTopicId, current.hard))
     const planned = pickSession(ids, current.reviews, day)
     const order = extra && planned.length === 0 ? shuffle(ids).slice(0, SESSION_SIZE) : planned
     setProgress(current)
-    setCanSave(saved !== null)
+    if (loadProgress() === null) setCanSave(false)
     setToday(day)
     setTopicId(nextTopicId)
     setSessionOrder(order)
