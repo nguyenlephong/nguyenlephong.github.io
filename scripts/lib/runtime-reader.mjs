@@ -378,6 +378,35 @@ export async function verifyReaderControls(browser, origin) {
         await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
       });
     },
+    async "the English app can be reviewed with the keyboard alone"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const lap = page.locator(".english-session-panel strong").first();
+        const answers = () =>
+          page.evaluate(() =>
+            window.__events
+              .filter(({ event }) => event === "english_practice_answer")
+              .map(({ properties }) => properties.correct)
+          );
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        await page.locator("h1").click();
+        await page.keyboard.press("2");
+        assert.deepEqual(await answers(), [], "a closed card cannot be graded");
+        await page.keyboard.press("Space");
+        await page.keyboard.press("2");
+        await page.keyboard.press("Space");
+        await page.keyboard.press("1");
+        assert.deepEqual(await answers(), [true, false]);
+        await page.keyboard.press("s");
+        assert.equal(await lap.innerText(), "3/6", "no key may throw the session away");
+        await page.keyboard.down("n");
+        await page.keyboard.down("n");
+        await page.keyboard.up("n");
+        assert.equal(await lap.innerText(), "4/6", "a held key must skip one card only");
+        await page.locator(".english-mode-grid button", { hasText: "Quiz" }).click();
+        await page.keyboard.press("3");
+        assert.equal((await answers()).length, 3);
+      });
+    },
     async "the English speaker stops with its card and only reports real failures"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         await page.evaluate(() => {

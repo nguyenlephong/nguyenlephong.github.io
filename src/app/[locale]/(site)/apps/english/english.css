@@ -507,6 +507,8 @@
   .english-rail {
     position: static;
   }
+  /* Chỉ có hướng dẫn phím bấm. */
+  .english-workbench:not(.is-quiz) .english-practice-card { display: none; }
   .english-topic-list {
     display: flex;
     overflow-x: auto;

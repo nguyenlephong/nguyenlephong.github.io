@@ -394,11 +394,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
         target instanceof HTMLSelectElement
-      if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return
+      if (!activeEntry || isTyping || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
 
-      if (event.key.toLowerCase() === 's') {
-        shuffleSession()
-      }
       // Space on a focused control presses that control.
       const onControl = target instanceof Element && target.closest('button, a, summary, [role="button"]')
       if (event.key === ' ' && !onControl && mode === 'flashcard') {
@@ -407,6 +404,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       }
       if (event.key.toLowerCase() === 'n') {
         nextEntry()
+      }
+      if (mode === 'flashcard' && showAnswer && (event.key === '1' || event.key === '2')) {
+        grade(event.key === '2')
+      }
+      const choice = choiceOptions[Number(event.key) - 1]
+      if ((mode === 'choice' || mode === 'listen') && !graded && choice) {
+        chooseTerm(choice)
       }
     }
 
@@ -687,7 +691,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                 <div className="english-practice-block">
                   <p className="english-practice-question">Nhìn từ trên thẻ, nói nghĩa bằng lời của bạn.</p>
                   <p className="english-speech-status">
-                    Mở đáp án rồi tự chấm. Bấm phím cách để mở, phím N để bỏ qua.
+                    Phím cách để mở thẻ, 1 là chưa nhớ, 2 là nhớ rồi, N để bỏ qua. Ở Quiz và Nghe, phím 1 tới 4 để chọn.
                   </p>
                 </div>
               )}
