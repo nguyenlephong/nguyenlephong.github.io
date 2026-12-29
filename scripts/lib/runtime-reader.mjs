@@ -452,6 +452,7 @@ export async function verifyReaderControls(browser, origin) {
           const { top, bottom } = document.querySelector(".english-answer-input").getBoundingClientRect();
           return top > 72 && bottom < innerHeight;
         }, undefined, { timeout: 3000 });
+        assert.equal(await input.getAttribute("autocorrect"), "off", "the phone must not fix the answer");
         await input.fill("acommodation");
         await input.press("Enter");
         await input.press("Enter");

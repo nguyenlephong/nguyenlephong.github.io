@@ -857,6 +857,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                       }}
                       placeholder="Điền từ còn thiếu"
                       autoCapitalize="off"
+                      autoCorrect="off"
                       autoComplete="off"
                       spellCheck={false}
                     />
