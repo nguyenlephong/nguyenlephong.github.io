@@ -45,6 +45,13 @@ import {
 type PracticeMode = 'flashcard' | 'blank' | 'choice' | 'listen'
 type ResultState = 'idle' | 'correct' | 'wrong'
 
+const SPEECH_TEXT = {
+  idle: '',
+  playing: 'Đang phát...',
+  failed: 'Không phát được âm thanh lúc này.',
+  unsupported: 'Trình duyệt này chưa hỗ trợ đọc thành tiếng.',
+}
+
 const modeItems: Array<{
   id: PracticeMode
   label: string
@@ -104,7 +111,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [canSave, setCanSave] = useState(true)
   const [today, setToday] = useState(0)
   const [listOpen, setListOpen] = useState(false)
-  const [speechStatus, setSpeechStatus] = useState('')
+  const [speech, setSpeech] = useState<keyof typeof SPEECH_TEXT>('idle')
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   const cardRef = useRef<HTMLElement>(null)
   const questionRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -144,6 +152,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   ]
   const topicLabel = topicItems.find(({ id }) => id === topicId)?.label ?? ''
 
+  const stopSpeech = (): void => {
+    // Bỏ câu đang đọc trước khi cancel, vì cancel làm chính câu đó báo lỗi.
+    utteranceRef.current = null
+    window.speechSynthesis?.cancel()
+    setSpeech('idle')
+  }
+
   const openCard = (order: readonly string[], index: number): void => {
     const entry = ENTRY_BY_ID.get(order[index] ?? '')
     setActiveIndex(index)
@@ -152,7 +167,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     setSelectedChoice(null)
     setShowAnswer(false)
     setGraded(false)
-    setSpeechStatus('')
+    stopSpeech()
     if (!entry) return
     setExampleIndex(randomExampleIndex(entry))
     setChoiceOptions(buildTermChoices(entry))
@@ -330,19 +345,23 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   }
 
   const speak = (text: string): void => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setSpeechStatus('Trình duyệt này chưa hỗ trợ text-to-speech.')
+    if (!('speechSynthesis' in window)) {
+      setSpeech('unsupported')
       return
     }
 
-    window.speechSynthesis.cancel()
+    stopSpeech()
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'en-US'
     utterance.rate = 0.92
     utterance.pitch = 1
-    utterance.onstart = () => setSpeechStatus('Đang phát audio...')
-    utterance.onend = () => setSpeechStatus('Đã phát xong.')
-    utterance.onerror = () => setSpeechStatus('Không phát được audio lúc này.')
+    const report = (status: keyof typeof SPEECH_TEXT) => () => {
+      if (utteranceRef.current === utterance) setSpeech(status)
+    }
+    utterance.onstart = report('playing')
+    utterance.onend = report('idle')
+    utterance.onerror = report('failed')
+    utteranceRef.current = utterance
     window.speechSynthesis.speak(utterance)
     track('english_practice_tts', {
       app_id: 'e-slang',
@@ -356,7 +375,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const timer = window.setTimeout(() => {
       startSession()
     }, 0)
-    return () => window.clearTimeout(timer)
+    return () => {
+      window.clearTimeout(timer)
+      window.speechSynthesis?.cancel()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -606,6 +628,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             </div>
           )}
 
+          {mode !== 'listen' && (speech === 'failed' || speech === 'unsupported') && (
+            <div className="english-hidden-answer" role="alert">
+              <LuVolume2 aria-hidden="true" />
+              <span>{SPEECH_TEXT[speech]}</span>
+            </div>
+          )}
+
           {activeEntry && (
             <div className="english-card-actions">
               {!showAnswer && (
@@ -736,7 +765,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                     Phát câu
                   </button>
                   {choiceGrid}
-                  {speechStatus && <p className="english-speech-status">{speechStatus}</p>}
+                  {speech !== 'idle' && <p className="english-speech-status">{SPEECH_TEXT[speech]}</p>}
                 </div>
               )}
               {/* Dòng kết quả có sẵn trong trang thì trình đọc màn hình mới đọc khi nó đổi. */}

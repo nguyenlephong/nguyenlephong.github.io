@@ -377,6 +377,37 @@ export async function verifyReaderControls(browser, origin) {
         await term.getByText("Xong lượt này").waitFor({ timeout: 3000 });
       });
     },
+    async "the English speaker stops with its card and only reports real failures"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        await page.evaluate(() => {
+          let current = null;
+          const spoken = (window.__spoken = []);
+          const cancel = () => {
+            const stopped = current;
+            current = null;
+            stopped?.onerror?.({ error: "interrupted" });
+          };
+          const speak = (utterance) => {
+            current = utterance;
+            spoken.push(utterance);
+            utterance.onstart?.();
+          };
+          Object.defineProperty(window, "speechSynthesis", { value: { cancel, speak } });
+          window.__speaking = () => current !== null;
+        });
+        const card = page.locator(".english-study-card");
+        const failure = card.getByText("Không phát được");
+        await card.locator(".english-icon-button").first().click();
+        await card.locator(".english-icon-button").first().click();
+        assert.equal(await failure.count(), 0, "replaying a word is not a failure");
+        await card.getByRole("button", { name: "Bỏ qua" }).click();
+        assert.equal(await page.evaluate(() => window.__speaking()), false, "the old word kept playing");
+        assert.equal(await failure.count(), 0);
+        await card.locator(".english-icon-button").first().click();
+        await page.evaluate(() => window.__spoken.at(-1).onerror({ error: "synthesis-failed" }));
+        await failure.waitFor({ timeout: 3000 });
+      });
+    },
     async "a full storage keeps the English session going and says so"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         await page.evaluate(() => {
