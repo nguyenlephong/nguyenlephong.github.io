@@ -324,7 +324,17 @@
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   color: var(--fg-subtle);
 }
-.english-hidden-answer svg {
+/* Cả vùng úp là nút mở. Nhãn nằm trên cùng để thấy ngay, không phải cuộn. */
+button.english-hidden-answer {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.english-hidden-answer > svg {
   flex: 0 0 auto;
   width: 17px;
   height: 17px;
@@ -338,7 +348,7 @@
   padding: 1rem clamp(1.1rem, 1rem + 1.5vw, 1.6rem);
   border-top: 1px solid var(--divider);
 }
-.english-card-actions .btn svg,
+.english-study-card .btn svg,
 .english-session-actions .btn svg,
 .english-practice-block .btn svg {
   width: 16px;
@@ -542,9 +552,5 @@
     min-height: 44px;
     justify-content: center;
   }
-  /* Thẻ úp hay mở đều hai hàng nút. */
   .english-card-topline .btn { flex: none; }
-  .english-card-actions .btn:first-child:nth-last-child(-n + 3) {
-    flex-basis: 100%;
-  }
 }

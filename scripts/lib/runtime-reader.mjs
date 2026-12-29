@@ -422,6 +422,18 @@ export async function verifyReaderControls(browser, origin) {
       assert.match(card, /Đang lấy thẻ/);
       assert.doesNotMatch(card, /<h2/);
     },
+    async "the first English card can be opened without scrolling"() {
+      for (const viewport of [{ width: 390, height: 664 }, { width: 1280, height: 720 }]) {
+        await inPage("/vi/apps/english", { viewport }, async (page) => {
+          const reveal = page.getByRole("button", { name: "Mở đáp án" });
+          await reveal.waitFor({ timeout: 3000 });
+          const label = await reveal.getByText("Mở đáp án").boundingBox();
+          assert.ok(label.y + label.height < viewport.height, `label ends at ${label.y + label.height}`);
+          await reveal.click({ position: { x: 20, y: 20 } });
+          await page.getByRole("button", { name: "Nhớ rồi" }).waitFor({ timeout: 3000 });
+        });
+      }
+    },
     async "an emptied deck of hard English words says how to fill it"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");

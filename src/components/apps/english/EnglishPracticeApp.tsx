@@ -695,10 +695,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       )}
 
       {activeEntry && !isCovered && !showAnswer && (
-        <div className="english-hidden-answer">
-          <LuEye aria-hidden="true" />
+        <button type="button" className="english-hidden-answer" onClick={revealAnswer}>
+          <span className="btn btn-primary">
+            <LuEye aria-hidden="true" />
+            Mở đáp án
+          </span>
           <span>Thử nhớ nghĩa trong đầu rồi hãy mở.</span>
-        </div>
+        </button>
       )}
 
       {(mode !== 'listen' || !activeEntry) && (speech === 'failed' || speech === 'unsupported') && (
@@ -710,14 +713,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
       {activeEntry && (
         <div className="english-card-actions">
-          {!showAnswer && (
-            <button
-              type="button"
-              className={isCovered ? 'btn btn-secondary' : 'btn btn-primary'}
-              onClick={revealAnswer}
-            >
+          {isCovered && (
+            <button type="button" className="btn btn-secondary" onClick={revealAnswer}>
               <LuEye aria-hidden="true" />
-              {isCovered ? 'Chưa nhớ, mở thẻ' : 'Mở đáp án'}
+              Chưa nhớ, mở thẻ
             </button>
           )}
           {showAnswer && mode === 'flashcard' && (
