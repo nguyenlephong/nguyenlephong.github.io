@@ -16,6 +16,7 @@ import {
   parseProgress,
   pickDistractors,
   pickSession,
+  sameAnswer,
   SESSION_SIZE
 } from "../src/components/apps/english/review.ts";
 
@@ -56,6 +57,13 @@ test("answers that mean the same are accepted", () => {
   for (const { id, acceptedAnswers } of cards) {
     assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
   }
+});
+
+test("short and long forms are the same answer", () => {
+  for (const answer of ["I'm broke", "I’m broke.", "im broke", "I am broke"]) assert.ok(sameAnswer(answer, "I'm broke"), answer);
+  assert.ok(sameAnswer("You cannot make me", "you can't make me"));
+  assert.ok(sameAnswer("it is not a big deal", "it's not a big deal"));
+  assert.ok(!sameAnswer("I was broke", "I'm broke"));
 });
 
 test("a blank shows how many words are missing", () => {

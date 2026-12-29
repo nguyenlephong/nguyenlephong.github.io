@@ -73,6 +73,32 @@ export function pickDistractors(entry: SlangEntry, topics: readonly EnglishTopic
   return [...new Set([...near, ...far].map(({ term }) => term))].slice(0, 3)
 }
 
+export const normalizeAnswer = (value: string): string =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/-/g, ' ')
+    .replace(/[^a-z0-9\s]/g, '')
+    .replace(/\s+/g, ' ')
+
+const LONG_FORMS: Array<[RegExp, string]> = [
+  [/\bcan(not|'t)\b/g, 'can not'],
+  [/n't\b/g, ' not'],
+  [/'m\b/g, ' am'],
+  [/'re\b/g, ' are'],
+  [/'ll\b/g, ' will'],
+  [/'ve\b/g, ' have'],
+  [/\b(it|that|what|how|who|where|there|here)'s\b/g, '$1 is'],
+]
+const spellOut = (value: string): string =>
+  normalizeAnswer(
+    LONG_FORMS.reduce((text, [short, long]) => text.replace(short, long), value.toLowerCase().replace(/’/g, "'"))
+  )
+
+/** "I'm broke", "im broke" và "I am broke" là một câu trả lời. */
+export const sameAnswer = (a: string, b: string): boolean =>
+  normalizeAnswer(a) === normalizeAnswer(b) || spellOut(a) === spellOut(b)
+
 /** Mỗi từ thiếu là một ô trống, để biết cần điền mấy từ. */
 export const blankSentence = (sentence: string, highlight: string): string =>
   sentence.replace(highlight, highlight.replace(/\S+/g, '____'))

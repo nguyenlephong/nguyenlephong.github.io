@@ -43,9 +43,11 @@ import {
   isSolid,
   loadProgress,
   mergeProgress,
+  normalizeAnswer,
   pickDistractors,
   pickSession,
   restoreCard,
+  sameAnswer,
   saveProgress,
   SESSION_SIZE,
   shuffle,
@@ -80,15 +82,6 @@ const idsOf = (entries: readonly SlangEntry[]): string[] => entries.map(({ id })
 
 function randomExampleIndex(entry: SlangEntry): number {
   return Math.floor(Math.random() * entry.examples.length)
-}
-
-function normalizeAnswer(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/-/g, ' ')
-    .replace(/[^a-z0-9\s]/g, '')
-    .replace(/\s+/g, ' ')
 }
 
 function buildTermChoices(entry: SlangEntry): string[] {
@@ -417,11 +410,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const checkBlank = (): void => {
     if (!activeEntry || !activeExample || !blankInput.trim()) return
     const normalized = normalizeAnswer(blankInput)
-    const answers = [...activeEntry.acceptedAnswers, activeExample.highlight].map(normalizeAnswer)
-    const accepted = answers.includes(normalized)
+    const answers = [...activeEntry.acceptedAnswers, activeExample.highlight]
+    const accepted = answers.some((answer) => sameAnswer(blankInput, answer))
     // Nhắc một lần, sửa rồi mà vẫn sai thì chấm. Lỡ bấm Enter hai lần thì vẫn chỉ là một lần nhắc.
     if (result === 'near' && normalized === lastTypo.current) return
-    if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, answer))) {
+    if (!accepted && result !== 'near' && answers.some((answer) => isNearMiss(normalized, normalizeAnswer(answer)))) {
       lastTypo.current = normalized
       setResult('near')
       return
@@ -539,7 +532,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const target = mode === 'blank' ? activeExample.highlight : activeEntry.term
     if (result === 'wrong') return `${blankInput || selectedChoice ? 'Chưa đúng. ' : ''}Đáp án là "${target}".`
     if (mode !== 'blank') return 'Đúng rồi.'
-    return normalizeAnswer(blankInput) === normalizeAnswer(target)
+    return sameAnswer(blankInput, target)
       ? 'Đúng rồi. Đọc lại cả câu một lần.'
       : `Cũng đúng. Câu này dùng "${target}".`
   }
