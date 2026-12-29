@@ -427,6 +427,12 @@ export async function verifyReaderControls(browser, origin) {
         await card.getByText("Chưa có từ khó nào").waitFor({ timeout: 3000 });
         await card.getByRole("button", { name: "Ôn tất cả" }).click();
         await card.getByRole("button", { name: "Mở đáp án" }).waitFor({ timeout: 3000 });
+        await page.locator(".english-warmup button").first().click();
+        const sent = await page.evaluate(() => window.__events);
+        const last = (name) => sent.filter(({ event }) => event === name).map(({ properties }) => properties);
+        assert.deepEqual(last("english_practice_mark_hard").map(({ hard }) => hard), [true, false]);
+        assert.deepEqual(last("english_practice_shuffle").map(({ source }) => source), ["panel", "finished"]);
+        assert.deepEqual(last("english_practice_tts").map(({ slang_id }) => slang_id ?? "warmup"), ["warmup"]);
       });
     },
     async "one wrong letter in an English blank gets a second try"() {

@@ -273,10 +273,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     })
   }
 
-  const shuffleSession = (): void => {
+  const shuffleSession = (source: 'panel' | 'finished', nextTopicId = topicId): void => {
     moveFocus.current = true
-    startSession(topicId, true)
-    track('english_practice_shuffle', { app_id: 'e-slang', mode, locale })
+    startSession(nextTopicId, true)
+    track('english_practice_shuffle', { app_id: 'e-slang', mode, topic_id: nextTopicId, source, locale })
   }
 
   const resetSession = (): void => {
@@ -295,7 +295,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       ...saved,
       hard: isHard ? saved.hard.filter((other) => other !== id) : [...new Set([...saved.hard, id])],
     }))
-    track('english_practice_mark_hard', { app_id: 'e-slang', slang_id: id, slang_term: term, locale })
+    track('english_practice_mark_hard', { app_id: 'e-slang', slang_id: id, slang_term: term, hard: !isHard, locale })
   }
 
   const grade = (known: boolean, answer?: string): void => {
@@ -433,7 +433,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     grade(term === activeEntry?.term, term)
   }
 
-  const speak = (text: string, entry = activeEntry): void => {
+  /** `entry` null: câu nghe thử, không thuộc thẻ nào. */
+  const speak = (text: string, entry: SlangEntry | null | undefined = activeEntry): void => {
     if (!('speechSynthesis' in window)) {
       setSpeech('unsupported')
       return
@@ -622,10 +623,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => {
-                moveFocus.current = true
-                startSession(topicEntries.length > 0 ? topicId : 'all', true)
-              }}
+              onClick={() => shuffleSession('finished', topicEntries.length > 0 ? topicId : 'all')}
             >
               {finished.action}
               <LuArrowRight aria-hidden="true" />
@@ -924,7 +922,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               </p>
             )}
             <div className="english-session-actions">
-              <button type="button" className="btn btn-secondary" onClick={shuffleSession}>
+              <button type="button" className="btn btn-secondary" onClick={() => shuffleSession('panel')}>
                 <LuShuffle aria-hidden="true" />
                 Lượt mới
               </button>
@@ -967,7 +965,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
       <div className="english-warmup" role="group" aria-label="Câu nghe thử">
         {warmupLines.map((line) => (
-          <button key={line} type="button" onClick={() => speak(line)}>
+          <button key={line} type="button" onClick={() => speak(line, null)}>
             <LuVolume2 aria-hidden="true" />
             <span lang="en">{line}</span>
           </button>
