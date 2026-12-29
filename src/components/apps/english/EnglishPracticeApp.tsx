@@ -118,7 +118,7 @@ interface EnglishPracticeAppProps {
 export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) {
   const [mode, setMode] = useState<PracticeMode>('flashcard')
   const [topicId, setTopicId] = useState('all')
-  const [sessionOrder, setSessionOrder] = useState(() => idsOf(ALL_ENTRIES).slice(0, SESSION_SIZE))
+  const [sessionOrder, setSessionOrder] = useState<string[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
   const [exampleIndex, setExampleIndex] = useState(0)
   const [showAnswer, setShowAnswer] = useState(false)
@@ -134,6 +134,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [undo, setUndo] = useState<{ id: string; before?: Progress['reviews'][string]; order: string[]; index: number; missed: readonly string[] } | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
   const [canSave, setCanSave] = useState(true)
+  // 0: chưa đọc tiến độ, thẻ và các con số chưa có gì để hiện.
   const [today, setToday] = useState(0)
   const [transferNote, setTransferNote] = useState('')
   const [listOpen, setListOpen] = useState(false)
@@ -605,7 +606,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         )}
       </div>
 
-      {!activeEntry && (
+      {today === 0 && (
+        <div className="english-hidden-answer">
+          <span id="english-active-term">Đang lấy thẻ...</span>
+        </div>
+      )}
+
+      {today > 0 && !activeEntry && (
         <>
           <div className="english-term-row">
             <div>
@@ -772,17 +779,17 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           <div>
             <span>Lượt này</span>
             <strong>
-              {Math.min(activeIndex + 1, sessionOrder.length)}/{sessionOrder.length}
+              {today > 0 ? `${Math.min(activeIndex + 1, sessionOrder.length)}/${sessionOrder.length}` : '...'}
             </strong>
           </div>
           <div>
             <span>Tới hạn ôn</span>
-            <strong>{total.due}</strong>
+            <strong>{today > 0 ? total.due : '...'}</strong>
           </div>
           <div>
             <span>Nhớ chắc</span>
             <strong>
-              {solidCount}/{ALL_ENTRIES.length}
+              {today > 0 ? solidCount : '...'}/{ALL_ENTRIES.length}
             </strong>
           </div>
         </div>
@@ -824,7 +831,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                 >
                   <strong>{label}</strong>
                   <span>
-                    {due > 0 ? `${due} thẻ tới hạn` : unseen > 0 ? `${unseen} thẻ chưa ôn` : 'Hôm nay xong rồi'}
+                    {today === 0 ? '...' : due > 0 ? `${due} thẻ tới hạn` : unseen > 0 ? `${unseen} thẻ chưa ôn` : 'Hôm nay xong rồi'}
                   </span>
                 </button>
               )

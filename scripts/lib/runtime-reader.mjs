@@ -416,6 +416,12 @@ export async function verifyReaderControls(browser, origin) {
         await topic.getByText("1 thẻ tới hạn").waitFor({ timeout: 3000 });
       });
     },
+    async "the English page never shows a card that is not in the session"() {
+      const html = await (await fetch(`${origin}/vi/apps/english`)).text();
+      const card = /<article[^]*?<\/article>/.exec(html)?.[0] ?? "";
+      assert.match(card, /Đang lấy thẻ/);
+      assert.doesNotMatch(card, /<h2/);
+    },
     async "an emptied deck of hard English words says how to fill it"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const card = page.locator(".english-study-card");
