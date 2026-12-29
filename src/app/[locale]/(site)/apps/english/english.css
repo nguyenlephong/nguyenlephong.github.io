@@ -562,22 +562,15 @@
   .english-choice-grid {
     grid-template-columns: 1fr;
   }
-  .english-term-row,
-  .english-card-topline {
-    flex-direction: column;
-  }
   .english-term-row h2 {
     font-size: 3.8rem;
   }
-  .english-card-actions,
-  .english-session-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .english-card-actions .btn,
-  .english-session-actions .btn,
-  .english-practice-block .btn {
+  .english-page .btn {
+    flex: 1 1 40%;
     justify-content: center;
-    width: 100%;
+  }
+  /* Thẻ úp hay mở đều hai hàng nút. */
+  .english-card-actions .btn:first-child:nth-last-child(-n + 3) {
+    flex-basis: 100%;
   }
 }
