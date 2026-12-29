@@ -588,6 +588,20 @@ export async function verifyReaderControls(browser, origin) {
         assert.deepEqual(await card.locator(".english-slang-item strong").allInnerTexts(), [forgotten]);
       });
     },
+    async "a grade from another tab is safe from the undo button of an English tab left behind"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        await page.locator(".english-topic", { hasText: "chờ chút" }).click();
+        await page.getByRole("button", { name: "Mở đáp án" }).click();
+        await page.getByRole("button", { name: "Nhớ rồi" }).click();
+        await page.getByRole("button", { name: "Chấm lại" }).waitFor({ timeout: 3000 });
+        await page.evaluate(() => Object.defineProperty(document, "hidden", { configurable: true, value: true }));
+        const other = await page.context().newPage();
+        await other.goto(page.url(), { waitUntil: "networkidle" });
+        await other.evaluate(() => localStorage.setItem("english-review:v1", localStorage.getItem("english-review:v1").replace('"box":0', '"box":1')));
+        await other.close();
+        await page.getByRole("button", { name: "Chấm lại" }).waitFor({ state: "detached", timeout: 3000 });
+      });
+    },
     async "the English app can be reviewed with the keyboard alone"() {
       await inPage("/vi/apps/english", {}, async (page) => {
         const lap = page.locator(".english-session-panel strong").first();

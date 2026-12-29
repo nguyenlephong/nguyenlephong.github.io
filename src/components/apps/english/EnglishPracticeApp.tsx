@@ -397,11 +397,11 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // Tab để mở qua đêm, hoặc vừa ôn ở tab khác.
   useEffect(() => {
     const refresh = (event: Event): void => {
-      if (document.hidden) return
       if (event instanceof StorageEvent) {
         if (event.key === LAST_KEY) return
         setUndo(null)
       }
+      if (document.hidden) return
       setProgress(latestProgress())
       setToday(dayNumber(new Date()))
     }

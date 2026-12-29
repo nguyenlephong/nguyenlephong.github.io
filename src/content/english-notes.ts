@@ -241,7 +241,7 @@ export const noteTopics: EnglishTopic[] = [
   ]),
   topic('sleep', 'Học từ "sleep"', [
     ['Sleepy', 'Buồn ngủ', 'I always feel [sleepy] after lunch.', { also: ['drowsy'] }],
-    ['Sleepover', 'Buổi ngủ lại nhà bạn', "My daughter is having a [sleepover] at her friend's house."],
+    ['Sleepover', 'Buổi ngủ lại nhà bạn', "Emma is having a [sleepover] at her friend's house."],
     ['Sleepless', 'Mất ngủ', 'I had a [sleepless] night before the exam.'],
     ['Oversleep', 'Ngủ quên', 'I [overslept] and missed the bus.', { also: ['slept in'] }],
     ['Sleepyhead', 'Người hay ngủ nướng', "Wake up, [sleepyhead]! It's ten o'clock."],
@@ -321,7 +321,7 @@ export const noteTopics: EnglishTopic[] = [
     ['Three squared', '3²', '[Three squared] is nine.'],
     ['Two cubed', '2³', '[Two cubed] is eight.'],
     ['Two to the power of four', '2⁴', '[Two to the power of four] is sixteen.', { also: ['two to the fourth power', 'two to the fourth'] }],
-    ['Nineteen seventy-five', 'Năm 1975', 'My father was born in [nineteen seventy-five].'],
+    ['Nineteen seventy-five', 'Năm 1975', 'The bridge was built in [nineteen seventy-five].'],
     ['Two thousand and one', 'Năm 2001', 'They got married in [two thousand and one].', { also: ['two thousand one'] }],
     ['Two six three, three eight four seven', 'Số điện thoại 263-3847', 'Call me at [two six three, three eight four seven].'],
     ['Twenty-six degrees', '26°C', "It's [twenty-six degrees] outside."],
