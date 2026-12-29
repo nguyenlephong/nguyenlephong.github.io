@@ -99,7 +99,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 0.8rem;
   color: var(--fg-muted);
   background: color-mix(in oklab, var(--bg-elevated) 90%, var(--bg-muted));
@@ -536,8 +536,10 @@
   .english-choice-grid {
     grid-template-columns: 1fr;
   }
+  .english-workbench:not(.is-quiz) .english-study-card { min-height: 516px; }
   .english-page .btn {
     flex: 1 1 40%;
+    min-height: 44px;
     justify-content: center;
   }
   /* Thẻ úp hay mở đều hai hàng nút. */
