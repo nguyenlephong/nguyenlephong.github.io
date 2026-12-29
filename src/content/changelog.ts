@@ -16,8 +16,8 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2026-12-29',
-    title: 'Sáu mươi lượt viết lại, bốn mươi bài sau kể bằng chuyện thật',
-    pulls: [161, 166],
+    title: 'Bảy mươi lượt viết lại, năm mươi bài sau viết ở ngôi thứ nhất',
+    pulls: [161, 167],
     changes: {
       content: [
         'Viết lại mười bài: shift-left security, LLM hiểu được tới đâu, ADR cho người vào sau, trunk-based development, biến comment review thành trí nhớ của team, acceptance criteria, cognitive debt khi code với AI, chạy LLM ở máy mình, review code tử tế, đi làm ở startup.',
@@ -27,6 +27,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
         'Viết lại thêm mười bài theo cách đó: dùng AI hằng ngày, ba cấp độ dùng AI, chat dài thì AI quên, câu trả lời AI nghe quá trơn, dùng AI đọc codebase, legacy code, nghĩ mãi không quyết, đổi scope giữa sprint, status update, góp ý cho đồng nghiệp. Hai bài về quyết định và scope có tựa mới.',
         'Thêm mười bài nữa: giảm hallucination, hỏi nguồn AI đang dựa vào, năm phút đầu của buổi system design, acceptance criteria, cognitive debt, AI và từng vai trò trong team, kèm dev mới, refactor bằng AI, trunk-based, feature flag. Bài kèm dev mới có tựa mới, xoay quanh chuyện chọn bài thử việc.',
         'Và mười bài về kiến trúc với cách làm việc: observability, monolith hay microservices, ADR, database per service, eventual consistency, hexagonal architecture, chia code theo feature hay layer, commit message, offer startup, shift-left security.',
+        'Thêm mười bài nữa: API gateway, scale database, dependency injection, ví dụ hexagonal bằng TypeScript, micro-frontend, saga, so sánh Clean, Onion và Hexagonal, TDD với BDD và DDD, tra cứu bằng AI, daily standup. Bài nào không có chuyện thật thì vào thẳng vấn đề.',
       ],
     },
   },
