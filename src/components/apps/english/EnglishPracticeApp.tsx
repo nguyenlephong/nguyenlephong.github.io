@@ -112,8 +112,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [result, setResult] = useState<ResultState>('idle')
   const [choiceOptions, setChoiceOptions] = useState<string[]>([])
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
+  // Những từ quên trong lượt này, để nhìn lại khi hết lượt.
+  const [missed, setMissed] = useState<readonly string[]>([])
   // Chỉ lùi được lần chấm vừa xong, khi chưa làm gì khác.
-  const [undo, setUndo] = useState<{ id: string; before?: Progress['reviews'][string]; order: string[]; index: number } | null>(null)
+  const [undo, setUndo] = useState<{ id: string; before?: Progress['reviews'][string]; order: string[]; index: number; missed: readonly string[] } | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
   const [canSave, setCanSave] = useState(true)
   const [today, setToday] = useState(0)
@@ -208,6 +210,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (loadProgress() === null) setCanSave(false)
     setToday(day)
     setTopicId(nextTopicId)
+    setMissed([])
     setSessionOrder(order)
     openCard(order, 0)
   }
@@ -259,6 +262,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   const resetSession = (): void => {
     const order = [...new Set(sessionOrder)]
+    setMissed([])
     setSessionOrder(order)
     openCard(order, 0)
     track('english_practice_reset', { app_id: 'e-slang', locale })
@@ -281,12 +285,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const day = dayNumber(new Date())
     updateProgress((saved) => ({ ...saved, reviews: gradeCard(saved.reviews, id, known, day) }))
     setToday(day)
+    if (!known) setMissed([...new Set([...missed, id])])
     // Quên thì gặp lại ở cuối lượt.
     const order = known || sessionOrder.includes(id, activeIndex + 1) ? sessionOrder : [...sessionOrder, id]
     setSessionOrder(order)
     if (mode === 'flashcard') {
       openCard(order, activeIndex + 1)
-      setUndo({ id, before: progress.reviews[id], order: sessionOrder, index: activeIndex })
+      setUndo({ id, before: progress.reviews[id], order: sessionOrder, index: activeIndex, missed })
     } else {
       setGraded(true)
       setResult(known ? 'correct' : 'wrong')
@@ -337,6 +342,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (!undo) return
     const { id, before, order, index } = undo
     updateProgress((saved) => ({ ...saved, reviews: restoreCard(saved.reviews, id, before) }))
+    setMissed(undo.missed)
     setSessionOrder(order)
     openCard(order, index)
     setShowAnswer(true)
@@ -538,6 +544,27 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     </div>
   )
 
+  const entryButton = (entry?: SlangEntry) => entry && (
+    <button key={entry.id} type="button" className="english-topic english-slang-item" onClick={() => selectEntry(entry)}>
+      <strong lang="en">{entry.term}</strong>
+      <span>{entry.meaning}</span>
+      <span className="english-slang-flags">
+        {isSolid(progress.reviews[entry.id]) && (
+          <span>
+            <LuCheck aria-hidden="true" />
+            Nhớ chắc
+          </span>
+        )}
+        {progress.hard.includes(entry.id) && (
+          <span>
+            <LuTarget aria-hidden="true" />
+            Khó
+          </span>
+        )}
+      </span>
+    </button>
+  )
+
   const studyCard = (
     <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
       <div className="english-card-topline">
@@ -564,6 +591,12 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
               </p>
             </div>
           </div>
+          {missed.length > 0 && (
+            <div className="english-answer">
+              <p className="english-practice-question">Bạn vừa quên {missed.length} từ. Đọc lại một lượt nhé.</p>
+              <div className="english-context-lines">{missed.map((id) => entryButton(ENTRY_BY_ID.get(id)))}</div>
+            </div>
+          )}
           {topicEntries.length > 0 && (
             <div className="english-card-actions">
               <button type="button" className="btn btn-primary" onClick={() => {
@@ -924,26 +957,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         </summary>
         {listOpen && (
           <div className="english-slang-list">
-            {topicEntries.map((entry) => (
-              <button key={entry.id} type="button" className="english-topic english-slang-item" onClick={() => selectEntry(entry)}>
-                <strong lang="en">{entry.term}</strong>
-                <span>{entry.meaning}</span>
-                <span className="english-slang-flags">
-                  {isSolid(progress.reviews[entry.id]) && (
-                    <span>
-                      <LuCheck aria-hidden="true" />
-                      Nhớ chắc
-                    </span>
-                  )}
-                  {progress.hard.includes(entry.id) && (
-                    <span>
-                      <LuTarget aria-hidden="true" />
-                      Khó
-                    </span>
-                  )}
-                </span>
-              </button>
-            ))}
+            {topicEntries.map(entryButton)}
           </div>
         )}
       </details>

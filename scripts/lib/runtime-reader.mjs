@@ -447,6 +447,16 @@ export async function verifyReaderControls(browser, origin) {
         assert.equal(await page.locator(".english-session-panel strong").first().innerText(), "1/5");
         await press("Nhớ rồi");
         assert.deepEqual(Object.values(await saved()).map(({ box }) => box), [0]);
+
+        await press("Mở đáp án");
+        const forgotten = await card.locator("h2").innerText();
+        await press("Chưa nhớ");
+        for (let left = 0; left < 4; left += 1) {
+          await press("Mở đáp án");
+          await press("Nhớ rồi");
+        }
+        await card.getByText("Bạn vừa quên 1 từ").waitFor({ timeout: 3000 });
+        assert.deepEqual(await card.locator(".english-slang-item strong").allInnerTexts(), [forgotten]);
       });
     },
     async "the English app can be reviewed with the keyboard alone"() {
