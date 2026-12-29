@@ -113,6 +113,21 @@
   ],
   "posts": [
     {
+      "slug": "how-to-set-yearly-goals",
+      "category": "perspectives",
+      "title": "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm",
+      "summary": "Năm câu nên hỏi trước khi viết mục tiêu năm, vì sao chỉ giữ hai ba mục, và một mẫu năm dòng chép về dùng được. Có link nghiên cứu để bạn đọc thêm.",
+      "date": "2026-12-29",
+      "readingMinutes": 6,
+      "tags": [
+        "Personal Growth",
+        "Planning",
+        "Productivity",
+        "Reflection"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
       "slug": "broom-o-cung-mac-day-vi-dau",
       "category": "perspectives",
       "title": "Ổ Mac đầy vì đâu: xoá 6,1 GB mà chỉ trống thêm 2,3 GB",
