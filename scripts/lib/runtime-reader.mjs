@@ -422,6 +422,24 @@ export async function verifyReaderControls(browser, origin) {
       assert.match(card, /Đang lấy thẻ/);
       assert.doesNotMatch(card, /<h2/);
     },
+    async "the English page comes back to the last mode and deck"() {
+      await inPage("/vi/apps/english", { viewport: { width: 390, height: 844 } }, async (page) => {
+        const mode = page.locator('.english-mode-grid [aria-pressed="true"]');
+        const deck = page.locator(".english-topic.is-active");
+        await page.locator(".english-topic", { hasText: "TOEIC" }).click();
+        await page.locator(".english-mode-grid").getByRole("button", { name: "Quiz" }).click();
+        await page.reload();
+        await page.locator(".english-choice-grid button").first().waitFor({ timeout: 3000 });
+        assert.equal(await mode.innerText(), "Quiz");
+        assert.match(await deck.innerText(), /TOEIC/);
+        const { x, width } = await deck.boundingBox();
+        assert.ok(x >= 0 && x + width <= 390, `the deck is at ${x}`);
+        await page.evaluate(() => localStorage.setItem("english-review:last", '{"mode":"gone","topicId":"gone"}'));
+        await page.reload();
+        await page.getByRole("button", { name: "Mở đáp án" }).waitFor({ timeout: 3000 });
+        assert.match(await deck.innerText(), /Tất cả/);
+      });
+    },
     async "the first English card can be opened without scrolling"() {
       for (const viewport of [{ width: 390, height: 664 }, { width: 1280, height: 720 }]) {
         await inPage("/vi/apps/english", { viewport }, async (page) => {

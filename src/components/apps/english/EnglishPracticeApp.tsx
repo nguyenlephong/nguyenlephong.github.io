@@ -42,12 +42,14 @@ import {
   isNearMiss,
   isSolid,
   loadProgress,
+  loadLast,
   mergeProgress,
   normalizeAnswer,
   pickDistractors,
   pickSession,
   restoreCard,
   sameAnswer,
+  saveLast,
   saveProgress,
   SESSION_SIZE,
   shuffle,
@@ -134,6 +136,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const [speech, setSpeech] = useState<keyof typeof SPEECH_TEXT>('idle')
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   const cardRef = useRef<HTMLElement>(null)
+  const topicListRef = useRef<HTMLDivElement>(null)
   const questionRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -457,7 +460,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      startSession()
+      const last = loadLast()
+      const lastTopicId = String(last.topicId)
+      setMode(modeItems.find(({ id }) => id === last.mode)?.id ?? 'flashcard')
+      startSession(entriesOf(lastTopicId, latestProgress().hard).length > 0 ? lastTopicId : 'all')
     }, 0)
     return () => {
       window.clearTimeout(timer)
@@ -465,6 +471,18 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const hasStarted = today > 0
+  useEffect(() => {
+    if (hasStarted) saveLast(mode, topicId)
+  }, [hasStarted, mode, topicId])
+
+  // Trên điện thoại, bộ thẻ lần trước có thể nằm ngoài mép phải của hàng cuộn ngang.
+  useEffect(() => {
+    const list = topicListRef.current
+    const active = list?.querySelector<HTMLElement>('.is-active')
+    if (hasStarted && list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft
+  }, [hasStarted])
 
   // Tab để mở qua đêm, hoặc vừa ôn ở tab khác.
   useEffect(() => {
@@ -808,7 +826,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
 
       <div className={isQuiz ? 'english-workbench is-quiz' : 'english-workbench'}>
         <section className="english-rail" aria-label="Bộ thẻ">
-          <div className="english-topic-list">
+          <div ref={topicListRef} className="english-topic-list">
             {topicItems.map(({ id, label, entries }) => {
               const { due, unseen } = countOf(entries)
               const isActive = id === topicId

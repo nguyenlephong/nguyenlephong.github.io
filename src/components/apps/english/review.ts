@@ -160,6 +160,25 @@ export function saveProgress(progress: Progress): boolean {
   }
 }
 
+const LAST_KEY = 'english-review:last'
+
+/** Cách ôn và bộ thẻ lần trước. Mất cũng không sao, trang tự về mặc định. */
+export function loadLast(): { mode?: unknown; topicId?: unknown } {
+  try {
+    return JSON.parse(window.localStorage.getItem(LAST_KEY) ?? '{}') ?? {}
+  } catch {
+    return {}
+  }
+}
+
+export function saveLast(mode: string, topicId: string): void {
+  try {
+    window.localStorage.setItem(LAST_KEY, JSON.stringify({ mode, topicId }))
+  } catch {
+    // Trình duyệt chặn lưu: lần sau về mặc định.
+  }
+}
+
 /** Hộp và hạn cho biết thẻ được ôn lần cuối ngày nào. */
 const lastReviewed = ({ box, due }: Review): number => due - (INTERVALS[box] ?? 0)
 
