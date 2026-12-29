@@ -97,7 +97,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // Mỗi lượt thẻ chỉ chấm một lần: sau đó đáp án đã mở.
   const [graded, setGraded] = useState(false)
   const [blankInput, setBlankInput] = useState('')
-  const [blankResult, setBlankResult] = useState<ResultState>('idle')
+  const [result, setResult] = useState<ResultState>('idle')
   const [choiceOptions, setChoiceOptions] = useState<string[]>([])
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS)
@@ -143,7 +143,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const entry = ENTRY_BY_ID.get(order[index] ?? '')
     setActiveIndex(index)
     setBlankInput('')
-    setBlankResult('idle')
+    setResult('idle')
     setSelectedChoice(null)
     setShowAnswer(false)
     setGraded(false)
@@ -249,6 +249,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
       openCard(order, activeIndex + 1)
     } else {
       setGraded(true)
+      setResult(known ? 'correct' : 'wrong')
       setShowAnswer(true)
     }
     track('english_practice_answer', {
@@ -306,7 +307,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     const accepted = [...activeEntry.acceptedAnswers, activeExample.highlight].some(
       (answer) => normalizeAnswer(answer) === normalized
     )
-    setBlankResult(accepted ? 'correct' : 'wrong')
     grade(accepted)
   }
 
@@ -372,6 +372,16 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   })
+
+  const resultText = (): string => {
+    if (result === 'idle' || !activeEntry || !activeExample) return ''
+    const target = mode === 'blank' ? activeExample.highlight : activeEntry.term
+    if (result === 'wrong') return `${blankInput || selectedChoice ? 'Chưa đúng. ' : ''}Đáp án là "${target}".`
+    if (mode !== 'blank') return 'Đúng rồi.'
+    return normalizeAnswer(blankInput) === normalizeAnswer(target)
+      ? 'Đúng rồi. Đọc lại cả câu một lần.'
+      : `Cũng đúng. Từ trên thẻ là "${target}".`
+  }
 
   const choiceGrid = (
     <div className="english-choice-grid">
@@ -685,15 +695,6 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                       Kiểm tra
                     </button>
                   )}
-                  {blankResult !== 'idle' && (
-                    <p className={`english-result english-result--${blankResult}`} role="status">
-                      {blankResult === 'correct'
-                        ? normalizeAnswer(blankInput) === normalizeAnswer(activeExample.highlight)
-                        ? 'Đúng rồi. Đọc lại cả câu một lần.'
-                        : `Cũng đúng. Từ trên thẻ là "${activeExample.highlight}".`
-                        : `Chưa đúng. Đáp án tự nhiên ở câu này là "${activeExample.highlight}".`}
-                    </p>
-                  )}
                 </div>
               )}
 
@@ -715,12 +716,18 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                   {speechStatus && <p className="english-speech-status">{speechStatus}</p>}
                 </div>
               )}
-              {graded && (
+              {/* Dòng kết quả có sẵn trong trang thì trình đọc màn hình mới đọc khi nó đổi. */}
+              {mode !== 'flashcard' && (
                 <div className="english-practice-block">
-                  <button type="button" className="btn btn-primary" onClick={nextEntry}>
-                    Tiếp theo
-                    <LuArrowRight aria-hidden="true" />
-                  </button>
+                  <p className={`english-result english-result--${result}`} role="status">
+                    {resultText()}
+                  </p>
+                  {graded && (
+                    <button type="button" className="btn btn-primary" onClick={nextEntry}>
+                      Tiếp theo
+                      <LuArrowRight aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               )}
             </div>

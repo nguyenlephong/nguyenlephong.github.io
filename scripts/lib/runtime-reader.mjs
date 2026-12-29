@@ -338,12 +338,16 @@ export async function verifyReaderControls(browser, origin) {
         // The answer is on screen now, so another mode must not ask for the same card again.
         await page.getByRole("tab", { name: "Chọn đáp án" }).click();
         assert.equal(await lap.innerText(), "3/6");
+        await page.locator(".english-choice-grid button").first().click();
+        await page
+          .locator(".english-practice-card [role=status]", { hasText: /^(Đúng rồi|Chưa đúng)/ })
+          .waitFor({ timeout: 3000 });
 
         await page.clock.setFixedTime(Date.now() + 86_400_000);
         await page.reload({ waitUntil: "networkidle" });
         await page
           .locator(".english-topic", { hasText: "chờ chút" })
-          .getByText("2 thẻ tới hạn")
+          .getByText("3 thẻ tới hạn")
           .waitFor({ timeout: 3000 });
       });
     },
