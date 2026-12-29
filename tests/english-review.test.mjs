@@ -38,6 +38,17 @@ test("quiz choices never hold a second right answer", () => {
   }
 });
 
+test("answers that mean the same are accepted", () => {
+  const accepts = (id, answer) => cards.find((card) => card.id === id).acceptedAnswers.includes(answer);
+  assert.ok(accepts("words-rush", "hurry"));
+  assert.ok(accepts("toeic-abide-by", "obey"));
+  // A receipt comes after the payment, so it is not the invoice.
+  assert.ok(!accepts("toeic-invoice", "receipt"));
+  for (const { id, acceptedAnswers } of cards) {
+    assert.equal(new Set(acceptedAnswers.map((answer) => answer.toLowerCase())).size, acceptedAnswers.length, id);
+  }
+});
+
 test("a remembered card waits longer each time, a forgotten one starts over", () => {
   let reviews = {};
   let today = 100;
