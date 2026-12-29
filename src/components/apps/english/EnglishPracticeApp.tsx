@@ -154,6 +154,10 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   // undefined: hết lượt.
   const activeEntry = ENTRY_BY_ID.get(sessionOrder[activeIndex] ?? '')
   const activeExample = activeEntry?.examples[exampleIndex] ?? activeEntry?.examples[0]
+  // Phiên âm thì hiện luôn. Dòng gợi nhớ gần như nói ra nghĩa nên chỉ hiện khi đã mở thẻ.
+  const hook = activeEntry?.memoryHook ?? ''
+  const sound = hook.startsWith('/') ? hook : ''
+  const usageLines = [sound ? '' : hook, ...(activeEntry?.contextLines ?? [])].filter(Boolean)
   const isHard = activeEntry !== undefined && progress.hard.includes(activeEntry.id)
   // Thẻ mở sẵn thì quiz bên cạnh thành ra lộ đáp án.
   const isCovered = mode !== 'flashcard' && !graded
@@ -663,7 +667,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             <h2 id="english-active-term" lang="en">
               {activeEntry.term}
             </h2>
-            {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
+            {sound && <p>{sound}</p>}
           </div>
           <button
             type="button"
@@ -683,9 +687,9 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             <strong>{activeEntry.meaning}</strong>
           </div>
 
-          {activeEntry.contextLines.length > 0 && (
+          {usageLines.length > 0 && (
             <div className="english-context-lines">
-              {activeEntry.contextLines.map((line) => (
+              {usageLines.map((line) => (
                 <p key={line}>{line}</p>
               ))}
             </div>

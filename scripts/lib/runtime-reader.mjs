@@ -440,6 +440,18 @@ export async function verifyReaderControls(browser, origin) {
         assert.match(await deck.innerText(), /Tất cả/);
       });
     },
+    async "a closed English card does not hint at the meaning"() {
+      await inPage("/vi/apps/english", {}, async (page) => {
+        const card = page.locator(".english-study-card");
+        await page.locator("summary").click();
+        await page.locator(".english-slang-item", { hasText: "GHOST" }).click();
+        assert.equal(await card.getByText("then suddenly they are gone").count(), 0);
+        await page.getByRole("button", { name: "Mở đáp án" }).click();
+        await card.getByText("then suddenly they are gone").waitFor({ timeout: 3000 });
+        await page.locator(".english-slang-item", { hasText: "Stamina" }).click();
+        await card.getByText("/ˈstæmənə/").waitFor({ timeout: 3000 });
+      });
+    },
     async "the first English card can be opened without scrolling"() {
       for (const viewport of [{ width: 390, height: 664 }, { width: 1280, height: 720 }]) {
         await inPage("/vi/apps/english", { viewport }, async (page) => {
