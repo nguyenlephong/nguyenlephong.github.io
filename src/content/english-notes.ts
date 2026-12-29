@@ -21,6 +21,8 @@ interface CardExtra {
 }
 
 /** [term, nghĩa, câu ví dụ với phần cần điền trong ngoặc vuông] */
+export const ADDED_EXAMPLE_NOTE = 'Ví dụ soạn thêm'
+
 type Card = [term: string, meaning: string, example: string, extra?: CardExtra]
 
 const slug = (term: string): string => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -49,7 +51,7 @@ function topic(id: string, label: string, cards: Card[], { lookalike, termIsLabe
           {
             text: example.replace(/[[\]]/g, ''),
             highlight,
-            note: fromNote ? undefined : 'Ví dụ soạn thêm',
+            note: fromNote ? undefined : ADDED_EXAMPLE_NOTE,
           },
         ],
         acceptedAnswers: [termIsLabel ? highlight : term, ...also],

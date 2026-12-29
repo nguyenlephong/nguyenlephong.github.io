@@ -405,6 +405,22 @@ export async function verifyReaderControls(browser, origin) {
         await page.locator(".english-mode-grid button", { hasText: "Quiz" }).click();
         await page.keyboard.press("3");
         assert.equal((await answers()).length, 3);
+        const clipped = await page.locator(".english-study-card").evaluate((card) => {
+          card.querySelector("h2").textContent = "Complimentary";
+          const edge = card.getBoundingClientRect().right;
+          return [...card.querySelectorAll("h2, button")].filter((node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getBoundingClientRect().right > edge;
+          }).length;
+        });
+        assert.equal(clipped, 0, "a long word must fit the side card");
+        while (await page.getByRole("button", { name: "Bỏ qua" }).or(page.getByRole("button", { name: "Tiếp theo" })).count()) {
+          await page.getByRole("button", { name: "Bỏ qua" }).or(page.getByRole("button", { name: "Tiếp theo" })).click();
+        }
+        const card = await page.locator(".english-study-card").boundingBox();
+        const panel = await page.locator(".english-practice").boundingBox();
+        assert.ok(card.width > panel.width, "the finished screen belongs in the main column");
       });
     },
     async "the English speaker stops with its card and only reports real failures"() {

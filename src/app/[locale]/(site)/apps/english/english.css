@@ -207,8 +207,6 @@
   overflow: hidden;
   scroll-margin-top: 96px;
 }
-/* Quiz: câu hỏi ở cột chính, thẻ mở ra ở cột bên (điện thoại: bên dưới). */
-.is-quiz .english-study-card { order: 1; }
 /* Đủ cho 3/4 số thẻ khi mở: nút chấm nằm đúng chỗ nút mở. */
 .english-workbench:not(.is-quiz) .english-study-card { min-height: 504px; }
 .english-card-topline {
@@ -237,6 +235,10 @@
 .english-term-row h2.english-term--long {
   font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem);
   line-height: 1.1;
+}
+.is-quiz .english-term-row h2 {
+  font-size: 1.7rem;
+  overflow-wrap: anywhere;
 }
 .english-term-row p {
   max-width: 52ch;

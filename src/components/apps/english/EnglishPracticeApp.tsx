@@ -24,7 +24,7 @@ import {
   warmupLines,
   type SlangEntry,
 } from '@/content/english'
-import { noteTopics, type EnglishTopic } from '@/content/english-notes'
+import { ADDED_EXAMPLE_NOTE, noteTopics, type EnglishTopic } from '@/content/english-notes'
 import { Link } from '@/i18n/navigation'
 import { track } from '@/lib/analytics'
 import {
@@ -131,6 +131,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
   const isHard = activeEntry !== undefined && progress.hard.includes(activeEntry.id)
   // Thẻ mở sẵn thì quiz bên cạnh thành ra lộ đáp án.
   const isCovered = mode !== 'flashcard' && !graded
+  const isQuiz = mode !== 'flashcard' && activeEntry !== undefined
 
   const countOf = (entries: readonly SlangEntry[]) => ({
     due: entries.filter(({ id }) => isDue(progress.reviews[id], today)).length,
@@ -425,7 +426,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
     if (mode !== 'blank') return 'Đúng rồi.'
     return normalizeAnswer(blankInput) === normalizeAnswer(target)
       ? 'Đúng rồi. Đọc lại cả câu một lần.'
-      : `Cũng đúng. Câu trên thẻ dùng "${target}".`
+      : `Cũng đúng. Câu này dùng "${target}".`
   }
 
   const choiceGrid = (
@@ -453,6 +454,162 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         )
       })}
     </div>
+  )
+
+  const studyCard = (
+    <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
+      <div className="english-card-topline">
+        {activeEntry?.tone ?? topicLabel}
+      </div>
+
+      {!activeEntry && (
+        <>
+          <div className="english-term-row">
+            <div>
+              <h2 id="english-active-term" className="english-term--long">
+                {sessionOrder.length > 0 ? 'Xong lượt này' : 'Hôm nay xong rồi'}
+              </h2>
+              <p>
+                {topicCount.due + topicCount.unseen > 0
+                  ? `Bộ này còn ${topicCount.due} thẻ tới hạn và ${topicCount.unseen} thẻ chưa ôn.`
+                  : `Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.`}
+              </p>
+            </div>
+          </div>
+          {topicEntries.length > 0 && (
+            <div className="english-card-actions">
+              <button type="button" className="btn btn-primary" onClick={() => {
+                moveFocus.current = true
+                startSession(topicId, true)
+              }}>
+                {topicCount.due + topicCount.unseen > 0 ? 'Ôn lượt tiếp' : 'Ôn thêm'}
+                <LuArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </>
+      )}
+
+      {activeEntry && isCovered && (
+        <div className="english-hidden-answer">
+          <LuEye aria-hidden="true" />
+          <span id="english-active-term">Thẻ đang úp. Bạn trả lời xong thì thẻ sẽ mở.</span>
+        </div>
+      )}
+
+      {activeEntry && !isCovered && (
+        <div className="english-term-row">
+          <div>
+            <h2 id="english-active-term" lang="en" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
+              {activeEntry.term}
+            </h2>
+            {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
+          </div>
+          <button
+            type="button"
+            className="english-icon-button"
+            onClick={() => speak(activeEntry.term)}
+            aria-label="Nghe từ này"
+          >
+            <LuVolume2 aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {activeEntry && showAnswer && (
+        <div className="english-answer">
+          <div className="english-meaning-box">
+            <span>Nghĩa</span>
+            <strong>{activeEntry.meaning}</strong>
+          </div>
+
+          {activeEntry.contextLines.length > 0 && (
+            <div className="english-context-lines">
+              {activeEntry.contextLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
+
+          <div className="english-example-list">
+            {activeEntry.examples.map((example, index) => (
+              <div key={`${activeEntry.id}-${index}`} className="english-example-row">
+                <button
+                  type="button"
+                  className="english-icon-button"
+                  onClick={() => speak(example.text)}
+                  aria-label={`Nghe ví dụ ${index + 1}`}
+                >
+                  <LuVolume2 aria-hidden="true" />
+                </button>
+                <p lang="en">
+                  {example.text}
+                  {example.note && <span lang={example.note === ADDED_EXAMPLE_NOTE ? 'vi' : 'en'}>{example.note}</span>}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeEntry && !isCovered && !showAnswer && (
+        <div className="english-hidden-answer">
+          <LuEye aria-hidden="true" />
+          <span>Thử nhớ nghĩa trong đầu rồi hãy mở.</span>
+        </div>
+      )}
+
+      {(mode !== 'listen' || !activeEntry) && (speech === 'failed' || speech === 'unsupported') && (
+        <div className="english-hidden-answer" role="alert">
+          <LuVolume2 aria-hidden="true" />
+          <span>{SPEECH_TEXT[speech]}</span>
+        </div>
+      )}
+
+      {activeEntry && (
+        <div className="english-card-actions">
+          {!showAnswer && (
+            <button
+              type="button"
+              className={isCovered ? 'btn btn-secondary' : 'btn btn-primary'}
+              onClick={revealAnswer}
+            >
+              <LuEye aria-hidden="true" />
+              {isCovered ? 'Chưa nhớ, mở thẻ' : 'Mở đáp án'}
+            </button>
+          )}
+          {showAnswer && mode === 'flashcard' && (
+            <>
+              <button type="button" className="btn btn-secondary" onClick={() => grade(false)}>
+                <LuX aria-hidden="true" />
+                Chưa nhớ
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => grade(true)}>
+                <LuCheck aria-hidden="true" />
+                Nhớ rồi
+              </button>
+            </>
+          )}
+          {!isCovered && (
+            <button
+              type="button"
+              className={isHard ? 'btn btn-secondary' : 'btn btn-ghost'}
+              aria-pressed={isHard}
+              onClick={toggleHard}
+            >
+              <LuTarget aria-hidden="true" />
+              Từ khó
+            </button>
+          )}
+          {!graded && (
+            <button type="button" className="btn btn-ghost" onClick={nextEntry}>
+              Bỏ qua
+              <LuArrowRight aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+    </article>
   )
 
   return (
@@ -509,7 +666,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
         })}
       </div>
 
-      <div className={mode === 'flashcard' ? 'english-workbench' : 'english-workbench is-quiz'}>
+      <div className={isQuiz ? 'english-workbench is-quiz' : 'english-workbench'}>
         <section className="english-rail" aria-label="Bộ thẻ">
           <div className="english-topic-list">
             {topicItems.map(({ id, label, entries }) => {
@@ -533,156 +690,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
           </div>
         </section>
 
-        <article ref={cardRef} tabIndex={-1} className="english-study-card" aria-labelledby="english-active-term">
-          <div className="english-card-topline">
-            {activeEntry?.tone ?? topicLabel}
-          </div>
-
-          {!activeEntry && (
-            <>
-              <div className="english-term-row">
-                <div>
-                  <h2 id="english-active-term" className="english-term--long">
-                    {sessionOrder.length > 0 ? 'Xong lượt này' : 'Hôm nay xong rồi'}
-                  </h2>
-                  <p>
-                    {topicCount.due + topicCount.unseen > 0
-                      ? `Bộ này còn ${topicCount.due} thẻ tới hạn và ${topicCount.unseen} thẻ chưa ôn.`
-                      : `Bộ này không còn thẻ nào tới hạn. Ôn thêm cũng được, nhớ đúng thì lịch vẫn giữ nguyên.`}
-                  </p>
-                </div>
-              </div>
-              {topicEntries.length > 0 && (
-                <div className="english-card-actions">
-                  <button type="button" className="btn btn-primary" onClick={() => startSession(topicId, true)}>
-                    {topicCount.due + topicCount.unseen > 0 ? 'Ôn lượt tiếp' : 'Ôn thêm'}
-                    <LuArrowRight aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-
-          {activeEntry && isCovered && (
-            <div className="english-hidden-answer">
-              <LuEye aria-hidden="true" />
-              <span id="english-active-term">Thẻ đang úp. Bạn trả lời xong thì thẻ sẽ mở.</span>
-            </div>
-          )}
-
-          {activeEntry && !isCovered && (
-            <div className="english-term-row">
-              <div>
-                <h2 id="english-active-term" lang="en" className={activeEntry.term.length > 6 ? 'english-term--long' : undefined}>
-                  {activeEntry.term}
-                </h2>
-                {activeEntry.memoryHook && <p>{activeEntry.memoryHook}</p>}
-              </div>
-              <button
-                type="button"
-                className="english-icon-button"
-                onClick={() => speak(activeEntry.term)}
-                aria-label="Nghe từ này"
-              >
-                <LuVolume2 aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
-          {activeEntry && showAnswer && (
-            <div className="english-answer">
-              <div className="english-meaning-box">
-                <span>Nghĩa</span>
-                <strong>{activeEntry.meaning}</strong>
-              </div>
-
-              {activeEntry.contextLines.length > 0 && (
-                <div className="english-context-lines">
-                  {activeEntry.contextLines.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </div>
-              )}
-
-              <div className="english-example-list">
-                {activeEntry.examples.map((example, index) => (
-                  <div key={`${activeEntry.id}-${index}`} className="english-example-row">
-                    <button
-                      type="button"
-                      className="english-icon-button"
-                      onClick={() => speak(example.text)}
-                      aria-label={`Nghe ví dụ ${index + 1}`}
-                    >
-                      <LuVolume2 aria-hidden="true" />
-                    </button>
-                    <p lang="en">
-                      {example.text}
-                      {example.note && <span lang="vi">{example.note}</span>}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeEntry && !isCovered && !showAnswer && (
-            <div className="english-hidden-answer">
-              <LuEye aria-hidden="true" />
-              <span>Thử nhớ nghĩa trong đầu rồi hãy mở.</span>
-            </div>
-          )}
-
-          {mode !== 'listen' && (speech === 'failed' || speech === 'unsupported') && (
-            <div className="english-hidden-answer" role="alert">
-              <LuVolume2 aria-hidden="true" />
-              <span>{SPEECH_TEXT[speech]}</span>
-            </div>
-          )}
-
-          {activeEntry && (
-            <div className="english-card-actions">
-              {!showAnswer && (
-                <button
-                  type="button"
-                  className={isCovered ? 'btn btn-secondary' : 'btn btn-primary'}
-                  onClick={revealAnswer}
-                >
-                  <LuEye aria-hidden="true" />
-                  {isCovered ? 'Chưa nhớ, mở thẻ' : 'Mở đáp án'}
-                </button>
-              )}
-              {showAnswer && mode === 'flashcard' && (
-                <>
-                  <button type="button" className="btn btn-secondary" onClick={() => grade(false)}>
-                    <LuX aria-hidden="true" />
-                    Chưa nhớ
-                  </button>
-                  <button type="button" className="btn btn-primary" onClick={() => grade(true)}>
-                    <LuCheck aria-hidden="true" />
-                    Nhớ rồi
-                  </button>
-                </>
-              )}
-              {!isCovered && (
-                <button
-                  type="button"
-                  className={isHard ? 'btn btn-secondary' : 'btn btn-ghost'}
-                  aria-pressed={isHard}
-                  onClick={toggleHard}
-                >
-                  <LuTarget aria-hidden="true" />
-                  Từ khó
-                </button>
-              )}
-              {!graded && (
-                <button type="button" className="btn btn-ghost" onClick={nextEntry}>
-                  Bỏ qua
-                  <LuArrowRight aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          )}
-        </article>
+        {!isQuiz && studyCard}
 
         <section className="english-practice" aria-label="Luyện tập">
           {activeEntry && activeExample && (
@@ -711,7 +719,7 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                       readOnly={graded}
                       onChange={(event) => setBlankInput(event.target.value)}
                       onKeyDown={(event) => {
-                        if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                        if (event.key !== 'Enter' || event.repeat || event.nativeEvent.isComposing) return
                         if (graded) nextEntry()
                         else checkBlank()
                       }}
@@ -755,7 +763,13 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
                     {resultText()}
                   </p>
                   {graded && (
-                    <button ref={nextRef} type="button" className="btn btn-primary" onClick={nextEntry}>
+                    <button
+                      ref={nextRef}
+                      type="button"
+                      className="btn btn-primary"
+                      onKeyDown={(event) => event.repeat && event.preventDefault()}
+                      onClick={nextEntry}
+                    >
                       Tiếp theo
                       <LuArrowRight aria-hidden="true" />
                     </button>
@@ -791,6 +805,8 @@ export default function EnglishPracticeApp({ locale }: EnglishPracticeAppProps) 
             </div>
           </div>
         </section>
+
+        {isQuiz && studyCard}
       </div>
 
       <div className="english-warmup" role="group" aria-label="Câu nghe thử">
