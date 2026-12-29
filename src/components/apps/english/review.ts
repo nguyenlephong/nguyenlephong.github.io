@@ -65,9 +65,14 @@ export function pickSession(ids: readonly string[], reviews: Reviews, today: num
 /** Ba đáp án nhiễu, không bao giờ cùng nghĩa hay cũng là đáp án đúng. */
 export function pickDistractors(entry: SlangEntry, topics: readonly EnglishTopic[]): string[] {
   const home = topics.find(({ entries }) => entries.includes(entry))
-  const answers = new Set([entry.term, ...entry.acceptedAnswers].map((term) => term.toLowerCase()))
+  // Từ đồng nghĩa có khi chỉ ghi ở một trong hai thẻ.
+  const accepts = (card: SlangEntry, term: string) => card.acceptedAnswers.some((answer) => sameAnswer(answer, term))
   const wrong = (entries: readonly SlangEntry[]) =>
-    shuffle(entries.filter((other) => other.meaning !== entry.meaning && !answers.has(other.term.toLowerCase())))
+    shuffle(
+      entries.filter(
+        (other) => other.meaning !== entry.meaning && !accepts(entry, other.term) && !accepts(other, entry.term)
+      )
+    )
   const near = home && !home.lookalike ? wrong(home.entries) : []
   const far = wrong(topics.filter((topic) => topic !== home).flatMap(({ entries }) => entries))
   return [...new Set([...near, ...far].map(({ term }) => term))].slice(0, 3)

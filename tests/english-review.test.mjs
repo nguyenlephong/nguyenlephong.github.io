@@ -60,6 +60,15 @@ test("answers that mean the same are accepted", () => {
   }
 });
 
+test("a synonym is never offered as a wrong choice, whichever card lists it", () => {
+  const lists = (card, term) => card.acceptedAnswers.some((answer) => sameAnswer(answer, term));
+  const pairs = cards.flatMap((card) => {
+    const offered = new Set(Array.from({ length: 200 }, () => pickDistractors(card, topics)).flat());
+    return cards.filter((other) => offered.has(other.term) && (lists(other, card.term) || lists(card, other.term))).map((other) => `${card.term}: ${other.term}`);
+  });
+  assert.deepEqual(pairs, []);
+});
+
 test("no word is a card in two decks", () => {
   const terms = [englishSlangDeck, ...noteTopics.map(({ entries }) => entries)].flat().map(({ term }) => normalizeAnswer(term));
   assert.deepEqual(terms.filter((term, index) => terms.indexOf(term) !== index), []);
