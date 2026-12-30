@@ -15,6 +15,17 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-30',
+    title: 'Chín bài blog viết lại từ việc thật',
+    pulls: [176, 176],
+    changes: {
+      content: [
+        'Viết lại chín bài: xu hướng AI 2026, microservices tốn những gì, ngắt quãng và con số 23 phút, kiểm câu trả lời của AI, quyền tự chủ của AI agent, đánh giá LLM, big corp với startup và outsourcing, Scrum, đồng nghiệp giỏi mà khó làm chung. Bỏ nhân vật và công ty đặt ra, ví dụ nào còn lại đều ghi rõ là ví dụ.',
+        'Bài về đồng nghiệp giỏi mà khó làm chung có tựa mới: cuốn nhật ký ba tháng đặt ra được thay bằng cách nói chuyện, bốn luật chung và một mẫu chép được.',
+      ],
+    },
+  },
+  {
     date: '2026-12-29',
     title: 'E-Slang để ôn từ đã học, chín mươi lượt viết lại bài blog',
     pulls: [161, 175],
