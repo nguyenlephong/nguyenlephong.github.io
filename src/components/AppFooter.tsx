@@ -11,8 +11,6 @@ import IntentPrefetchLink from '@/components/navigation/IntentPrefetchLink'
 import { track } from '@/lib/analytics'
 import { SITE_INDEX_PATH } from '@/lib/seo/site-index'
 
-const year = new Date().getFullYear()
-
 const profileLinks = [
   { platform: 'linkedin', label: 'LinkedIn', href: c.linkedin },
   { platform: 'github', label: 'GitHub', href: c.github },
@@ -24,7 +22,7 @@ const minorProfiles = [
   { platform: 'youtube', label: 'YouTube', href: c.youtube, Icon: FaYoutube },
 ] as const
 
-export default function AppFooter() {
+export default function AppFooter({ year }: { year: number }) {
   const t = useTranslations('Footer')
   const tNav = useTranslations('Nav')
   const locale = useLocale()
