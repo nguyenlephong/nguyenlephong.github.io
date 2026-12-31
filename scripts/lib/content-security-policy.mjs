@@ -13,6 +13,8 @@ const POSTHOG_API_ORIGIN = 'https://us.i.posthog.com'
 const POSTHOG_ASSETS_ORIGIN = 'https://us-assets.i.posthog.com'
 const FIRESTORE_ORIGIN = 'https://firestore.googleapis.com'
 const APP_CHECK_ORIGIN = 'https://content-firebaseappcheck.googleapis.com'
+// Clips in blog posts. On every page: the first page's meta policy stays after a client-side navigation.
+const VIDEO_FRAME_ORIGIN = 'https://www.youtube-nocookie.com'
 const RECAPTCHA_SOURCES = ['https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/']
 // GA4 + AdSense (GOOGLE_THIRD_PARTY=on only). Best effort: AdSense rotates hosts, so a
 // flag-on build must be checked in a browser before it ships (see the spec).
@@ -169,7 +171,7 @@ export function buildCspPolicy({
 }) {
   const scriptSrc = ["'self'", ...unique(hashes).sort(byCodeUnit), POSTHOG_ASSETS_ORIGIN]
   const connectSrc = ["'self'", POSTHOG_API_ORIGIN, POSTHOG_ASSETS_ORIGIN]
-  const frameSrc = []
+  const frameSrc = [VIDEO_FRAME_ORIGIN]
   if (firestore) connectSrc.push(FIRESTORE_ORIGIN)
   if (appCheck) {
     scriptSrc.push(...RECAPTCHA_SOURCES)
@@ -189,7 +191,7 @@ export function buildCspPolicy({
     "img-src 'self' data: blob: https:",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
-    `frame-src ${frameSrc.length ? unique(frameSrc).join(' ') : "'none'"}`,
+    `frame-src ${unique(frameSrc).join(' ')}`,
     "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

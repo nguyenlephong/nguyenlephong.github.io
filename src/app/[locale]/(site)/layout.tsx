@@ -60,7 +60,8 @@ export default async function SiteLayout({ children, params }: SiteLayoutProps) 
         {/* Skip-link target: every route renders its own <main> right after this. */}
         <div id="main-content" className="skip-target" tabIndex={-1} />
         {children}
-        <AppFooter />
+        {/* The build year: a year read in the browser breaks hydration after New Year. */}
+        <AppFooter year={new Date().getFullYear()} />
       </ScopedIntlProvider>
     </>
   )

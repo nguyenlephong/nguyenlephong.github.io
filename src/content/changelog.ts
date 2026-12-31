@@ -15,6 +15,19 @@ export interface ReleaseDay {
 
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
+    date: '2026-12-31',
+    title: 'Hai bài về lừa đảo bằng AI, có clip xem ngay trong bài',
+    pulls: [177, 177],
+    changes: {
+      feature: ['Bài blog nhúng được clip YouTube và video tự lưu, clip chỉ tải khi người đọc kéo tới.'],
+      content: [
+        'Bài mới về deepfake lừa đảo: kẻ gian giả giọng, mặt và số gọi đến bằng công cụ gì, kịch bản "con đang cấp cứu", bốn bước gọi lại và tin nhắn soạn sẵn để gửi ba mẹ.',
+        'Bài mới về bảy kịch bản lừa đảo có thể tới trong năm 2027 và việc cần làm trước với từng kịch bản.',
+      ],
+      fix: ['Năm ở chân trang lấy lúc build, nên qua năm mới trang không bị lỗi khi tải.'],
+    },
+  },
+  {
     date: '2026-12-30',
     title: 'Chín bài blog viết lại từ việc thật',
     pulls: [176, 176],

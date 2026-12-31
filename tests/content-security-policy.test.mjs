@@ -134,7 +134,7 @@ test('the policy allows only the origins a build ships', () => {
   const base = buildCspPolicy({ hashes: [hashSource('x')] })
   assert.match(base, /script-src 'self' 'sha256-[^']+' https:\/\/us-assets\.i\.posthog\.com;/)
   assert.match(base, /connect-src 'self' https:\/\/us\.i\.posthog\.com https:\/\/us-assets\.i\.posthog\.com;/)
-  assert.match(base, /frame-src 'none'/)
+  assert.match(base, /frame-src https:\/\/www\.youtube-nocookie\.com;/)
   assert.match(base, /object-src 'none'; base-uri 'self'; form-action 'self'$/)
   assert.doesNotMatch(base, /google|firestore|recaptcha/)
 
@@ -145,7 +145,7 @@ test('the policy allows only the origins a build ships', () => {
   const appCheck = buildCspPolicy({ hashes: [], firestore: true, appCheck: true })
   assert.match(appCheck, /script-src [^;]*https:\/\/www\.google\.com\/recaptcha\//)
   assert.match(appCheck, /connect-src [^;]*https:\/\/content-firebaseappcheck\.googleapis\.com/)
-  assert.match(appCheck, /frame-src https:\/\/www\.google\.com\/recaptcha\//)
+  assert.match(appCheck, /frame-src [^;]*https:\/\/www\.google\.com\/recaptcha\//)
 
   const google = buildCspPolicy({ hashes: [], googleThirdParty: true })
   assert.match(google, /script-src [^;]*https:\/\/www\.googletagmanager\.com [^;]*https:\/\/pagead2\.googlesyndication\.com/)
