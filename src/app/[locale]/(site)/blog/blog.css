@@ -696,6 +696,16 @@
   padding: 0.85rem 1rem 1rem;
   text-align: left;
 }
+.blog-video iframe,
+.blog-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+.blog-video iframe {
+  aspect-ratio: 16 / 9;
+}
 .blog-photo-panorama {
   padding: 0;
   overflow: hidden;

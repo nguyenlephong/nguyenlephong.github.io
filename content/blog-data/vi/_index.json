@@ -113,6 +113,36 @@
   ],
   "posts": [
     {
+      "slug": "seven-scams-to-expect-in-2027",
+      "category": "ai",
+      "title": "Bảy kịch bản lừa đảo mình lo sẽ tới nhà bạn trong năm 2027",
+      "summary": "Hình con đang khóc do AI ghép, máy tự gọi điện hỏi thăm ba mẹ, số tổng đài giả bạn tự tìm ra. Bảy kịch bản có thể tới trong năm 2027 và việc cần làm trước.",
+      "date": "2026-12-31",
+      "readingMinutes": 19,
+      "tags": [
+        "AI",
+        "Security",
+        "Scams",
+        "Family"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
+      "slug": "deepfake-scams-and-your-family",
+      "category": "ai",
+      "title": "Nghe đúng giọng, thấy đúng mặt vẫn có thể là deepfake lừa đảo",
+      "summary": "Kẻ gian giả được giọng, mặt và cả số gọi đến. Bài này kể chúng làm bằng công cụ gì, dựng kịch bản ra sao, kèm tin nhắn soạn sẵn để bạn gửi ba mẹ tối nay.",
+      "date": "2026-12-31",
+      "readingMinutes": 26,
+      "tags": [
+        "AI",
+        "Security",
+        "Deepfake",
+        "Family"
+      ],
+      "author": "Nguyen Le Phong"
+    },
+    {
       "slug": "how-to-set-yearly-goals",
       "category": "perspectives",
       "title": "Đặt mục tiêu năm mới sao cho tháng Ba vẫn còn làm",

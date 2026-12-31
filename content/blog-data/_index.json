@@ -113,6 +113,44 @@
   ],
   "posts": [
     {
+      "slug": "seven-scams-to-expect-in-2027",
+      "category": "ai",
+      "title": "Seven Scams I'm Afraid Will Reach Your Family in 2027",
+      "summary": "An AI photo of your kid crying, a caller that never gets tired, a fake hotline you found yourself. Seven scams that could come in 2027, and what to do first.",
+      "date": "2026-12-31",
+      "readingMinutes": 19,
+      "tags": [
+        "AI",
+        "Security",
+        "Scams",
+        "Family"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
+      "slug": "deepfake-scams-and-your-family",
+      "category": "ai",
+      "title": "The Right Voice, the Right Face, and Still a Deepfake Scam",
+      "summary": "Scammers can fake a voice, a face and the number on your screen. See the tools they use, how the script goes, and a message to send your parents tonight.",
+      "date": "2026-12-31",
+      "readingMinutes": 25,
+      "tags": [
+        "AI",
+        "Security",
+        "Deepfake",
+        "Family"
+      ],
+      "author": "Nguyen Le Phong",
+      "locales": [
+        "en",
+        "vi"
+      ]
+    },
+    {
       "slug": "how-to-set-yearly-goals",
       "category": "perspectives",
       "title": "How to Set Yearly Goals You'll Still Be Working On in March",

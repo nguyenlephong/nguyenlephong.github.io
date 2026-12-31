@@ -40,7 +40,7 @@ connect-src 'self' https://us.i.posthog.com https://us-assets.i.posthog.com [bui
 img-src 'self' data: blob: https:;
 style-src 'self' 'unsafe-inline';
 font-src 'self' data:;
-frame-src 'none' | [build extras];
+frame-src https://www.youtube-nocookie.com [build extras];
 worker-src 'self';
 object-src 'none'; base-uri 'self'; form-action 'self'
 ```
@@ -59,6 +59,10 @@ the document and does not change on client-side navigation, so a visitor who lan
 the home page and then opens an article through `next/link` is still under the home
 page's policy. Blog and notes cards also read view counts. Restricting Firestore to
 article HTML would silently drop engagement after a soft navigation.
+
+`frame-src` allows `https://www.youtube-nocookie.com` on every page for the same reason:
+blog posts embed YouTube clips, and a reader can reach a post from any page without a
+new document. Clips use the no-cookie host and `loading="lazy"`.
 
 `style-src` keeps `'unsafe-inline'`: React `style` attributes and the `<style>` tags
 Next emits are inline styles. Style injection is a much smaller risk
