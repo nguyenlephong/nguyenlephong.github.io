@@ -17,7 +17,7 @@ export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2027-01-01',
     title: 'Mười bài blog viết lại từ việc thật',
-    pulls: [178, 178],
+    pulls: [178, 179],
     changes: {
       content: [
         'Viết lại mười bài: context engineering, ADLC, outbox pattern, idempotency key, bốn cách đỡ khi dịch vụ bên kia im lặng, vector database, từ software engineer lên engineering manager, thôi đuổi theo code hoàn hảo, dùng AI viết test, viết prompt. Bài nào cũng mở bằng một chuyện đã làm thật, bỏ nhân vật và công ty đặt ra, cắt bớt phần khô.',
