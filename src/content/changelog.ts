@@ -16,12 +16,13 @@ export interface ReleaseDay {
 export const CHANGELOG: readonly ReleaseDay[] = [
   {
     date: '2027-01-02',
-    title: 'Mười bài blog kể lại bằng chuyện đời thường',
-    pulls: [180, 180],
+    title: 'Hai mươi bài blog kể lại bằng chuyện đời thường',
+    pulls: [180, 181],
     changes: {
       content: [
         'Viết lại mười bài: làm hỏng production, dán dữ liệu công ty vào ChatGPT, retro, đọc code, event-driven, phòng họp im lặng, MVP, tuần đầu của developer mới, pre-mortem, dev 10x. Bài nào cũng đi theo một cảnh quen ngoài đời, như xếp vali, nhà rò nước, thẻ rung chờ món, kèm chuyện có thật của Zappos, GitLab, Amazon, Etsy hay LinkedIn có dẫn nguồn.',
         'Chín trong mười bài có tựa mới, ngắn và hỏi đúng một ý.',
+        'Viết lại thêm mười bài từng đọc giống AI viết nhất: góp ý, action item, tìm lỗi khi chưa biết ở đâu, hỏi ai trước khi làm tính năng, bảo mật cho team nhỏ, AI đọc ảnh, lối vào khẩn cấp, serverless, đo phần mềm, viết code sẵn cho tương lai. Bài nào cũng có một chuyện thật của mình, và cả mười bài có tựa mới.',
       ],
     },
   },
