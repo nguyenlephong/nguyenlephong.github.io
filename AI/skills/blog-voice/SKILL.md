@@ -59,6 +59,18 @@ Phong stopped reading the 23 December version of `navigating-office-politics`: n
 - Studies and frameworks go to the references at the end, unless the argument falls without them.
 - The labeled made-up story is still labeled, and still never becomes something Phong did.
 
+## The recipe Phong approved (2 January 2027)
+
+Ten posts shipped this way in PR #180, and it is the default for the next rewrites. Model: `when-silence-in-a-team-becomes-a-signal`, then `minimum-viable-product-mvp-traps`. The first drafts were rejected because they retold his chat history with clock times and quoted messages under crammed titles.
+
+- Title: one idea, the way a person would ask or say it. No second clause squeezed in.
+- One familiar everyday scene (lunch, a burst pipe, packing a suitcase) opens the post and comes back with something new each time.
+- His true story, told briefly in plain prose. No clock times, no quoted chat.
+- One to three real, well-known cases, each checked against its source.
+- No invented team, company or staff acting out the argument. Blind readers scored many of those posts 7 to 9 out of 10 for "AI wrote this", and labeling them "made up" did not help.
+- Also scored as AI: every section built on one mould, a bold label on each bullet, table after table, a neat maxim closing each paragraph, runbook tone.
+- After cutting or moving sections, get one more fresh read. Cuts leave dangling "above", "that evening" and images that were never introduced.
+
 ## Hard bans (both locales)
 
 Run `node scripts/report-content-tone.mjs --slug <slug> --strict` before calling a post done. It catches the mechanical ones (em dash, contrast framing, staged openers, mood words, AI vocabulary) and reports "biến X thành Y" and semicolons without failing. Check the rest by reading:
